@@ -1654,6 +1654,14 @@ The user's rule: everything in the repo, nothing in `%APPDATA%` (the user's pres
 `presets/<device>/`, factory ones with sources in `config/presets/<device>/`). Milestones
 PR1-PR6; its "Decisions" 2, 6 and 7 are the user's.
 
+The Hammond B-3 and the Leslie 122 ([docs/HAMMOND_PLAN.md](docs/HAMMOND_PLAN.md), 2026-11-25,
+drafted for later at the user's ask; nothing built, no sources fetched, its instrument figures
+model knowledge to verify): tonewheels as magnetic pickups (the Rhodes' pickup), the generator
+on the mains, key contacts and busbars compiled into a medium (the Novachord's pattern), the
+AO-28 with percussion and the scanner (takes over MODULATION_PLAN.md MD4), then the Leslie as
+moving directional sources in the room engine and a reduced rotor live. Milestones HM0-HM8;
+its "Open decisions" are the user's.
+
 Recording in the native app (a metronome click, takes from the keyboard or an input, tracks
 layered and overdubbed) is drafted in [docs/RECORDING_PLAN.md](docs/RECORDING_PLAN.md)
 (2026-10-30; milestones T1-T6). A take

@@ -14,13 +14,13 @@ physics (a lamp and its photocells, a JFET channel, a tape's speed, a rotating c
 | MD1 | **Shin-ei Uni-Vibe** | a tungsten lamp's light on four CdS cells, one per phase-splitter stage | the photocell device (new), `LAMP327`, BJTs | built 2026-11-09 |
 | MD2 | **MXR Phase 90** | four JFET all-pass stages swept by an LFO | JFET model (built: `2N5457@1`, `2N3819@1`) | |
 | MD3 | **Tape flanging / ADT** | two tape machines, one slowed (a thumb on the flange; ADT: an oscillator on the varispeed) | the 351, VARISPEED, the reduced tape (built) | |
-| MD4 | **Hammond scanner vibrato / chorus** | a rotating capacitive scanner over an LC delay line (V1-V3, C1-C3) | a time-varying capacitor element (new) | |
+| MD4 | **Hammond scanner vibrato / chorus** | a rotating capacitive scanner over an LC delay line (V1-V3, C1-C3) | a time-varying capacitor element (new) | proposed in HAMMOND_PLAN.md HM4 (its decision 3) |
 | MD5 | **BBD chorus / flanger** (Boss CE-1, Juno chorus, Electric Mistress) | charge passed along MOSFET buckets at a clock | a MOSFET model, the clock as a hybrid exception (HYBRID_PHYSICS_PLAN.md) | |
 | MD6 | **Mu-Tron Bi-Phase**, **Bode frequency shifter** | opto-swept all-passes; Hilbert networks and ring modulators | optos, op-amps, diodes (built) | |
 | MD7 | **Tube tremolos and vibratos**: Fender brownface harmonic vibrato, bias-vary tremolo, Magnatone varistor vibrato, the neon / LDR "roach" | the amp's own tubes; varistors; a neon bulb | tubes (built); a varistor model; the neon as a gas discharge | |
 | MD8 | **Filters**: Vox / Cry Baby wah (a ferrite inductor), Mu-Tron III | a pedal as a control input; vactrols | BJTs, JA cores (a ferrite fit), optos | |
 | — | DeArmond Trem-Trol (a liquid tremolo) | an electrode in a rocking vial of electrolyte | a model of the fluid's conduction | later |
-| — | Leslie 122 / Fender Vibratone | rotating horn and drum | moving directional sources | skipped for now (the user) |
+| — | Leslie 122 / Fender Vibratone | rotating horn and drum | moving directional sources | skipped for now (the user); the 122 drafted in HAMMOND_PLAN.md HM6-HM7 |
 
 The invented ones (INVENTED_DEVICES.md P4 Filament Phaser, P8 Nickel Line Flanger) stay there.
 
