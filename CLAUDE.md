@@ -247,6 +247,23 @@ why it was set aside (@3's per-register hammer speed: quieter, the loud bass dul
 felt: a pitch-stretched release; evening keys by gap: the bass already at the manual's closest) is
 the doc's "What was tried, 2026-11-13": read it before picking any of SC2-SC6 up again.
 
+Devices that work on the ear ([docs/PSYCHOACOUSTIC_DEVICES.md](docs/PSYCHOACOUSTIC_DEVICES.md),
+2026-11-26, a brainstorm with the user; nothing built): the ear's dynamics as a designer's datasheet
+(reflex, cochlear compression, masking, temporal integration), devices that take one as their brief
+but stay physical (PA1 the Reflex Leveler: a reactor high-pass shelf, a lamp's level-dependent
+latency, a slow fatigue path; PA2 log-time release; dbx / Dolby A; phantom bass; roughness drive),
+and PA4, an experiment first (does a loud sound's ear signature read as loud at matched LUFS?).
+**PA4 and PA2 run (2026-11-26, the user delegating; the doc's "Status"):** `varimu/psycho/` (plain-DSP
+prototypes, outside the render cache key; the `psycho` extra = MOSQITO's ISO 532-1 / ECMA-418-2,
+measurement only), `scripts/pa4_loudness_signature.py`, `scripts/pa2_masked_release.py` ->
+`reports/psychoacoustic/`, the blind pairs `scripts/psycho_listen.py --test pa4|pa2`,
+`tests/test_psycho.py`. Found: at 65 dB playback LUFS misjudges a bass boost by up to +7 dB against
+two hearing models (the "Loudness lies" rule's LUFS, for quiet A/Bs of EQs); the loud ear's contour
+gain and its reflex nearly cancel in the bass; PA2's masking premise fails (music never falls 20-40 dB
+within 200 ms), its ladder pumps 8-17 % less on percussive material (the known program-dependent
+release, not an invention). **Owed: the user's listening tests** (`psycho_listen.py --test pa4`, then
+`--test pa2`; the doc's "Owed"); PA1 is built only if PA4's `reflex` / `ear` win.
+
 Invented instruments and processors (2026-11-06, a brainstorm with the user, parked; nothing
 built): [docs/INVENTED_DEVICES.md](docs/INVENTED_DEVICES.md). It has a method for designing
 devices that never existed from parts we model, ten instruments (the Nickel Organ, a
