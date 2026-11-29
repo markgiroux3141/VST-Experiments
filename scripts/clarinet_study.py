@@ -80,7 +80,7 @@ def run_survey(inst: study.Instrument, takes: list[dict]) -> dict:
     # every note tongued, 0.45 s each
     ev, t = [], 0.1
     for m in cl.NOTES:
-        ev += [cl.Event(t, m, True, 0.6), cl.Event(t + 0.45, m, False)]
+        ev += [cl.Event(t, m, True, 0.4), cl.Event(t + 0.45, m, False)]
         t += 0.6
     y = inst.simulate(inst.perform(ev, t + 0.3))["radiated"]
     takes.append(common.finish(inst.name, "chromatic_tongued", study.to48(y), root=study.ROOT))

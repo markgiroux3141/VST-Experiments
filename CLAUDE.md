@@ -273,9 +273,12 @@ with their own timing, legato vs tongued), `study.py` the shared experiments. Th
 (`chalumeau.py`, 7 holes, D3-D4, holes tuned by `tune()`) -> `scripts/chalumeau_transitions.py`.
 **The clarinet** (`clarinet.py`): a Yamaha Y250's 24 measured holes (Moers & Kergomard 2011,
 arXiv:1101.4742), the Boehm keywork and bell provisional, one tuned value (the mouthpiece's volume
-deficit, 27.9 mm); every note's pitch a prediction (rms 10.5 c; wide twelfths, sharp throat as real
+deficit, 20.8 mm); every note's pitch a prediction (rms 10.2 c; wide twelfths, sharp throat as real
 clarinets) -> `scripts/clarinet_study.py` -> `reports/woodwind/clarinet/` (README the listening
-guide); written B5 / C6 don't speak (range to A#5). Tests `tests/test_woodwind.py`,
+guide); written B5 / C6 don't speak (range to A#5). **Tone** fitted to the Iowa MIS anechoic clarinet
+(`real instrument samples/Iowa MIS Bb clarinet/`, `reference.py`, `scripts/clarinet_tone.py [--ab]`):
+bands rms 21.8 -> 7.7 dB vs mf (breath noise down, gentler breath, no reed swept flow, a firm lip;
+WOODWIND_PLAN.md "Tone"); the chalumeau's h4-h8 still rich. Tests `tests/test_woodwind.py`,
 `tests/test_clarinet.py`. Found: one finger glides, several go unpitched, the break varies most
 take to take (39-76 ms). ~3x slower than real time. Open: the user listens; queued by the user:
 brass (trumpet / tuba) and double reeds (oboe / bassoon).

@@ -5,8 +5,9 @@ Every file is at -20 LUFS; `*_plate.wav` is the same through the EMT 140 plate (
 The sound is the radiated pressure 1 m away (every open hole and the bell as monopoles),
 with no room. The instrument is a single reed on a 14.6 mm cylindrical bore with seven
 finger holes, tuned to D major D3-D4. Tuning is the only fitted part; every other value
-is provisional. Rerendered 2026-11-29 with the clarinet's sqrt(f) wall losses (each
-number moved by at most 2 ms).
+is provisional. Rerendered 2026-11-29 with the clarinet's tone fixes (sqrt(f) wall losses,
+gentler breath, a firm lip, little breath noise: docs/WOODWIND_PLAN.md "Tone"); played at
+velocity 0.4 (mezzo-forte).
 
 | File | What to listen for |
 |---|---|
@@ -21,18 +22,18 @@ Pictures: `transitions_to_A3_pitch.png` (the pitch and level of each arrival), `
 (the mouthpiece pressure around the key press, with each moving hole's opening), a
 spectrogram per file.
 
-## What was measured (A3, velocity 0.6)
+## What was measured (A3, velocity 0.4)
 
 | Arrival | Settles (ms) | No pitch (ms) | Gliding (ms) |
 |---|---|---|---|
 | from D3, 4 fingers lift | 13 | 8 | 6 |
 | from G3, 1 finger lifts | 11 | 0 | 12 |
-| from B3, 1 finger falls | 16 | 0 | 17 |
-| from D4, 3 fingers fall | 17 | 10 | 8 |
-| tongued from silence | 48 | 6 | 0 |
-| from D3, ideal fingers | 8 | 4 | 2 |
-| from D4, ideal fingers | 7 | 4 | 4 |
+| from B3, 1 finger falls | 14 | 0 | 15 |
+| from D4, 3 fingers fall | 18 | 11 | 8 |
+| tongued from silence | 59 | 6 | 11 |
+| from D3, ideal fingers | 4 | 3 | 2 |
+| from D4, ideal fingers | 34 | 5 | 0 |
 
 "Settles" means within +-10 cents and 1 dB of the held note. "No pitch" means the pitch
 tracker (YIN, 16 ms frames) finds no period. "Gliding" means pitched but still moving. The
-five takes of D3 -> A3 settle in 10-16 ms, with 8-11 ms of it unpitched.
+five takes of D3 -> A3 settle in 10-19 ms, with 8-9 ms of it unpitched.

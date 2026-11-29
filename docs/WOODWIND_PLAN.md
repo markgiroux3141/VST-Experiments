@@ -124,7 +124,8 @@ module:
   test checks that every Table 2 fingering opens what the table lists first.
 - **The bell:** a catenoid with the paper's 85 mm expansion length to a 30 mm mouth.
 - **The mouthpiece:** its volume deficit as a length of bore taken off the top, the one
-  tuned value (27.9 mm), set so the Table 2 notes are in tune on average. Held at the full
+  tuned value (20.8 mm since the tone fit; 27.9 mm with the reed's swept flow), set so the
+  Table 2 notes are in tune on average. Held at the full
   bore, the clarinet played 100-190 c flat, worst at the top of the tube. A narrower 50 mm
   chamber was tried first: it made the throat and clarion squeak.
 - **The pads' lift:** 0.6 b, at least 1.5 mm.
@@ -140,8 +141,8 @@ chromatic fingerings I inferred land within 11 c, which supports the keywork:
 | Clarion B4 | -13: the twelfth over E3 is 16 c wide, the known flaw of real clarinets |
 
 **What doesn't work yet:** written B5 and C6 (E4 / F4 fingerings + the register key) stay in
-the low regime at any blowing pressure or lip (H0 0.25-0.4 mm, reed 2.5-3.5 kHz), and A#5
-falls there when blown hard. The register vent sits halfway down those short tubes, where it
+the low regime at any blowing pressure or lip (H0 0.25-0.4 mm, reed 2.5-3.5 kHz); A#5 fell
+there when blown hard until the tone fit. The register vent sits halfway down those short tubes, where it
 detunes the fundamental and the 12th alike. The sqrt(f) losses (the old two levels favoured
 the fundamental) didn't change it. Candidates: the register tube's protrusion into the bore
 (the paper gives the hole only), the vocal tract, the reed model. The range ends at written
@@ -158,6 +159,49 @@ A#5 for now.
   unpitched.
 
 **Cost:** 3.4x slower than real time in Python (170 cells, 24 holes).
+
+## Tone (2026-11-29, the user: "very buzzy and harsh")
+
+The reference is the University of Iowa MIS Bb clarinet: anechoic, one KM 84, chromatic
+pp / mf / ff (`real instrument samples/Iowa MIS Bb clarinet/`, untracked;
+`varimu/woodwind/reference.py` cuts the notes and measures harmonics h1-h20, the energy
+share per band <1.5 / 1.5-4 / 4-8 / >8 kHz, and the centroid). `scripts/clarinet_tone.py`
+scores nine notes across the registers against a dynamic (`--set` an air.py constant,
+`--gamma`, `--ab` writes the real-vs-model `vs_iowa_mf.wav`).
+
+| | Bands rms vs mf (dB) | 1.5-4 / 4-8 / >8 kHz vs mf (dB) |
+|---|---|---|
+| First renders | 21.8 | +12 / +27 / +32 |
+| After the fit | 7.7 | +6 / +8 / +5 |
+
+What moved it (the engine's defaults since; `air.py`'s "Tone" comment has every number):
+1. **Breath noise** 2 % -> 0.3 %: the floor between harmonics was 30-40 dB over the
+   recordings' and stirred the reed.
+2. **Gentler breath:** velocity -> 0.47-0.60 p_M (was 0.42-0.75). Every note was beating
+   hard, the reed shut a third of each cycle. mf matches at ~0.50, ff at ~0.58.
+3. **No swept flow from the reed:** a rigid one-mode reed striking a rigid lay turns each
+   impact into an impulse of swept flow (7-14 dB of the excess above 4 kHz); a real reed
+   touches down along its length.
+4. **A firm lip:** reed damping 3000 -> 9000 1/s (1-3 dB).
+
+Tried without effect, and kept off unless more physical:
+- the tone holes' radiation resistance and the listener's geometry (both on: more
+  physical);
+- viscous flow in the reed channel (Hirschberg et al. 1990; `REED_CHANNEL_M`, off);
+- a 192 kHz grid (no aliasing);
+- a softer lay;
+- the reed curling onto the lay (`CURL_START`), which made it worse.
+
+The clarinet's wood: not modelled. The literature finds the wall material barely matters
+for a bore this thick and stiff.
+
+Open:
+- **The chalumeau's h4-h8** are 5-20 dB rich (the even harmonics a cylinder should
+  suppress).
+- **pp is too rich:** real pp notes are nearly pure, which a reed just above threshold
+  only approaches.
+- **Slower transitions:** with the firmer lip they settle ~1.5x slower (tongued 120 ms,
+  the break 57-100 ms). Unchecked against real slurs; the Iowa set has none.
 
 ## Queued (the user's, 2026-11-29)
 

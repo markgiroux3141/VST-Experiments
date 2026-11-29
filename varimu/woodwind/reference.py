@@ -1,0 +1,90 @@
+"""Real clarinet notes to compare the model with (docs/WOODWIND_PLAN.md, "Tone").
+
+The University of Iowa Electronic Music Studios' Musical Instrument Samples
+(web: https://theremin.music.uiowa.edu/MISBbclarinet.html): a Bb clarinet in an anechoic
+chamber, one Neumann KM 84, 16 bit / 44.1 kHz mono, chromatic scales note by note at pp,
+mf and ff, named in concert pitch. Downloaded to the untracked
+``real instrument samples/Iowa MIS Bb clarinet/`` (BbClar.<dyn>.<D3B3|C4B4|C5B5>.aiff).
+
+``tone`` measures one held note the same way for a recording and for the model.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from pathlib import Path
+
+import numpy as np
+from scipy import signal
+
+from .air import hz
+
+IOWA = Path(__file__).resolve().parents[2] / "real instrument samples" / "Iowa MIS Bb clarinet"
+OCTAVES = {"D3B3": range(50, 60), "C4B4": range(60, 72), "C5B5": range(72, 84)}
+BANDS_HZ = ((50, 1500), (1500, 4000), (4000, 8000), (8000, 16000))
+N_HARMONICS = 20
+
+
+@dataclass
+class Tone:
+    harmonics_db: np.ndarray  # levels re the strongest, N_HARMONICS
+    bands_db: np.ndarray  # energy share per BANDS_HZ band, dB re the total
+    centroid_h: float  # the spectral centroid in harmonic numbers (up to 16 kHz)
+    f0_hz: float
+
+
+def tone(x: np.ndarray, fs: float, f0_guess: float) -> Tone:
+    """A held note's spectrum: Welch over the excerpt, harmonics as the peak power within
+    +-3 % of each h f0 (f0 refined on the fundamental's peak)."""
+    x = np.asarray(x, dtype=float) - np.mean(x)
+    nper = min(1 << 15, 1 << int(np.log2(x.size)))
+    f, p = signal.welch(x, fs, nperseg=nper, window="hann")
+    m = (f > 0.9 * f0_guess) & (f < 1.1 * f0_guess)
+    f0 = float(f[m][np.argmax(p[m])]) if np.any(m) else f0_guess
+    levels = []
+    for h in range(1, N_HARMONICS + 1):
+        w = (f > h * f0 * 0.97) & (f < h * f0 * 1.03)
+        levels.append(p[w].max() if np.any(w) and h * f0 < fs / 2 else 1e-30)
+    levels = 10 * np.log10(np.maximum(levels, 1e-30))
+    total = p[(f >= BANDS_HZ[0][0]) & (f < BANDS_HZ[-1][1])].sum()
+    share = [p[(f >= lo) & (f < hi)].sum() / max(total, 1e-300) for lo, hi in BANDS_HZ]
+    bands = 10 * np.log10(np.maximum(share, 1e-12))
+    w = (f >= 50) & (f < 16000)
+    centroid = float(np.sum(f[w] * p[w]) / np.sum(p[w]) / f0)
+    return Tone(levels - levels.max(), np.array(bands), centroid, f0)
+
+
+def notes(dyn: str, octave: str) -> dict[int, np.ndarray]:
+    """One Iowa scale cut into its notes (concert MIDI -> the middle half of each note's
+    sounding part, at the file's rate 44.1 kHz). Notes are runs above -35 dB re the file's
+    peak envelope lasting > 0.3 s, assigned in chromatic order."""
+    import soundfile as sf
+
+    x, fs = sf.read(IOWA / f"BbClar.{dyn}.{octave}.aiff")
+    if x.ndim > 1:
+        x = x.mean(axis=1)
+    hop = int(0.01 * fs)
+    env = np.sqrt(np.convolve(x * x, np.ones(hop) / hop, "same"))[::hop]
+    on = 20 * np.log10(np.maximum(env, 1e-12) / env.max()) > -35
+    runs, start = [], None
+    for i, v in enumerate(np.append(on, False)):
+        if v and start is None:
+            start = i
+        elif not v and start is not None:
+            if (i - start) * 0.01 > 0.3:
+                runs.append((start * hop, i * hop))
+            start = None
+    midis = list(OCTAVES[octave])
+    out = {}
+    for m, (a, b) in zip(midis, runs, strict=False):
+        q = (b - a) // 4
+        out[m] = x[a + q : b - q]
+    return out
+
+
+def reference_tones(dyn: str) -> dict[int, Tone]:
+    out = {}
+    for octave in OCTAVES:
+        for m, seg in notes(dyn, octave).items():
+            out[m] = tone(seg, 44100.0, hz(m))
+    return out

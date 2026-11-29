@@ -7,11 +7,13 @@ monopoles), with no room.
 
 The instrument is a Yamaha Y250 as measured: all 24 tone holes from Moers & Kergomard 2011
 (arXiv:1101.4742, Appendix A). The keywork, the bell and the pads are provisional, and one
-value is tuned (the mouthpiece's volume deficit, 27.9 mm of bore). Notes are named as
-written; a Bb clarinet sounds a tone lower. The range is written E3-A#5.
+value is tuned (the mouthpiece's volume deficit, 20.8 mm of bore). The tone is fitted to
+real clarinets, the Iowa MIS anechoic recordings (docs/WOODWIND_PLAN.md "Tone"); played at
+velocity 0.4 (mezzo-forte). Notes are named as written; a Bb clarinet sounds a tone lower. The range is written E3-A#5.
 
 | File | What to listen for |
 |---|---|
+| `vs_iowa_mf.wav` | Nine notes (written E3 A3 D4 F#4 A4 B4 D5 F#5 A5), each a real clarinet first (Iowa, mezzo-forte, mid-note) and then the model, each segment at -20 LUFS (no plate). Written by `scripts/clarinet_tone.py --vel 0.25 --ab`. |
 | `chromatic_tongued.wav` | Every fingering, tongued, E3 to A#5. The chalumeau's hollow odd harmonics, the throat notes (G4-A#4, few holes closed), the clarion over the break. |
 | `transitions_to_C5.wav` | Written C5 reached six ways, in this order: from F3 (a twelfth, the register key alone), from B4 (one little-finger key), from A4 across the break (ten fingers and keys), from G5 (three fingers and a key fall), tongued from silence, from A4 with ideal fingers. Each starts 0.35 s before the C5 key. |
 | `break_five_takes.wav` | The break, written A#4 -> B4, five times. Every finger and the little finger go down; only the draws change. |
@@ -28,23 +30,27 @@ moving pad's opening), a spectrogram per file.
 
 ## What was measured
 
-**Pitch, velocity 0.4:** rms 10.5 c from equal temperament, worst 28.9 c (written E3).
-26 of 31 fingerings are within +-12 c. The low E3 and F3 are 26-29 c flat, the throat
-G#4-A#4 11-21 c sharp, and the twelfth E3 -> B4 is 16 c wide (a real clarinet's known
-flaw). Written A#5 falls to the low register when blown hard; B5 and C6 don't speak.
+**Tone against the Iowa recordings (mezzo-forte, nine notes):** band energies rms 7.7 dB
+(the first renders: 21.8), the model still +6 / +8 / +5 dB bright in 1.5-4 / 4-8 / >8
+kHz; the clarion within a few dB per harmonic, the chalumeau's h4-h8 5-20 dB rich.
 
-**Arriving at written C5 (velocity 0.6):**
+**Pitch, velocity 0.4:** rms 10.2 c from equal temperament, worst 28.0 c (written E3).
+The low E3 and F3 are 25-28 c flat, the throat G#4-A#4 11-19 c sharp, and the twelfth
+E3 -> B4 is 14 c wide (a real clarinet's known flaw). B5 and C6 don't speak.
 
-| From | Settles (ms) | No pitch (ms) | Gliding (ms) | Level dip |
-|---|---|---|---|---|
-| F3, register key alone | 43 | 15 | 17 | ~6 dB |
-| B4, one little-finger key | 25 | 0 | 22 | < 2 dB (overshoots +80 c) |
-| A4, across the break | 54 | 14 | 21 | ~8 dB |
-| G5, three fingers and a key | 38 | 16 | 20 | < 2 dB |
-| tongued from silence | 82 | 0 | 31 | builds from silence |
-| A4, ideal fingers | 32 | 5 | 26 | ~3 dB |
+**Arriving at written C5 (velocity 0.4):**
 
-**The break, five takes:** settles in 39-76 ms, with 0-42 ms unpitched. Some takes are clean
-and some aren't, decided by which pads land first.
+| From | Settles (ms) | No pitch (ms) | Gliding (ms) |
+|---|---|---|---|
+| F3, register key alone | 63 | 16 | 19 |
+| B4, one little-finger key | 31 | 0 | 25 |
+| A4, across the break | 90 | 14 | 33 |
+| G5, three fingers and a key | 54 | 16 | 36 |
+| tongued from silence | 120 | 0 | 43 |
+| A4, ideal fingers | 40 | 7 | 29 |
+
+**The break, five takes:** settles in 57-100 ms, with 3-53 ms unpitched. Some takes are
+clean and some aren't, decided by which pads land first. (Before the tone fit, with a
+harder breath and a lighter lip, everything settled ~1.5x faster.)
 
 **Cost:** 3.4x slower than real time in Python.

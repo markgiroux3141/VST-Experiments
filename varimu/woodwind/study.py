@@ -51,7 +51,7 @@ def transition(
     ideal: bool = False,
     seed: int = 1,
     hold_s: float = 0.9,
-    vel: float = 0.6,
+    vel: float = 0.4,
 ) -> dict:
     """origin played from 0.05 s, then the target pressed legato at PRESS_S (origin None:
     the target tongued from silence at PRESS_S)."""
@@ -139,7 +139,7 @@ def run_transitions(
     cases: Sequence[tuple[str, int | None, bool]],
     takes: list[dict],
     tag: str,
-    vel: float = 0.6,
+    vel: float = 0.4,
 ) -> dict:
     """``cases``: (label, origin or None, ideal). Writes <tag>.wav (the cases in order,
     each from 0.35 s before the press; <tag>.png its spectrogram), <tag>_pitch.png (pitch
@@ -222,13 +222,13 @@ class Phrase:
         self.notes: list[Note] = []
         self.t = start_s
 
-    def legato(self, seq: Sequence[int], dur: float, vel: float = 0.6) -> Phrase:
+    def legato(self, seq: Sequence[int], dur: float, vel: float = 0.4) -> Phrase:
         for k, m in enumerate(seq):
             self.notes.append((self.t, dur, m, vel, k > 0))
             self.t += dur
         return self
 
-    def detached(self, seq: Sequence[int], dur: float, gap: float, vel: float = 0.6) -> Phrase:
+    def detached(self, seq: Sequence[int], dur: float, gap: float, vel: float = 0.4) -> Phrase:
         for m in seq:
             self.notes.append((self.t, dur, m, vel, False))
             self.t += dur + gap
@@ -279,7 +279,7 @@ def run_phrase(inst: Instrument, phrase: Phrase, takes: list[dict], tag: str = "
     xf = int(0.015 * common.FS)
     samples = {}
     for m in sorted({x[2] for x in notes}):
-        ev1 = [Event(0.05, m, True, 0.6), Event(1.95, m, False)]
+        ev1 = [Event(0.05, m, True, 0.4), Event(1.95, m, False)]
         samples[m] = to48(inst.simulate(inst.perform(ev1, 2.2, seed=1))["radiated"])
     for s, d, m, _v, lg in notes:
         y = samples[m]

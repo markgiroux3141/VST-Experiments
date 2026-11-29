@@ -9,6 +9,7 @@ import pytest
 
 from varimu.woodwind import air
 from varimu.woodwind import clarinet as cl
+from varimu.woodwind import reference as ref
 
 # Moers & Kergomard 2011, Table 2: written note -> the first opened hole(s); the clarion
 # repeats the chalumeau a twelfth up with the register hole (24) open.
@@ -77,3 +78,13 @@ def test_the_wall_losses_follow_sqrt_f():
     fit = a0 + sum(a * f * f / (f * f + fk * fk) for a, fk in corners)
     law = air.VISCOTHERMAL * np.sqrt(f) / air.LOSS_REF_RADIUS_M
     assert np.all(np.abs(fit / law - 1) < 0.06)
+
+
+@pytest.mark.skipif(not ref.IOWA.exists(), reason="the Iowa MIS recordings aren't downloaded")
+def test_the_iowa_scales_cut_into_their_notes():
+    for octave, midis in ref.OCTAVES.items():
+        notes = ref.notes("mf", octave)
+        assert sorted(notes) == list(midis)
+        for m, x in notes.items():
+            t = ref.tone(x, 44100.0, air.hz(m))
+            assert abs(1200 * math.log2(t.f0_hz / air.hz(m))) < 50

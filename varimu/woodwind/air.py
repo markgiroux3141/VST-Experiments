@@ -56,14 +56,24 @@ REED_OPENING_M = 4.0e-4  # H0, the slit at rest
 REED_CLOSING_PA = 4000.0  # p_M = K H0, the pressure that shuts the reed statically
 REED_WIDTH_M = 12e-3  # the slit's effective width
 REED_F_HZ = 2500.0  # the reed's resonance with the lip on it
-REED_DAMPING_S = 3000.0  # g in x'' + g x' + ..., mostly the lip
-REED_SWEPT_M2 = 1.0e-4  # the reed area whose motion pumps air into the mouthpiece
+REED_DAMPING_S = 9000.0  # g in x'' + g x' + ..., mostly the lip (fitted, see "Tone" below)
+REED_SWEPT_M2 = 0.0  # the reed area whose motion pumps air into the mouthpiece (off: below)
 LAY_STIFFNESS = 20.0  # the lay's contact stiffness, times the reed's (numerics: stiff)
+CURL_START = 0.0  # the reed starts curling onto the lay below this opening, x H0 (0: off)
+# Viscous flow in the reed channel: dp = rho / 2 (U / w h)^2 + 12 mu L U / (w h^3), the
+# Bernoulli jet plus Poiseuille friction along the channel (Hirschberg, van de Laar,
+# Marrou-Mauriere, Wijnands, Dane, Kruijswijk & Houtsma, "A quasi-stationary model of air
+# flow in the reed channel of single-reed woodwind instruments", Acustica 70, 1990). The
+# friction takes over as the slit closes, so the flow fades out instead of a corner.
+AIR_VISCOSITY = 1.8e-5  # Pa s
+REED_CHANNEL_M = 0.0  # L, the channel's length (0: Bernoulli alone); provisional
 
 # Tone holes: provisional, model knowledge (Keefe JASA 72, 1982; Dalmont et al. 2002).
 HOLE_INNER_CORR = 0.7  # x b: the inner end correction
 HOLE_OUTER_CORR = 0.7  # x b: the outer (radiation) end correction, on a cylinder's wall
 HOLE_LOSS = 1.0  # Bernoulli's coefficient on rho / (2 A^2) U |U| (jet separation)
+HOLE_RADIATION = True  # the outer end as a mass in parallel with rho c / A (as the bell)
+LISTENER_M = 1.0  # the listener's distance from the bore's middle, abeam (0: in phase, 1 m)
 
 # Wall losses: the visco-thermal law alpha = 3.0e-5 sqrt(f) / a Np/m (a in m; Fletcher &
 # Rossing, "The Physics of Musical Instruments", 2nd ed., 8.2), as a constant plus three
@@ -100,14 +110,31 @@ FINGER_JITTER_S = 3e-3  # per move: rms
 FINGER_SPEED_SPREAD = 0.15  # per move: the duration's relative rms
 
 # Breath and tongue: design choices.
-BREATH_GAMMA = (0.42, 0.75)  # p_mouth / p_M at velocity 0 and 1
+BREATH_GAMMA = (0.47, 0.60)  # p_mouth / p_M at velocity 0 and 1 (fitted, "Tone" below)
 BREATH_ON_S = 0.015  # a tongued note: the breath builds behind the tongue
 LEGATO_BREATH_S = 0.03  # a legato note's change of blowing pressure
 TONGUE_DELAY_S = 0.012  # a tongued note: the tongue leaves the reed this long after the key
 TONGUE_MOVE_S = 0.004
 BREATH_HOLD_S = 0.25  # after the last release, the breath waits this long, then goes
 BREATH_OFF_S = 0.08
-BREATH_NOISE = 0.02  # the mouth pressure's turbulence, relative rms, below 2 kHz
+BREATH_NOISE = 0.003  # the mouth pressure's turbulence, relative rms, below 2 kHz
+
+# Tone (2026-11-29; docs/WOODWIND_PLAN.md "Tone"): fitted to the Iowa MIS Bb clarinet
+# (varimu/woodwind/reference.py) on nine notes by scripts/clarinet_tone.py. The first
+# renders were 25-40 dB too bright above 4 kHz (bands rms 21.8 dB re mf). What moved it:
+# - BREATH_NOISE 0.02 -> 0.003: the noise floor between harmonics was 30-40 dB over the
+#   recordings' (-65 to -84 dB re the strongest) and stirred the reed;
+# - BREATH_GAMMA (0.42, 0.75) -> (0.47, 0.60): every note was beating hard (the reed shut a
+#   third of each cycle); mf matches at ~0.50, ff at ~0.58;
+# - REED_SWEPT_M2 1e-4 -> 0: a rigid one-mode reed striking a rigid lay turns each impact
+#   into an impulse of swept flow (7-14 dB of the excess above 4 kHz); a real reed touches
+#   down along its length;
+# - REED_DAMPING_S 3000 -> 9000 (Q ~1.7: a firm lip), 1-3 dB.
+# Tried without effect: hole radiation and the listener's geometry (kept: more physical),
+# viscous flow in the reed channel (REED_CHANNEL_M), a 192 kHz grid (no aliasing),
+# a softer lay (LAY_STIFFNESS). The reed curling onto the lay (CURL_START) made it worse.
+# Result: bands rms 6.9 dB re mf, 8.3 re ff; the clarion within a few dB per harmonic, the
+# chalumeau's h4-h8 still 5-20 dB rich (the even harmonics the cylinder should suppress).
 
 
 def hz(midi: float) -> float:
@@ -184,8 +211,12 @@ def simulate(bore: Bore, ctl: Controls) -> dict[str, np.ndarray]:
     w_t = np.ascontiguousarray(w_hole.T)
     # Hole masses and losses per sample (the area moves with the covers).
     ah = np.maximum(ctl.hole_area_m2, 1e-14)
-    l_hole = RHO * (t + HOLE_INNER_CORR * b) / hole_s + RHO * HOLE_OUTER_CORR * b / ah
+    l_in = RHO * (t + HOLE_INNER_CORR * b) / hole_s
+    l_out = RHO * HOLE_OUTER_CORR * b / ah
+    l_hole = l_in + l_out
     k_hole = HOLE_LOSS * RHO / (2 * ah * ah)
+    if HOLE_RADIATION:  # p_o = g (U - Phi_o / L_o), g = 1 / (1 / R_o + dt / L_o)
+        g_rad = 1.0 / (ah / (RHO * C) + dt / l_out)
     # Cells: a cell's mass over dt is z / COURANT; wall losses trapezoidal on the constant
     # part, explicit on the high one.
     z_half = RHO * C / s_half
@@ -211,6 +242,8 @@ def simulate(bore: Bore, ctl: Controls) -> dict[str, np.ndarray]:
     g_lay = 2 * math.sqrt(w2_lay)
     gflow = REED_WIDTH_M * math.sqrt(2 / RHO)
     kp0 = float(kp[0])
+    h_curl = CURL_START * REED_OPENING_M
+    visc = 12 * AIR_VISCOSITY * REED_CHANNEL_M / REED_WIDTH_M
 
     n = ctl.mouth_pa.size
     p = np.zeros(nn)
@@ -218,6 +251,9 @@ def simulate(bore: Bore, ctl: Controls) -> dict[str, np.ndarray]:
     m = np.zeros((len(LOSS_CORNERS_HZ), nn - 1))
     u = np.zeros(nh)
     phi = np.zeros(nh)
+    phi_o = np.zeros(nh)
+    u_hist = np.zeros((ctl.mouth_pa.size, nh))
+    bell_hist = np.zeros(ctl.mouth_pa.size)
     u_bell = 0.0
     x = x_prev = 0.0
     out_flow = np.zeros(n)
@@ -232,10 +268,16 @@ def simulate(bore: Bore, ctl: Controls) -> dict[str, np.ndarray]:
         q -= c1 * (p[1:] - p[:-1])
         q -= (c2 * dq).sum(axis=0)
         ph = w_t @ p
-        lh = l_hole[i]
-        phi += dt * ph
-        u = phi / (lh + dt * k_hole[i] * np.abs(u))
-        phi = lh * u
+        if HOLE_RADIATION:
+            lo = l_out[i]
+            gr = g_rad[i]
+            u = (l_in * u / dt + ph + gr * phi_o / lo) / (l_in / dt + k_hole[i] * np.abs(u) + gr)
+            phi_o += dt * gr * (u - phi_o / lo)
+        else:
+            lh = l_hole[i]
+            phi += dt * ph
+            u = phi / (lh + dt * k_hole[i] * np.abs(u))
+            phi = lh * u
         # The reed, from the pressure difference at step i.
         p0 = p[0]
         pm = pm_arr[i]
@@ -246,6 +288,10 @@ def simulate(bore: Bore, ctl: Controls) -> dict[str, np.ndarray]:
         if shut < 0:
             force -= w2_lay * shut
             g += g_lay
+        if h_curl > 0 and shut < h_curl:  # curling onto the lay: the stiffness grows
+            d = (h_curl - shut) / h_curl
+            force += w2_lay * h_curl * d * d * d / 3
+            g += g_lay * d
         if tg > 0:
             force -= tg * w2_lay * shut
             g += tg * g_lay
@@ -265,16 +311,33 @@ def simulate(bore: Bore, ctl: Controls) -> dict[str, np.ndarray]:
         # The mouthpiece node with the reed's flow, implicit: p0' = A + B U.
         base = p0 + kp0 * (u_swept - q[0])
         h = x + REED_OPENING_M
-        gg = gflow * h if h > 0 else 0.0
         d = pm - base
-        bg = kp0 * gg
-        s = 2 * abs(d) / (bg + math.sqrt(bg * bg + 4 * abs(d))) if d != 0 else 0.0
-        u_reed = math.copysign(gg * s, d)
+        if h > 1e-9 and d != 0:
+            # a U|U| + c U = d with a = 1 / (w h sqrt(2 / rho))^2, c = viscous + kp0
+            gg = gflow * h
+            c = kp0 + visc / (h * h * h)
+            u_reed = math.copysign(2 * abs(d) / (c + math.sqrt(c * c + 4 * abs(d) / (gg * gg))), d)
+        else:
+            u_reed = 0.0
         p[0] = base + kp0 * u_reed
         out_flow[i] = bell_out + u.sum()
+        u_hist[i] = u
+        bell_hist[i] = bell_out
         out_mp[i] = p[0]
         out_h[i] = max(h, 0.0)
-    radiated = RHO / (4 * math.pi) * np.gradient(out_flow, dt)
+    if LISTENER_M > 0:  # each source from its own distance and delay, abeam the middle
+        t_s = np.arange(n) * dt
+        mid = bore.length_m / 2
+        xs = list(bore.hole_x_m) + [bore.length_m]
+        flows = [u_hist[:, k] for k in range(nh)] + [bell_hist]
+        radiated = np.zeros(n)
+        for xk, fk in zip(xs, flows, strict=True):
+            r = math.hypot(LISTENER_M, xk - mid)
+            dk = np.gradient(fk, dt)
+            radiated += np.interp(t_s - r / C, t_s, dk, left=0.0) * (LISTENER_M / r)
+        radiated *= RHO / (4 * math.pi)
+    else:
+        radiated = RHO / (4 * math.pi) * np.gradient(out_flow, dt)
     return {"radiated": radiated, "mouthpiece": out_mp, "reed": out_h}
 
 
