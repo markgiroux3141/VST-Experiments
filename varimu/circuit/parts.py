@@ -50,6 +50,7 @@ from varimu.circuit.ir import (
     InventedKeys,
     NickelKeys,
     NovaKeys,
+    NovaWear,
     Plate,
     ReedKeys,
     Resistor,
@@ -1449,10 +1450,17 @@ def nova_keys(
     normal_vibrato: float,
     small_vibrato: float,
     v_per_a: float,
+    wear: dict[str, float] | None = None,
 ) -> list[Element]:
     """The Novachord's keys (docs/NOVACHORD_PLAN.md, NV4) as circuitsim's medium V<NAME>:
     `conn` the twelve vibrato grids, bus A, bus C, the + rail, the three cut-off taps, then
-    the plate leads and their outputs (one each)."""
+    the plate leads and their outputs (one each). `wear`: `NOVA_WEAR`'s values, or None;
+    every spread 0 is no wear (the IR without it)."""
+    w = None
+    if wear is not None and any(
+        float(wear[k]) != 0.0 for k in NOVA_WEAR[1:] if k != "wear_drift_tau_s"
+    ):
+        w = NovaWear(int(wear["wear_seed"]), *(float(wear[k]) for k in NOVA_WEAR[1:]))
     leads = (last_key - first_key + 1) // 4
     grids, rest = conn[:12], conn[12:]
     abus, cbus, keyp, *cuts = rest[:6]
@@ -1474,8 +1482,21 @@ def nova_keys(
             tuple(cuts),
             tuple(plates),
             tuple(outs),
+            w,
         )
     ]
+
+
+#: A Novachord keys part's wear, in `NovaWear`'s order: optional, all or none.
+NOVA_WEAR = (
+    "wear_seed",
+    "wear_tuning_cents",
+    "wear_parts",
+    "wear_emission",
+    "wear_grid_v",
+    "wear_drift_cents",
+    "wear_drift_tau_s",
+)
 
 
 #: A harp part's imperfection, in `HarpImperfection`'s order: optional, the seed and the amount

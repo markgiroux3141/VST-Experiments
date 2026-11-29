@@ -36,6 +36,14 @@
 //!   next sample: an output per lead, volts = amperes x `v_per_a`, which the circuit's `G`
 //!   parts turn into the current drawn from the lead.
 //!
+//! - **Wear** (`NovaKeys::wear`, docs/NOVACHORD_PLAN.md "Less perfect"): a unit drawn from
+//!   a seed at load, nothing per sample. Each oscillator off its tuning by a normal draw of
+//!   `tuning_cents` (its every octave with it), each key's resistors and capacitors by
+//!   log-normal factors of `parts`, each control tube's plate and screen currents by a
+//!   log-normal emission factor of `emission` and its grid by a contact potential of
+//!   `grid_v` volts. Draws are Philox normals keyed by (seed, the kind's name, the item),
+//!   as the Clavinet's wear, so a spread at 0 leaves its items as compiled.
+//!
 //! What it leaves out against the reference: the control tubes' grid current loading the
 //! dividers and the oscillators' taps (the tables were recorded with every key up), the
 //! oscillators' amplitude and waveform moving with the vibrato (the tap's table is the
@@ -384,6 +392,10 @@ struct Key {
     prev: (f64, f64),
     /// Woken by its springs, not stepped yet: its state is set from the steady one first.
     waking: bool,
+    /// Its control tube's emission (a factor on its plate and screen currents) and contact
+    /// potential (volts added to its grid): 1 and 0 as compiled (wear).
+    emission: f64,
+    grid_off_v: f64,
 }
 
 /// Newton's tolerance on the grid and cathode (V) and its step limit per iteration.
@@ -456,6 +468,8 @@ impl Key {
             evals: 0,
             prev: (0.0, 0.0),
             waking: false,
+            emission: 1.0,
+            grid_off_v: 0.0,
         }
     }
 
@@ -678,10 +692,19 @@ impl Key {
             let mut f = (0.0, 0.0);
             // Cut off without any current this sample: a current into the cathode only
             // raises it, so the tube stays off (the linear solution is the sample's).
-            let off = xl0 - xl1 < -(e.screen - xl1) / mu - CUTOFF_MARGIN_V;
+            let off = xl0 - xl1 + self.grid_off_v < -(e.screen - xl1) / mu - CUTOFF_MARGIN_V;
+            let (em, go) = (self.emission, self.grid_off_v);
+            let eval = |vg: f64, vk: f64, cur: &mut [f64; 3], jac: &mut [f64; 9]| {
+                tube.eval(&[e.plate - vk, e.screen - vk, vg - vk + go], cur, jac);
+                if em != 1.0 {
+                    cur[0] *= em;
+                    cur[1] *= em;
+                    jac[..6].iter_mut().for_each(|j| *j *= em);
+                }
+            };
             for it in 0..if off { 0 } else { NEWTON_MAX_ITERATIONS } {
                 self.evals += 1;
-                tube.eval(&[e.plate - vk, e.screen - vk, vg - vk], &mut cur, &mut jac);
+                eval(vg, vk, &mut cur, &mut jac);
                 let ig = cur[2];
                 let ik = cur[0] + cur[1] + cur[2];
                 f = (-ig, ik);
@@ -720,7 +743,7 @@ impl Key {
                 vg += dg;
                 vk += dk;
                 if it + 1 == NEWTON_MAX_ITERATIONS {
-                    tube.eval(&[e.plate - vk, e.screen - vk, vg - vk], &mut cur, &mut jac);
+                    eval(vg, vk, &mut cur, &mut jac);
                     f = (-cur[2], cur[0] + cur[1] + cur[2]);
                 }
             }
@@ -1001,6 +1024,113 @@ impl ControlTube {
     }
 }
 
+/// A worn unit (`NovaKeys::wear`): the keys' worn values, each oscillator's frequency
+/// factor, each key's (emission, contact potential).
+struct Worn {
+    model: KeysModel,
+    detune: Vec<f64>,
+    tubes: Vec<(f64, f64)>,
+}
+
+fn wear_normals(seed: u64, name: &str, stream: usize, n: usize) -> Vec<f64> {
+    let mut out = vec![0.0; n];
+    crate::noise::normals(crate::noise::key(seed, name, stream as u32), 0, &mut out);
+    out
+}
+
+fn worn(m: &KeysModel, w: &crate::ir::NovaWear) -> Worn {
+    let seed = w.seed as u64;
+    let mut model = m.clone();
+    let detune = (0..m.notes.len())
+        .map(|i| {
+            let z = wear_normals(seed, "novachord.wear.tuning", i, 1)[0];
+            (w.tuning_cents * z / 1200.0).exp2()
+        })
+        .collect();
+    for k in &mut model.keys {
+        let z = wear_normals(seed, "novachord.wear.parts", k.key, 14);
+        let f = |x: &mut f64, z: f64| *x *= (w.parts * z).exp();
+        f(&mut k.rn1_ohm, z[0]);
+        f(&mut k.cn5_f, z[1]);
+        f(&mut k.rn19_ohm, z[2]);
+        f(&mut k.rn2_ohm, z[3]);
+        f(&mut k.cn29_f, z[4]);
+        f(&mut k.cn30_f, z[5]);
+        f(&mut k.rn8_ohm, z[6]);
+        f(&mut k.cn15_f, z[7]);
+        f(&mut k.rn7_ohm, z[8]);
+        f(&mut k.cn7_f, z[9]);
+        f(&mut k.rn10_ohm, z[10]);
+        f(&mut k.rn12_ohm, z[11]);
+        f(&mut k.cn8_f, z[12]);
+        f(&mut k.rn11_ohm, z[13]);
+    }
+    let tubes = m
+        .keys
+        .iter()
+        .map(|k| {
+            let z = wear_normals(seed, "novachord.wear.tube", k.key, 2);
+            ((w.emission * z[0]).exp(), w.grid_v * z[1])
+        })
+        .collect();
+    Worn {
+        model,
+        detune,
+        tubes,
+    }
+}
+
+/// An oscillator's slow drift (`NovaWear::drift_cents`): an Ornstein-Uhlenbeck wander in
+/// cents, stepped every [`DRIFT_STEP_S`] from its own seeded stream (draw n at step n, so
+/// the same at any block size), started from its stationary spread.
+#[derive(Debug, Clone)]
+struct Drift {
+    key: [u64; 2],
+    /// e^(-step / tau), and the innovation's scale, sigma sqrt(1 - a^2).
+    a: f64,
+    b: f64,
+    /// Samples per step, the samples into this one, the step count, the cents now.
+    every: usize,
+    into: usize,
+    n: u64,
+    cents: f64,
+}
+
+/// The drift's step (its value held between: 1 ms; a step is a fraction of a cent).
+const DRIFT_STEP_S: f64 = 1.0e-3;
+
+impl Drift {
+    fn new(seed: u64, osc: usize, sigma: f64, tau_s: f64, fs: f64) -> Drift {
+        let key = crate::noise::key(seed, "novachord.wear.drift", osc as u32);
+        let every = (DRIFT_STEP_S * fs).round().max(1.0) as usize;
+        let a = (-(every as f64 / fs) / tau_s).exp();
+        let mut z = [0.0];
+        crate::noise::normals(key, 0, &mut z);
+        Drift {
+            key,
+            a,
+            b: sigma * (1.0 - a * a).sqrt(),
+            every,
+            into: 0,
+            n: 1,
+            cents: sigma * z[0],
+        }
+    }
+
+    /// The frequency factor this sample.
+    fn factor(&mut self) -> f64 {
+        self.into += 1;
+        if self.into == self.every {
+            self.into = 0;
+            let mut z = [0.0];
+            crate::noise::normals(self.key, self.n, &mut z);
+            self.n += 1;
+            self.cents = self.a * self.cents + self.b * z[0];
+        }
+        (self.cents / 1200.0).exp2()
+    }
+}
+
 /// A compiled oscillator: its phase in cycles (modulo the tables' frame), advanced each
 /// sample at the frequency its vibrato grid gives.
 #[derive(Debug, Clone, Default)]
@@ -1023,6 +1153,10 @@ pub struct Medium {
     held: Vec<u32>,
     pedal: bool,
     oscs: Vec<Osc>,
+    /// Each oscillator's frequency factor (wear: 1 as compiled), and its drift (wear's
+    /// `drift_cents`; none as compiled).
+    detune: Vec<f64>,
+    drift: Vec<Drift>,
     events: VecDeque<(usize, NoteEvent)>,
     pos: usize,
     started: bool,
@@ -1033,11 +1167,31 @@ pub struct Medium {
 
 impl Medium {
     pub fn new(el: &NovaKeys, fs: f64) -> Result<Medium, String> {
-        let model = load(el)?;
+        let mut model = load(el)?;
         let (lo, hi) = el.range();
+        let mut detune = vec![1.0; model.notes.len()];
+        let mut tubes = vec![(1.0, 0.0); model.keys.len()];
+        let mut drift = Vec::new();
+        if let Some(w) = &el.wear {
+            if w.drift_cents > 0.0 {
+                drift = (0..model.notes.len())
+                    .map(|i| Drift::new(w.seed as u64, i, w.drift_cents, w.drift_tau_s, fs))
+                    .collect();
+            }
+            let worn = worn(&model, w);
+            detune = worn.detune;
+            tubes = worn.tubes;
+            model = Arc::new(worn.model);
+        }
         let keys = model.keys[lo - 1..hi]
             .iter()
-            .map(|d| Key::new(d, &model.tube))
+            .zip(&tubes[lo - 1..hi])
+            .map(|(d, &(em, go))| {
+                let mut k = Key::new(d, &model.tube);
+                k.emission = em;
+                k.grid_off_v = go;
+                k
+            })
             .collect();
         let steady = model.keys[lo - 1..hi]
             .iter()
@@ -1066,6 +1220,8 @@ impl Medium {
             held: vec![0; hi - lo + 1],
             pedal: false,
             oscs,
+            detune,
+            drift,
             events: VecDeque::new(),
             pos: 0,
             started: false,
@@ -1181,12 +1337,18 @@ impl Medium {
             + usize::from(self.el.small_vibrato != 0.0);
         let frame = cycles as f64;
         let mut phis = [0.0; 12];
-        for ((x, o), (nd, &vg)) in phis
+        let mut dfs = [1.0; 12];
+        dfs.iter_mut().zip(&self.detune).for_each(|(d, &x)| *d = x);
+        for (d, dr) in dfs.iter_mut().zip(&mut self.drift) {
+            *d *= dr.factor();
+        }
+        for (((x, o), (nd, &vg)), &df) in phis
             .iter_mut()
             .zip(&mut self.oscs)
             .zip(m.notes.iter().zip(&s[..12]))
+            .zip(&dfs)
         {
-            o.phi += nd.vibrato[state].at(vg) * self.h;
+            o.phi += nd.vibrato[state].at(vg) * df * self.h;
             if o.phi >= frame {
                 o.phi -= frame;
             }

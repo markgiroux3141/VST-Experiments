@@ -1472,9 +1472,9 @@ pub const DEVICES: [Device; 52] = [
         // The live tier (docs/NOVACHORD_PLAN.md NV4): the dividers and keys as circuitsim's
         // keys medium.
         circuit: "novachord_live",
-        // The front panel: ATTACK, the six tone tabs, BRIGHT-MELLOW, the vibrato, VOLUME;
-        // the swell pedal (the mod wheel, reversed: WHEEL_REVERSED); the amplifier or the
-        // line.
+        // The front panel: ATTACK, the six tone tabs, BRIGHT-MELLOW, BALANCER, the vibrato,
+        // VOLUME; the swell pedal (the mod wheel, reversed: WHEEL_REVERSED); the amplifier
+        // or the line.
         panel: Some(&[
             "attack",
             "deep",
@@ -1484,11 +1484,22 @@ pub const DEVICES: [Device; 52] = [
             "brilliant",
             "full",
             "mellow",
+            "balancer",
             "normal_vibrato",
             "small_vibrato",
             "volume",
             "expression_c_f",
             "amp",
+            // The unit's wear (NOVACHORD_PLAN.md "Less perfect"): 0 the compiled keys.
+            "wear_unit",
+            "wear_tuning_cents",
+            "wear_parts",
+            "wear_emission",
+            "wear_grid_v",
+            "wear_drift_cents",
+            "wear_drift_tau_s",
+            // The line into the amplifier's power transformer (AMP on: Fig. 22's supply).
+            "mains_v_rms",
         ]),
         ahead_s: 0.25,
         // Draft at 96 kHz, as the reference's renders and the keys' tables.
@@ -3162,7 +3173,10 @@ const LABELS: [(&str, &str); 68] = [
     ("key_track", "Key track"),
     ("pressure", "Pressure (aftertouch)"),
     ("heater", "Heater (x rated; under 0.9 out of rating)"),
-    ("stress", "Iron stress (Barkhausen crackle in the filter's cores; 0 off)"),
+    (
+        "stress",
+        "Iron stress (Barkhausen crackle in the filter's cores; 0 off)",
+    ),
     ("reservoir", "Reservoir (hum; under 6 \u{b5}F detunes)"),
     ("lfo_on", "LFO on (off saves a core)"),
     ("lfo_audio", "LFO audio range (8 Hz-1.9 kHz)"),

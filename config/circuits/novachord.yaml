@@ -1188,6 +1188,15 @@ controls:
     - 1
     unit: switch
     source: 'SM2 p.3: SMALL VIBRATO'
+  balancer:
+    value: 3
+    choices:
+    - 1
+    - 2
+    - 3
+    unit: position
+    source: 'SM2 pp.2, 10: BALANCER, ''slightly reduces the volume of the lower half of the keyboard by shunting
+      fixed resistors across'' RN23; 3 (STRONG BASS) open, the default'
   volume:
     value: 4
     choices:
@@ -1212,6 +1221,18 @@ controls:
     unit: F
     source: 'provisional: model knowledge (the EXPRESSION CONTROL''s variable condenser, SM2 p.10: ''a reduction
       in its capacity increases the volume''; its range isn''t printed: 25-500 pF assumed, 150 pF mid-pedal)'
+  mains_v_rms:
+    value: 120.0
+    min: 95.0
+    max: 130.0
+    unit: V
+    source: 'provisional: model knowledge (US line voltage, the 120 V tap; below ~105 V a sagging line or a variac)'
+  mains_hz:
+    value: 60.0
+    min: 50.0
+    max: 60.0
+    unit: Hz
+    source: 'provisional: model knowledge (US mains, 60 cycles)'
 values:
   b270_v:
     value: 270.0
@@ -1378,11 +1399,23 @@ values:
       stack below ~100 Hz-1 kHz by the switch''s resistor'
   ln_h:
     value: 1.0
-    source: 'provisional: model knowledge: LN2-LN5 aren''t printed; one coil type for all (Hammond''s practice),
-      1 H: with CN23 / CN22 / CN21 the resonators at ~620, 1050 and 1780 Hz'
+    source: 'provisional: model knowledge: BRILLIANT TONE''s coil (LN2; LN2-LN5 aren''t printed), 1 H; the resonators''
+      coils are ln_r1_h-ln_r3_h (until the sixth round of ''Less perfect'' all 1 H: ~620, 1050 and 1780 Hz)'
   rln_ohm:
     value: 250.0
     source: 'provisional: model knowledge: the resonator coils'' winding resistance (Q ~25 at 1 kHz)'
+  ln_r1_h:
+    value: 0.78
+    source: 'fit: the FIRST RESONATOR''s coil (LN5, not printed) to a restored 1939 unit (web: https://www.youtube.com/watch?v=dMEuibX4c04;
+      docs/NOVACHORD_PLAN.md ''Less perfect'', sixth round: the tone stack fitted to the recording''s spectrum matched
+      against ours): with CN23, ~708 Hz'
+  ln_r2_h:
+    value: 1.45
+    source: 'fit: the SECOND RESONATOR''s coil (LN4, not printed), the same fit: with CN22, ~871 Hz'
+  ln_r3_h:
+    value: 1.0
+    source: 'provisional: model knowledge: the THIRD RESONATOR''s coil (LN3, not printed; not fitted: its tab was
+      off)'
   r_tone_1_ohm:
     value: 3000.0
     source: 'provisional: model knowledge: a tone control''s shunt at position 1 (soft; the switches'' resistors
@@ -1390,6 +1423,13 @@ values:
   r_tone_2_ohm:
     value: 10000.0
     source: 'provisional: model knowledge: position 2'
+  r_balancer_1_ohm:
+    value: 100000.0
+    source: 'provisional: model knowledge: BALANCER position 1''s shunt across each lower-half RN23 (SM2 pp.2, 10:
+      ''fixed resistors'' not printed; ~-4 dB on the lower half against RN23 || RN24''s ~64k, ''slightly reduces'')'
+  r_balancer_2_ohm:
+    value: 250000.0
+    source: 'provisional: model knowledge: BALANCER position 2''s shunt (~-2 dB on the lower half)'
   r_tone_3_ohm:
     value: 30000.0
     source: 'provisional: model knowledge: position 3 (loudest)'
@@ -1532,82 +1572,220 @@ values:
     value: 0.0045
     source: 'provisional: model knowledge: the coil''s pull, 4.5 mN per A (a ~1 mm swing at Q 50)'
   reed0_compliance_m_n:
-    value: 0.11990672620395001
-    source: 'provisional: model knowledge: reed 0''s spring, tuned to 6.5 Hz with its mass (SM2 p.6: ''six reeds
-      vibrating at different rates''; ''in the order of seven per second'', US 2,126,682)'
+    value: 0.14072386616991356
+    source: 'reed 0''s spring, tuned to 6.0 Hz with its mass (SM2 p.6: ''six reeds vibrating at different rates'';
+      ''in the order of seven per second'', US 2,126,682): the six rates fitted to a restored 1939 Novachord''s
+      recording (web: https://www.youtube.com/watch?v=dMEuibX4c04, BertsBytes, We''ll Meet Again: vibrato 6.95 Hz
+      median, 6.29-7.18 Hz quartiles; driven, a reed runs ~0.25 Hz over its tuning here); the mass provisional:
+      model knowledge'
   reed0_r_mech:
-    value: 244.8537586029159
-    source: 'provisional: model knowledge: reed 0''s loss as a mechanical resistance''s inverse (Q 50)'
+    value: 289.06145145902286
+    source: 'provisional: model knowledge: reed 0''s loss as a mechanical resistance''s inverse (Q 54.5: Q 50 x
+      this unit''s draw, log-normal sigma 0.2, design choice: numpy default_rng([1939, reed]), the restored unit''s
+      parts unknown)'
+  rn39_r0_ohm:
+    value: 242600.0460018121
+    source: 'Hammond, The Novachord: a manual for the service technician, 2nd ed. Fig. 15: RN39 250,000 (one per
+      reed); reed 0''s part as this unit''s draw (log-normal sigma 0.07: a 1939 carbon resistor, +-10 %; design
+      choice: numpy default_rng([1939, reed]), the restored unit''s parts unknown): each reed''s vibrato its own
+      depth and shape'
+  rn40_r0_ohm:
+    value: 50120.3454764684
+    source: 'Hammond, The Novachord: a manual for the service technician, 2nd ed. Fig. 15: RN40 50,000 (one per
+      reed); reed 0''s part as this unit''s draw (log-normal sigma 0.07: a 1939 carbon resistor, +-10 %; design
+      choice: numpy default_rng([1939, reed]), the restored unit''s parts unknown): each reed''s vibrato its own
+      depth and shape'
+  cn16_r0_f:
+    value: 2.5218584577238387e-08
+    source: 'Hammond, The Novachord: a manual for the service technician, 2nd ed. Fig. 15: CN16 .025 (one per reed);
+      reed 0''s part as this unit''s draw (log-normal sigma 0.12: a 1939 paper condenser, +-20 %; design choice:
+      numpy default_rng([1939, reed]), the restored unit''s parts unknown): each reed''s vibrato its own depth and
+      shape'
   reed0_starter_gm:
-    value: 0.005003889431352305
+    value: 0.0042636691012706025
     source: 'provisional: model knowledge: the STARTER''s lift, 0.6 mm (k x 0.6 mm per volt held)'
   reed0_x_ohm:
-    value: 119906.72620395002
+    value: 140723.86616991356
     source: 'numerical: the displacement node''s resistor (1 V per mm: 1000 / (k x sense x gm))'
   reed1_compliance_m_n:
-    value: 0.11285496061744014
-    source: 'provisional: model knowledge: reed 1''s spring, tuned to 6.7 Hz with its mass (SM2 p.6: ''six reeds
-      vibrating at different rates''; ''in the order of seven per second'', US 2,126,682)'
+    value: 0.12764069493869715
+    source: 'reed 1''s spring, tuned to 6.3 Hz with its mass (SM2 p.6: ''six reeds vibrating at different rates'';
+      ''in the order of seven per second'', US 2,126,682): the six rates fitted to a restored 1939 Novachord''s
+      recording (web: https://www.youtube.com/watch?v=dMEuibX4c04, BertsBytes, We''ll Meet Again: vibrato 6.95 Hz
+      median, 6.29-7.18 Hz quartiles; driven, a reed runs ~0.25 Hz over its tuning here); the mass provisional:
+      model knowledge'
   reed1_r_mech:
-    value: 237.5446911819333
-    source: 'provisional: model knowledge: reed 1''s loss as a mechanical resistance''s inverse (Q 50)'
+    value: 278.5329115042936
+    source: 'provisional: model knowledge: reed 1''s loss as a mechanical resistance''s inverse (Q 55.1: Q 50 x
+      this unit''s draw, log-normal sigma 0.2, design choice: numpy default_rng([1939, reed]), the restored unit''s
+      parts unknown)'
+  rn39_r1_ohm:
+    value: 250288.9595245042
+    source: 'Hammond, The Novachord: a manual for the service technician, 2nd ed. Fig. 15: RN39 250,000 (one per
+      reed); reed 1''s part as this unit''s draw (log-normal sigma 0.07: a 1939 carbon resistor, +-10 %; design
+      choice: numpy default_rng([1939, reed]), the restored unit''s parts unknown): each reed''s vibrato its own
+      depth and shape'
+  rn40_r1_ohm:
+    value: 49054.067113920224
+    source: 'Hammond, The Novachord: a manual for the service technician, 2nd ed. Fig. 15: RN40 50,000 (one per
+      reed); reed 1''s part as this unit''s draw (log-normal sigma 0.07: a 1939 carbon resistor, +-10 %; design
+      choice: numpy default_rng([1939, reed]), the restored unit''s parts unknown): each reed''s vibrato its own
+      depth and shape'
+  cn16_r1_f:
+    value: 1.9247044150176004e-08
+    source: 'Hammond, The Novachord: a manual for the service technician, 2nd ed. Fig. 15: CN16 .025 (one per reed);
+      reed 1''s part as this unit''s draw (log-normal sigma 0.12: a 1939 paper condenser, +-20 %; design choice:
+      numpy default_rng([1939, reed]), the restored unit''s parts unknown): each reed''s vibrato its own depth and
+      shape'
   reed1_starter_gm:
-    value: 0.005316558498778816
+    value: 0.004700695184150838
     source: 'provisional: model knowledge: the STARTER''s lift, 0.6 mm (k x 0.6 mm per volt held)'
   reed1_x_ohm:
-    value: 112854.96061744013
+    value: 127640.69493869715
     source: 'numerical: the displacement node''s resistor (1 V per mm: 1000 / (k x sense x gm))'
   reed2_compliance_m_n:
-    value: 0.10640746024190062
-    source: 'provisional: model knowledge: reed 2''s spring, tuned to 6.9 Hz with its mass (SM2 p.6: ''six reeds
-      vibrating at different rates''; ''in the order of seven per second'', US 2,126,682)'
+    value: 0.11808307632694807
+    source: 'reed 2''s spring, tuned to 6.55 Hz with its mass (SM2 p.6: ''six reeds vibrating at different rates'';
+      ''in the order of seven per second'', US 2,126,682): the six rates fitted to a restored 1939 Novachord''s
+      recording (web: https://www.youtube.com/watch?v=dMEuibX4c04, BertsBytes, We''ll Meet Again: vibrato 6.95 Hz
+      median, 6.29-7.18 Hz quartiles; driven, a reed runs ~0.25 Hz over its tuning here); the mass provisional:
+      model knowledge'
   reed2_r_mech:
-    value: 230.65933781434103
-    source: 'provisional: model knowledge: reed 2''s loss as a mechanical resistance''s inverse (Q 50)'
+    value: 222.91906987371803
+    source: 'provisional: model knowledge: reed 2''s loss as a mechanical resistance''s inverse (Q 45.9: Q 50 x
+      this unit''s draw, log-normal sigma 0.2, design choice: numpy default_rng([1939, reed]), the restored unit''s
+      parts unknown)'
+  rn39_r2_ohm:
+    value: 252736.77457937776
+    source: 'Hammond, The Novachord: a manual for the service technician, 2nd ed. Fig. 15: RN39 250,000 (one per
+      reed); reed 2''s part as this unit''s draw (log-normal sigma 0.07: a 1939 carbon resistor, +-10 %; design
+      choice: numpy default_rng([1939, reed]), the restored unit''s parts unknown): each reed''s vibrato its own
+      depth and shape'
+  rn40_r2_ohm:
+    value: 45073.732906946854
+    source: 'Hammond, The Novachord: a manual for the service technician, 2nd ed. Fig. 15: RN40 50,000 (one per
+      reed); reed 2''s part as this unit''s draw (log-normal sigma 0.07: a 1939 carbon resistor, +-10 %; design
+      choice: numpy default_rng([1939, reed]), the restored unit''s parts unknown): each reed''s vibrato its own
+      depth and shape'
+  cn16_r2_f:
+    value: 2.3797305372457704e-08
+    source: 'Hammond, The Novachord: a manual for the service technician, 2nd ed. Fig. 15: CN16 .025 (one per reed);
+      reed 2''s part as this unit''s draw (log-normal sigma 0.12: a 1939 paper condenser, +-20 %; design choice:
+      numpy default_rng([1939, reed]), the restored unit''s parts unknown): each reed''s vibrato its own depth and
+      shape'
   reed2_starter_gm:
-    value: 0.005638702386430372
+    value: 0.005081168433812833
     source: 'provisional: model knowledge: the STARTER''s lift, 0.6 mm (k x 0.6 mm per volt held)'
   reed2_x_ohm:
-    value: 106407.46024190061
+    value: 118083.07632694807
     source: 'numerical: the displacement node''s resistor (1 V per mm: 1000 / (k x sense x gm))'
   reed3_compliance_m_n:
-    value: 0.10049710736196965
-    source: 'provisional: model knowledge: reed 3''s spring, tuned to 7.1 Hz with its mass (SM2 p.6: ''six reeds
-      vibrating at different rates''; ''in the order of seven per second'', US 2,126,682)'
+    value: 0.11118922759104284
+    source: 'reed 3''s spring, tuned to 6.75 Hz with its mass (SM2 p.6: ''six reeds vibrating at different rates'';
+      ''in the order of seven per second'', US 2,126,682): the six rates fitted to a restored 1939 Novachord''s
+      recording (web: https://www.youtube.com/watch?v=dMEuibX4c04, BertsBytes, We''ll Meet Again: vibrato 6.95 Hz
+      median, 6.29-7.18 Hz quartiles; driven, a reed runs ~0.25 Hz over its tuning here); the mass provisional:
+      model knowledge'
   reed3_r_mech:
-    value: 224.16189167872582
-    source: 'provisional: model knowledge: reed 3''s loss as a mechanical resistance''s inverse (Q 50)'
+    value: 251.35854593851104
+    source: 'provisional: model knowledge: reed 3''s loss as a mechanical resistance''s inverse (Q 53.3: Q 50 x
+      this unit''s draw, log-normal sigma 0.2, design choice: numpy default_rng([1939, reed]), the restored unit''s
+      parts unknown)'
+  rn39_r3_ohm:
+    value: 272728.46730579244
+    source: 'Hammond, The Novachord: a manual for the service technician, 2nd ed. Fig. 15: RN39 250,000 (one per
+      reed); reed 3''s part as this unit''s draw (log-normal sigma 0.07: a 1939 carbon resistor, +-10 %; design
+      choice: numpy default_rng([1939, reed]), the restored unit''s parts unknown): each reed''s vibrato its own
+      depth and shape'
+  rn40_r3_ohm:
+    value: 49509.30351712955
+    source: 'Hammond, The Novachord: a manual for the service technician, 2nd ed. Fig. 15: RN40 50,000 (one per
+      reed); reed 3''s part as this unit''s draw (log-normal sigma 0.07: a 1939 carbon resistor, +-10 %; design
+      choice: numpy default_rng([1939, reed]), the restored unit''s parts unknown): each reed''s vibrato its own
+      depth and shape'
+  cn16_r3_f:
+    value: 2.3316205984906566e-08
+    source: 'Hammond, The Novachord: a manual for the service technician, 2nd ed. Fig. 15: CN16 .025 (one per reed);
+      reed 3''s part as this unit''s draw (log-normal sigma 0.12: a 1939 paper condenser, +-20 %; design choice:
+      numpy default_rng([1939, reed]), the restored unit''s parts unknown): each reed''s vibrato its own depth and
+      shape'
   reed3_starter_gm:
-    value: 0.005970321094306973
+    value: 0.005396206206295605
     source: 'provisional: model knowledge: the STARTER''s lift, 0.6 mm (k x 0.6 mm per volt held)'
   reed3_x_ohm:
-    value: 100497.10736196964
+    value: 111189.22759104284
     source: 'numerical: the displacement node''s resistor (1 V per mm: 1000 / (k x sense x gm))'
   reed4_compliance_m_n:
-    value: 0.09506585066835972
-    source: 'provisional: model knowledge: reed 4''s spring, tuned to 7.3 Hz with its mass (SM2 p.6: ''six reeds
-      vibrating at different rates''; ''in the order of seven per second'', US 2,126,682)'
+    value: 0.10640746024190062
+    source: 'reed 4''s spring, tuned to 6.9 Hz with its mass (SM2 p.6: ''six reeds vibrating at different rates'';
+      ''in the order of seven per second'', US 2,126,682): the six rates fitted to a restored 1939 Novachord''s
+      recording (web: https://www.youtube.com/watch?v=dMEuibX4c04, BertsBytes, We''ll Meet Again: vibrato 6.95 Hz
+      median, 6.29-7.18 Hz quartiles; driven, a reed runs ~0.25 Hz over its tuning here); the mass provisional:
+      model knowledge'
   reed4_r_mech:
-    value: 218.02046998889773
-    source: 'provisional: model knowledge: reed 4''s loss as a mechanical resistance''s inverse (Q 50)'
+    value: 157.06161138594288
+    source: 'provisional: model knowledge: reed 4''s loss as a mechanical resistance''s inverse (Q 34.0: Q 50 x
+      this unit''s draw, log-normal sigma 0.2, design choice: numpy default_rng([1939, reed]), the restored unit''s
+      parts unknown)'
+  rn39_r4_ohm:
+    value: 227322.5810962
+    source: 'Hammond, The Novachord: a manual for the service technician, 2nd ed. Fig. 15: RN39 250,000 (one per
+      reed); reed 4''s part as this unit''s draw (log-normal sigma 0.07: a 1939 carbon resistor, +-10 %; design
+      choice: numpy default_rng([1939, reed]), the restored unit''s parts unknown): each reed''s vibrato its own
+      depth and shape'
+  rn40_r4_ohm:
+    value: 50509.62782753183
+    source: 'Hammond, The Novachord: a manual for the service technician, 2nd ed. Fig. 15: RN40 50,000 (one per
+      reed); reed 4''s part as this unit''s draw (log-normal sigma 0.07: a 1939 carbon resistor, +-10 %; design
+      choice: numpy default_rng([1939, reed]), the restored unit''s parts unknown): each reed''s vibrato its own
+      depth and shape'
+  cn16_r4_f:
+    value: 2.3590341833375005e-08
+    source: 'Hammond, The Novachord: a manual for the service technician, 2nd ed. Fig. 15: CN16 .025 (one per reed);
+      reed 4''s part as this unit''s draw (log-normal sigma 0.12: a 1939 paper condenser, +-20 %; design choice:
+      numpy default_rng([1939, reed]), the restored unit''s parts unknown): each reed''s vibrato its own depth and
+      shape'
   reed4_starter_gm:
-    value: 0.006311414622408621
+    value: 0.005638702386430372
     source: 'provisional: model knowledge: the STARTER''s lift, 0.6 mm (k x 0.6 mm per volt held)'
   reed4_x_ohm:
-    value: 95065.85066835972
+    value: 106407.46024190061
     source: 'numerical: the displacement node''s resistor (1 V per mm: 1000 / (k x sense x gm))'
   reed5_compliance_m_n:
-    value: 0.09006327434874471
-    source: 'provisional: model knowledge: reed 5''s spring, tuned to 7.5 Hz with its mass (SM2 p.6: ''six reeds
-      vibrating at different rates''; ''in the order of seven per second'', US 2,126,682)'
+    value: 0.10192765317875134
+    source: 'reed 5''s spring, tuned to 7.05 Hz with its mass (SM2 p.6: ''six reeds vibrating at different rates'';
+      ''in the order of seven per second'', US 2,126,682): the six rates fitted to a restored 1939 Novachord''s
+      recording (web: https://www.youtube.com/watch?v=dMEuibX4c04, BertsBytes, We''ll Meet Again: vibrato 6.95 Hz
+      median, 6.29-7.18 Hz quartiles; driven, a reed runs ~0.25 Hz over its tuning here); the mass provisional:
+      model knowledge'
   reed5_r_mech:
-    value: 212.20659078919377
-    source: 'provisional: model knowledge: reed 5''s loss as a mechanical resistance''s inverse (Q 50)'
+    value: 199.95297358238332
+    source: 'provisional: model knowledge: reed 5''s loss as a mechanical resistance''s inverse (Q 44.3: Q 50 x
+      this unit''s draw, log-normal sigma 0.2, design choice: numpy default_rng([1939, reed]), the restored unit''s
+      parts unknown)'
+  rn39_r5_ohm:
+    value: 260909.13610068485
+    source: 'Hammond, The Novachord: a manual for the service technician, 2nd ed. Fig. 15: RN39 250,000 (one per
+      reed); reed 5''s part as this unit''s draw (log-normal sigma 0.07: a 1939 carbon resistor, +-10 %; design
+      choice: numpy default_rng([1939, reed]), the restored unit''s parts unknown): each reed''s vibrato its own
+      depth and shape'
+  rn40_r5_ohm:
+    value: 45203.2969814939
+    source: 'Hammond, The Novachord: a manual for the service technician, 2nd ed. Fig. 15: RN40 50,000 (one per
+      reed); reed 5''s part as this unit''s draw (log-normal sigma 0.07: a 1939 carbon resistor, +-10 %; design
+      choice: numpy default_rng([1939, reed]), the restored unit''s parts unknown): each reed''s vibrato its own
+      depth and shape'
+  cn16_r5_f:
+    value: 1.9383784090190315e-08
+    source: 'Hammond, The Novachord: a manual for the service technician, 2nd ed. Fig. 15: CN16 .025 (one per reed);
+      reed 5''s part as this unit''s draw (log-normal sigma 0.12: a 1939 paper condenser, +-20 %; design choice:
+      numpy default_rng([1939, reed]), the restored unit''s parts unknown): each reed''s vibrato its own depth and
+      shape'
   reed5_starter_gm:
-    value: 0.0066619829707353145
+    value: 0.0058865281529417255
     source: 'provisional: model knowledge: the STARTER''s lift, 0.6 mm (k x 0.6 mm per volt held)'
   reed5_x_ohm:
-    value: 90063.27434874472
+    value: 101927.65317875134
     source: 'numerical: the displacement node''s resistor (1 V per mm: 1000 / (k x sense x gm))'
   b260_v:
     value: 260.0
@@ -1750,25 +1928,56 @@ values:
     value: 50000.0
     source: 'Hammond, The Novachord: a manual for the service technician, 2nd ed. Fig. 22: 50,000 (the bias line,
       off the supply''s return)'
-  pa_b_plus_v:
-    value: 300.0
-    source: 'provisional: model knowledge: the 2A3s'' plate supply (Fig. 22: a 5U4-G on 1050 V CT, two chokes, 6
-      MFDs, not traced: RCA''s 300 V push-pull column)'
-  pa_b_plus_driver_v:
-    value: 300.0
-    source: 'provisional: model knowledge: the 56s'' supply (Fig. 22''s 4 MFD node, after the chokes)'
-  pa_bias_v:
-    value: -62.0
-    source: 'provisional: model knowledge: the 2A3s'' grid bias (Fig. 22: the supply''s negative return through
-      the speaker field, not traced: RCA''s fixed-bias column, -62 V at 300 V)'
+  tube_pa_rect:
+    value: 5U4G@1
+    source: 'Hammond, The Novachord: a manual for the service technician, 2nd ed. Fig. 22: ''5U4-G OR 5Z3'''
+  pa_hv_half_rms_v:
+    value: 525.0
+    source: 'Hammond, The Novachord: a manual for the service technician, 2nd ed. Fig. 22: the power transformer''s
+      ''1050 V. C.T.'', 525 V a half (taken as its open-circuit rms on the 120 V tap)'
+  pa_pt_r_half_ohm:
+    value: 60.0
+    source: 'provisional: model knowledge (a half''s winding and the primary''s share, a ~200 VA mains transformer)'
+  pa_pt_leakage_h:
+    value: 0.015
+    source: 'provisional: model knowledge (a half''s leakage, a ~200 VA mains transformer)'
+  pa_pt_c_half_f:
+    value: 1.0e-09
+    source: 'provisional: model knowledge (a half''s self-capacitance; a capacitance on every rectifier node, CLAUDE.md)'
+  pa_c_choke_f:
+    value: 1.0e-10
+    source: 'provisional: model knowledge (the first choke''s self-capacitance: the rectifier''s cathode node)'
+  pa_r_leak_ohm:
+    value: 100000000.0
+    source: 'numerical: the rectifier''s cathode node''s DC path while both sections are off'
+  pa_choke_h:
+    value: 10.0
+    source: 'provisional: model knowledge (Fig. 22''s ''FILTER CHOKES'', unprinted: 10 H each, past the choke-input
+      filter''s critical inductance ~R_load / 1000)'
+  pa_choke_r_ohm:
+    value: 150.0
+    source: 'provisional: model knowledge (a 10 H, 250 mA filter choke''s resistance)'
+  pa_c_filter_f:
+    value: 6.0e-06
+    source: 'Hammond, The Novachord: a manual for the service technician, 2nd ed. Fig. 22: 6 MFDS (each)'
+  pa_r_driver_ohm:
+    value: 10000.0
+    source: 'Hammond, The Novachord: a manual for the service technician, 2nd ed. Fig. 22: 10,000, 10 WATTS'
+  pa_c_driver_f:
+    value: 4.0e-06
+    source: 'Hammond, The Novachord: a manual for the service technician, 2nd ed. Fig. 22: 4 MFDS'
   pa_ot_model:
     value: NOVACHORD_OT@1
     source: 'provisional: model knowledge: the output transformer (not printed): a 3,000 ohm plate-to-plate primary
       (RCA''s fixed-bias column) to the two voice coils in parallel'
-  speaker_model:
-    value: P12R@1
-    source: 'provisional: model knowledge: the two 12-inch field-coil dynamic speakers (SM2 p.5; Fig. 22: fields
-      250 and 5,000 ohm) stand in as the P12R (its sheet''s fit)'
+  speaker_250_model:
+    value: FIELD12_250@1
+    source: 'Hammond, The Novachord: a manual for the service technician, 2nd ed. Fig. 22: FIELD 250 OHMS: a 12-inch
+      field-coil dynamic on the P12R''s moving system'
+  speaker_5k_model:
+    value: FIELD12_5000@1
+    source: 'Hammond, The Novachord: a manual for the service technician, 2nd ed. Fig. 22: FIELD 5,000 OHMS: a 12-inch
+      field-coil dynamic on the P12R''s moving system'
   listen_distance_m:
     value: 1.0
     source: 'the 5E3''s choice (the user''s, 2026-10-29): 1 m on axis'
@@ -1894,12 +2103,14 @@ values:
     source: 'provisional: model knowledge: its winding resistance (the coil''s Q 80 at its note, ''a high Q tuned
       circuit'', SM2 p.5)'
   f_l_cath_h:
-    value: 0.013000924401758198
-    source: 'provisional: model knowledge: the cathode winding (0.15 of the upper winding''s turns: SM2 p.5''s ''little
-      feedback voltage''; with more, the tank swings harder and the vibrato''s triode 2 barely modulates: 0.375,
-      read off Fig. 15''s drawing, gave 2.8 cents of NORMAL vibrato, 0.15 gives 15)'
+    value: 0.005214815232260789
+    source: 'provisional: model knowledge: the cathode winding (0.095 of the upper winding''s turns: SM2 p.5''s
+      ''little feedback voltage''; with more, the tank swings harder and the vibrato''s triode 2 barely modulates:
+      0.375, read off Fig. 15''s drawing, gave 2.8 cents of NORMAL vibrato; 0.15 gave A6 21 c p-p on the reference,
+      0.095 27 c: fitted to a restored 1939 unit''s vibrato, 17.3 c against our 13.5 on the same song, docs/NOVACHORD_PLAN.md
+      ''Less perfect'', sixth round)'
   f_r_cath_ohm:
-    value: 9.50916079558743
+    value: 6.02246850387204
     source: 'provisional: model knowledge: its winding resistance'
   f_k_upper:
     value: 0.99
@@ -2133,12 +2344,14 @@ values:
     source: 'provisional: model knowledge: its winding resistance (the coil''s Q 80 at its note, ''a high Q tuned
       circuit'', SM2 p.5)'
   fs_l_cath_h:
-    value: 0.012313806600086933
-    source: 'provisional: model knowledge: the cathode winding (0.15 of the upper winding''s turns: SM2 p.5''s ''little
-      feedback voltage''; with more, the tank swings harder and the vibrato''s triode 2 barely modulates: 0.375,
-      read off Fig. 15''s drawing, gave 2.8 cents of NORMAL vibrato, 0.15 gives 15)'
+    value: 0.004939204647368203
+    source: 'provisional: model knowledge: the cathode winding (0.095 of the upper winding''s turns: SM2 p.5''s
+      ''little feedback voltage''; with more, the tank swings harder and the vibrato''s triode 2 barely modulates:
+      0.375, read off Fig. 15''s drawing, gave 2.8 cents of NORMAL vibrato; 0.15 gave A6 21 c p-p on the reference,
+      0.095 27 c: fitted to a restored 1939 unit''s vibrato, 17.3 c against our 13.5 on the same song, docs/NOVACHORD_PLAN.md
+      ''Less perfect'', sixth round)'
   fs_r_cath_ohm:
-    value: 9.542147368830054
+    value: 6.043360000259034
     source: 'provisional: model knowledge: its winding resistance'
   fs_k_upper:
     value: 0.99
@@ -2372,12 +2585,14 @@ values:
     source: 'provisional: model knowledge: its winding resistance (the coil''s Q 80 at its note, ''a high Q tuned
       circuit'', SM2 p.5)'
   g_l_cath_h:
-    value: 0.011661851398949508
-    source: 'provisional: model knowledge: the cathode winding (0.15 of the upper winding''s turns: SM2 p.5''s ''little
-      feedback voltage''; with more, the tank swings harder and the vibrato''s triode 2 barely modulates: 0.375,
-      read off Fig. 15''s drawing, gave 2.8 cents of NORMAL vibrato, 0.15 gives 15)'
+    value: 0.004677698172245303
+    source: 'provisional: model knowledge: the cathode winding (0.095 of the upper winding''s turns: SM2 p.5''s
+      ''little feedback voltage''; with more, the tank swings harder and the vibrato''s triode 2 barely modulates:
+      0.375, read off Fig. 15''s drawing, gave 2.8 cents of NORMAL vibrato; 0.15 gave A6 21 c p-p on the reference,
+      0.095 27 c: fitted to a restored 1939 unit''s vibrato, 17.3 c against our 13.5 on the same song, docs/NOVACHORD_PLAN.md
+      ''Less perfect'', sixth round)'
   g_r_cath_ohm:
-    value: 9.57430211230508
+    value: 6.0637246711265504
     source: 'provisional: model knowledge: its winding resistance'
   g_k_upper:
     value: 0.99
@@ -2611,12 +2826,14 @@ values:
     source: 'provisional: model knowledge: its winding resistance (the coil''s Q 80 at its note, ''a high Q tuned
       circuit'', SM2 p.5)'
   gs_l_cath_h:
-    value: 0.011043178510967464
-    source: 'provisional: model knowledge: the cathode winding (0.15 of the upper winding''s turns: SM2 p.5''s ''little
-      feedback voltage''; with more, the tank swings harder and the vibrato''s triode 2 barely modulates: 0.375,
-      read off Fig. 15''s drawing, gave 2.8 cents of NORMAL vibrato, 0.15 gives 15)'
+    value: 0.004429541602732505
+    source: 'provisional: model knowledge: the cathode winding (0.095 of the upper winding''s turns: SM2 p.5''s
+      ''little feedback voltage''; with more, the tank swings harder and the vibrato''s triode 2 barely modulates:
+      0.375, read off Fig. 15''s drawing, gave 2.8 cents of NORMAL vibrato; 0.15 gave A6 21 c p-p on the reference,
+      0.095 27 c: fitted to a restored 1939 unit''s vibrato, 17.3 c against our 13.5 on the same song, docs/NOVACHORD_PLAN.md
+      ''Less perfect'', sixth round)'
   gs_r_cath_ohm:
-    value: 9.605490563097772
+    value: 6.083477356628589
     source: 'provisional: model knowledge: its winding resistance'
   gs_k_upper:
     value: 0.99
@@ -2850,12 +3067,14 @@ values:
     source: 'provisional: model knowledge: its winding resistance (the coil''s Q 80 at its note, ''a high Q tuned
       circuit'', SM2 p.5)'
   a_l_cath_h:
-    value: 0.010456109752218298
-    source: 'provisional: model knowledge: the cathode winding (0.15 of the upper winding''s turns: SM2 p.5''s ''little
-      feedback voltage''; with more, the tank swings harder and the vibrato''s triode 2 barely modulates: 0.375,
-      read off Fig. 15''s drawing, gave 2.8 cents of NORMAL vibrato, 0.15 gives 15)'
+    value: 0.004194061800612006
+    source: 'provisional: model knowledge: the cathode winding (0.095 of the upper winding''s turns: SM2 p.5''s
+      ''little feedback voltage''; with more, the tank swings harder and the vibrato''s triode 2 barely modulates:
+      0.375, read off Fig. 15''s drawing, gave 2.8 cents of NORMAL vibrato; 0.15 gave A6 21 c p-p on the reference,
+      0.095 27 c: fitted to a restored 1939 unit''s vibrato, 17.3 c against our 13.5 on the same song, docs/NOVACHORD_PLAN.md
+      ''Less perfect'', sixth round)'
   a_r_cath_ohm:
-    value: 9.635659024257961
+    value: 6.102584048696709
     source: 'provisional: model knowledge: its winding resistance'
   a_k_upper:
     value: 0.99
@@ -3089,12 +3308,14 @@ values:
     source: 'provisional: model knowledge: its winding resistance (the coil''s Q 80 at its note, ''a high Q tuned
       circuit'', SM2 p.5)'
   as_l_cath_h:
-    value: 0.009899019290371725
-    source: 'provisional: model knowledge: the cathode winding (0.15 of the upper winding''s turns: SM2 p.5''s ''little
-      feedback voltage''; with more, the tank swings harder and the vibrato''s triode 2 barely modulates: 0.375,
-      read off Fig. 15''s drawing, gave 2.8 cents of NORMAL vibrato, 0.15 gives 15)'
+    value: 0.003970606626471325
+    source: 'provisional: model knowledge: the cathode winding (0.095 of the upper winding''s turns: SM2 p.5''s
+      ''little feedback voltage''; with more, the tank swings harder and the vibrato''s triode 2 barely modulates:
+      0.375, read off Fig. 15''s drawing, gave 2.8 cents of NORMAL vibrato; 0.15 gave A6 21 c p-p on the reference,
+      0.095 27 c: fitted to a restored 1939 unit''s vibrato, 17.3 c against our 13.5 on the same song, docs/NOVACHORD_PLAN.md
+      ''Less perfect'', sixth round)'
   as_r_cath_ohm:
-    value: 9.664720383153892
+    value: 6.1209895759974655
     source: 'provisional: model knowledge: its winding resistance'
   as_k_upper:
     value: 0.99
@@ -3328,12 +3549,14 @@ values:
     source: 'provisional: model knowledge: its winding resistance (the coil''s Q 80 at its note, ''a high Q tuned
       circuit'', SM2 p.5)'
   b_l_cath_h:
-    value: 0.00937037142333881
-    source: 'provisional: model knowledge: the cathode winding (0.15 of the upper winding''s turns: SM2 p.5''s ''little
-      feedback voltage''; with more, the tank swings harder and the vibrato''s triode 2 barely modulates: 0.375,
-      read off Fig. 15''s drawing, gave 2.8 cents of NORMAL vibrato, 0.15 gives 15)'
+    value: 0.003758560093139234
+    source: 'provisional: model knowledge: the cathode winding (0.095 of the upper winding''s turns: SM2 p.5''s
+      ''little feedback voltage''; with more, the tank swings harder and the vibrato''s triode 2 barely modulates:
+      0.375, read off Fig. 15''s drawing, gave 2.8 cents of NORMAL vibrato; 0.15 gave A6 21 c p-p on the reference,
+      0.095 27 c: fitted to a restored 1939 unit''s vibrato, 17.3 c against our 13.5 on the same song, docs/NOVACHORD_PLAN.md
+      ''Less perfect'', sixth round)'
   b_r_cath_ohm:
-    value: 9.692588205030921
+    value: 6.138639196519584
     source: 'provisional: model knowledge: its winding resistance'
   b_k_upper:
     value: 0.99
@@ -3571,12 +3794,14 @@ values:
     source: 'provisional: model knowledge: its winding resistance (the coil''s Q 80 at its note, ''a high Q tuned
       circuit'', SM2 p.5)'
   c_l_cath_h:
-    value: 0.0088687133363594
-    source: 'provisional: model knowledge: the cathode winding (0.15 of the upper winding''s turns: SM2 p.5''s ''little
-      feedback voltage''; with more, the tank swings harder and the vibrato''s triode 2 barely modulates: 0.375,
-      read off Fig. 15''s drawing, gave 2.8 cents of NORMAL vibrato, 0.15 gives 15)'
+    value: 0.0035573394604730482
+    source: 'provisional: model knowledge: the cathode winding (0.095 of the upper winding''s turns: SM2 p.5''s
+      ''little feedback voltage''; with more, the tank swings harder and the vibrato''s triode 2 barely modulates:
+      0.375, read off Fig. 15''s drawing, gave 2.8 cents of NORMAL vibrato; 0.15 gave A6 21 c p-p on the reference,
+      0.095 27 c: fitted to a restored 1939 unit''s vibrato, 17.3 c against our 13.5 on the same song, docs/NOVACHORD_PLAN.md
+      ''Less perfect'', sixth round)'
   c_r_cath_ohm:
-    value: 9.71917510085027
+    value: 6.1554775638718375
     source: 'provisional: model knowledge: its winding resistance'
   c_k_upper:
     value: 0.99
@@ -3814,12 +4039,14 @@ values:
     source: 'provisional: model knowledge: its winding resistance (the coil''s Q 80 at its note, ''a high Q tuned
       circuit'', SM2 p.5)'
   cs_l_cath_h:
-    value: 0.008392661553313275
-    source: 'provisional: model knowledge: the cathode winding (0.15 of the upper winding''s turns: SM2 p.5''s ''little
-      feedback voltage''; with more, the tank swings harder and the vibrato''s triode 2 barely modulates: 0.375,
-      read off Fig. 15''s drawing, gave 2.8 cents of NORMAL vibrato, 0.15 gives 15)'
+    value: 0.0033663898008289912
+    source: 'provisional: model knowledge: the cathode winding (0.095 of the upper winding''s turns: SM2 p.5''s
+      ''little feedback voltage''; with more, the tank swings harder and the vibrato''s triode 2 barely modulates:
+      0.375, read off Fig. 15''s drawing, gave 2.8 cents of NORMAL vibrato; 0.15 gave A6 21 c p-p on the reference,
+      0.095 27 c: fitted to a restored 1939 unit''s vibrato, 17.3 c against our 13.5 on the same song, docs/NOVACHORD_PLAN.md
+      ''Less perfect'', sixth round)'
   cs_r_cath_ohm:
-    value: 9.744382696312153
+    value: 6.171442374331031
     source: 'provisional: model knowledge: its winding resistance'
   cs_k_upper:
     value: 0.99
@@ -4057,12 +4284,14 @@ values:
     source: 'provisional: model knowledge: its winding resistance (the coil''s Q 80 at its note, ''a high Q tuned
       circuit'', SM2 p.5)'
   d_l_cath_h:
-    value: 0.007940908301835045
-    source: 'provisional: model knowledge: the cathode winding (0.15 of the upper winding''s turns: SM2 p.5''s ''little
-      feedback voltage''; with more, the tank swings harder and the vibrato''s triode 2 barely modulates: 0.375,
-      read off Fig. 15''s drawing, gave 2.8 cents of NORMAL vibrato, 0.15 gives 15)'
+    value: 0.0031851865521805014
+    source: 'provisional: model knowledge: the cathode winding (0.095 of the upper winding''s turns: SM2 p.5''s
+      ''little feedback voltage''; with more, the tank swings harder and the vibrato''s triode 2 barely modulates:
+      0.375, read off Fig. 15''s drawing, gave 2.8 cents of NORMAL vibrato; 0.15 gave A6 21 c p-p on the reference,
+      0.095 27 c: fitted to a restored 1939 unit''s vibrato, 17.3 c against our 13.5 on the same song, docs/NOVACHORD_PLAN.md
+      ''Less perfect'', sixth round)'
   d_r_cath_ohm:
-    value: 9.768112122726999
+    value: 6.186471011060433
     source: 'provisional: model knowledge: its winding resistance'
   d_k_upper:
     value: 0.99
@@ -4300,12 +4529,14 @@ values:
     source: 'provisional: model knowledge: its winding resistance (the coil''s Q 80 at its note, ''a high Q tuned
       circuit'', SM2 p.5)'
   ds_l_cath_h:
-    value: 0.007512213475268647
-    source: 'provisional: model knowledge: the cathode winding (0.15 of the upper winding''s turns: SM2 p.5''s ''little
-      feedback voltage''; with more, the tank swings harder and the vibrato''s triode 2 barely modulates: 0.375,
-      read off Fig. 15''s drawing, gave 2.8 cents of NORMAL vibrato, 0.15 gives 15)'
+    value: 0.003013232293968868
+    source: 'provisional: model knowledge: the cathode winding (0.095 of the upper winding''s turns: SM2 p.5''s
+      ''little feedback voltage''; with more, the tank swings harder and the vibrato''s triode 2 barely modulates:
+      0.375, read off Fig. 15''s drawing, gave 2.8 cents of NORMAL vibrato; 0.15 gave A6 21 c p-p on the reference,
+      0.095 27 c: fitted to a restored 1939 unit''s vibrato, 17.3 c against our 13.5 on the same song, docs/NOVACHORD_PLAN.md
+      ''Less perfect'', sixth round)'
   ds_r_cath_ohm:
-    value: 9.7902596226085
+    value: 6.200497760985384
     source: 'provisional: model knowledge: its winding resistance'
   ds_k_upper:
     value: 0.99
@@ -4543,12 +4774,14 @@ values:
     source: 'provisional: model knowledge: its winding resistance (the coil''s Q 80 at its note, ''a high Q tuned
       circuit'', SM2 p.5)'
   e_l_cath_h:
-    value: 0.007105402999090495
-    source: 'provisional: model knowledge: the cathode winding (0.15 of the upper winding''s turns: SM2 p.5''s ''little
-      feedback voltage''; with more, the tank swings harder and the vibrato''s triode 2 barely modulates: 0.375,
-      read off Fig. 15''s drawing, gave 2.8 cents of NORMAL vibrato, 0.15 gives 15)'
+    value: 0.0028500560918574094
+    source: 'provisional: model knowledge: the cathode winding (0.095 of the upper winding''s turns: SM2 p.5''s
+      ''little feedback voltage''; with more, the tank swings harder and the vibrato''s triode 2 barely modulates:
+      0.375, read off Fig. 15''s drawing, gave 2.8 cents of NORMAL vibrato; 0.15 gave A6 21 c p-p on the reference,
+      0.095 27 c: fitted to a restored 1939 unit''s vibrato, 17.3 c against our 13.5 on the same song, docs/NOVACHORD_PLAN.md
+      ''Less perfect'', sixth round)'
   e_r_cath_ohm:
-    value: 9.810718980179542
+    value: 6.2134553541137105
     source: 'provisional: model knowledge: its winding resistance'
   e_k_upper:
     value: 0.99
@@ -4752,6 +4985,12 @@ values:
     value: 5.0e-10
     source: 'Hammond, The Novachord: a manual for the service technician, 2nd ed. Fig. 16: CN30 .0005 TO .005 (by
       the note''s period over notes 19-60)'
+mains:
+  v_rms: mains_v_rms
+  hz: mains_hz
+  rated_v_rms:
+    value: 120.0
+    source: 'SM2 Fig. 22: the power transformer''s 120 V tap'
 devices:
   VP7:
     device: tube_pre7
@@ -4769,6 +5008,8 @@ devices:
     device: tube_pa2a3
   VPA3D:
     device: tube_pa2a3
+  VPAR:
+    device: tube_pa_rect
   CREED0:
     device: reed_make
   CDRV0:
@@ -5114,30 +5355,6 @@ sections:
       - b260
       - '0'
       v: b260_v
-    SWAMPS:
-      switch: amp
-      parts:
-        VBPA:
-          V:
-          - bpa
-          - '0'
-          v: pa_b_plus_v
-          in:
-          - 1
-        VBPA1:
-          V:
-          - bpa1
-          - '0'
-          v: pa_b_plus_driver_v
-          in:
-          - 1
-        VPAB:
-          V:
-          - pa_bias_s
-          - '0'
-          v: pa_bias_v
-          in:
-          - 1
 - title: keying
   parts:
     RIN:
@@ -5357,17 +5574,17 @@ sections:
       R:
       - vib_n36
       - vib_line0
-      r: rn39_ohm
+      r: rn39_r0_ohm
     RN40R0:
       R:
       - vib_line0
       - vib_p0
-      r: rn40_ohm
+      r: rn40_r0_ohm
     CN16R0:
       C:
       - vib_p0
       - '0'
-      c: cn16_f
+      c: cn16_r0_f
     XRC0:
       device:
       - vib_line0
@@ -5465,17 +5682,17 @@ sections:
       R:
       - vib_n36
       - vib_line1
-      r: rn39_ohm
+      r: rn39_r1_ohm
     RN40R1:
       R:
       - vib_line1
       - vib_p1
-      r: rn40_ohm
+      r: rn40_r1_ohm
     CN16R1:
       C:
       - vib_p1
       - '0'
-      c: cn16_f
+      c: cn16_r1_f
     XRC1:
       device:
       - vib_line1
@@ -5573,17 +5790,17 @@ sections:
       R:
       - vib_n36
       - vib_line2
-      r: rn39_ohm
+      r: rn39_r2_ohm
     RN40R2:
       R:
       - vib_line2
       - vib_p2
-      r: rn40_ohm
+      r: rn40_r2_ohm
     CN16R2:
       C:
       - vib_p2
       - '0'
-      c: cn16_f
+      c: cn16_r2_f
     XRC2:
       device:
       - vib_line2
@@ -5681,17 +5898,17 @@ sections:
       R:
       - vib_n36
       - vib_line3
-      r: rn39_ohm
+      r: rn39_r3_ohm
     RN40R3:
       R:
       - vib_line3
       - vib_p3
-      r: rn40_ohm
+      r: rn40_r3_ohm
     CN16R3:
       C:
       - vib_p3
       - '0'
-      c: cn16_f
+      c: cn16_r3_f
     XRC3:
       device:
       - vib_line3
@@ -5789,17 +6006,17 @@ sections:
       R:
       - vib_n36
       - vib_line4
-      r: rn39_ohm
+      r: rn39_r4_ohm
     RN40R4:
       R:
       - vib_line4
       - vib_p4
-      r: rn40_ohm
+      r: rn40_r4_ohm
     CN16R4:
       C:
       - vib_p4
       - '0'
-      c: cn16_f
+      c: cn16_r4_f
     XRC4:
       device:
       - vib_line4
@@ -5897,17 +6114,17 @@ sections:
       R:
       - vib_n36
       - vib_line5
-      r: rn39_ohm
+      r: rn39_r5_ohm
     RN40R5:
       R:
       - vib_line5
       - vib_p5
-      r: rn40_ohm
+      r: rn40_r5_ohm
     CN16R5:
       C:
       - vib_p5
       - '0'
-      c: cn16_f
+      c: cn16_r5_f
     XRC5:
       device:
       - vib_line5
@@ -6031,6 +6248,23 @@ sections:
       - grp0_r
       - bus
       c: cn18_g0_f
+    SWBAL0:
+      switch: balancer
+      parts:
+        RBAL1G0:
+          R:
+          - bct
+          - grp0
+          r: r_balancer_1_ohm
+          in:
+          - 1
+        RBAL2G0:
+          R:
+          - bct
+          - grp0
+          r: r_balancer_2_ohm
+          in:
+          - 2
     RN23G1:
       R:
       - bct
@@ -6046,6 +6280,23 @@ sections:
       - grp1_r
       - bus
       c: cn18_g1_f
+    SWBAL1:
+      switch: balancer
+      parts:
+        RBAL1G1:
+          R:
+          - bct
+          - grp1
+          r: r_balancer_1_ohm
+          in:
+          - 1
+        RBAL2G1:
+          R:
+          - bct
+          - grp1
+          r: r_balancer_2_ohm
+          in:
+          - 2
     RN23G2:
       R:
       - bct
@@ -6061,6 +6312,23 @@ sections:
       - grp2_r
       - bus
       c: cn18_g2_f
+    SWBAL2:
+      switch: balancer
+      parts:
+        RBAL1G2:
+          R:
+          - bct
+          - grp2
+          r: r_balancer_1_ohm
+          in:
+          - 1
+        RBAL2G2:
+          R:
+          - bct
+          - grp2
+          r: r_balancer_2_ohm
+          in:
+          - 2
     RN23G3:
       R:
       - bct
@@ -6076,6 +6344,23 @@ sections:
       - grp3_r
       - bus
       c: cn18_g3_f
+    SWBAL3:
+      switch: balancer
+      parts:
+        RBAL1G3:
+          R:
+          - bct
+          - grp3
+          r: r_balancer_1_ohm
+          in:
+          - 1
+        RBAL2G3:
+          R:
+          - bct
+          - grp3
+          r: r_balancer_2_ohm
+          in:
+          - 2
     RN23G4:
       R:
       - bct
@@ -6091,6 +6376,23 @@ sections:
       - grp4_r
       - bus
       c: cn18_g4_f
+    SWBAL4:
+      switch: balancer
+      parts:
+        RBAL1G4:
+          R:
+          - bct
+          - grp4
+          r: r_balancer_1_ohm
+          in:
+          - 1
+        RBAL2G4:
+          R:
+          - bct
+          - grp4
+          r: r_balancer_2_ohm
+          in:
+          - 2
     RN23G5:
       R:
       - bct
@@ -6106,6 +6408,23 @@ sections:
       - grp5_r
       - bus
       c: cn18_g5_f
+    SWBAL5:
+      switch: balancer
+      parts:
+        RBAL1G5:
+          R:
+          - bct
+          - grp5
+          r: r_balancer_1_ohm
+          in:
+          - 1
+        RBAL2G5:
+          R:
+          - bct
+          - grp5
+          r: r_balancer_2_ohm
+          in:
+          - 2
     RN23G6:
       R:
       - bct
@@ -6121,6 +6440,23 @@ sections:
       - grp6_r
       - bus
       c: cn18_g6_f
+    SWBAL6:
+      switch: balancer
+      parts:
+        RBAL1G6:
+          R:
+          - bct
+          - grp6
+          r: r_balancer_1_ohm
+          in:
+          - 1
+        RBAL2G6:
+          R:
+          - bct
+          - grp6
+          r: r_balancer_2_ohm
+          in:
+          - 2
     RN23G7:
       R:
       - bct
@@ -6136,6 +6472,23 @@ sections:
       - grp7_r
       - bus
       c: cn18_g7_f
+    SWBAL7:
+      switch: balancer
+      parts:
+        RBAL1G7:
+          R:
+          - bct
+          - grp7
+          r: r_balancer_1_ohm
+          in:
+          - 1
+        RBAL2G7:
+          R:
+          - bct
+          - grp7
+          r: r_balancer_2_ohm
+          in:
+          - 2
     RN23G8:
       R:
       - bct
@@ -6151,6 +6504,23 @@ sections:
       - grp8_r
       - bus
       c: cn18_g8_f
+    SWBAL8:
+      switch: balancer
+      parts:
+        RBAL1G8:
+          R:
+          - bct
+          - grp8
+          r: r_balancer_1_ohm
+          in:
+          - 1
+        RBAL2G8:
+          R:
+          - bct
+          - grp8
+          r: r_balancer_2_ohm
+          in:
+          - 2
     RN23G9:
       R:
       - bct
@@ -6331,7 +6701,7 @@ sections:
       L:
       - ts1
       - r3_l
-      l: ln_h
+      l: ln_r3_h
     RLR3:
       R:
       - r3_l
@@ -6377,7 +6747,7 @@ sections:
       L:
       - ts2
       - r2_l
-      l: ln_h
+      l: ln_r2_h
     RLR2:
       R:
       - r2_l
@@ -6423,7 +6793,7 @@ sections:
       L:
       - ts3
       - r1_l
-      l: ln_h
+      l: ln_r1_h
     RLR1:
       R:
       - r1_l
@@ -6885,7 +7255,7 @@ sections:
           - 1
         RPAB:
           R:
-          - pa_bias_s
+          - pa_neg
           - pa_bias
           r: pa_r_bias_ohm
           in:
@@ -6939,12 +7309,155 @@ sections:
           component: pa_ot_model
           in:
           - 1
+        VPAHA:
+          mains:
+          - pa_hv_a
+          - pa_neg
+          v_rms: pa_hv_half_rms_v
+          phase_deg: 90.0
+          in:
+          - 1
+        VPAHB:
+          mains:
+          - pa_hv_b
+          - pa_neg
+          v_rms: pa_hv_half_rms_v
+          phase_deg: 270.0
+          in:
+          - 1
+        RPAPTA:
+          R:
+          - pa_hv_a
+          - pa_hv_ar
+          r: pa_pt_r_half_ohm
+          in:
+          - 1
+        LPAPTA:
+          L:
+          - pa_hv_ar
+          - pa_hva
+          l: pa_pt_leakage_h
+          in:
+          - 1
+        CPAPTA:
+          C:
+          - pa_hva
+          - pa_neg
+          c: pa_pt_c_half_f
+          in:
+          - 1
+        RPAPTB:
+          R:
+          - pa_hv_b
+          - pa_hv_br
+          r: pa_pt_r_half_ohm
+          in:
+          - 1
+        LPAPTB:
+          L:
+          - pa_hv_br
+          - pa_hvb
+          l: pa_pt_leakage_h
+          in:
+          - 1
+        CPAPTB:
+          C:
+          - pa_hvb
+          - pa_neg
+          c: pa_pt_c_half_f
+          in:
+          - 1
+        XPARA:
+          device:
+          - pa_hva
+          - pa_rk
+          model: VPAR
+          in:
+          - 1
+        XPARB:
+          device:
+          - pa_hvb
+          - pa_rk
+          model: VPAR
+          in:
+          - 1
+        CPARK:
+          C:
+          - pa_rk
+          - pa_neg
+          c: pa_c_choke_f
+          in:
+          - 1
+        RPARK:
+          R:
+          - pa_rk
+          - pa_neg
+          r: pa_r_leak_ohm
+          in:
+          - 1
+        LPAF1:
+          L:
+          - pa_rk
+          - pa_l1
+          l: pa_choke_h
+          in:
+          - 1
+        RPAF1:
+          R:
+          - pa_l1
+          - pa_b1
+          r: pa_choke_r_ohm
+          in:
+          - 1
+        CPAF1:
+          C:
+          - pa_b1
+          - pa_neg
+          c: pa_c_filter_f
+          in:
+          - 1
+        LPAF2:
+          L:
+          - pa_b1
+          - pa_l2
+          l: pa_choke_h
+          in:
+          - 1
+        RPAF2:
+          R:
+          - pa_l2
+          - bpa
+          r: pa_choke_r_ohm
+          in:
+          - 1
+        CPAF2:
+          C:
+          - bpa
+          - pa_neg
+          c: pa_c_filter_f
+          in:
+          - 1
+        RPADRV:
+          R:
+          - bpa
+          - bpa1
+          r: pa_r_driver_ohm
+          in:
+          - 1
+        CPADRV:
+          C:
+          - bpa1
+          - '0'
+          c: pa_c_driver_f
+          in:
+          - 1
         SPK1:
           speaker:
           - spk
           - '0'
           - out
-          component: speaker_model
+          - pa_neg
+          component: speaker_250_model
           distance_m: listen_distance_m
           width_m: cab_width_m
           height_m: cab_height_m
@@ -6957,7 +7470,8 @@ sections:
           - spk
           - '0'
           - spk2_out
-          component: speaker_model
+          - bpa
+          component: speaker_5k_model
           distance_m: listen_distance_m
           width_m: cab_width_m
           height_m: cab_height_m

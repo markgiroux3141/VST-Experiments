@@ -1219,7 +1219,12 @@ def _nova_keys(ctx: Context, name: str, conn: Any, a: dict) -> list[Element]:
     if not isinstance(conn, list) or len(conn) != n:
         raise ctx.fail(name, f"nova_keys takes {n} nodes for keys {lo}-{hi}, got {conn!r}")
     sw = [float(a[k]) for k in ("mellow", "normal_vibrato", "small_vibrato")]
-    return parts.nova_keys(name, [str(c) for c in conn], data, sha, lo, hi, *sw, a["v_per_a"])
+    given = [k for k in parts.NOVA_WEAR if a[k] is not None]
+    if given and len(given) < len(parts.NOVA_WEAR):
+        missing = sorted(set(parts.NOVA_WEAR) - set(given))
+        raise ctx.fail(f"{name}.{missing[0]}", "the wear's values go all or none")
+    wear = {k: a[k] for k in parts.NOVA_WEAR} if given else None
+    return parts.nova_keys(name, [str(c) for c in conn], data, sha, lo, hi, *sw, a["v_per_a"], wear)
 
 
 def _tape(ctx: Context, name: str, conn: list[str], a: dict) -> list[Element]:
@@ -1536,6 +1541,7 @@ for _name, _macro in {
             "normal_vibrato": Param("number"),
             "small_vibrato": Param("number"),
             "v_per_a": _P,
+            **{k: Param("physical", None) for k in parts.NOVA_WEAR},
         },
     ),
     "reed_keys": Macro(

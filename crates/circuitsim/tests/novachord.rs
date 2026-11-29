@@ -6,7 +6,7 @@
 
 use std::path::Path;
 
-use circuitsim::ir::NovaKeys;
+use circuitsim::ir::{NovaKeys, NovaWear};
 use circuitsim::media::NoteEvent;
 use circuitsim::novachord::Medium;
 
@@ -37,6 +37,7 @@ fn keys() -> Option<NovaKeys> {
         cuts: vec!["cy".into(), "co".into(), "cr".into()],
         plates: (0..18).map(|g| format!("grp{g}")).collect(),
         outs: (0..18).map(|g| format!("nk{g}")).collect(),
+        wear: None,
     })
 }
 
@@ -56,8 +57,16 @@ fn buses(attack: usize) -> (f64, f64) {
 /// Run `n` samples with `events` (sample, event): each plate lead's output and the keys
 /// awake, per sample.
 fn run(attack: usize, n: usize, events: &[(usize, NoteEvent)]) -> (Vec<[f64; 18]>, Vec<usize>) {
-    let el = keys().expect("the component");
-    let mut m = Medium::new(&el, FS).expect("the medium");
+    run_el(&keys().expect("the component"), attack, n, events)
+}
+
+fn run_el(
+    el: &NovaKeys,
+    attack: usize,
+    n: usize,
+    events: &[(usize, NoteEvent)],
+) -> (Vec<[f64; 18]>, Vec<usize>) {
+    let mut m = Medium::new(el, FS).expect("the medium");
     for &(at, ev) in events {
         m.queue(at, ev);
     }
@@ -218,4 +227,144 @@ fn the_pedal_holds_a_released_key() {
         "the pedal sustains: {after} of {held} mA"
     );
     assert_eq!(*awake.last().unwrap(), 1);
+}
+
+// --- Wear (docs/NOVACHORD_PLAN.md "Less perfect") ------------------------------------------
+
+fn worn(seed: f64, tuning_cents: f64, parts: f64, emission: f64, grid_v: f64) -> NovaKeys {
+    NovaKeys {
+        wear: Some(NovaWear {
+            seed,
+            tuning_cents,
+            parts,
+            emission,
+            grid_v,
+            drift_cents: 0.0,
+            drift_tau_s: 20.0,
+        }),
+        ..keys().expect("the component")
+    }
+}
+
+/// A4 held from 0.05 s to 0.65 s at ATTACK 4: its plate lead's current.
+fn a4_held(el: &NovaKeys) -> Vec<f64> {
+    let n = (0.7 * FS) as usize;
+    let ev = [
+        (
+            (0.05 * FS) as usize,
+            NoteEvent::On {
+                note: A4,
+                velocity: 100,
+            },
+        ),
+        ((0.65 * FS) as usize, NoteEvent::Off { note: A4 }),
+    ];
+    run_el(el, 4, n, &ev).0.iter().map(|o| o[10]).collect()
+}
+
+/// Its frequency over 0.3-0.6 s from upward crossings of the mean (interpolated).
+fn frequency_hz(x: &[f64]) -> f64 {
+    let (a, b) = ((0.3 * FS) as usize, (0.6 * FS) as usize);
+    let mean = x[a..b].iter().sum::<f64>() / (b - a) as f64;
+    let ups: Vec<f64> = (a..b - 1)
+        .filter(|&i| x[i] < mean && x[i + 1] >= mean)
+        .map(|i| i as f64 + (mean - x[i]) / (x[i + 1] - x[i]))
+        .collect();
+    (ups.len() - 1) as f64 * FS / (ups[ups.len() - 1] - ups[0])
+}
+
+fn level(x: &[f64]) -> f64 {
+    let (a, b) = ((0.3 * FS) as usize, (0.6 * FS) as usize);
+    let mean = x[a..b].iter().sum::<f64>() / (b - a) as f64;
+    (x[a..b].iter().map(|v| (v - mean).powi(2)).sum::<f64>() / (b - a) as f64).sqrt()
+}
+
+#[test]
+fn no_spread_is_the_compiled_keys_bit_for_bit() {
+    if keys().is_none() {
+        return;
+    }
+    let el = keys().unwrap();
+    assert_eq!(a4_held(&el), a4_held(&worn(7.0, 0.0, 0.0, 0.0, 0.0)));
+}
+
+#[test]
+fn a_worn_unit_is_reproducible_and_its_own() {
+    if keys().is_none() {
+        return;
+    }
+    let a = a4_held(&worn(3.0, 5.0, 0.1, 0.15, 0.3));
+    assert_eq!(a, a4_held(&worn(3.0, 5.0, 0.1, 0.15, 0.3)));
+    assert_ne!(a, a4_held(&worn(4.0, 5.0, 0.1, 0.15, 0.3)));
+}
+
+#[test]
+fn tuning_moves_the_pitch_and_nothing_else() {
+    if keys().is_none() {
+        return;
+    }
+    let new = a4_held(&keys().unwrap());
+    let f0 = frequency_hz(&new);
+    assert!((f0 - 440.0).abs() < 1.0, "{f0} Hz");
+    // ten cents' spread: some units' A within a few cents, others further, none past 4 sigma
+    let cents: Vec<f64> = (1..=6)
+        .map(|u| {
+            1200.0 * (frequency_hz(&a4_held(&worn(u as f64, 10.0, 0.0, 0.0, 0.0))) / f0).log2()
+        })
+        .collect();
+    assert!(cents.iter().all(|c| c.abs() < 40.0), "{cents:?}");
+    assert!(cents.iter().any(|c| c.abs() > 2.0), "{cents:?}");
+    // the level isn't the tuning's
+    let x = a4_held(&worn(1.0, 10.0, 0.0, 0.0, 0.0));
+    assert!(
+        (level(&x) / level(&new) - 1.0).abs() < 0.02,
+        "{} vs {}",
+        level(&x),
+        level(&new)
+    );
+}
+
+#[test]
+fn emission_moves_the_level_at_the_pitch() {
+    if keys().is_none() {
+        return;
+    }
+    let new = a4_held(&keys().unwrap());
+    let ratios: Vec<f64> = (1..=6)
+        .map(|u| {
+            let x = a4_held(&worn(u as f64, 0.0, 0.0, 0.3, 0.0));
+            assert!((frequency_hz(&x) - frequency_hz(&new)).abs() < 0.05);
+            level(&x) / level(&new)
+        })
+        .collect();
+    // each key's own tube: the units' A4s at different levels, within a few sigma of 1
+    assert!(ratios.iter().any(|r| (r - 1.0).abs() > 0.03), "{ratios:?}");
+    assert!(ratios.iter().all(|r| (0.3..3.0).contains(r)), "{ratios:?}");
+}
+
+fn drifting(seed: f64, drift_cents: f64, drift_tau_s: f64) -> NovaKeys {
+    let mut el = worn(seed, 0.0, 0.0, 0.0, 0.0);
+    if let Some(w) = &mut el.wear {
+        w.drift_cents = drift_cents;
+        w.drift_tau_s = drift_tau_s;
+    }
+    el
+}
+
+#[test]
+fn drift_wanders_the_pitch_by_its_spread() {
+    if keys().is_none() {
+        return;
+    }
+    let f0 = frequency_hz(&a4_held(&keys().unwrap()));
+    // a slow wander (tau 60 s, ~0.3 s heard): each unit's A held near its start's draw
+    let cents: Vec<f64> = (1..=6)
+        .map(|u| 1200.0 * (frequency_hz(&a4_held(&drifting(u as f64, 8.0, 60.0))) / f0).log2())
+        .collect();
+    assert!(cents.iter().all(|c| c.abs() < 32.0), "{cents:?}");
+    assert!(cents.iter().any(|c| c.abs() > 2.0), "{cents:?}");
+    // reproducible, and a fast wander moves the pitch within the note
+    let a = a4_held(&drifting(2.0, 8.0, 0.05));
+    assert_eq!(a, a4_held(&drifting(2.0, 8.0, 0.05)));
+    assert_ne!(a, a4_held(&drifting(2.0, 8.0, 60.0)));
 }

@@ -540,6 +540,25 @@ class ClavStrings:
 
 
 @dataclass(frozen=True)
+class NovaWear:
+    """A worn Novachord (docs/NOVACHORD_PLAN.md, "Less perfect"; circuitsim's novachord.rs
+    draws it at load): the unit `seed` (a whole number) and four spreads, each the standard
+    deviation of a normal draw per item: `tuning_cents` each oscillator's offset, `parts`
+    each key's resistors and capacitors (log-normal), `emission` each control tube's emission
+    (log-normal), `grid_v` each control tube's contact potential (volts); and each
+    oscillator's slow drift as it runs, an Ornstein-Uhlenbeck wander of `drift_cents` rms with
+    the time constant `drift_tau_s`."""
+
+    seed: int
+    tuning_cents: float
+    parts: float
+    emission: float
+    grid_v: float
+    drift_cents: float
+    drift_tau_s: float
+
+
+@dataclass(frozen=True)
 class NovaKeys:
     """The Hammond Novachord's keys (docs/NOVACHORD_PLAN.md, NV4; circuitsim's novachord.rs):
     keys `keys` = (first, last) (whole plate leads of four), played by note events. It senses
@@ -569,6 +588,7 @@ class NovaKeys:
     cuts: tuple[str, ...]
     plates: tuple[str, ...]
     outs: tuple[str, ...]
+    wear: NovaWear | None = None
 
     @property
     def senses(self) -> tuple[str, ...]:
@@ -1721,6 +1741,7 @@ _OMITTED_WHEN_NONE = {
     (EdgeEvents, "follows"),
     (EdgeEvents, "follow_gain"),
     (ClavStrings, "wear"),
+    (NovaKeys, "wear"),
     (Harp, "imperfection"),
     (Harp, "sympathetic"),
     (Section, "substeps"),
@@ -1832,6 +1853,10 @@ def _decode(d: dict, kinds: dict[str, type]) -> Any:
     if cls is ClavStrings:
         return _fields(
             cls, d, tagged=True, wear=lambda w: _fields(ClavWear, w, tagged=False, seed=_count)
+        )
+    if cls is NovaKeys:
+        return _fields(
+            cls, d, tagged=True, wear=lambda w: _fields(NovaWear, w, tagged=False, seed=_count)
         )
     if cls is Harp:
         return _fields(
@@ -2008,6 +2033,20 @@ def _validate_nova_keys(el: NovaKeys, input_node: str) -> None:
     lo, hi = el.keys
     if not (1 <= lo <= hi <= 72) or (lo - 1) % 4 or hi % 4:
         raise IRError(f"{el.name}: keys {el.keys}: whole plate leads of four within 1-72")
+    if (w := el.wear) is not None:
+        if not 0 <= w.seed <= 2**32 - 1:
+            raise IRError(f"{el.name}.wear.seed {w.seed} (a whole number)")
+        for what, x, top in (
+            ("tuning_cents", w.tuning_cents, 50.0),
+            ("parts", w.parts, 1.0),
+            ("emission", w.emission, 1.0),
+            ("grid_v", w.grid_v, 2.0),
+            ("drift_cents", w.drift_cents, 20.0),
+        ):
+            if not 0.0 <= x <= top:
+                raise IRError(f"{el.name}.wear.{what} {x} (in [0, {top}])")
+        if not 0.1 <= w.drift_tau_s <= 600.0:
+            raise IRError(f"{el.name}.wear.drift_tau_s {w.drift_tau_s} (in [0.1, 600])")
     leads = (hi - lo + 1) // 4
     if len(el.grids) != 12 or len(el.cuts) != 3:
         raise IRError(f"{el.name}: twelve vibrato grids and three cut-off taps")

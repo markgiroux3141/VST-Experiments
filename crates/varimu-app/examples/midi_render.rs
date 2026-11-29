@@ -5,12 +5,20 @@
 //!
 //!     cargo run --release -p varimu-app --example midi_render -- --device tube_synth
 //!         --notes part.json --out part.wav [--quality draft-2x|production]
-//!         [--set KEY=VALUE ...] [--range AUTO|LOW|HIGH] [--velocity-db 18] [--list]
+//!         [--set KEY=VALUE ...] [--range AUTO|LOW|HIGH] [--velocity-db 18] [--pressure]
+//!         [--noise] [--hum FIELD_T] [--list]
 //!
 //! `part.json`: `{"notes": [[on_s, off_s, note, velocity], ...], "end_s": S}`, the notes in
-//! order (overlaps are the keyboard's: the last key sounds). The output is the device's at
+//! order (overlaps are the keyboard's: the last key sounds), and optionally `"pedal":
+//! [[t_s, 0 | 1], ...]`, the sustain pedal up or down, and `"knobs": [[t_s, {"KEY": VALUE,
+//! ...}], ...]`, knobs turned during the take (each on top of the last; a render applies
+//! each at the start of the block it falls in, as an edited take's). The output is the device's at
 //! the quality's host rate (float WAV, 0 dBFS its full scale), `end_s` long from a fresh,
 //! warm start. `--list` prints the panel's knobs (key, label, default) and exits.
+//! `--pressure`: at a live quality, keep the speakers' sound-pressure readouts (the file's
+//! `out`, as production renders it) instead of the live build's terminal voltage.
+//! `--noise`: the file's noise sources on (its `noise` block); `--hum FIELD_T`: hum from a
+//! stray mains field of FIELD_T T rms at its `hum` block's pickups and heaters.
 
 use std::path::PathBuf;
 use std::sync::atomic::AtomicBool;
@@ -19,7 +27,7 @@ use std::time::Instant;
 use varimu_app::live::Circuit;
 use varimu_app::midi::Wave;
 use varimu_app::panel::{DEVICES, RangeMode, VELOCITY_RANGE_DB, knobs, values};
-use varimu_app::performance::{Ev, Performance, Playing};
+use varimu_app::performance::{Ev, Knob, Performance, Playing};
 use varimu_app::settings::{Quality, Settings};
 use varimu_app::take_render::{Prepared, render};
 use varimu_circuit::yaml::Value;
@@ -49,6 +57,9 @@ fn run() -> Result<(), String> {
     let mut range = None::<String>;
     let mut velocity_db = VELOCITY_RANGE_DB;
     let mut list = false;
+    let mut pressure = false;
+    let mut noise = false;
+    let mut hum = None::<f64>;
     let mut args = std::env::args().skip(1);
     while let Some(a) = args.next() {
         let mut next = || args.next().ok_or(format!("{a} needs a value"));
@@ -64,6 +75,9 @@ fn run() -> Result<(), String> {
             "--range" => range = Some(next()?),
             "--velocity-db" => velocity_db = next()?.parse().map_err(|e| format!("{e}"))?,
             "--list" => list = true,
+            "--pressure" => pressure = true,
+            "--noise" => noise = true,
+            "--hum" => hum = Some(next()?.parse().map_err(|e| format!("{e}"))?),
             _ => return Err(format!("unknown option {a}")),
         }
     }
@@ -122,6 +136,42 @@ fn run() -> Result<(), String> {
         events.push((at(on), Ev::On { note, velocity }));
         events.push((at(off), Ev::Off { note }));
     }
+    // The sustain pedal: `"pedal": [[t_s, 0 | 1], ...]` (optional).
+    for pd in json["pedal"].as_array().map(Vec::as_slice).unwrap_or(&[]) {
+        let t = pd[0].as_f64().ok_or("a pedal event without its time")?;
+        let down = pd[1].as_f64().ok_or("a pedal event without its state")? != 0.0;
+        events.push((at(t), Ev::Pedal(down)));
+    }
+    // Knobs turned during the take: `"knobs": [[t_s, {"KEY": VALUE, ...}], ...]` (optional).
+    let mut turns: Vec<(u64, serde_json::Map<String, serde_json::Value>)> = Vec::new();
+    for kn in json["knobs"].as_array().map(Vec::as_slice).unwrap_or(&[]) {
+        let t = kn[0].as_f64().ok_or("a knob turn without its time")?;
+        let set = kn[1]
+            .as_object()
+            .ok_or("a knob turn's values: {KEY: VALUE}")?;
+        turns.push((at(t), set.clone()));
+    }
+    turns.sort_by_key(|(t, _)| *t);
+    let mut knob_log = Vec::new();
+    let mut now = v.clone();
+    for (t, set) in turns {
+        for (key, x) in set {
+            let slot = now
+                .iter_mut()
+                .find(|(k, _)| *k == key)
+                .ok_or(format!("{} has no knob {key}", dev.id))?;
+            let x = x.as_f64().ok_or(format!("knob {key}: a number"))?;
+            slot.1 = match slot.1 {
+                Value::Int(_) if x.fract() == 0.0 => Value::Int(x as i64),
+                _ => Value::Float(x),
+            };
+        }
+        knob_log.push(Knob {
+            at: t,
+            values: now.clone(),
+            restart: None,
+        });
+    }
     // In time; at one sample a key up before a key down (a repeated or legato note).
     events.sort_by_key(|&(t, e)| (t, matches!(e, Ev::On { .. })));
     let start_note = events
@@ -160,15 +210,21 @@ fn run() -> Result<(), String> {
             low_note: false,
         },
         gain: 1.0,
-        noise: false,
+        noise,
         start_note,
         start_low,
         events,
-        knobs: Vec::new(),
+        knobs: knob_log,
         knobs_applied: false,
         end: at(end_s),
     };
-    let prep = Prepared::load(&config, &perf, quality)?;
+    let mut prep = Prepared::load(&config, &perf, quality)?;
+    if pressure {
+        prep.circuit = prep.circuit.with_live_speaker(None);
+    }
+    if hum.is_some() {
+        prep.circuit = prep.circuit.with_hum(hum);
+    }
     let t0 = Instant::now();
     let mut last = 0.0;
     let (y, right) = render(

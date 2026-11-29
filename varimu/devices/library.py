@@ -2197,6 +2197,75 @@ def build_p12r() -> dict[str, Any]:
     }
 
 
+def build_5u4g() -> dict[str, Any]:
+    """The Novachord's power amplifier rectifier (SM2 Fig. 22: '5U4-G or 5Z3'): a Child-law
+    vacuum diode through RCA's published drop."""
+    v, i = 44.0, 0.225
+    perv = i / v**1.5
+    return {
+        "name": "5U4G",
+        "kind": "vacuum_diode",
+        "perveance": perv,
+        "smooth_v": 0.1,
+        "source": "provisional: model knowledge (RCA's 5U4-G data: tube voltage drop 44 V at "
+        "225 mA per plate; a Child-law diode, I = P V^1.5, through that point); per anode. A "
+        "filament cathode: the drop along the filament isn't modeled",
+    }
+
+
+# The Novachord's two field-coil speakers (SM2 Fig. 22: 'FIELD 250 OHMS', 'FIELD 5,000 OHMS'),
+# 12-inch electrodynamics of 1939 on the P12R's moving system (no sheet for Hammond's).
+def build_field12(name: str, re_ohm: float, i_nominal_a: float, l_h: float, where: str) -> dict:
+    base = build_p12r()
+    p = "provisional: model knowledge"
+    return {
+        "name": name,
+        "kind": "speaker",
+        "source": f"{p} (a 1939 12-inch electrodynamic speaker, SM2 p.5 and Fig. 22; Hammond's "
+        "own isn't documented: the cone, suspension and voice coil stand in as the Jensen "
+        "P12R's fit, P12R@1, with an electromagnet for its magnet)",
+        "voice_coil": base["voice_coil"],
+        "moving_system": {
+            **base["moving_system"],
+            "source": base["moving_system"]["source"]
+            + f"; BL at the field's nominal {i_nominal_a} A (the P12R's alnico gap as the "
+            "energized field's: provisional)",
+        },
+        "field": {
+            "re_ohm": re_ohm,
+            "l_h": l_h,
+            "i_nominal_a": i_nominal_a,
+            "source": f"SM2 Fig. 22: the field's {re_ohm:g} ohm; {where}; its inductance "
+            f"{p} (a field pot's winding near saturation, its incremental inductance); BL "
+            "follows the field current (linear: the real pot's iron near its knee would follow "
+            "it less, so this is the upper bound of the field's modulation)",
+        },
+        "modes": base["modes"],
+    }
+
+
+def build_field12_250() -> dict[str, Any]:
+    return build_field12(
+        "FIELD12_250",
+        250.0,
+        0.235,
+        8.0,
+        "in the supply's negative return (the centre tap to ground), so it carries the "
+        "amplifier's whole current: 0.235 A from four 2A3s at RCA's 40 mA, the 56s and the "
+        "other field's 60 mA, whose drop is the 2A3s' -59 V fixed bias against RCA's -62 V",
+    )
+
+
+def build_field12_5000() -> dict[str, Any]:
+    return build_field12(
+        "FIELD12_5000",
+        5000.0,
+        0.06,
+        100.0,
+        "across the filtered B+ (~300 V: 60 mA, 18 W)",
+    )
+
+
 def build_p8r() -> dict[str, Any]:
     """The 5F1 Champ's speaker: the Jensen P8R reissue (4 ohm), its sheet's Thiele-Small
     figures with the voice coil's eddy-current pair and breakup modes fitted to its response
@@ -4649,6 +4718,9 @@ BUILDERS = {
     "35EH5": build_35eh5,
     "35W4": build_35w4,
     "5Y3GT": build_5y3gt,
+    "5U4G": build_5u4g,
+    "FIELD12_250": build_field12_250,
+    "FIELD12_5000": build_field12_5000,
     "P12R": build_p12r,
     "G12M": build_g12m,
     "P8R": build_p8r,

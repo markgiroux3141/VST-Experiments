@@ -611,6 +611,32 @@ pub struct NovaKeys {
     pub cuts: Vec<String>,
     pub plates: Vec<String>,
     pub outs: Vec<String>,
+    /// The unit's wear (None: the compiled keys exactly).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub wear: Option<NovaWear>,
+}
+
+/// A worn Novachord (docs/NOVACHORD_PLAN.md, "Less perfect"; [`crate::novachord`]): the unit
+/// `seed` (a whole number, as the JSON's floats carry it) and four spreads, each a standard
+/// deviation of a normal draw per item: `tuning_cents` each oscillator's offset from its
+/// tuning (every octave of its note with it: the dividers follow), `parts` each key's
+/// resistors and capacitors (a log-normal factor), `emission` each control tube's emission
+/// (a log-normal factor on its plate and screen currents), `grid_v` each control tube's
+/// contact potential (volts on its grid). `parts` and `emission` in [0, 1], `tuning_cents`
+/// in [0, 50], `grid_v` in [0, 2] V. And each oscillator's slow drift as it runs: an
+/// Ornstein-Uhlenbeck wander of `drift_cents` rms (in [0, 20]) with the time constant
+/// `drift_tau_s` (in [0.1, 600] s), from a seeded stream per oscillator (the same at any
+/// block size).
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct NovaWear {
+    pub seed: f64,
+    pub tuning_cents: f64,
+    pub parts: f64,
+    pub emission: f64,
+    pub grid_v: f64,
+    pub drift_cents: f64,
+    pub drift_tau_s: f64,
 }
 
 impl NovaKeys {
@@ -650,6 +676,28 @@ impl NovaKeys {
         }
         if self.plates.len() != leads || self.outs.len() != leads {
             return Err(format!("{leads} plate leads and as many outputs"));
+        }
+        if let Some(w) = &self.wear {
+            if w.seed.fract() != 0.0 || !(0.0..=u32::MAX as f64).contains(&w.seed) {
+                return Err(format!("wear.seed {} (a whole number)", w.seed));
+            }
+            for (what, x, hi) in [
+                ("tuning_cents", w.tuning_cents, 50.0),
+                ("parts", w.parts, 1.0),
+                ("emission", w.emission, 1.0),
+                ("grid_v", w.grid_v, 2.0),
+                ("drift_cents", w.drift_cents, 20.0),
+            ] {
+                if !(0.0..=hi).contains(&x) {
+                    return Err(format!("wear.{what} {x} (in [0, {hi}])"));
+                }
+            }
+            if !(0.1..=600.0).contains(&w.drift_tau_s) {
+                return Err(format!(
+                    "wear.drift_tau_s {} (in [0.1, 600])",
+                    w.drift_tau_s
+                ));
+            }
         }
         for (what, x) in [
             ("mellow", self.mellow),

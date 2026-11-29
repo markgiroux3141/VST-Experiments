@@ -39,6 +39,7 @@ fn main() {
         cuts: vec!["cy".into(), "co".into(), "cr".into()],
         plates: (0..18).map(|g| format!("grp{g}")).collect(),
         outs: (0..18).map(|g| format!("nk{g}")).collect(),
+        wear: None,
     };
     let model = load(&el).expect("the model");
     {

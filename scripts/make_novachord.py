@@ -196,14 +196,32 @@ def shared_values() -> dict:
         ),
         "ln_h": val(
             1.0,
-            f"{p}: LN2-LN5 aren't printed; one coil type for all (Hammond's practice), 1 H: with CN23 / CN22 / CN21 the resonators at ~620, 1050 and 1780 Hz",
+            f"{p}: BRILLIANT TONE's coil (LN2; LN2-LN5 aren't printed), 1 H; the resonators' coils are ln_r1_h-ln_r3_h (until the sixth round of 'Less perfect' all 1 H: ~620, 1050 and 1780 Hz)",
         ),
         "rln_ohm": val(250.0, f"{p}: the resonator coils' winding resistance (Q ~25 at 1 kHz)"),
+        "ln_r1_h": val(
+            0.78,
+            "fit: the FIRST RESONATOR's coil (LN5, not printed) to a restored 1939 unit (web: https://www.youtube.com/watch?v=dMEuibX4c04; docs/NOVACHORD_PLAN.md 'Less perfect', sixth round: the tone stack fitted to the recording's spectrum matched against ours): with CN23, ~708 Hz",
+        ),
+        "ln_r2_h": val(
+            1.45,
+            "fit: the SECOND RESONATOR's coil (LN4, not printed), the same fit: with CN22, ~871 Hz",
+        ),
+        "ln_r3_h": val(
+            1.0, f"{p}: the THIRD RESONATOR's coil (LN3, not printed; not fitted: its tab was off)"
+        ),
         "r_tone_1_ohm": val(
             3e3,
             f"{p}: a tone control's shunt at position 1 (soft; the switches' resistors aren't printed)",
         ),
         "r_tone_2_ohm": val(10e3, f"{p}: position 2"),
+        "r_balancer_1_ohm": val(
+            100e3,
+            f"{p}: BALANCER position 1's shunt across each lower-half RN23 (SM2 pp.2, 10: 'fixed resistors' not printed; ~-4 dB on the lower half against RN23 || RN24's ~64k, 'slightly reduces')",
+        ),
+        "r_balancer_2_ohm": val(
+            250e3, f"{p}: BALANCER position 2's shunt (~-2 dB on the lower half)"
+        ),
         "r_tone_3_ohm": val(30e3, f"{p}: position 3 (loudest)"),
         "r_off_ohm": val(
             1.0e-3,
@@ -302,6 +320,12 @@ CONTROLS = {
         "unit": "switch",
         "source": "SM2 p.3: SMALL VIBRATO",
     },
+    "balancer": {
+        "value": 3,
+        "choices": [1, 2, 3],
+        "unit": "position",
+        "source": "SM2 pp.2, 10: BALANCER, 'slightly reduces the volume of the lower half of the keyboard by shunting fixed resistors across' RN23; 3 (STRONG BASS) open, the default",
+    },
 }
 
 
@@ -379,7 +403,7 @@ def note_chain(
         )
     q_coil = 80.0
     r_coil = 2 * math.pi * f_osc * l_coil / q_coil
-    k_cath = 0.15
+    k_cath = 0.095
     V("l_coil_h", l_coil, coil_src)
     V(
         "osc_hz",
@@ -401,7 +425,7 @@ def note_chain(
     V(
         "l_cath_h",
         l_coil * k_cath**2,
-        f"{p}: the cathode winding ({k_cath} of the upper winding's turns: SM2 p.5's 'little feedback voltage'; with more, the tank swings harder and the vibrato's triode 2 barely modulates: 0.375, read off Fig. 15's drawing, gave 2.8 cents of NORMAL vibrato, 0.15 gives 15)",
+        f"{p}: the cathode winding ({k_cath} of the upper winding's turns: SM2 p.5's 'little feedback voltage'; with more, the tank swings harder and the vibrato's triode 2 barely modulates: 0.375, read off Fig. 15's drawing, gave 2.8 cents of NORMAL vibrato; 0.15 gave A6 21 c p-p on the reference, 0.095 27 c: fitted to a restored 1939 unit's vibrato, 17.3 c against our 13.5 on the same song, docs/NOVACHORD_PLAN.md 'Less perfect', sixth round)",
     )
     V("r_cath_ohm", r_coil * k_cath, f"{p}: its winding resistance")
     V("k_upper", 0.99, f"{p}: coupling between the upper winding's sections (one coil on one core)")
@@ -692,7 +716,25 @@ def note_chain(
     return values, sections, devices, cv
 
 
-REED_HZ = (6.5, 6.7, 6.9, 7.1, 7.3, 7.5)  # provisional: the six reeds' rates
+REED_HZ = (6.0, 6.3, 6.55, 6.75, 6.9, 7.05)  # the six reeds' rates: fitted, see reed_values()
+
+
+def _reed_spread() -> list[tuple[float, float, float, float]]:
+    """This unit's draws for each reed's line parts (RN39, RN40, CN16) and its Q: log-normal
+    factors, sigma 0.07 / 0.07 / 0.12 / 0.2, one seeded generator per reed (REED_DRAW)."""
+    import numpy as np
+
+    out = []
+    for r in range(6):
+        z = np.random.default_rng([1939, r]).standard_normal(4)
+        out.append(
+            tuple(float(np.exp(s * x)) for s, x in zip((0.07, 0.07, 0.12, 0.2), z, strict=True))
+        )
+    return out
+
+
+REED_SPREAD = _reed_spread()
+REED_DRAW = "design choice: numpy default_rng([1939, reed]), the restored unit's parts unknown"
 
 
 def reed_section(r: int) -> dict:
@@ -713,15 +755,15 @@ def reed_section(r: int) -> dict:
     v, x, ln, pp = f"reed{r}_v", f"reed{r}_x", f"vib_line{r}", f"vib_p{r}"
     d1, d2, d3 = f"reed{r}_d1", f"reed{r}_d2", f"reed{r}_d3"
     return {
-        f"RN39R{r}": {"R": ["vib_n36", ln], "r": "rn39_ohm"},
-        f"RN40R{r}": {"R": [ln, pp], "r": "rn40_ohm"},
-        f"CN16R{r}": {"C": [pp, "0"], "c": "cn16_f"},
+        f"RN39R{r}": {"R": ["vib_n36", ln], "r": f"rn39_r{r}_ohm"},
+        f"RN40R{r}": {"R": [ln, pp], "r": f"rn40_r{r}_ohm"},
+        f"CN16R{r}": {"C": [pp, "0"], "c": f"cn16_r{r}_f"},
         f"XRC{r}": {"device": [ln, "0", x, "0"], "model": f"CREED{r}"},
         # the reed: mass, spring, loss at the velocity node; the displacement
         f"CRM{r}": {"C": [v, "0"], "c": "reed_mass_kg"},
         f"LRK{r}": {"L": [v, f"reed{r}_k"], "l": f"reed{r}_compliance_m_n"},
         f"RRK{r}": {"R": [f"reed{r}_k", "0"], "r": "reed_k_sense_ohm"},
-        f"RRC{r}": {"R": [v, "0"], "r": f"reed{r}_r_mech"},
+        f"RRC{r}": {"R": [v, "0"], "r": f"reed{r}_r_mech"},  # its Q drawn per reed
         f"GRX{r}": {"G": ["0", x, f"reed{r}_k", "0"], "gm": "reed_x_gm"},
         f"RRX{r}": {"R": [x, "0"], "r": f"reed{r}_x_ohm"},
         f"CST{r}": {"C": [f"reed{r}_st", "0"], "c": "reed_starter_f", "v0": "reed_starter_v"},
@@ -778,12 +820,23 @@ def reed_values() -> dict:
         k = m * (2 * math.pi * f) ** 2
         out[f"reed{r}_compliance_m_n"] = val(
             1.0 / k,
-            f"{p}: reed {r}'s spring, tuned to {f} Hz with its mass (SM2 p.6: 'six reeds vibrating at different rates'; 'in the order of seven per second', US 2,126,682)",
+            f"reed {r}'s spring, tuned to {f} Hz with its mass (SM2 p.6: 'six reeds vibrating at different rates'; 'in the order of seven per second', US 2,126,682): the six rates fitted to a restored 1939 Novachord's recording (web: https://www.youtube.com/watch?v=dMEuibX4c04, BertsBytes, We'll Meet Again: vibrato 6.95 Hz median, 6.29-7.18 Hz quartiles; driven, a reed runs ~0.25 Hz over its tuning here); the mass {p}",
         )
+        q_r = q * REED_SPREAD[r][3]
         out[f"reed{r}_r_mech"] = val(
-            q / (m * 2 * math.pi * f),
-            f"{p}: reed {r}'s loss as a mechanical resistance's inverse (Q {q:.0f})",
+            q_r / (m * 2 * math.pi * f),
+            f"{p}: reed {r}'s loss as a mechanical resistance's inverse (Q {q_r:.1f}: Q {q:.0f} x this unit's draw, log-normal sigma 0.2, {REED_DRAW})",
         )
+        for key, nominal, what, sigma, i in (
+            ("rn39", 250e3, "RN39 250,000", 0.07, 0),
+            ("rn40", 50e3, "RN40 50,000", 0.07, 1),
+            ("cn16", 0.025e-6, "CN16 .025", 0.12, 2),
+        ):
+            unit = "f" if key.startswith("cn") else "ohm"
+            out[f"{key}_r{r}_{unit}"] = val(
+                nominal * REED_SPREAD[r][i],
+                f"{fig(15, what + ' (one per reed)')}; reed {r}'s part as this unit's draw (log-normal sigma {sigma}: a 1939 {'paper condenser, +-20' if unit == 'f' else 'carbon resistor, +-10'} %; {REED_DRAW}): each reed's vibrato its own depth and shape",
+            )
         out[f"reed{r}_starter_gm"] = val(
             k * 0.6e-3, f"{p}: the STARTER's lift, 0.6 mm (k x 0.6 mm per volt held)"
         )
@@ -867,6 +920,15 @@ def shared_sections(groups: list[int], full: bool = False, reeds: tuple = tuple(
             f"RN24G{g}": {"R": [f"grp{g}", f"grp{g}_r"], "r": "rn24_ohm"},
             f"CN18G{g}": {"C": [f"grp{g}_r", "bus"], "c": f"cn18_g{g}_f"},
         }
+        if g < 9:  # BALANCER: the lower half (keys 1-36)
+            top = "bct" if full else "b270"
+            box[f"SWBAL{g}"] = {
+                "switch": "balancer",
+                "parts": {
+                    f"RBAL1G{g}": {"R": [top, f"grp{g}"], "r": "r_balancer_1_ohm", "in": [1]},
+                    f"RBAL2G{g}": {"R": [top, f"grp{g}"], "r": "r_balancer_2_ohm", "in": [2]},
+                },
+            }
     # the tone stack, top to ground
     box |= tone_element(
         "BR",
@@ -878,10 +940,10 @@ def shared_sections(groups: list[int], full: bool = False, reeds: tuple = tuple(
             "RLN2": {"R": ["ln2", "ts1"], "r": "rln_ohm"},
         },
     )
-    for name, ctl, top, bot, c in (
-        ("R3", "res3", "ts1", "ts2", "cn21_f"),
-        ("R2", "res2", "ts2", "ts3", "cn22_f"),
-        ("R1", "res1", "ts3", "ts4", "cn23_f"),
+    for name, ctl, top, bot, c, lk in (
+        ("R3", "res3", "ts1", "ts2", "cn21_f", "ln_r3_h"),
+        ("R2", "res2", "ts2", "ts3", "cn22_f", "ln_r2_h"),
+        ("R1", "res1", "ts3", "ts4", "cn23_f", "ln_r1_h"),
     ):
         box |= tone_element(
             name,
@@ -889,7 +951,7 @@ def shared_sections(groups: list[int], full: bool = False, reeds: tuple = tuple(
             bot,
             ctl,
             {
-                f"L{name}": {"L": [top, f"{name.lower()}_l"], "l": "ln_h"},
+                f"L{name}": {"L": [top, f"{name.lower()}_l"], "l": lk},
                 f"RL{name}": {"R": [f"{name.lower()}_l", bot], "r": "rln_ohm"},
                 f"C{name}": {"C": [top, bot], "c": c},
             },
@@ -1008,7 +1070,7 @@ def shared_sections(groups: list[int], full: bool = False, reeds: tuple = tuple(
         "RPAG1": {"R": ["pa_g1", "pa_bias"], "r": "pa_r_grid_ohm"},
         "RPAG2": {"R": ["pa_g2", "pa_bias"], "r": "pa_r_grid_ohm"},
         "CPAB": {"C": ["pa_bias", "0"], "c": "pa_c_bias_f"},
-        "RPAB": {"R": ["pa_bias_s", "pa_bias"], "r": "pa_r_bias_ohm"},
+        "RPAB": {"R": ["pa_neg", "pa_bias"], "r": "pa_r_bias_ohm"},
         "XPA3A": {"device": ["pa_q1", "pa_g1", "0"], "model": "VPA3A"},
         "XPA3B": {"device": ["pa_q1", "pa_g1", "0"], "model": "VPA3B"},
         "XPA3C": {"device": ["pa_q2", "pa_g2", "0"], "model": "VPA3C"},
@@ -1023,9 +1085,35 @@ def shared_sections(groups: list[int], full: bool = False, reeds: tuple = tuple(
             },
             "component": "pa_ot_model",
         },
+        # Fig. 22's supply: the 1050 V centre-tapped winding into the 5U4-G, a choke-input
+        # filter (choke, 6 MFD, choke, 6 MFD) returning to the centre tap, the 250 ohm field
+        # from the centre tap to ground (the whole current: its drop the 2A3s' bias through
+        # 50,000 and .25), the 5,000 ohm field across B+, 10,000 and 4 MFD to the 56s.
+        "VPAHA": {"mains": ["pa_hv_a", "pa_neg"], "v_rms": "pa_hv_half_rms_v", "phase_deg": 90.0},
+        "VPAHB": {"mains": ["pa_hv_b", "pa_neg"], "v_rms": "pa_hv_half_rms_v", "phase_deg": 270.0},
+        "RPAPTA": {"R": ["pa_hv_a", "pa_hv_ar"], "r": "pa_pt_r_half_ohm"},
+        "LPAPTA": {"L": ["pa_hv_ar", "pa_hva"], "l": "pa_pt_leakage_h"},
+        "CPAPTA": {"C": ["pa_hva", "pa_neg"], "c": "pa_pt_c_half_f"},
+        "RPAPTB": {"R": ["pa_hv_b", "pa_hv_br"], "r": "pa_pt_r_half_ohm"},
+        "LPAPTB": {"L": ["pa_hv_br", "pa_hvb"], "l": "pa_pt_leakage_h"},
+        "CPAPTB": {"C": ["pa_hvb", "pa_neg"], "c": "pa_pt_c_half_f"},
+        "XPARA": {"device": ["pa_hva", "pa_rk"], "model": "VPAR"},
+        "XPARB": {"device": ["pa_hvb", "pa_rk"], "model": "VPAR"},
+        "CPARK": {"C": ["pa_rk", "pa_neg"], "c": "pa_c_choke_f"},
+        "RPARK": {"R": ["pa_rk", "pa_neg"], "r": "pa_r_leak_ohm"},
+        "LPAF1": {"L": ["pa_rk", "pa_l1"], "l": "pa_choke_h"},
+        "RPAF1": {"R": ["pa_l1", "pa_b1"], "r": "pa_choke_r_ohm"},
+        "CPAF1": {"C": ["pa_b1", "pa_neg"], "c": "pa_c_filter_f"},
+        "LPAF2": {"L": ["pa_b1", "pa_l2"], "l": "pa_choke_h"},
+        "RPAF2": {"R": ["pa_l2", "bpa"], "r": "pa_choke_r_ohm"},
+        "CPAF2": {"C": ["bpa", "pa_neg"], "c": "pa_c_filter_f"},
+        "RPADRV": {"R": ["bpa", "bpa1"], "r": "pa_r_driver_ohm"},
+        "CPADRV": {"C": ["bpa1", "0"], "c": "pa_c_driver_f"},
+        # the speaker heard: the 250 ohm field's (its field current runs ground to the centre
+        # tap, so its BL is negative: the polarity of the one speaker heard)
         "SPK1": {
-            "speaker": ["spk", "0", "out"],
-            "component": "speaker_model",
+            "speaker": ["spk", "0", "out", "pa_neg"],
+            "component": "speaker_250_model",
             "distance_m": "listen_distance_m",
             "width_m": "cab_width_m",
             "height_m": "cab_height_m",
@@ -1033,8 +1121,8 @@ def shared_sections(groups: list[int], full: bool = False, reeds: tuple = tuple(
             "offset_x_m": "cab_offset_x_m",
         },
         "SPK2": {
-            "speaker": ["spk", "0", "spk2_out"],
-            "component": "speaker_model",
+            "speaker": ["spk", "0", "spk2_out", "bpa"],
+            "component": "speaker_5k_model",
             "distance_m": "listen_distance_m",
             "width_m": "cab_width_m",
             "height_m": "cab_height_m",
@@ -1044,14 +1132,6 @@ def shared_sections(groups: list[int], full: bool = False, reeds: tuple = tuple(
         },
     }
     amp = {"SWAMP": {"switch": "amp", "parts": {k: v | {"in": [1]} for k, v in amp_parts.items()}}}
-    supply["SWAMPS"] = {
-        "switch": "amp",
-        "parts": {
-            "VBPA": {"V": ["bpa", "0"], "v": "pa_b_plus_v", "in": [1]},
-            "VBPA1": {"V": ["bpa1", "0"], "v": "pa_b_plus_driver_v", "in": [1]},
-            "VPAB": {"V": ["pa_bias_s", "0"], "v": "pa_bias_v", "in": [1]},
-        },
-    }
     return [
         {"title": "supply", "parts": supply},
         {"title": "keying", "parts": keying},
@@ -1171,24 +1251,46 @@ def amp_values() -> dict:
         "pa_r_grid_ohm": val(75e3, f22("75,000 (the 2A3s' grid returns)")),
         "pa_c_bias_f": val(0.25e-6, f22(".25 (the bias line)")),
         "pa_r_bias_ohm": val(50e3, f22("50,000 (the bias line, off the supply's return)")),
-        "pa_b_plus_v": val(
-            300.0,
-            f"{p}: the 2A3s' plate supply (Fig. 22: a 5U4-G on 1050 V CT, two chokes, 6 MFDs, not traced: RCA's 300 V push-pull column)",
+        "tube_pa_rect": val("5U4G@1", f22("'5U4-G OR 5Z3'")),
+        "pa_hv_half_rms_v": val(
+            525.0,
+            f22(
+                "the power transformer's '1050 V. C.T.', 525 V a half (taken as its open-circuit rms on the 120 V tap)"
+            ),
         ),
-        "pa_b_plus_driver_v": val(
-            300.0, f"{p}: the 56s' supply (Fig. 22's 4 MFD node, after the chokes)"
+        "pa_pt_r_half_ohm": val(
+            60.0, f"{p} (a half's winding and the primary's share, a ~200 VA mains transformer)"
         ),
-        "pa_bias_v": val(
-            -62.0,
-            f"{p}: the 2A3s' grid bias (Fig. 22: the supply's negative return through the speaker field, not traced: RCA's fixed-bias column, -62 V at 300 V)",
+        "pa_pt_leakage_h": val(15e-3, f"{p} (a half's leakage, a ~200 VA mains transformer)"),
+        "pa_pt_c_half_f": val(
+            1e-9,
+            f"{p} (a half's self-capacitance; a capacitance on every rectifier node, CLAUDE.md)",
         ),
+        "pa_c_choke_f": val(
+            100e-12, f"{p} (the first choke's self-capacitance: the rectifier's cathode node)"
+        ),
+        "pa_r_leak_ohm": val(
+            1e8, "numerical: the rectifier's cathode node's DC path while both sections are off"
+        ),
+        "pa_choke_h": val(
+            10.0,
+            f"{p} (Fig. 22's 'FILTER CHOKES', unprinted: 10 H each, past the choke-input filter's critical inductance ~R_load / 1000)",
+        ),
+        "pa_choke_r_ohm": val(150.0, f"{p} (a 10 H, 250 mA filter choke's resistance)"),
+        "pa_c_filter_f": val(6e-6, f22("6 MFDS (each)")),
+        "pa_r_driver_ohm": val(10e3, f22("10,000, 10 WATTS")),
+        "pa_c_driver_f": val(4e-6, f22("4 MFDS")),
         "pa_ot_model": val(
             "NOVACHORD_OT@1",
             f"{p}: the output transformer (not printed): a 3,000 ohm plate-to-plate primary (RCA's fixed-bias column) to the two voice coils in parallel",
         ),
-        "speaker_model": val(
-            "P12R@1",
-            f"{p}: the two 12-inch field-coil dynamic speakers (SM2 p.5; Fig. 22: fields 250 and 5,000 ohm) stand in as the P12R (its sheet's fit)",
+        "speaker_250_model": val(
+            "FIELD12_250@1",
+            f"{f22('FIELD 250 OHMS')}: a 12-inch field-coil dynamic on the P12R's moving system",
+        ),
+        "speaker_5k_model": val(
+            "FIELD12_5000@1",
+            f"{f22('FIELD 5,000 OHMS')}: a 12-inch field-coil dynamic on the P12R's moving system",
         ),
         "listen_distance_m": val(1.0, "the 5E3's choice (the user's, 2026-10-29): 1 m on axis"),
         "cab_width_m": val(1.327, "SM2 p.1: the console 52 1/4 in wide"),
@@ -1230,6 +1332,7 @@ def build_full(trims: dict | None = None) -> str:
     devs: dict = {"VP7": {"device": "tube_pre7"}, "VP5": {"device": "tube_pre5"}}
     devs |= {"VPA56A": {"device": "tube_pa56"}, "VPA56B": {"device": "tube_pa56"}}
     devs |= {f"VPA3{c}": {"device": "tube_pa2a3"} for c in "ABCD"}
+    devs |= {"VPAR": {"device": "tube_pa_rect"}}
     for r in range(6):
         devs |= {f"CREED{r}": {"device": "reed_make"}, f"CDRV{r}": {"device": "reed_drive"}}
     cv: dict = {}
@@ -1259,6 +1362,7 @@ def build_full(trims: dict | None = None) -> str:
             },
         }
         | EXPRESSION
+        | MAINS_CONTROLS
     )
     spec = {
         "title": "Hammond Novachord (the generator, control box and preamplifier)",
@@ -1275,6 +1379,7 @@ def build_full(trims: dict | None = None) -> str:
         },
         "controls": controls,
         "values": values,
+        "mains": MAINS,
         "devices": devs,
         "sections": shared_sections(list(range(18)), full=True) + secs,
     }
@@ -1286,7 +1391,7 @@ def build_full(trims: dict | None = None) -> str:
     return header + yaml.safe_dump(spec, sort_keys=False, width=110, allow_unicode=True)
 
 
-KEYS_COMPONENT = "NOVACHORD_KEYS@1"
+KEYS_COMPONENT = "NOVACHORD_KEYS@6"
 
 
 def live_partition() -> list[str]:
@@ -1356,6 +1461,7 @@ def build_live(trims: dict | None = None) -> str:
     devs: dict = {"VP7": {"device": "tube_pre7"}, "VP5": {"device": "tube_pre5"}}
     devs |= {"VPA56A": {"device": "tube_pa56"}, "VPA56B": {"device": "tube_pa56"}}
     devs |= {f"VPA3{c}": {"device": "tube_pa2a3"} for c in "ABCD"}
+    devs |= {"VPAR": {"device": "tube_pa_rect"}}
     for r in range(6):
         devs |= {f"CREED{r}": {"device": "reed_make"}, f"CDRV{r}": {"device": "reed_drive"}}
     grids = []
@@ -1400,6 +1506,13 @@ def build_live(trims: dict | None = None) -> str:
             "normal_vibrato": "normal_vibrato",
             "small_vibrato": "small_vibrato",
             "v_per_a": "keys_v_per_a",
+            "wear_seed": "wear_unit",
+            "wear_tuning_cents": "wear_tuning_cents",
+            "wear_parts": "wear_parts",
+            "wear_emission": "wear_emission",
+            "wear_grid_v": "wear_grid_v",
+            "wear_drift_cents": "wear_drift_cents",
+            "wear_drift_tau_s": "wear_drift_tau_s",
         },
     }
     keys |= {f"GK{g}": {"G": [f"grp{g}", "0", f"nk{g}", "0"], "gm": "keys_gm_s"} for g in range(18)}
@@ -1429,6 +1542,8 @@ def build_live(trims: dict | None = None) -> str:
             },
         }
         | EXPRESSION
+        | WEAR
+        | MAINS_CONTROLS
     )
     p = "provisional: model knowledge"
     spec = {
@@ -1444,6 +1559,7 @@ def build_live(trims: dict | None = None) -> str:
         },
         "controls": controls,
         "values": values,
+        "mains": MAINS,
         "devices": devs,
         "sections": sections,
     }
@@ -1454,6 +1570,101 @@ def build_live(trims: dict | None = None) -> str:
         "# partition: make_novachord.live_partition().\n\n"
     )
     return header + yaml.safe_dump(spec, sort_keys=False, width=110, allow_unicode=True)
+
+
+# The unit's wear (NOVACHORD_PLAN.md "Less perfect"; circuitsim's novachord.rs): spreads of
+# per-item draws from the unit's seed, every one 0 by default (the compiled keys exactly, no
+# wear in the IR). The ranges reach past a realistic old instrument (bending).
+WEAR = {
+    "wear_unit": {
+        "value": 1,
+        "min": 1,
+        "max": 64,
+        "unit": "position",
+        "source": "design choice: the instrument (the seed of its per-oscillator and per-key draws)",
+    },
+    "wear_tuning_cents": {
+        "value": 0.0,
+        "min": 0.0,
+        "max": 30.0,
+        "unit": "cents",
+        "source": "provisional: model knowledge (each oscillator's drift from its tuning, a standard deviation: the movable cores and paper condensers move with temperature and humidity, SM2 p.27 retunes them; a few cents for a played instrument since its last tuning)",
+    },
+    "wear_parts": {
+        "value": 0.0,
+        "min": 0.0,
+        "max": 0.5,
+        "unit": "ratio",
+        "source": "provisional: model knowledge (each key's resistors and condensers, a log-normal standard deviation: 1939 carbon resistors and paper / mica condensers were +-10-20 % parts and drift with age and humidity)",
+    },
+    "wear_emission": {
+        "value": 0.0,
+        "min": 0.0,
+        "max": 0.5,
+        "unit": "ratio",
+        "source": "provisional: model knowledge (each control tube's emission, a log-normal standard deviation: new tubes vary ~+-10-20 %, aged ones lose emission unevenly)",
+    },
+    "wear_grid_v": {
+        "value": 0.0,
+        "min": 0.0,
+        "max": 2.0,
+        "unit": "V",
+        "source": "provisional: model knowledge (each control tube's contact potential, a standard deviation: a few tenths of a volt between tubes of a type)",
+    },
+    "wear_drift_cents": {
+        "value": 0.0,
+        "min": 0.0,
+        "max": 20.0,
+        "unit": "cents",
+        "source": "provisional: model knowledge (each oscillator wandering as it runs, rms: an LC oscillator's tuned circuit (a paper condenser, a cored coil) and its tube's capacitances move with the chassis' temperature and the line; a few cents over tens of seconds for a warmed-up 1939 instrument, unmeasured)",
+    },
+    "wear_drift_tau_s": {
+        "value": 20.0,
+        "min": 0.1,
+        "max": 600.0,
+        "unit": "s",
+        "source": "provisional: model knowledge (the drift's time constant: the chassis' thermal time, tens of seconds)",
+    },
+}
+
+
+# The mains (Fig. 22's power transformer: taps 0 / 110 / 120); with AMP on its 1050 V CT
+# winding feeds the amplifier's 5U4-G. MAINS is a VARIAC for bending (the line's sag).
+MAINS = {
+    "v_rms": "mains_v_rms",
+    "hz": "mains_hz",
+    "rated_v_rms": {"value": 120.0, "source": "SM2 Fig. 22: the power transformer's 120 V tap"},
+}
+MAINS_CONTROLS = {
+    "mains_v_rms": {
+        "value": 120.0,
+        "min": 95.0,
+        "max": 130.0,
+        "unit": "V",
+        "source": "provisional: model knowledge (US line voltage, the 120 V tap; below ~105 V a sagging line or a variac)",
+    },
+    "mains_hz": {
+        "value": 60.0,
+        "min": 50.0,
+        "max": 60.0,
+        "unit": "Hz",
+        "source": "provisional: model knowledge (US mains, 60 cycles)",
+    },
+}
+
+
+# No noise block (measured 2026-11-27, NOVACHORD_PLAN.md "Less perfect"): B5's sources (every
+# resistor's Johnson noise, the circuit's tubes' shot and flicker; the keys medium's tubes
+# make none) put the console's floor at -99 dBFS against a -24 dBFS program, inaudible; and a
+# file's block turns noise on in every Python build. Aged parts' excess noise would be the
+# audible kind (docs/PART_NOISE_PLAN.md).
+#
+# No hum block (measured 2026-11-27, NOVACHORD_PLAN.md "Less perfect"): AC heaters on the
+# 6J5-G and the 56s and a stray field at the output transformer hummed at -93 dBFS against a
+# -24 dBFS program (the 6J7-G's cathode is grounded, the 56s' shared, the 2A3s directly
+# heated), and the output transformer, the only transformer part, isn't built with AMP off.
+# The instrument's hum is its power pack's (Fig. 23: the 270 V line filtered by tubes, not
+# condensers, SM2 p.10), which the live tier's ideal rails leave out.
 
 
 def vib_values() -> dict:

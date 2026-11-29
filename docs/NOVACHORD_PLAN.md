@@ -13,6 +13,228 @@ like sounds?"). The user's decisions the same day:
 
 Milestones NV0-NV7, worked in order with the usual "done when" discipline.
 
+## Less perfect (2026-11-27)
+
+The user, after a 1939 demo: ours "still sounds like a digital synth". Baseline: *We'll Meet
+Again* (`midi/`, track 0) at draft-2x, AMP on, MELLOW, NORMAL vibrato, the console's pressure
+1 m out (`midi_render --pressure`, new: a live quality keeping the speakers' readouts):
+`reports/novachord/renders/well_meet_again_console_draft2x.wav`, 9-17x real time.
+
+- **Noise and hum measured, left out.** B5's noise (Johnson, the circuit's tubes' shot and
+  flicker) floored the console at -99 dBFS against a -24 dBFS program; AC heaters (the 6J5-G,
+  the 56s) and a 1 uT field at the output transformer hummed at -93 dBFS. Inaudible: neither
+  block is in the file (`make_novachord.py` says why). The instrument's hum would be its power
+  pack's (Fig. 23: the 270 V line filtered by tubes, SM2 p.10; aged 5V4-G / filter tubes), which
+  the live tier's ideal rails leave out: the next option.
+- **Wear built** (`NovaKeys::wear`, both builders' `nova_keys` part `wear_seed`,
+  `wear_tuning_cents`, `wear_parts`, `wear_emission`, `wear_grid_v`; the live file's controls
+  `wear_unit` ... `wear_grid_v`, on Play's panel; every spread 0 by default = the compiled keys,
+  no wear in the IR): per oscillator a tuning offset (every octave of its note with it), per key
+  log-normal factors on its 14 resistors and condensers, per control tube an emission factor and
+  a contact potential, Philox draws keyed by (unit, kind, item), applied at load (no cost per
+  sample). Spreads provisional (the file's sources). Tests: `crates/circuitsim/tests/novachord.rs`
+  (no spread is bit for bit the compiled keys; units reproducible and distinct; tuning moves only
+  the pitch; emission only the level).
+- **Renders** (loudness-matched at -23 LUFS in `reports/novachord/renders/well_meet_again_matched/`):
+  `1_new`, `2_played` (unit 1: 3 c, parts 0.1, emission 0.15, 0.3 V), `3_neglected` (8 c, 0.2,
+  0.3, 0.6 V). Worn, the excerpt's residual against new is +3 dB re the signal (the detune
+  decorrelates every note) and passages move 0.5-2 dB with the keys played.
+- **Second round (same day; the user: "still sounds artificial and digital", add everything
+  that could replicate the vintage sound):**
+  - **The power amplifier's supply from Fig. 22** (both circuits, in the power amplifier's
+    section so its part owns its nodes): the 1050 V CT winding on the mains (a `mains` block,
+    controls `mains_v_rms` on Play's panel and `mains_hz`), a 5U4-G (`5U4G@1`, a Child-law
+    diode through RCA's 44 V at 225 mA), a choke-input filter (choke, 6 MFD, choke, 6 MFD;
+    chokes provisional 10 H / 150 ohm) returning to the centre tap, 10,000 and 4 MFD to the
+    56s. Read off Fig. 22: the 250 ohm speaker field runs from the centre tap to ground and
+    carries the whole current, its drop the 2A3s' bias through 50,000 and .25 (-56.7 V
+    measured; RCA's -62 V); the 5,000 ohm field across B+ (290 V measured; RCA's 300 V).
+  - **Field-coil speakers** `FIELD12_250@1`, `FIELD12_5000@1` (the P12R's moving system with an
+    electromagnet: the speaker `field` block; BL linear in the field current, an upper bound).
+    The 250 ohm one is heard (its field current is negative: the polarity inverted, inaudible),
+    the other a load.
+  - Measured: idle hum -112 dB re 1 Pa (push-pull cancels it), the bands within 0.25 dB of the
+    P12R on ideal rails. At this instrument's level (~57-67 dB SPL at 1 m, gap 4: the
+    preamplifier transformer's ratio) the amplifier hardly draws more current with a chord, so
+    the fields and the bias barely move.
+  - `NOVACHORD_KEYS@2`: version 1 recompiled against the changed reference (the keys
+    identical, the dividers' tables within 1e-7 V; the freshness test hashes the whole file).
+  - **The recording of the period** (offline, on the render): `config/scenes/novachord_1939.yaml`
+    (the console as an `amp_2x12` source in the wood live room, an RCA 44-BX at 2 m into the
+    V76, the chain's noise and the 44-BX's calibrated hum on: ~42 dB from the music to its
+    floor), then cut to an electrical 78 (the Western Electric recorder) and played on a Victor
+    Orthophonic, `played` (the phono library called directly: the scratch script's steps are
+    gramophone_study.py's `played` variant).
+  - Renders, loudness-matched at -23 LUFS: `reports/novachord/renders/vintage_steps/`
+    `1_original`, `2_worn`, `3_worn_field_speakers`, `4_room_44bx`, `5_electrical_78`.
+- **Third round (same day): against a real restored Novachord.** The user's reference: BertsBytes'
+  video of *We'll Meet Again* on a 1939 Novachord (web: https://www.youtube.com/watch?v=dMEuibX4c04;
+  ripped into the untracked `real instrument samples/`, 128 kbps, mono). A modern recording by a
+  camera, not a period chain (the first image read as a chassis out of its console; the fourth
+  round's show it in its console, the lid up). Measured by `scripts/novachord_vintage/analyze.py` and `compare.py`:
+  - **The vibrato's depth was right** (15 c p-p both); its rate a little high and narrow (ours
+    7.0-7.45 Hz, the real 6.3-7.2, median 6.95): `REED_HZ` refitted to 6.0-7.05 (driven, a reed
+    runs ~0.25 Hz over its tuning), now 6.97-7.04 Hz. AM with the vibrato 2.2 dB real against
+    0.6-1.6 ours (a room adds it; the live tier's oscillators don't change amplitude with it).
+  - **The decay:** after each drop the real falls ~10 dB/s; ours fell 70-130 dB/s, the MIDI having
+    no pedal. The model's own sustain (SM2 p.16: with the pedal, CN7 discharges only through the
+    control tube) measured 12.3 dB/s on a released chord: the physics was right, the playing
+    wasn't. `midi_render`'s notes take a `pedal` list now.
+  - **The tonal balance:** ours peaked at 79 Hz (+45 dB against the real; 19% of the MIDI's notes
+    below C3, the real player's lowest ~G2-D3) and was brighter at 1.5-4 kHz. No hum, no white
+    hiss in the real one: noise isn't its vintage cue.
+  - **Fitted:** ATTACK 6 (the real 40 ms rise), MELLOW, FULL 2, FIRST RESONATOR 3 (the closest of
+    six tab sets), tuning spread 5 c; the performance `scripts/novachord_vintage/play_as_novachord.py
+    --pedal-bars 2 --tie` (the bass below C3 up an octave, the pedal caught again every two bars
+    at a bass note, re-struck keys tied: a re-strike under the pedal changes ~-50 dB anyway).
+    Full song: the shape's rms 7.1 -> 4.3 dB re the real, the decay 18.7 dB/s at the console, 10.8
+    in the video's room (`config/scenes/novachord_video.yaml`: an omni at 1.5 m, the shoebox).
+    What still differs is the arrangement: the real player phrases with rests (dips of 25-30 dB),
+    the MIDI's chords never stop. Remaining shape: +7 dB at 400-500 Hz, -7 at 1 kHz, +8 at 3.2 kHz
+    (the stand-in speaker's modes, or the tabs).
+  - `NOVACHORD_KEYS@3` (the reeds moved the reference; the dividers' tables within 9 mV, -66 dB).
+  - **A bug found in the room engine, open (the user's call: it changes every room render with a
+    directional source):** `varimu/rooms/directivity.py`'s cap on a sphere is normalized at the
+    exact axis, and the `amp_2x12` cap (22 cm on 35 cm, 8 cm deep) has an on-axis null near
+    4.3 kHz, so directions 12-20 degrees off axis come out up to +18 dB there (the first 1939 and
+    video renders' 4-5 kHz peak, +25 dB in bands). Proposed: normalize to the on-axis response
+    smoothed over frequency. Both Novachord scenes use an omni source meanwhile.
+  - Renders, loudness-matched at -23 LUFS with the real one beside them:
+    `reports/novachord/renders/fitted_steps/` (`0_real_youtube`, `1_fitted_console`,
+    `2_fitted_video_room`, `3_fitted_1939_ribbon`, `4_fitted_electrical_78`). The 78 is
+    `scripts/novachord_vintage/cut78.py` (gramophone_study.py's `played` variant written where
+    asked: that script rewrites tracked reports).
+- **Fourth round (2026-11-28): the player, from the recording.** The user, after the third: closer,
+  but the sustain is too much and the real one is fuller and carries emotion; the player turns the
+  panel's controls while playing (the user's screenshots of the same performance, Bert Van den
+  Brink's upload, web: https://www.youtube.com/watch?v=SeS56M59Sek: the instrument in its console,
+  the lid up over the tone generator, the console's back open, two shelves of tubes behind: the
+  ten-tube power supply unit, Fig. 23's A-J in a row, over the amplifier's 2A3s). Measured first
+  (scratch scripts, numbers here): the real one's loudness range over 3 s windows 7.3 dB against
+  ours 3.8; a held chord fades (> 2 dB/s, no new notes) 49 % of the time against ours 14 %; its
+  tone over time swings 2-3 times ours (2-5 kHz -35 to -7 dB re the mids, ours -15 to -9), and its
+  bass comes and goes by phrase (the left hand rests: -35 to +7 dB, ours -17 to -3). Built:
+  - **The player's performance from the recording:** `scripts/novachord_vintage/align.py` lines the
+    recording up with the MIDI by chroma and DTW (similarity 0.54 on the path against 0.42 shifted
+    +-1.5 s: real; the player keeps the MIDI's tempo but skips ~7 s near its middle);
+    `transcribe.py` transcribes it with Spotify's basic-pitch (its own environment: 880 notes, 61 %
+    in the MIDI's harmony at the aligned time against ~30 % by chance; sustained notes broken by
+    the vibrato, inner voices missed); `perform_from_recording.py --mode hybrid` (the MIDI's notes
+    on the recording's timeline, the left hand only where the recording has a bass) or
+    `--mode transcribed` (its notes cleaned: fragments joined, overtones and weak out-of-harmony
+    notes dropped); both roll chords and move onsets a few ms (seeded), the hybrid's pedal at each
+    chord change (the third round's every two bars was the "too much sustain").
+  - **The swell pedal from the recording:** `swell_from_recording.py` renders the performance once
+    with the pedal held, then moves EXPRESSION to make up the difference in loudness above 200 Hz
+    (0.6 s smoothing, a move per 0.5 dB, ~700 moves). Our pedal's law, measured: 20 log10(C / 150
+    pF), flat in frequency (25-500 pF: +15.5 to -10.4 dB), so the player's tone changes are his
+    tabs and notes, not the pedal. `midi_render`'s notes take `"knobs": [[t_s, {KEY: VALUE}], ...]`
+    (each on top of the last; ~0.4 s of render per move).
+  - **Imperfect where it was fixed:** each oscillator drifts as it runs (`wear_drift_cents`,
+    `wear_drift_tau_s`: an Ornstein-Uhlenbeck wander per oscillator from its own seeded stream,
+    `NovaWear`'s two new fields in both builders, circuitsim's `novachord::Drift`; renders 3 c rms,
+    20 s); each vibrato reed's line parts and Q are this unit's draws (RN39 / RN40 sigma 0.07,
+    CN16 0.12, Q 0.2, `make_novachord.REED_SPREAD`, seed [1939, reed]): each reed its own depth and
+    shape. `NOVACHORD_KEYS@4` (the reeds moved the reference; tables within 0.5 %).
+  - **Not built, with why:** the power pack (Fig. 23): its 270 V line is filtered by tubes (two
+    6J7 -> 6J5 -> 6K6 stages fed through .0937 uF into 1.5 M: ripple and load changes above ~1 Hz
+    cancelled), so the ideal rail is close to it for anything heard. BALANCER (not in the model;
+    the manual: it "slightly reduces the volume of the lower half"): a few dB, not the bass's gap.
+  - **The bass:** doubling the hybrid's bass an octave down where the transcription heard a note
+    below A2 put the 63 Hz octave 30 dB over the recording's (17 notes). At the speaker terminals
+    our bass notes are 17 dB louder from A4 to A1, nearly all fundamental; the recording has
+    almost nothing under 100 Hz (45-70 Hz 30 dB under the mids): the console's speakers, the
+    camera's low cut, or both (open). So no doubling; the transcription's notes below A2 are its
+    octave errors, up an octave.
+  - **Results** (`reports/novachord/renders/round4/listen/`, -26 LUFS: `0_real_youtube`,
+    `1_before_video_room`, `2_hybrid_video_room`, `3_transcribed_video_room`, `4_hybrid_console`,
+    `5_transcribed_console`; real / before / hybrid / transcribed in the video room): loudness
+    range 7.3 / 3.8 / 9.4 / 9.3 dB; held chords fading 49 / 14 / 31 / 40 %; rise 40 / 90 / 80 / 40
+    ms; fall 10.2 / 10.8 / 4.5 / 14.0 dB/s; vibrato AM 2.2 / 1.4 / 1.7 / 2.1 dB; 63 Hz octave -26 /
+    -42 / -32 / -27 dB re the mids; shape rms 5.2 / 5.3 / 4.8 dB. The transcribed performance is
+    the closest on nearly every measure; the hybrid's pedal plus swell holds its decays too long.
+    The tone's remaining shape is the same in every render (+8 dB at 400-500 Hz, -4 to -8 at
+    1-1.3 kHz, +10 at 3.2 kHz): the instrument, not the playing; the speaker (a P12R stand-in) is
+    the first suspect, the player's tabs (unknown, changed during the song) the second.
+- **Fifth round (2026-11-28): the speaker, the registration, a calmer foot, BALANCER.** The user,
+  after the fourth: better each time; the volume chaotic (swelling much louder); no data on the
+  real speaker, so sweep best guesses; are the real panel's dials ours? Scratch scripts in the
+  session's scratchpad (`r5/`), numbers here:
+  - **The panel:** every control of SM2 pp.2-3 was already live except BALANCER and the
+    COMBINATION lever. **BALANCER built** (`balancer` 1-3, 3 STRONG BASS open, the default:
+    shunts across the lower half's RN23, groups 0-8, keys 1-36; `r_balancer_1_ohm` 100k,
+    `r_balancer_2_ohm` 250k provisional, the manual's 'fixed resistors' unprinted): the lower half
+    -4.5 / -2.1 dB, the upper -0.13 / -0.07 (the shunted groups load the shared bus); on Play's
+    panel; `test_the_balancer_lowers_the_lower_half_only`. `NOVACHORD_KEYS@5` (the file changed;
+    tables identical to @4). COMBINATION isn't built: a mechanical lever that sets the other
+    controls to 'Percussion' or 'Singing', whose settings the manual doesn't give (only the
+    formula notation, p.4: e.g. S 303300 3 5 3 NV).
+  - **The swell was the chaos:** the fourth round's pedal ran -10 to +14 dB at up to 50 dB/s,
+    mostly making up for notes the transcription missed. `swell_from_recording.py` now holds it
+    within +-6 dB (`--max-db`) at 8 dB/s (`--slew-db-s`), a foot's reach and speed. The loudness
+    range stays 9.7 dB against the real 7.3: the transcription's note density varies more than
+    the player's (pass 1 alone, the pedal still: 14.1 dB).
+  - **Speakers swept, linearly** (the drivers at ~60 dB SPL: the change of a speaker is its
+    response through the amplifier's ~1.5 ohm source, two in parallel; the room's omni source
+    corrected for a cone's power response where asked): the P12R, G12M, Celestion Blue, P8R, the
+    parchment cone, and 1930s-style cones on the P12R's moving system (no breakup modes; only the
+    modes under 1.1 kHz, 'paper'; heavier voice coils; 10 / 15 in; Fs 50 / 120 Hz). Alone, no
+    speaker closes the gap (4.58 -> 4.40 dB rms over third octaves, 100 Hz-8 kHz): the gap
+    alternates by third octave, not a speaker's shape.
+  - **The registration fitted** (`tab_fit.py`: the control box is linear, so every tab setting's
+    response against the rendered one, 4,096 settings x four coil values for the unprinted
+    LN2-LN5): DEEP 2, SECOND RESONATOR 3, BRILLIANT 2, FULL 0 (the fourth round's FIRST RESONATOR
+    3 left the hole at 1 kHz); the coil barely matters (0.5-1.5 H within 0.25 dB: 1 H stays).
+    Rendered (with the calmer swell; `reports/novachord/renders/round5/`): 4.57 -> 3.91 dB.
+  - **With a period cone on top** ('paper', the P12R's presence modes gone, a 1.5 mH coil, as a
+    filter on the room print): 3.35 dB; with a camera's low cut too (150 Hz, second order): 2.77
+    dB. What is left: +4 at 400 Hz, -5 at 630 Hz, +4 at 3.2 kHz, ours -3 at 8 kHz.
+  - Listening set (`reports/novachord/renders/round5/listen/`, -26 LUFS): `0_real_youtube`,
+    `1_round4_transcribed`, `2_round5_swell_and_tabs` (rendered), `3_round5_period_cone`,
+    `4_round5_period_cone_camera_lowcut`, `5_round5_period_cone_radiating` (3-5 filters on 2's
+    room print). A speaker the user prefers becomes a component (a FIELD12 version) and a render.
+  - **Live** (the user's question): the live tier plays every panel control, the swell (the mod
+    wheel) and the wear; the amplifier and speakers would be a fixed filter (the Suitcase's "Hear
+    the speakers" pattern: at this level the 2A3s barely work) and the room a convolution, both
+    generated from the offline reference and tested against a take rendered both ways. After the
+    offline sound is settled.
+- **Sixth round (2026-11-28/29): the tone matched first, then explained.** The user: round 4 still
+  the best (its mid-range resonance), wanted darker and a fuller low end; the speaker and
+  registration of the fifth round flattened the resonance. Previews as filters on round 4's
+  prints (scratchpad `r5/`; `reports/novachord/renders/round6/listen/`), the user's picks:
+  - **Measured on the song's first note** (E5 alone, then over F#3 + D4; the user's suggestion):
+    the real E5 is strong through h3 then falls 17 dB from 2.0 to 2.6 kHz; its F#3 and D4 are
+    almost pure (h2-h5 10-33 dB down); ours richer, and the video room's scene added +8-12 dB
+    lumps (F#3's h2 at 370 Hz +11.6). Across the song the real's long-term spectrum has a
+    resonance centred near 1 kHz, 10-12 dB over its 400-600 Hz and 10-18 dB over 1.5-4 kHz.
+  - **A matched EQ** (`match_eq.py`: the real's long-term spectrum over ours) on the console
+    render, no room, had the right mid-range ("6"); with the video room's reflections 6 dB down
+    under its direct sound ("8": the camera nearer, a drier room) the user's best.
+  - **The EQ explained by the tone stack** (`formant_fit.py`: the control box is linear; tabs and
+    each resonator's coil fitted to the 1/12-octave EQ): DEEP 3, FIRST RESONATOR 3, SECOND
+    RESONATOR 3, FULL 2 (MELLOW), the coils LN5 0.78 H (~708 Hz) and LN4 1.45 H (~871 Hz): 5.1 ->
+    3.9 dB rms; with a third-octave residual EQ ("13") the user's pick. Two resonators near each
+    other are the instrument's formants: each note's harmonics land on them differently (the
+    user heard 'ah' and 'ay' vowels from note to note in the real).
+  - **The shimmer:** each harmonic's level swings 6-15 dB p-p with the vibrato in the real (3 dB
+    at our console, 4-10 with a room; `shimmer.py`). Not the live tier: on E5 the reference and
+    the live tier swing alike (0.7 / 1.4 / 2.8 ... 7.5 dB, h1-h12). The real's vibrato is deeper
+    (17.3 c p-p against our console's 13.5, `analyze.vibrato`) and its room rougher.
+  - **The onset sizzle:** the real's first 60 ms carry 1.5 dB more 4-12 kHz than the sustain;
+    ours none (key contacts closing, tarnished, are the likely source; not built).
+  - **Built:** each resonator's own coil (`ln_r1_h` 0.78, `ln_r2_h` 1.45 fitted, `ln_r3_h` 1.0;
+    `ln_h` BRILLIANT's), the oscillators' cathode winding 0.15 -> 0.095 of the upper winding's
+    turns (A6 21 -> 27 c p-p on the reference; the mean pitch +0.5 c, the trims kept),
+    `NOVACHORD_KEYS@6`. Rendered (`reports/novachord/renders/round7/`: round 4's performance and
+    swell, the fitted registration, the room as "8", the residual EQ as "13"): the console's
+    vibrato 17.8 c (the real 17.3), AM 1.7 dB (the real 2.5); E5's top within a few dB; D4's h3
+    (881 Hz) on the 871 Hz resonance 16 dB over the real's.
+- **Open:** the user listens. Then, if still too clean: the power pack (Fig. 23) as a circuit
+  (ripple on the keying buses modulating every held key), aged parts' excess noise, the
+  dividers' jitter (their tables are locked), the vibrato's depth (gap 3), the instrument's
+  level (gap 4: louder, the amplifier and its fields would work), the playing (a swell pedal
+  ridden as players did; the MIDI has none).
+
 ## Status: NV4 and NV5 (2026-11-07, second session)
 
 The user's call for this session: leave the gaps open (Fig. 18's CN3, the vibrato's depth,

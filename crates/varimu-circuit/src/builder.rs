@@ -1142,7 +1142,7 @@ fn macro_of(kind: &str) -> Macro {
         ),
         "nova_keys" => (
             None,
-            vec![
+            [
                 p("component", Raw),
                 p("first_key", Count),
                 p("last_key", Count),
@@ -1150,7 +1150,10 @@ fn macro_of(kind: &str) -> Macro {
                 p("normal_vibrato", Number),
                 p("small_vibrato", Number),
                 p("v_per_a", Physical),
-            ],
+            ]
+            .into_iter()
+            .chain(NOVA_WEAR.iter().map(|k| opt(k, Physical)))
+            .collect(),
             false,
         ),
         "tape" => (
@@ -2356,6 +2359,40 @@ fn nova_keys_part(
     let normal_vibrato = ctx.float(&format!("{name}.normal_vibrato"), &a["normal_vibrato"])?;
     let small_vibrato = ctx.float(&format!("{name}.small_vibrato"), &a["small_vibrato"])?;
     let v_per_a = ctx.float(&format!("{name}.v_per_a"), &a["v_per_a"])?;
+    let given = NOVA_WEAR.iter().filter(|k| !a[**k].is_null()).count();
+    let mut w = [0.0; 7];
+    if given > 0 {
+        for (x, k) in w.iter_mut().zip(NOVA_WEAR) {
+            if a[k].is_null() {
+                return Err(ctx.fail(&format!("{name}.{k}"), "the wear's values go all or none"));
+            }
+            *x = ctx.float(&format!("{name}.{k}"), &a[k])?;
+        }
+    }
+    let [
+        seed,
+        tuning_cents,
+        parts,
+        emission,
+        grid_v,
+        drift_cents,
+        drift_tau_s,
+    ] = w;
+    // No spread: the compiled keys exactly, and no wear in the IR.
+    let wear = (tuning_cents != 0.0
+        || parts != 0.0
+        || emission != 0.0
+        || grid_v != 0.0
+        || drift_cents != 0.0)
+        .then_some(circuitsim::ir::NovaWear {
+            seed,
+            tuning_cents,
+            parts,
+            emission,
+            grid_v,
+            drift_cents,
+            drift_tau_s,
+        });
     Ok(vec![Element::NovaKeys(circuitsim::ir::NovaKeys {
         name: format!("V{}", name.to_uppercase()),
         data,
@@ -2372,8 +2409,21 @@ fn nova_keys_part(
         cuts: nodes[15..18].to_vec(),
         plates: nodes[18..18 + leads].to_vec(),
         outs: nodes[18 + leads..].to_vec(),
+        wear,
     })])
 }
+
+/// A Novachord keys part's wear (`parts.NOVA_WEAR`): optional, all or none, in
+/// `circuitsim::ir::NovaWear`'s order; every spread 0 is no wear.
+const NOVA_WEAR: [&str; 7] = [
+    "wear_seed",
+    "wear_tuning_cents",
+    "wear_parts",
+    "wear_emission",
+    "wear_grid_v",
+    "wear_drift_cents",
+    "wear_drift_tau_s",
+];
 
 /// A harp part's imperfection (`parts.HARP_IMPERFECTION`): optional (the seed and the amount
 /// together, the shares 1 when absent), in

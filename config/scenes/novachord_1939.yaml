@@ -1,0 +1,27 @@
+# The Novachord recorded as in 1939 (docs/NOVACHORD_PLAN.md "Less perfect"): the console's
+# sound (its render at 1 m on axis, an omni source: the `amp_2x12` directivity's on-axis
+# null near 4.3 kHz becomes +18 dB off axis, varimu/rooms/directivity.py, open) in a
+# wood-panelled studio, an RCA 44-BX ribbon (1936) about
+# 2 m out into a tube preamplifier (the V76, the oldest tube preamp built), the chain's own
+# noise and the 44-BX's calibrated hum on. Its print is cut to an electrical 78 by
+# scripts/gramophone_study.py.
+#
+#   uv run --extra fast python scripts/room_print.py config/scenes/novachord_1939.yaml
+
+name: novachord_1939
+room: {preset: wood_live_room}
+sources:
+  - name: novachord
+    clip: reports/novachord/renders/well_meet_again_fitted.wav
+    spl_db: 78
+    position_m: [1.5, 1.6, 0.8]
+mics:
+  - name: 44-BX
+    chain: r44_v76
+    set: {gain_db_v76: 70}
+    position_m: [3.5, 1.6, 1.4]
+    aim: {azimuth_deg: 180}
+    pan: 0.0
+    noise: true
+    hum: true
+settings: {quality: draft, seed: 0}

@@ -245,3 +245,40 @@ def test_the_live_tier_plays_a_key():
     assert held > 3e-3  # the line: ~12 mV rms for A4 at ATTACK 4 (live_check.json)
     assert rms(0.9, 1.0) < 0.05 * held
     assert bct[int(0.55 * FS)] < bct[int(0.15 * FS)] - 0.5
+
+
+def test_the_balancer_lowers_the_lower_half_only():
+    """BALANCER (SM2 pp.2, 10): shunts across the lower half's RN23 'slightly reduce' it; 3 is
+    open. The control box alone (linear; the keys' plate groups driven by a current, the
+    preamplifier's input a virtual ground behind CVADJ), at 500 Hz."""
+    from varimu.circuit import ac
+    from varimu.circuit.ir import GROUND, Capacitor, Resistor
+
+    s = spec.load_circuit(CONFIG_DIR / "circuits" / "novachord_live.yaml")
+
+    def level_db(balancer, group):
+        ir = builder.build_ir(s, spec.resolve(s, {"balancer": balancer}), cores="linear")
+        box = next(x for x in ir.sections if x.title == "control box")
+        cadj = next(e for x in ir.sections for e in x.elements if e.name == "CVADJ")
+        els = []
+        for e in box.elements:
+            if e.name in ("RPF1", "CPF1"):
+                continue
+            a, b = (GROUND if n in ("bct", "b270") else n for n in (e.a, e.b))
+            els.append(dataclasses.replace(e, a=a, b=b))
+        els.append(Capacitor("CVADJ", "cbox", GROUND, cadj.c_f))
+        names = {e.name for e in els}
+        assert any(n.startswith("RBAL") for n in names) == (balancer != 3)
+        assert all(int(n.split("G")[1]) < 9 for n in names if n.startswith("RBAL"))
+        assert all(isinstance(e, Resistor) for e in els if e.name.startswith("RBAL"))
+        v = ac.solve(els, [500.0], (f"grp{group}", GROUND), ["cbox"])["cbox"][0]
+        return 20 * np.log10(abs(v))
+
+    for g, lower in ((3, True), (14, False)):
+        open_db = level_db(3, g)
+        d1, d2 = level_db(1, g) - open_db, level_db(2, g) - open_db
+        if lower:
+            assert -6 < d1 < d2 < -1  # ~-4 and ~-2 dB
+        else:
+            # the shunted groups load the shared bus a little (-0.13 dB at position 1)
+            assert abs(d1) < 0.3 and abs(d2) < 0.3
