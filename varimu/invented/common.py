@@ -113,16 +113,19 @@ def loudness_gain(x: np.ndarray) -> float:
     return 10.0 ** ((LUFS_TARGET - lufs) / 20.0)
 
 
-def finish(name: str, take: str, x: np.ndarray, notes: dict | None = None) -> dict:
+def finish(
+    name: str, take: str, x: np.ndarray, notes: dict | None = None, root: Path = OUT
+) -> dict:
     """Writes reports/invented/<name>/<take>.wav (dry) and <take>_plate.wav, both at
-    LUFS_TARGET, plus <take>.png (a spectrogram). Returns a summary."""
+    LUFS_TARGET, plus <take>.png (a spectrogram). Returns a summary. ``root``: another
+    report folder (reports/woodwind for the chalumeau)."""
     import matplotlib
 
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     import soundfile as sf
 
-    out = OUT / name
+    out = root / name
     out.mkdir(parents=True, exist_ok=True)
     x = np.asarray(x, dtype=float)
     if not np.all(np.isfinite(x)):
@@ -162,8 +165,8 @@ def finish(name: str, take: str, x: np.ndarray, notes: dict | None = None) -> di
     return summary
 
 
-def write_summary(name: str, takes: list[dict], seconds: float) -> None:
-    out = OUT / name
+def write_summary(name: str, takes: list[dict], seconds: float, root: Path = OUT) -> None:
+    out = root / name
     (out / "summary.json").write_text(
         json.dumps({"compute_s": round(seconds, 1), "takes": takes}, indent=2) + "\n"
     )

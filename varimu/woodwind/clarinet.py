@@ -1,0 +1,349 @@
+"""A Bb clarinet played by its fingers and keys (sketched 2026-11-29; docs/WOODWIND_PLAN.md).
+
+The chalumeau's physics and player (``air.py``) on a real instrument's geometry: the 24
+tone holes of a Yamaha Y250 as measured by Moers & Kergomard ("On the cutoff frequency of
+clarinet-like instruments. Geometrical versus acoustical regularity", arXiv:1101.4742,
+2011, Appendix A, Table 1: each hole's distance from the reed tip, radius, chimney and the
+bore's radius there, +-0.02 / 0.04 / 0.005 mm). Hole numbers here are the paper's (1
+nearest the bell, 24 the register hole).
+
+What the paper doesn't give is provisional, model knowledge, each marked:
+- the mouthpiece: a real one narrows toward the tip (its window and baffle), so it holds
+  less air than the bore's cylinder over the same length. Held at the bore's radius from
+  the tip, the whole clarinet played 100-190 cents flat, the most where the tube is
+  shortest. At low frequencies a mouthpiece acts by its volume, so its deficit is a length
+  of bore taken off the top: the reed sits ``mp_short_m`` down a full-width bore (a 50 mm
+  chamber of a narrower radius was tried first: it pulled the notes up but made the throat
+  notes and the clarion squeak, its added mass detuning the resonances). That length is
+  the one tuned value: the paper's Table 2 fingerings in tune on average;
+- the bell: a catenoid r = 7.47 mm cosh((x - x0) / 85 mm) from hole 1's measured radius
+  (the expansion length 85 mm is the paper's, p. 21, from its ref. [23]) to a 30 mm mouth
+  (a Bb clarinet's bell is ~60 mm across). It was tuned for written E3 first, but past a
+  ~0.66 m total length the bell hardly moves E3 (it radiates before its end), so it is
+  left at its real size;
+- the keywork (which finger or key moves which hole) and the chromatic fingerings: the
+  Boehm system as I know it, written so that every fingering of the paper's Table 2 opens
+  the holes the table lists first; the chromatic notes the table leaves out open one
+  closed-standing pad each (F#3: 2, G#3: 4, B3: 7, C#4: 10, D#4: 12, F#4: 17, A#4: the
+  throat A key with the register key);
+- pads' lift (0.6 b, at least 1.5 mm) and the fingers' (8 mm).
+
+So with one value tuned (the mouthpiece, for the notes' mean), every note's own pitch is
+a prediction of the measured instrument: ``survey`` plays them all and compares them with
+equal temperament.
+
+Keys are concert pitch (MIDI); the clarinet sounds a tone below written: written E3 (MIDI
+52) sounds D3 (50). Range written E3-A#5, concert D3-G#5 (written B5 and C6 don't speak
+here yet).
+"""
+
+from __future__ import annotations
+
+import json
+import math
+from dataclasses import dataclass
+from pathlib import Path
+
+import numpy as np
+
+from .air import (  # noqa: F401  (re-exported)
+    FINGER_UP_M,
+    FS_SIM,
+    REED_CLOSING_PA,
+    Bore,
+    Controls,
+    Event,
+    Keywork,
+    hz,
+    legato_phrase,
+    pitch_hz,
+    yin_track,
+)
+from .air import perform as _perform
+from .air import simulate as _simulate
+from .chalumeau import source_key
+
+CACHE = Path(__file__).resolve().parents[2] / "cache" / "woodwind"
+SOURCE = "web: https://arxiv.org/abs/1101.4742 (Moers & Kergomard 2011, Appendix A, Table 1)"
+
+# Table 1: (no., x mm from the reed tip, hole radius b mm, bore radius a mm, chimney h mm).
+Y250_HOLES = (
+    (24, 156.50, 1.50, 7.53, 12.50),
+    (23, 167.33, 2.46, 7.50, 6.90),
+    (22, 193.98, 2.88, 7.46, 6.87),
+    (21, 203.51, 2.70, 7.46, 6.66),
+    (20, 213.74, 2.47, 7.46, 6.81),
+    (19, 231.14, 2.47, 7.46, 6.68),
+    (18, 239.66, 3.58, 7.47, 10.23),
+    (17, 241.78, 2.48, 7.47, 6.89),
+    (16, 252.90, 2.69, 7.47, 8.95),
+    (15, 271.38, 2.36, 7.47, 6.91),
+    (14, 285.12, 3.44, 7.47, 9.20),
+    (13, 287.43, 2.75, 7.47, 6.60),
+    (12, 289.95, 2.83, 7.47, 6.67),
+    (11, 308.62, 3.94, 7.47, 7.19),
+    (10, 318.88, 2.61, 7.47, 6.66),
+    (9, 349.86, 3.65, 7.49, 6.08),
+    (8, 365.19, 4.13, 7.51, 8.72),
+    (7, 370.36, 3.80, 7.52, 6.99),
+    (6, 391.39, 4.02, 7.54, 8.66),
+    (5, 414.34, 4.91, 7.55, 8.66),
+    (4, 446.63, 5.25, 7.53, 5.13),
+    (3, 473.60, 6.22, 7.52, 5.27),
+    (2, 505.78, 5.70, 7.67, 4.63),
+    (1, 544.10, 5.71, 8.40, 4.46),
+)
+# The bell (provisional, see the module docstring): a catenoid from hole 1's radius.
+BELL_R0_M = 7.47e-3  # the upper joint's bore, the catenoid's waist
+BELL_M_M = 0.085  # the paper's expansion length
+BELL_MOUTH_R_M = 0.030  # the bell's mouth (provisional: a Bb clarinet's ~60 mm)
+MP_GUESS_M = 0.030  # the mouthpiece's volume deficit as bore length (tuned)
+
+# The controls, fingers and keys (provisional: the Boehm system).
+CONTROLS = (
+    "T",  # thumb on its hole (ring)
+    "L1", "L2", "L3",  # left hand fingers (rings)
+    "R1", "R2", "R3",  # right hand fingers (rings)
+    "E",  # E/B key (right little finger)
+    "F",  # F/C key
+    "F#",  # F#/C# key
+    "G#",  # G#/D# key
+    "B",  # the key opening hole 7 (B3 / F#5)
+    "C#",  # C#/G# key (left little finger)
+    "Eb",  # the Eb/Bb (sliver) key
+    "F#4",  # the key opening hole 17 (F#4)
+    "G#4",  # the throat G# key
+    "A",  # the throat A key (also lifts the G# pad)
+    "Reg",  # the register key (thumb)
+)  # fmt: skip
+CI = {c: i for i, c in enumerate(CONTROLS)}
+# Per hole (the paper's number): standing ('O' open until pressed shut, 'C' a closed
+# pad until lifted), the controls that move it, finger hole (True) or pad.
+LINKS = {
+    1: ("O", ("E",), False),
+    2: ("C", ("F#",), False),
+    3: ("O", ("E", "F", "F#"), False),
+    4: ("C", ("G#",), False),
+    5: ("O", ("R3",), True),
+    6: ("O", ("R2",), True),
+    7: ("C", ("B",), False),
+    8: ("O", ("R1",), True),
+    9: ("O", ("R1", "R2", "R3"), False),  # the right hand rings' vent
+    10: ("C", ("C#",), False),
+    11: ("O", ("L3",), True),
+    12: ("C", ("Eb",), False),
+    13: ("C", (), False),  # a trill key: never in these fingerings
+    14: ("O", ("L2",), True),
+    15: ("O", ("L2",), False),  # its ring's vent
+    16: ("O", ("L1",), True),
+    17: ("C", ("F#4",), False),
+    18: ("O", ("T",), True),
+    19: ("O", ("T",), False),  # the thumb ring's vent
+    20: ("C", ("G#4", "A"), False),
+    21: ("C", ("A",), False),
+    22: ("C", (), False),
+    23: ("C", (), False),
+    24: ("C", ("Reg",), False),
+}
+PAD_LIFT_B = 0.6  # a pad's lift over its hole, x b
+PAD_LIFT_MIN_M = 1.5e-3
+
+ALL = ("T", "L1", "L2", "L3", "R1", "R2", "R3")
+CHALUMEAU = {  # written note -> controls pressed (without the register key)
+    "E3": ALL + ("E",),
+    "F3": ALL + ("F",),
+    "F#3": ALL + ("F#",),
+    "G3": ALL,
+    "G#3": ALL + ("G#",),
+    "A3": ("T", "L1", "L2", "L3", "R1", "R2"),
+    "A#3": ("T", "L1", "L2", "L3", "R1"),
+    "B3": ("T", "L1", "L2", "L3", "R1", "B"),
+    "C4": ("T", "L1", "L2", "L3"),
+    "C#4": ("T", "L1", "L2", "L3", "C#"),
+    "D4": ("T", "L1", "L2"),
+    "D#4": ("T", "L1", "L2", "Eb"),
+    "E4": ("T", "L1"),
+    "F4": ("T",),
+    "F#4": ("T", "F#4"),
+    "G4": (),
+    "G#4": ("G#4",),
+    "A4": ("A",),
+    "A#4": ("A", "Reg"),
+}
+NAMES = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}
+
+
+def midi_of(name: str) -> int:
+    n = NAMES[name[0]] + (1 if "#" in name else 0)
+    return 12 * (int(name[-1]) + 1) + n
+
+
+def name_of(midi: int) -> str:
+    names = ("C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B")
+    return f"{names[midi % 12]}{midi // 12 - 1}"
+
+
+def _chart() -> dict[int, tuple[str, ...]]:
+    """Written MIDI -> controls: the chalumeau and throat as listed, the clarion (written B4
+    to A#5) as the chalumeau a twelfth down plus the register key. Written B5 and C6 (E4 /
+    F4 + the register key) don't speak in this model: the reed stays in the low regime at
+    any blowing pressure (2026-11-29; docs/WOODWIND_PLAN.md, "The clarinet")."""
+    chart = {midi_of(k): v for k, v in CHALUMEAU.items()}
+    for w in range(midi_of("B4"), midi_of("A#5") + 1):
+        chart[w] = chart[w - 19] + ("Reg",)
+    return chart
+
+
+CHART = _chart()
+WRITTEN_SHIFT = 2  # a Bb clarinet sounds a major second below written
+
+
+def fingering(concert_midi: int) -> np.ndarray | None:
+    controls = CHART.get(concert_midi + WRITTEN_SHIFT)
+    if controls is None:
+        return None
+    out = np.zeros(len(CONTROLS))
+    out[[CI[c] for c in controls]] = 1.0
+    return out
+
+
+def open_holes(concert_midi: int) -> list[int]:
+    """The paper's hole numbers open for a note's fingering (for checks)."""
+    pressed = fingering(concert_midi)
+    out = []
+    for no, (st, links, _) in LINKS.items():
+        down = any(pressed[CI[c]] for c in links)
+        if (st == "O" and not down) or (st == "C" and down):
+            out.append(no)
+    return out
+
+
+HOLES = [row for row in Y250_HOLES]  # top to bottom, as the table lists them
+HOLE_B = tuple(r[2] * 1e-3 for r in HOLES)
+KEYWORK = Keywork(
+    n_controls=len(CONTROLS),
+    fingering=fingering,
+    standing=tuple(LINKS[r[0]][0] for r in HOLES),
+    links=tuple(tuple(CI[c] for c in LINKS[r[0]][1]) for r in HOLES),
+    lift_m=tuple(
+        FINGER_UP_M if LINKS[r[0]][2] else max(PAD_LIFT_B * r[2] * 1e-3, PAD_LIFT_MIN_M)
+        for r in HOLES
+    ),
+    rng_name="clarinet keys",
+)
+
+
+@dataclass(frozen=True)
+class Geometry:
+    mp_short_m: float = MP_GUESS_M  # the mouthpiece's volume deficit as bore length
+    mouth_r_m: float = BELL_MOUTH_R_M
+
+    @property
+    def length_m(self) -> float:
+        """Reed tip to the bell's mouth, in the measured coordinates."""
+        x1, r1 = HOLES[-1][1] * 1e-3, HOLES[-1][3] * 1e-3
+        x0 = x1 - BELL_M_M * math.acosh(r1 / BELL_R0_M)
+        return x0 + BELL_M_M * math.acosh(self.mouth_r_m / BELL_R0_M)
+
+    def bore(self) -> Bore:
+        """In the bore's own coordinates: the measured positions less mp_short_m."""
+        d = self.mp_short_m
+        length = self.length_m - d
+        x_top = HOLES[0][1] * 1e-3 - d
+        x_holes = [r[1] * 1e-3 - d for r in HOLES]
+        r_holes = [r[3] * 1e-3 for r in HOLES]
+        x1, r1 = x_holes[-1], r_holes[-1]
+        x0 = x1 - BELL_M_M * math.acosh(r1 / BELL_R0_M)
+        xb = np.linspace(x1, length, 40)[1:]
+        rb = BELL_R0_M * np.cosh((xb - x0) / BELL_M_M)
+        return Bore(
+            length,
+            (0.0, x_top, *x_holes[1:], *xb),
+            (r_holes[0], r_holes[0], *r_holes[1:], *rb),
+            tuple(x_holes),
+            HOLE_B,
+            tuple(r[4] * 1e-3 for r in HOLES),
+        )
+
+    def mouth_radius_m(self) -> float:
+        bore = self.bore()
+        return float(bore.radius(np.array([bore.length_m]))[0])
+
+
+def simulate(geo: Geometry, ctl: Controls) -> dict[str, np.ndarray]:
+    return _simulate(geo.bore(), ctl)
+
+
+def perform(
+    events: list[Event],
+    seconds: float,
+    seed: int = 1,
+    ideal: bool = False,
+    start_midi: int | None = None,
+) -> Controls:
+    return _perform(KEYWORK, HOLE_B, events, seconds, seed, ideal, start_midi)
+
+
+def blow(geo: Geometry, midi: int, seconds: float = 0.4, vel: float = 0.4) -> dict:
+    """One fingering blown steadily (tongued at 0.02 s)."""
+    ev = [Event(0.02, midi, True, vel), Event(seconds, midi, False)]
+    return simulate(geo, perform(ev, seconds + 0.01, ideal=True))
+
+
+def played_hz(geo: Geometry, midi: int, vel: float = 0.4) -> float:
+    out = blow(geo, midi, vel=vel)
+    i0 = int(0.2 * FS_SIM)
+    return pitch_hz(out["mouthpiece"][i0 : int(0.4 * FS_SIM)], FS_SIM, hz(midi))
+
+
+LOWEST = midi_of("E3") - WRITTEN_SHIFT  # concert D3
+NOTES = tuple(sorted(w - WRITTEN_SHIFT for w in CHART))
+
+
+# The paper's Table 2 fingerings (written): the mouthpiece's target.
+REFERENCE = ("E3", "F3", "G3", "A3", "A#3", "C4", "D4", "E4", "F4", "G4", "G#4", "A4",
+             "B4", "C5", "D5", "E5", "F5", "G5", "A5")  # fmt: skip
+
+
+def cents(geo: Geometry, written: str, vel: float = 0.4) -> float:
+    m = midi_of(written) - WRITTEN_SHIFT
+    return 1200 * math.log2(played_hz(geo, m, vel) / hz(m))
+
+
+def tune(verbose: bool = True) -> Geometry:
+    """The one tuned value, the mouthpiece's deficit, by the secant method (steps clipped
+    to +-30 %) on the reference notes' mean deviation. Cached by the sources."""
+    path = CACHE / f"clarinet_tuning_{source_key('air.py', 'clarinet.py')}.json"
+    if path.exists():
+        return Geometry(json.loads(path.read_text())["mp_short_m"])
+
+    def mean(v: float) -> float:
+        return float(np.mean([cents(Geometry(v), w) for w in REFERENCE]))
+
+    xa, xb = MP_GUESS_M, MP_GUESS_M * 0.9
+    fa = mean(xa)
+    for _ in range(10):
+        fb = mean(xb)
+        if verbose:
+            print(f"  mouthpiece deficit {xb * 1000:.3f} mm: mean {fb:+.2f} c", flush=True)
+        if abs(fb) < 0.5 or fb == fa:
+            break
+        step = max(-0.3 * xb, min(0.3 * xb, -fb * (xb - xa) / (fb - fa)))
+        xa, xb, fa = xb, xb + step, fb
+    CACHE.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps({"mp_short_m": xb}))
+    return Geometry(xb)
+
+
+def survey(geo: Geometry, vel: float = 0.4) -> dict[str, dict]:
+    """Every fingering blown: its pitch in cents from equal temperament (A4 = 440)."""
+    out = {}
+    for m in NOTES:
+        f = played_hz(geo, m, vel)
+        out[name_of(m + WRITTEN_SHIFT)] = {
+            "concert": name_of(m),
+            "hz": round(f, 2),
+            "cents": round(1200 * math.log2(f / hz(m)), 1) if np.isfinite(f) else None,
+            "open": open_holes(m),
+        }
+    return out

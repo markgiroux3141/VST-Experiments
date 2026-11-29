@@ -1,0 +1,139 @@
+{
+  "geometry": {
+    "bore_m": 0.5594051264024064,
+    "holes_m": [
+      0.4760173136401115,
+      0.42216387390881605,
+      0.4016025937773549,
+      0.3508652252134902,
+      0.3110416528926445,
+      0.2747130076163578,
+      0.26188332969847344
+    ]
+  },
+  "transitions_to_A3": {
+    "from D3 (4 fingers lift)": {
+      "settle_ms": 13.0,
+      "unpitched_ms": 8,
+      "glide_ms": 6,
+      "steady_hz": 220.25
+    },
+    "from G3 (1 finger lifts)": {
+      "settle_ms": 11.0,
+      "unpitched_ms": 0,
+      "glide_ms": 12,
+      "steady_hz": 220.26
+    },
+    "from B3 (1 finger falls)": {
+      "settle_ms": 16.0,
+      "unpitched_ms": 0,
+      "glide_ms": 17,
+      "steady_hz": 220.26
+    },
+    "from D4 (3 fingers fall)": {
+      "settle_ms": 17.0,
+      "unpitched_ms": 10,
+      "glide_ms": 8,
+      "steady_hz": 220.25
+    },
+    "tongued from silence": {
+      "settle_ms": 48.0,
+      "unpitched_ms": 6,
+      "glide_ms": 0,
+      "steady_hz": 220.29
+    },
+    "from D3, ideal fingers": {
+      "settle_ms": 8.0,
+      "unpitched_ms": 4,
+      "glide_ms": 2,
+      "steady_hz": 220.27
+    },
+    "from D4, ideal fingers": {
+      "settle_ms": 7.0,
+      "unpitched_ms": 4,
+      "glide_ms": 4,
+      "steady_hz": 220.29
+    }
+  },
+  "D3_to_A3_takes": {
+    "settle_ms": [
+      13.0,
+      10.0,
+      16.0,
+      13.0,
+      16.0
+    ],
+    "unpitched_ms": [
+      8,
+      8,
+      11,
+      8,
+      11
+    ]
+  },
+  "phrase": {
+    "real_time_factor": {
+      "phrase_fingers": 2.73,
+      "phrase_fingers_take2": 2.69,
+      "phrase_ideal_fingers": 4.34
+    },
+    "notes": 37,
+    "seconds": 9.86
+  },
+  "compute_s": 345.6,
+  "takes": [
+    {
+      "take": "transitions_to_A3",
+      "seconds": 12.95,
+      "peak_dbfs_dry": 8.8539053244771,
+      "lowered_dry_db": -8.941201432526103,
+      "peak_dbfs_plate": 8.156987089668604,
+      "lowered_plate_db": -8.244283197717607,
+      "order": [
+        "from D3 (4 fingers lift)",
+        "from G3 (1 finger lifts)",
+        "from B3 (1 finger falls)",
+        "from D4 (3 fingers fall)",
+        "tongued from silence",
+        "from D3, ideal fingers",
+        "from D4, ideal fingers"
+      ]
+    },
+    {
+      "take": "D3_to_A3_five_takes",
+      "seconds": 6.249895833333333,
+      "peak_dbfs_dry": -5.150438174383245,
+      "peak_dbfs_plate": -5.762638609757628
+    },
+    {
+      "take": "phrase_fingers",
+      "seconds": 9.86,
+      "peak_dbfs_dry": 1.4058728668189495,
+      "lowered_dry_db": -1.4931689748679515,
+      "peak_dbfs_plate": 0.8251404176160736,
+      "lowered_plate_db": -0.9124365256650755
+    },
+    {
+      "take": "phrase_fingers_take2",
+      "seconds": 9.86,
+      "peak_dbfs_dry": 1.4291421408232874,
+      "lowered_dry_db": -1.5164382488722892,
+      "peak_dbfs_plate": 0.8414894416051745,
+      "lowered_plate_db": -0.9287855496541763
+    },
+    {
+      "take": "phrase_ideal_fingers",
+      "seconds": 9.86,
+      "peak_dbfs_dry": 4.636594292350681,
+      "lowered_dry_db": -4.723890400399683,
+      "peak_dbfs_plate": 4.097470320128332,
+      "lowered_plate_db": -4.184766428177334
+    },
+    {
+      "take": "phrase_crossfaded_samples",
+      "seconds": 9.86,
+      "peak_dbfs_dry": -7.09274868252133,
+      "peak_dbfs_plate": -7.053569301970761
+    }
+  ]
+}

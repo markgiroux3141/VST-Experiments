@@ -1,0 +1,955 @@
+{
+  "geometry": {
+    "mp_short_m": 0.02791001592647428,
+    "length_m": 0.6778575416680391
+  },
+  "source": "web: https://arxiv.org/abs/1101.4742 (Moers & Kergomard 2011, Appendix A, Table 1)",
+  "survey": {
+    "soft": {
+      "E3": {
+        "concert": "D3",
+        "hz": 144.4,
+        "cents": -28.9,
+        "open": []
+      },
+      "F3": {
+        "concert": "D#3",
+        "hz": 153.21,
+        "cents": -26.4,
+        "open": [
+          1
+        ]
+      },
+      "F#3": {
+        "concert": "E3",
+        "hz": 163.9,
+        "cents": -9.7,
+        "open": [
+          1,
+          2
+        ]
+      },
+      "G3": {
+        "concert": "F3",
+        "hz": 174.81,
+        "cents": 2.0,
+        "open": [
+          1,
+          3
+        ]
+      },
+      "G#3": {
+        "concert": "F#3",
+        "hz": 185.77,
+        "cents": 7.2,
+        "open": [
+          1,
+          3,
+          4
+        ]
+      },
+      "A3": {
+        "concert": "G3",
+        "hz": 196.44,
+        "cents": 3.9,
+        "open": [
+          1,
+          3,
+          5
+        ]
+      },
+      "A#3": {
+        "concert": "G#3",
+        "hz": 208.39,
+        "cents": 6.1,
+        "open": [
+          1,
+          3,
+          5,
+          6
+        ]
+      },
+      "B3": {
+        "concert": "A3",
+        "hz": 220.77,
+        "cents": 6.0,
+        "open": [
+          1,
+          3,
+          5,
+          6,
+          7
+        ]
+      },
+      "C4": {
+        "concert": "A#3",
+        "hz": 234.22,
+        "cents": 8.4,
+        "open": [
+          1,
+          3,
+          5,
+          6,
+          8,
+          9
+        ]
+      },
+      "C#4": {
+        "concert": "B3",
+        "hz": 248.48,
+        "cents": 10.8,
+        "open": [
+          1,
+          3,
+          5,
+          6,
+          8,
+          9,
+          10
+        ]
+      },
+      "D4": {
+        "concert": "C4",
+        "hz": 261.92,
+        "cents": 1.9,
+        "open": [
+          1,
+          3,
+          5,
+          6,
+          8,
+          9,
+          11
+        ]
+      },
+      "D#4": {
+        "concert": "C#4",
+        "hz": 277.5,
+        "cents": 2.0,
+        "open": [
+          1,
+          3,
+          5,
+          6,
+          8,
+          9,
+          11,
+          12
+        ]
+      },
+      "E4": {
+        "concert": "D4",
+        "hz": 294.1,
+        "cents": 2.6,
+        "open": [
+          1,
+          3,
+          5,
+          6,
+          8,
+          9,
+          11,
+          14,
+          15
+        ]
+      },
+      "F4": {
+        "concert": "D#4",
+        "hz": 312.78,
+        "cents": 9.2,
+        "open": [
+          1,
+          3,
+          5,
+          6,
+          8,
+          9,
+          11,
+          14,
+          15,
+          16
+        ]
+      },
+      "F#4": {
+        "concert": "E4",
+        "hz": 330.58,
+        "cents": 5.0,
+        "open": [
+          1,
+          3,
+          5,
+          6,
+          8,
+          9,
+          11,
+          14,
+          15,
+          16,
+          17
+        ]
+      },
+      "G4": {
+        "concert": "F4",
+        "hz": 350.42,
+        "cents": 5.9,
+        "open": [
+          1,
+          3,
+          5,
+          6,
+          8,
+          9,
+          11,
+          14,
+          15,
+          16,
+          18,
+          19
+        ]
+      },
+      "G#4": {
+        "concert": "F#4",
+        "hz": 372.38,
+        "cents": 11.1,
+        "open": [
+          1,
+          3,
+          5,
+          6,
+          8,
+          9,
+          11,
+          14,
+          15,
+          16,
+          18,
+          19,
+          20
+        ]
+      },
+      "A4": {
+        "concert": "G4",
+        "hz": 395.45,
+        "cents": 15.2,
+        "open": [
+          1,
+          3,
+          5,
+          6,
+          8,
+          9,
+          11,
+          14,
+          15,
+          16,
+          18,
+          19,
+          20,
+          21
+        ]
+      },
+      "A#4": {
+        "concert": "G#4",
+        "hz": 419.81,
+        "cents": 18.7,
+        "open": [
+          1,
+          3,
+          5,
+          6,
+          8,
+          9,
+          11,
+          14,
+          15,
+          16,
+          18,
+          19,
+          20,
+          21,
+          24
+        ]
+      },
+      "B4": {
+        "concert": "A4",
+        "hz": 436.69,
+        "cents": -13.1,
+        "open": [
+          24
+        ]
+      },
+      "C5": {
+        "concert": "A#4",
+        "hz": 463.63,
+        "cents": -9.4,
+        "open": [
+          1,
+          24
+        ]
+      },
+      "C#5": {
+        "concert": "B4",
+        "hz": 493.02,
+        "cents": -3.0,
+        "open": [
+          1,
+          2,
+          24
+        ]
+      },
+      "D5": {
+        "concert": "C5",
+        "hz": 524.63,
+        "cents": 4.6,
+        "open": [
+          1,
+          3,
+          24
+        ]
+      },
+      "D#5": {
+        "concert": "C#5",
+        "hz": 557.3,
+        "cents": 9.1,
+        "open": [
+          1,
+          3,
+          4,
+          24
+        ]
+      },
+      "E5": {
+        "concert": "D5",
+        "hz": 586.68,
+        "cents": -1.9,
+        "open": [
+          1,
+          3,
+          5,
+          24
+        ]
+      },
+      "F5": {
+        "concert": "D#5",
+        "hz": 622.46,
+        "cents": 0.6,
+        "open": [
+          1,
+          3,
+          5,
+          6,
+          24
+        ]
+      },
+      "F#5": {
+        "concert": "E5",
+        "hz": 660.08,
+        "cents": 2.2,
+        "open": [
+          1,
+          3,
+          5,
+          6,
+          7,
+          24
+        ]
+      },
+      "G5": {
+        "concert": "F5",
+        "hz": 701.51,
+        "cents": 7.5,
+        "open": [
+          1,
+          3,
+          5,
+          6,
+          8,
+          9,
+          24
+        ]
+      },
+      "G#5": {
+        "concert": "F#5",
+        "hz": 744.23,
+        "cents": 9.9,
+        "open": [
+          1,
+          3,
+          5,
+          6,
+          8,
+          9,
+          10,
+          24
+        ]
+      },
+      "A5": {
+        "concert": "G5",
+        "hz": 785.3,
+        "cents": 2.9,
+        "open": [
+          1,
+          3,
+          5,
+          6,
+          8,
+          9,
+          11,
+          24
+        ]
+      },
+      "A#5": {
+        "concert": "G#5",
+        "hz": 833.77,
+        "cents": 6.6,
+        "open": [
+          1,
+          3,
+          5,
+          6,
+          8,
+          9,
+          11,
+          12,
+          24
+        ]
+      }
+    },
+    "loud": {
+      "E3": {
+        "concert": "D3",
+        "hz": 144.45,
+        "cents": -28.4,
+        "open": []
+      },
+      "F3": {
+        "concert": "D#3",
+        "hz": 153.28,
+        "cents": -25.6,
+        "open": [
+          1
+        ]
+      },
+      "F#3": {
+        "concert": "E3",
+        "hz": 164.02,
+        "cents": -8.4,
+        "open": [
+          1,
+          2
+        ]
+      },
+      "G3": {
+        "concert": "F3",
+        "hz": 175.02,
+        "cents": 4.1,
+        "open": [
+          1,
+          3
+        ]
+      },
+      "G#3": {
+        "concert": "F#3",
+        "hz": 185.96,
+        "cents": 9.0,
+        "open": [
+          1,
+          3,
+          4
+        ]
+      },
+      "A3": {
+        "concert": "G3",
+        "hz": 196.53,
+        "cents": 4.7,
+        "open": [
+          1,
+          3,
+          5
+        ]
+      },
+      "A#3": {
+        "concert": "G#3",
+        "hz": 208.62,
+        "cents": 8.0,
+        "open": [
+          1,
+          3,
+          5,
+          6
+        ]
+      },
+      "B3": {
+        "concert": "A3",
+        "hz": 221.21,
+        "cents": 9.5,
+        "open": [
+          1,
+          3,
+          5,
+          6,
+          7
+        ]
+      },
+      "C4": {
+        "concert": "A#3",
+        "hz": 234.63,
+        "cents": 11.4,
+        "open": [
+          1,
+          3,
+          5,
+          6,
+          8,
+          9
+        ]
+      },
+      "C#4": {
+        "concert": "B3",
+        "hz": 248.65,
+        "cents": 11.9,
+        "open": [
+          1,
+          3,
+          5,
+          6,
+          8,
+          9,
+          10
+        ]
+      },
+      "D4": {
+        "concert": "C4",
+        "hz": 262.12,
+        "cents": 3.3,
+        "open": [
+          1,
+          3,
+          5,
+          6,
+          8,
+          9,
+          11
+        ]
+      },
+      "D#4": {
+        "concert": "C#4",
+        "hz": 277.9,
+        "cents": 4.5,
+        "open": [
+          1,
+          3,
+          5,
+          6,
+          8,
+          9,
+          11,
+          12
+        ]
+      },
+      "E4": {
+        "concert": "D4",
+        "hz": 294.71,
+        "cents": 6.2,
+        "open": [
+          1,
+          3,
+          5,
+          6,
+          8,
+          9,
+          11,
+          14,
+          15
+        ]
+      },
+      "F4": {
+        "concert": "D#4",
+        "hz": 313.31,
+        "cents": 12.1,
+        "open": [
+          1,
+          3,
+          5,
+          6,
+          8,
+          9,
+          11,
+          14,
+          15,
+          16
+        ]
+      },
+      "F#4": {
+        "concert": "E4",
+        "hz": 331.34,
+        "cents": 9.0,
+        "open": [
+          1,
+          3,
+          5,
+          6,
+          8,
+          9,
+          11,
+          14,
+          15,
+          16,
+          17
+        ]
+      },
+      "G4": {
+        "concert": "F4",
+        "hz": 351.41,
+        "cents": 10.8,
+        "open": [
+          1,
+          3,
+          5,
+          6,
+          8,
+          9,
+          11,
+          14,
+          15,
+          16,
+          18,
+          19
+        ]
+      },
+      "G#4": {
+        "concert": "F#4",
+        "hz": 373.53,
+        "cents": 16.5,
+        "open": [
+          1,
+          3,
+          5,
+          6,
+          8,
+          9,
+          11,
+          14,
+          15,
+          16,
+          18,
+          19,
+          20
+        ]
+      },
+      "A4": {
+        "concert": "G4",
+        "hz": 396.76,
+        "cents": 20.9,
+        "open": [
+          1,
+          3,
+          5,
+          6,
+          8,
+          9,
+          11,
+          14,
+          15,
+          16,
+          18,
+          19,
+          20,
+          21
+        ]
+      },
+      "A#4": {
+        "concert": "G#4",
+        "hz": 419.67,
+        "cents": 18.1,
+        "open": [
+          1,
+          3,
+          5,
+          6,
+          8,
+          9,
+          11,
+          14,
+          15,
+          16,
+          18,
+          19,
+          20,
+          21,
+          24
+        ]
+      },
+      "B4": {
+        "concert": "A4",
+        "hz": 437.21,
+        "cents": -11.0,
+        "open": [
+          24
+        ]
+      },
+      "C5": {
+        "concert": "A#4",
+        "hz": 464.23,
+        "cents": -7.2,
+        "open": [
+          1,
+          24
+        ]
+      },
+      "C#5": {
+        "concert": "B4",
+        "hz": 493.69,
+        "cents": -0.7,
+        "open": [
+          1,
+          2,
+          24
+        ]
+      },
+      "D5": {
+        "concert": "C5",
+        "hz": 525.3,
+        "cents": 6.8,
+        "open": [
+          1,
+          3,
+          24
+        ]
+      },
+      "D#5": {
+        "concert": "C#5",
+        "hz": 558.27,
+        "cents": 12.1,
+        "open": [
+          1,
+          3,
+          4,
+          24
+        ]
+      },
+      "E5": {
+        "concert": "D5",
+        "hz": 587.53,
+        "cents": 0.6,
+        "open": [
+          1,
+          3,
+          5,
+          24
+        ]
+      },
+      "F5": {
+        "concert": "D#5",
+        "hz": 623.63,
+        "cents": 3.8,
+        "open": [
+          1,
+          3,
+          5,
+          6,
+          24
+        ]
+      },
+      "F#5": {
+        "concert": "E5",
+        "hz": 661.23,
+        "cents": 5.2,
+        "open": [
+          1,
+          3,
+          5,
+          6,
+          7,
+          24
+        ]
+      },
+      "G5": {
+        "concert": "F5",
+        "hz": 702.58,
+        "cents": 10.2,
+        "open": [
+          1,
+          3,
+          5,
+          6,
+          8,
+          9,
+          24
+        ]
+      },
+      "G#5": {
+        "concert": "F#5",
+        "hz": 745.91,
+        "cents": 13.8,
+        "open": [
+          1,
+          3,
+          5,
+          6,
+          8,
+          9,
+          10,
+          24
+        ]
+      },
+      "A5": {
+        "concert": "G5",
+        "hz": 786.83,
+        "cents": 6.2,
+        "open": [
+          1,
+          3,
+          5,
+          6,
+          8,
+          9,
+          11,
+          24
+        ]
+      },
+      "A#5": {
+        "concert": "G#5",
+        "hz": 321.83,
+        "cents": -1641.5,
+        "open": [
+          1,
+          3,
+          5,
+          6,
+          8,
+          9,
+          11,
+          12,
+          24
+        ]
+      }
+    },
+    "rms_cents_soft": 10.5,
+    "worst_cents_soft": 28.9
+  },
+  "compute_s": 299.0,
+  "takes": [
+    {
+      "take": "chromatic_tongued",
+      "seconds": 19.0,
+      "peak_dbfs_dry": 6.682877535367281,
+      "lowered_dry_db": -6.770173643416282,
+      "peak_dbfs_plate": 6.201456773534055,
+      "lowered_plate_db": -6.288752881583058
+    },
+    {
+      "take": "transitions_to_C5",
+      "seconds": 11.1,
+      "peak_dbfs_dry": -5.638109372206661,
+      "peak_dbfs_plate": -5.709732589839449,
+      "order": [
+        "from F3: a twelfth, the register key alone",
+        "from B4: one little-finger key",
+        "from A4: across the break (10 controls)",
+        "from G5: three fingers and a key fall",
+        "tongued from silence",
+        "from A4, ideal fingers"
+      ]
+    },
+    {
+      "take": "break_five_takes",
+      "seconds": 6.249895833333333,
+      "peak_dbfs_dry": -5.654362375131551,
+      "peak_dbfs_plate": -6.245847820123687
+    },
+    {
+      "take": "phrase_fingers",
+      "seconds": 11.5,
+      "peak_dbfs_dry": 4.368498504830659,
+      "lowered_dry_db": -4.455794612879661,
+      "peak_dbfs_plate": 3.6979150913609606,
+      "lowered_plate_db": -3.7852111994099613
+    },
+    {
+      "take": "phrase_fingers_take2",
+      "seconds": 11.5,
+      "peak_dbfs_dry": 3.9742812371157203,
+      "lowered_dry_db": -4.061577345164722,
+      "peak_dbfs_plate": 3.441754272443978,
+      "lowered_plate_db": -3.5290503804929796
+    },
+    {
+      "take": "phrase_ideal_fingers",
+      "seconds": 11.5,
+      "peak_dbfs_dry": 4.002079911636521,
+      "lowered_dry_db": -4.089376019685522,
+      "peak_dbfs_plate": 3.59539641789886,
+      "lowered_plate_db": -3.6826925259478624
+    },
+    {
+      "take": "phrase_crossfaded_samples",
+      "seconds": 11.5,
+      "peak_dbfs_dry": -4.946668312360924,
+      "peak_dbfs_plate": -4.746741794554698
+    }
+  ],
+  "transitions_to_C5": {
+    "from F3: a twelfth, the register key alone": {
+      "settle_ms": 43.0,
+      "unpitched_ms": 15,
+      "glide_ms": 17,
+      "steady_hz": 464.05
+    },
+    "from B4: one little-finger key": {
+      "settle_ms": 25.0,
+      "unpitched_ms": 0,
+      "glide_ms": 22,
+      "steady_hz": 464.04
+    },
+    "from A4: across the break (10 controls)": {
+      "settle_ms": 54.0,
+      "unpitched_ms": 14,
+      "glide_ms": 21,
+      "steady_hz": 464.05
+    },
+    "from G5: three fingers and a key fall": {
+      "settle_ms": 38.0,
+      "unpitched_ms": 16,
+      "glide_ms": 20,
+      "steady_hz": 464.04
+    },
+    "tongued from silence": {
+      "settle_ms": 82.0,
+      "unpitched_ms": 0,
+      "glide_ms": 31,
+      "steady_hz": 464.05
+    },
+    "from A4, ideal fingers": {
+      "settle_ms": 32.0,
+      "unpitched_ms": 5,
+      "glide_ms": 26,
+      "steady_hz": 464.04
+    }
+  },
+  "break_takes": {
+    "settle_ms": [
+      65.0,
+      54.0,
+      66.0,
+      76.0,
+      39.0
+    ],
+    "unpitched_ms": [
+      36,
+      14,
+      30,
+      42,
+      0
+    ]
+  },
+  "phrase": {
+    "real_time_factor": {
+      "phrase_fingers": 3.48,
+      "phrase_fingers_take2": 3.39,
+      "phrase_ideal_fingers": 3.37
+    },
+    "notes": 45,
+    "seconds": 11.5
+  }
+}

@@ -264,6 +264,22 @@ within 200 ms), its ladder pumps 8-17 % less on percussive material (the known p
 release, not an invention). **Owed: the user's listening tests** (`psycho_listen.py --test pa4`, then
 `--test pa2`; the doc's "Owed"); PA1 is built only if PA4's `reflex` / `ear` win.
 
+Woodwinds played by their fingers ([docs/WOODWIND_PLAN.md](docs/WOODWIND_PLAN.md), 2026-11-29,
+the user's idea: a keyboard key presses the instrument's own holes and keys, so a note sounds
+different by the note it came from). Offline Python, `varimu/woodwind/` (outside the render cache
+key): `air.py` the engine (1D bore over any profile at Courant 0.9, sqrt(f) wall losses, beating
+reed, holes whose open area is the cover's curtain, fingers / keys driving holes through linkages
+with their own timing, legato vs tongued), `study.py` the shared experiments. The chalumeau
+(`chalumeau.py`, 7 holes, D3-D4, holes tuned by `tune()`) -> `scripts/chalumeau_transitions.py`.
+**The clarinet** (`clarinet.py`): a Yamaha Y250's 24 measured holes (Moers & Kergomard 2011,
+arXiv:1101.4742), the Boehm keywork and bell provisional, one tuned value (the mouthpiece's volume
+deficit, 27.9 mm); every note's pitch a prediction (rms 10.5 c; wide twelfths, sharp throat as real
+clarinets) -> `scripts/clarinet_study.py` -> `reports/woodwind/clarinet/` (README the listening
+guide); written B5 / C6 don't speak (range to A#5). Tests `tests/test_woodwind.py`,
+`tests/test_clarinet.py`. Found: one finger glides, several go unpitched, the break varies most
+take to take (39-76 ms). ~3x slower than real time. Open: the user listens; queued by the user:
+brass (trumpet / tuba) and double reeds (oboe / bassoon).
+
 Invented instruments and processors (2026-11-06, a brainstorm with the user, parked; nothing
 built): [docs/INVENTED_DEVICES.md](docs/INVENTED_DEVICES.md). It has a method for designing
 devices that never existed from parts we model, ten instruments (the Nickel Organ, a
