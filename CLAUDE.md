@@ -280,8 +280,21 @@ guide); written B5 / C6 don't speak (range to A#5). **Tone** fitted to the Iowa 
 bands rms 21.8 -> 7.7 dB vs mf (breath noise down, gentler breath, no reed swept flow, a firm lip;
 WOODWIND_PLAN.md "Tone"); the chalumeau's h4-h8 still rich. Tests `tests/test_woodwind.py`,
 `tests/test_clarinet.py`. Found: one finger glides, several go unpitched, the break varies most
-take to take (39-76 ms). ~3x slower than real time. Open: the user listens; queued by the user:
-brass (trumpet / tuba) and double reeds (oboe / bassoon).
+take to take (39-76 ms). ~3x slower than real time. **The trumpet** (same day; the doc's "The
+trumpet"): `brass.py` (`air.py`'s scheme as a network of tubes: profiles integrated per cell,
+piston valves whose ports are two circles' overlap so a half press opens both paths, Matteoli
+et al. 2022's outward-striking lips, closure smoothed), `trumpet.py` (OpenWInD's pointwise Bb
+trumpet, Bach-like; loops tuned on the input impedance, `impedance.py`; the lips' mass fitted
+to Fletcher & Tarnopolsky's 7 Pa/Hz thresholds; a lip tension per note at its slot's middle;
+the slide the one played-pitch value; fits cached in `cache/woodwind/trumpet_*`) ->
+`scripts/trumpet_study.py [--set K=V --name N]` -> `reports/woodwind/trumpet/`,
+`scripts/trumpet_tone.py` against the Iowa MIS trumpet (`real instrument samples/Iowa MIS Bb
+trumpet/`), `tests/test_trumpet.py`. Found: the 3rd partial's valve combinations come out
+sharp as on real trumpets (C#4 +53 c, D4 +33); piston changes glide through half-valve in
+32-49 ms; lip slurs and attacks regrow too slowly (180-350 ms) and the low notes' fundamental
+is 15-20 dB strong (the one-mode lip; Q 15 halves the times, `reports/woodwind/trumpet_q15/`,
+a preview). Open (the user's): listen, Q 15 or a two-mode lip. Queued: double reeds (oboe /
+bassoon).
 
 Invented instruments and processors (2026-11-06, a brainstorm with the user, parked; nothing
 built): [docs/INVENTED_DEVICES.md](docs/INVENTED_DEVICES.md). It has a method for designing

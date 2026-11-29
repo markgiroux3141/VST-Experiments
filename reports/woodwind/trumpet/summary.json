@@ -1,0 +1,804 @@
+{
+  "geometry": {
+    "loops_m": [
+      0.2175,
+      0.1177,
+      0.3256
+    ],
+    "slide_m": -0.0128,
+    "lip_mu": 7.334,
+    "length_m": 1.3931
+  },
+  "source": "web: https://gitlab.inria.fr/openwind/openwind (OpenWInD 0.4.1, examples/frequential/Geom_trumpet_conical.txt)",
+  "survey": {
+    "soft": {
+      "F#3": {
+        "concert": "E3",
+        "valves": [
+          1,
+          2,
+          3
+        ],
+        "partial": 2,
+        "lips": 0.83,
+        "hz": 166.0,
+        "cents": 12.4
+      },
+      "G3": {
+        "concert": "F3",
+        "valves": [
+          1,
+          3
+        ],
+        "partial": 2,
+        "lips": 0.83,
+        "hz": 174.4,
+        "cents": -2.2
+      },
+      "G#3": {
+        "concert": "F#3",
+        "valves": [
+          2,
+          3
+        ],
+        "partial": 2,
+        "lips": 0.83,
+        "hz": 185.3,
+        "cents": 2.9
+      },
+      "A3": {
+        "concert": "G3",
+        "valves": [
+          1,
+          2
+        ],
+        "partial": 2,
+        "lips": 0.84,
+        "hz": 195.85,
+        "cents": -1.3
+      },
+      "A#3": {
+        "concert": "G#3",
+        "valves": [
+          1
+        ],
+        "partial": 2,
+        "lips": 0.84,
+        "hz": 206.14,
+        "cents": -12.6
+      },
+      "B3": {
+        "concert": "A3",
+        "valves": [
+          2
+        ],
+        "partial": 2,
+        "lips": 0.84,
+        "hz": 220.94,
+        "cents": 7.3
+      },
+      "C4": {
+        "concert": "A#3",
+        "valves": [],
+        "partial": 2,
+        "lips": 0.84,
+        "hz": 234.25,
+        "cents": 8.7
+      },
+      "C#4": {
+        "concert": "B3",
+        "valves": [
+          1,
+          2,
+          3
+        ],
+        "partial": 3,
+        "lips": 0.84,
+        "hz": 254.67,
+        "cents": 53.4
+      },
+      "D4": {
+        "concert": "C4",
+        "valves": [
+          1,
+          3
+        ],
+        "partial": 3,
+        "lips": 0.84,
+        "hz": 266.65,
+        "cents": 32.9
+      },
+      "D#4": {
+        "concert": "C#4",
+        "valves": [
+          2,
+          3
+        ],
+        "partial": 3,
+        "lips": 0.83,
+        "hz": 280.85,
+        "cents": 22.7
+      },
+      "E4": {
+        "concert": "D4",
+        "valves": [
+          1,
+          2
+        ],
+        "partial": 3,
+        "lips": 0.84,
+        "hz": 298.67,
+        "cents": 29.3
+      },
+      "F4": {
+        "concert": "D#4",
+        "valves": [
+          1
+        ],
+        "partial": 3,
+        "lips": 0.82,
+        "hz": 312.36,
+        "cents": 6.8
+      },
+      "F#4": {
+        "concert": "E4",
+        "valves": [
+          2
+        ],
+        "partial": 3,
+        "lips": 0.83,
+        "hz": 332.22,
+        "cents": 13.5
+      },
+      "G4": {
+        "concert": "F4",
+        "valves": [],
+        "partial": 3,
+        "lips": 0.82,
+        "hz": 350.24,
+        "cents": 5.0
+      },
+      "G#4": {
+        "concert": "F#4",
+        "valves": [
+          2,
+          3
+        ],
+        "partial": 4,
+        "lips": 0.82,
+        "hz": 371.72,
+        "cents": 8.1
+      },
+      "A4": {
+        "concert": "G4",
+        "valves": [
+          1,
+          2
+        ],
+        "partial": 4,
+        "lips": 0.82,
+        "hz": 388.18,
+        "cents": -16.9
+      },
+      "A#4": {
+        "concert": "G#4",
+        "valves": [
+          1
+        ],
+        "partial": 4,
+        "lips": 0.81,
+        "hz": 414.57,
+        "cents": -3.1
+      },
+      "B4": {
+        "concert": "A4",
+        "valves": [
+          2
+        ],
+        "partial": 4,
+        "lips": 0.82,
+        "hz": 443.49,
+        "cents": 13.7
+      },
+      "C5": {
+        "concert": "A#4",
+        "valves": [],
+        "partial": 4,
+        "lips": 0.83,
+        "hz": 470.05,
+        "cents": 14.4
+      },
+      "C#5": {
+        "concert": "B4",
+        "valves": [
+          1,
+          2
+        ],
+        "partial": 5,
+        "lips": 0.82,
+        "hz": 496.59,
+        "cents": 9.4
+      },
+      "D5": {
+        "concert": "C5",
+        "valves": [
+          1
+        ],
+        "partial": 5,
+        "lips": 0.82,
+        "hz": 521.82,
+        "cents": -4.7
+      },
+      "D#5": {
+        "concert": "C#5",
+        "valves": [
+          2
+        ],
+        "partial": 5,
+        "lips": 0.83,
+        "hz": 555.56,
+        "cents": 3.7
+      },
+      "E5": {
+        "concert": "D5",
+        "valves": [],
+        "partial": 5,
+        "lips": 0.85,
+        "hz": 587.63,
+        "cents": 0.9
+      },
+      "F5": {
+        "concert": "D#5",
+        "valves": [
+          1
+        ],
+        "partial": 6,
+        "lips": 0.86,
+        "hz": 622.05,
+        "cents": -0.6
+      },
+      "F#5": {
+        "concert": "E5",
+        "valves": [
+          2
+        ],
+        "partial": 6,
+        "lips": 0.87,
+        "hz": 660.85,
+        "cents": 4.2
+      },
+      "G5": {
+        "concert": "F5",
+        "valves": [],
+        "partial": 6,
+        "lips": 0.87,
+        "hz": 695.86,
+        "cents": -6.4
+      },
+      "G#5": {
+        "concert": "F#5",
+        "valves": [
+          2,
+          3
+        ],
+        "partial": 8,
+        "lips": 0.91,
+        "hz": 736.56,
+        "cents": -8.1
+      },
+      "A5": {
+        "concert": "G5",
+        "valves": [
+          1,
+          2
+        ],
+        "partial": 8,
+        "lips": 0.93,
+        "hz": 778.81,
+        "cents": -11.5
+      },
+      "A#5": {
+        "concert": "G#5",
+        "valves": [
+          1
+        ],
+        "partial": 8,
+        "lips": 0.9,
+        "hz": 808.65,
+        "cents": -46.4
+      },
+      "B5": {
+        "concert": "A5",
+        "valves": [
+          2
+        ],
+        "partial": 8,
+        "lips": 0.9,
+        "hz": 856.73,
+        "cents": -46.4
+      },
+      "C6": {
+        "concert": "A#5",
+        "valves": [],
+        "partial": 8,
+        "lips": 0.9,
+        "hz": null,
+        "cents": null
+      }
+    },
+    "loud": {
+      "F#3": {
+        "concert": "E3",
+        "valves": [
+          1,
+          2,
+          3
+        ],
+        "partial": 2,
+        "lips": 0.83,
+        "hz": 162.48,
+        "cents": -24.7
+      },
+      "G3": {
+        "concert": "F3",
+        "valves": [
+          1,
+          3
+        ],
+        "partial": 2,
+        "lips": 0.83,
+        "hz": 170.13,
+        "cents": -45.0
+      },
+      "G#3": {
+        "concert": "F#3",
+        "valves": [
+          2,
+          3
+        ],
+        "partial": 2,
+        "lips": 0.83,
+        "hz": 180.82,
+        "cents": -39.5
+      },
+      "A3": {
+        "concert": "G3",
+        "valves": [
+          1,
+          2
+        ],
+        "partial": 2,
+        "lips": 0.84,
+        "hz": 192.43,
+        "cents": -31.8
+      },
+      "A#3": {
+        "concert": "G#3",
+        "valves": [
+          1
+        ],
+        "partial": 2,
+        "lips": 0.84,
+        "hz": 203.67,
+        "cents": -33.5
+      },
+      "B3": {
+        "concert": "A3",
+        "valves": [
+          2
+        ],
+        "partial": 2,
+        "lips": 0.84,
+        "hz": 219.09,
+        "cents": -7.2
+      },
+      "C4": {
+        "concert": "A#3",
+        "valves": [],
+        "partial": 2,
+        "lips": 0.84,
+        "hz": 233.01,
+        "cents": -0.5
+      },
+      "C#4": {
+        "concert": "B3",
+        "valves": [
+          1,
+          2,
+          3
+        ],
+        "partial": 3,
+        "lips": 0.84,
+        "hz": 256.81,
+        "cents": 67.9
+      },
+      "D4": {
+        "concert": "C4",
+        "valves": [
+          1,
+          3
+        ],
+        "partial": 3,
+        "lips": 0.84,
+        "hz": 267.3,
+        "cents": 37.1
+      },
+      "D#4": {
+        "concert": "C#4",
+        "valves": [
+          2,
+          3
+        ],
+        "partial": 3,
+        "lips": 0.83,
+        "hz": 281.29,
+        "cents": 25.5
+      },
+      "E4": {
+        "concert": "D4",
+        "valves": [
+          1,
+          2
+        ],
+        "partial": 3,
+        "lips": 0.84,
+        "hz": 297.88,
+        "cents": 24.7
+      },
+      "F4": {
+        "concert": "D#4",
+        "valves": [
+          1
+        ],
+        "partial": 3,
+        "lips": 0.82,
+        "hz": 311.29,
+        "cents": 0.9
+      },
+      "F#4": {
+        "concert": "E4",
+        "valves": [
+          2
+        ],
+        "partial": 3,
+        "lips": 0.83,
+        "hz": 329.44,
+        "cents": -1.0
+      },
+      "G4": {
+        "concert": "F4",
+        "valves": [],
+        "partial": 3,
+        "lips": 0.82,
+        "hz": 347.37,
+        "cents": -9.3
+      },
+      "G#4": {
+        "concert": "F#4",
+        "valves": [
+          2,
+          3
+        ],
+        "partial": 4,
+        "lips": 0.82,
+        "hz": 372.88,
+        "cents": 13.4
+      },
+      "A4": {
+        "concert": "G4",
+        "valves": [
+          1,
+          2
+        ],
+        "partial": 4,
+        "lips": 0.82,
+        "hz": 392.34,
+        "cents": 1.5
+      },
+      "A#4": {
+        "concert": "G#4",
+        "valves": [
+          1
+        ],
+        "partial": 4,
+        "lips": 0.81,
+        "hz": 411.42,
+        "cents": -16.3
+      },
+      "B4": {
+        "concert": "A4",
+        "valves": [
+          2
+        ],
+        "partial": 4,
+        "lips": 0.82,
+        "hz": 440.76,
+        "cents": 3.0
+      },
+      "C5": {
+        "concert": "A#4",
+        "valves": [],
+        "partial": 4,
+        "lips": 0.83,
+        "hz": 469.03,
+        "cents": 10.6
+      },
+      "C#5": {
+        "concert": "B4",
+        "valves": [
+          1,
+          2
+        ],
+        "partial": 5,
+        "lips": 0.82,
+        "hz": 493.34,
+        "cents": -1.9
+      },
+      "D5": {
+        "concert": "C5",
+        "valves": [
+          1
+        ],
+        "partial": 5,
+        "lips": 0.82,
+        "hz": 520.65,
+        "cents": -8.6
+      },
+      "D#5": {
+        "concert": "C#5",
+        "valves": [
+          2
+        ],
+        "partial": 5,
+        "lips": 0.83,
+        "hz": 555.13,
+        "cents": 2.4
+      },
+      "E5": {
+        "concert": "D5",
+        "valves": [],
+        "partial": 5,
+        "lips": 0.85,
+        "hz": 587.68,
+        "cents": 1.0
+      },
+      "F5": {
+        "concert": "D#5",
+        "valves": [
+          1
+        ],
+        "partial": 6,
+        "lips": 0.86,
+        "hz": 622.51,
+        "cents": 0.7
+      },
+      "F#5": {
+        "concert": "E5",
+        "valves": [
+          2
+        ],
+        "partial": 6,
+        "lips": 0.87,
+        "hz": 661.6,
+        "cents": 6.1
+      },
+      "G5": {
+        "concert": "F5",
+        "valves": [],
+        "partial": 6,
+        "lips": 0.87,
+        "hz": 696.87,
+        "cents": -3.9
+      },
+      "G#5": {
+        "concert": "F#5",
+        "valves": [
+          2,
+          3
+        ],
+        "partial": 8,
+        "lips": 0.91,
+        "hz": 738.17,
+        "cents": -4.3
+      },
+      "A5": {
+        "concert": "G5",
+        "valves": [
+          1,
+          2
+        ],
+        "partial": 8,
+        "lips": 0.93,
+        "hz": 780.99,
+        "cents": -6.6
+      },
+      "A#5": {
+        "concert": "G#5",
+        "valves": [
+          1
+        ],
+        "partial": 8,
+        "lips": 0.9,
+        "hz": 810.65,
+        "cents": -42.1
+      },
+      "B5": {
+        "concert": "A5",
+        "valves": [
+          2
+        ],
+        "partial": 8,
+        "lips": 0.9,
+        "hz": 858.06,
+        "cents": -43.7
+      },
+      "C6": {
+        "concert": "A#5",
+        "valves": [],
+        "partial": 8,
+        "lips": 0.9,
+        "hz": 908.34,
+        "cents": -45.1
+      }
+    },
+    "speaks_soft": "30 of 31",
+    "rms_cents_soft": 19.5,
+    "worst_cents_soft": 53.4,
+    "combinations_soft": {
+      "F#3": 12.4,
+      "G3": -2.2,
+      "G#3": 2.9,
+      "A3": -1.3,
+      "C#4": 53.4,
+      "D4": 32.9,
+      "D#4": 22.7,
+      "E4": 29.3,
+      "G#4": 8.1,
+      "A4": -16.9,
+      "C#5": 9.4,
+      "G#5": -8.1,
+      "A5": -11.5
+    }
+  },
+  "transitions_to_G4": {
+    "from F#4: one piston up (2)": {
+      "settle_ms": 32.0,
+      "unpitched_ms": 0,
+      "glide_ms": 33,
+      "steady_hz": 347.9
+    },
+    "from E4: two pistons up (1+2)": {
+      "settle_ms": 49.0,
+      "unpitched_ms": 13,
+      "glide_ms": 27,
+      "steady_hz": 347.89
+    },
+    "from D4: two pistons up (1+3)": {
+      "settle_ms": 136.0,
+      "unpitched_ms": 13,
+      "glide_ms": 110,
+      "steady_hz": 347.9
+    },
+    "from C4: a lip slur up": {
+      "settle_ms": 182.0,
+      "unpitched_ms": 39,
+      "glide_ms": 133,
+      "steady_hz": 347.89
+    },
+    "from C5: a lip slur down": {
+      "settle_ms": 313.0,
+      "unpitched_ms": 0,
+      "glide_ms": 281,
+      "steady_hz": 347.9
+    },
+    "from A4: pistons and lips (1+2, partial 4)": {
+      "settle_ms": 161.0,
+      "unpitched_ms": 23,
+      "glide_ms": 127,
+      "steady_hz": 347.89
+    },
+    "tongued from silence": {
+      "settle_ms": 352.0,
+      "unpitched_ms": 15,
+      "glide_ms": 294,
+      "steady_hz": 347.9
+    },
+    "from E4, ideal valves": {
+      "settle_ms": 35.0,
+      "unpitched_ms": 12,
+      "glide_ms": 15,
+      "steady_hz": 347.9
+    },
+    "from C4, ideal lips": {
+      "settle_ms": 139.0,
+      "unpitched_ms": 32,
+      "glide_ms": 94,
+      "steady_hz": 347.89
+    }
+  },
+  "crossing_takes": {
+    "settle_ms": [
+      52.0,
+      41.0,
+      34.0,
+      37.0,
+      36.0
+    ],
+    "unpitched_ms": [
+      18,
+      13,
+      0,
+      0,
+      13
+    ]
+  },
+  "phrase": {
+    "real_time_factor": {
+      "phrase_fingers": 3.13,
+      "phrase_fingers_take2": 3.12,
+      "phrase_ideal_fingers": 3.14
+    },
+    "notes": 64,
+    "seconds": 11.47
+  },
+  "compute_s": 469.7,
+  "takes": [
+    {
+      "take": "chromatic_tongued",
+      "seconds": 19.0,
+      "peak_dbfs_dry": -7.735456331353754,
+      "peak_dbfs_plate": -6.3655690325947045
+    },
+    {
+      "take": "transitions_to_G4",
+      "seconds": 16.65,
+      "peak_dbfs_dry": 8.167530849142882,
+      "lowered_dry_db": -8.254826957191884,
+      "peak_dbfs_plate": 7.784634783263723,
+      "lowered_plate_db": -7.871930891312725,
+      "order": [
+        "from F#4: one piston up (2)",
+        "from E4: two pistons up (1+2)",
+        "from D4: two pistons up (1+3)",
+        "from C4: a lip slur up",
+        "from C5: a lip slur down",
+        "from A4: pistons and lips (1+2, partial 4)",
+        "tongued from silence",
+        "from E4, ideal valves",
+        "from C4, ideal lips"
+      ]
+    },
+    {
+      "take": "crossing_five_takes",
+      "seconds": 6.249895833333333,
+      "peak_dbfs_dry": -8.853809405631917,
+      "peak_dbfs_plate": -8.920836569825047
+    },
+    {
+      "take": "phrase_fingers",
+      "seconds": 11.47,
+      "peak_dbfs_dry": -9.349920535822564,
+      "peak_dbfs_plate": -8.45991308296359
+    },
+    {
+      "take": "phrase_fingers_take2",
+      "seconds": 11.47,
+      "peak_dbfs_dry": -9.314344577173578,
+      "peak_dbfs_plate": -8.58213468450555
+    },
+    {
+      "take": "phrase_ideal_fingers",
+      "seconds": 11.47,
+      "peak_dbfs_dry": 9.383133755486586,
+      "lowered_dry_db": -9.470429863535587,
+      "peak_dbfs_plate": 8.60971088263726,
+      "lowered_plate_db": -8.697006990686262
+    },
+    {
+      "take": "phrase_crossfaded_samples",
+      "seconds": 11.47,
+      "peak_dbfs_dry": -10.141244034094148,
+      "peak_dbfs_plate": -8.496047884154246
+    }
+  ]
+}

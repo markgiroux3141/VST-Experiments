@@ -19,8 +19,27 @@ from scipy import signal
 
 from .air import hz
 
-IOWA = Path(__file__).resolve().parents[2] / "real instrument samples" / "Iowa MIS Bb clarinet"
+SAMPLES = Path(__file__).resolve().parents[2] / "real instrument samples"
+IOWA = SAMPLES / "Iowa MIS Bb clarinet"
 OCTAVES = {"D3B3": range(50, 60), "C4B4": range(60, 72), "C5B5": range(72, 84)}
+# The trumpet (web: https://theremin.music.uiowa.edu/MISBbtrumpet.html): a Bach 180S37
+# Stradivarius (1987), anechoic, a KM 84 at 5 feet, 16 bit / 44.1 kHz, non-vibrato,
+# chromatic, concert pitch; the top file is C6-Eb6 at pp and ff, C6-D6 at mf.
+IOWA_TRUMPET = SAMPLES / "Iowa MIS Bb trumpet"
+TRUMPET_OCTAVES = {"E3B3": range(52, 60), "C4B4": range(60, 72), "C5B5": range(72, 84)}
+
+
+@dataclass(frozen=True)
+class Set:
+    """One Iowa instrument's files: ``<root>/<prefix>.<dyn>.<octave>.aiff``."""
+
+    root: Path
+    prefix: str
+    octaves: dict
+
+
+CLARINET = Set(IOWA, "BbClar", OCTAVES)
+TRUMPET = Set(IOWA_TRUMPET, "Trumpet.novib", TRUMPET_OCTAVES)
 BANDS_HZ = ((50, 1500), (1500, 4000), (4000, 8000), (8000, 16000))
 N_HARMONICS = 20
 
@@ -54,13 +73,13 @@ def tone(x: np.ndarray, fs: float, f0_guess: float) -> Tone:
     return Tone(levels - levels.max(), np.array(bands), centroid, f0)
 
 
-def notes(dyn: str, octave: str) -> dict[int, np.ndarray]:
+def notes(dyn: str, octave: str, kind: Set = CLARINET) -> dict[int, np.ndarray]:
     """One Iowa scale cut into its notes (concert MIDI -> the middle half of each note's
     sounding part, at the file's rate 44.1 kHz). Notes are runs above -35 dB re the file's
     peak envelope lasting > 0.3 s, assigned in chromatic order."""
     import soundfile as sf
 
-    x, fs = sf.read(IOWA / f"BbClar.{dyn}.{octave}.aiff")
+    x, fs = sf.read(kind.root / f"{kind.prefix}.{dyn}.{octave}.aiff")
     if x.ndim > 1:
         x = x.mean(axis=1)
     hop = int(0.01 * fs)
@@ -74,7 +93,7 @@ def notes(dyn: str, octave: str) -> dict[int, np.ndarray]:
             if (i - start) * 0.01 > 0.3:
                 runs.append((start * hop, i * hop))
             start = None
-    midis = list(OCTAVES[octave])
+    midis = list(kind.octaves[octave])
     out = {}
     for m, (a, b) in zip(midis, runs, strict=False):
         q = (b - a) // 4
@@ -82,9 +101,9 @@ def notes(dyn: str, octave: str) -> dict[int, np.ndarray]:
     return out
 
 
-def reference_tones(dyn: str) -> dict[int, Tone]:
+def reference_tones(dyn: str, kind: Set = CLARINET) -> dict[int, Tone]:
     out = {}
-    for octave in OCTAVES:
-        for m, seg in notes(dyn, octave).items():
+    for octave in kind.octaves:
+        for m, seg in notes(dyn, octave, kind).items():
             out[m] = tone(seg, 44100.0, hz(m))
     return out

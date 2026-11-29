@@ -203,9 +203,134 @@ Open:
 - **Slower transitions:** with the firmer lip they settle ~1.5x slower (tongued 120 ms,
   the break 57-100 ms). Unchecked against real slurs; the Iowa set has none.
 
+## The trumpet (2026-11-29, the user's next step)
+
+`varimu/woodwind/brass.py` (the engine), `trumpet.py` (the instrument), `impedance.py` (the
+network's input impedance, for checks), `scripts/trumpet_study.py` ->
+`reports/woodwind/trumpet/` (README the listening guide), `scripts/trumpet_tone.py`,
+`tests/test_trumpet.py`. A keyboard key presses the trumpet's pistons and sets the lips'
+tension. A note so depends on the note it came from in two ways: through which pistons
+move (half-valved moments come for free), and through whether the lips must change
+partial.
+
+### The engine (`brass.py`)
+
+`air.py`'s scheme (staggered plane waves at Courant 0.9, the sqrt(f) wall losses, the bell's
+radiation load) generalized from one bore to a network of tubes:
+- **Profiles integrated, not sampled.** Each cell's mass is rho int dx / S and each node's
+  volume int S dx over the profile, so the 4 mm grid holds the cup's volume and the throat's
+  mass.
+- **Piston valves.** A valve joins its loop to the main bore at two junction nodes. Up, the
+  air goes through the main bore's cells between them (the straight windway); down, through
+  the loop. Each path's two end cells are ports, whose open area is the overlap of two
+  circles of the bore's diameter (one in the casing, one in the piston): pressing slides the
+  straight ports apart and brings the loop's together. Halfway down, both paths are partly
+  open. A port has the orifice's mass and Borda-Carnot's loss on the jet's expansion,
+  implicit. After Bilbao, "Modelling of brass instrument valves", DAFx 2011.
+- **A sealed loop** keeps half a cell's air at each junction. Moving that air onto the
+  loop's side left each junction half a cell's volume for three cells' flow, and the grid
+  went unstable (a 1e-4 change in the open horn's impedance either way).
+- **The lips.** The "elementary" outward-striking valve, its equations and values from
+  Matteoli et al. 2022 (arXiv:2112.08751, Table 1, after Velut et al. 2017): Q 7, w 12 mm,
+  and the rest opening H = k / f_l (k 0.074 m Hz, their fit of Elliott & Bowsher's
+  measurements). The open area near closure is w h^2 / (h + 0.3 mm), since S ~ h^2 fits
+  low regimes better (their remark on Bromage et al. 2010).
+- **No lip contact force** (an impact as an impulse made buzz on the clarinet).
+- **The sound:** the bell's outflow as a monopole at 1 m, with its on-axis gain (a
+  first-order shelf to 2x at ka = 1).
+
+### The instrument (`trumpet.py`)
+
+- **The bore, mouthpiece to bell,** is OpenWInD's pointwise Bb trumpet (Inria, GPL;
+  `examples/frequential/Geom_trumpet_conical.txt`, release 0.4.1). The file doesn't name the
+  instrument. Its irregular radii read like a caliper measurement, and it matches a Bach
+  Stradivarius' published figures: an 11.64 mm bore (ML 0.459"), a 122 mm bell (the 37
+  bell), a 3.65 mm throat (#27), 1.419 m in all. The Iowa reference is a Bach 180S37. Kept
+  fixed.
+- **Other bores looked at:** OpenWInD's Besson E0925 tomography is measured but a natural
+  trumpet (2.07 m, no valves). Myers' 1998 thesis has bore plots, not tables. No published
+  table of a modern Bb trumpet turned up.
+- **The valves** (provisional: the profile is the open horn):
+  - three pistons in the cylinder after the tuning slide, each with a 30 mm windway and a
+    loop at the bore's radius;
+  - each loop's length tuned on the input impedance, the 4th resonance a whole tone / a
+    semitone / a minor third lower: they add 188 / 88 / 296 mm, against HyperPhysics' 179 /
+    86 / 278 mm;
+  - not tuned by ear: the one-mode lips pull a note toward their own resonance, so loops
+    tuned on the played pitch came out up to 100 mm long.
+- **The lips' mass**, the one lip value fitted: mu 7.33 kg/m^2 (the trombone's 9.09), so
+  the thresholds match Fletcher & Tarnopolsky's (JASA 105, 1999) measured K = 7 Pa/Hz times
+  f. The model then reproduces their proportionality on its own: 6.8 / 7.3 / 6.6 / 6.9
+  Pa/Hz at written C4 / G4 / C5 / G5.
+- **The breath** is 1.25-3.0x that threshold over velocity, capped at their 25 kPa.
+- **The player's lip tension per note** is the middle of its slot: the lips' resonance swept
+  over 0.70-1.10 of the note, the target the middle of the longest run where the note's
+  own partial speaks (`slots.png`: 0.81-0.87 through the 6th partial, ~0.9 at the top).
+- **The main tuning slide** is the one value tuned on played pitch, the open notes' mean in
+  tune. It sits 12.8 mm in: air at 20 °C plays the measured horn ~25 c flat, as warm breath
+  would correct.
+
+### What it showed
+
+- **Pitches are predictions** (velocity 0.25: 30 of 31 speak, rms 19.5 c). The valve
+  combinations on the 3rd partial come out sharp: C#4 (1+2+3) +53 c, D4 (1+3) +33, E4 (1+2)
+  +29, D#4 (2+3) +23. This is real trumpets' valve-compensation flaw (why they have 1st and
+  3rd slide triggers), and nothing put it in. The 8th partial plays ~45 c flat, where the
+  horn's resonance is; loud low notes go 25-45 c flat.
+- **Piston changes behave as hoped.** The oscillation keeps going through the half-valved
+  middle (`transitions_to_G4_waveforms.png`).
+  - One piston glides in 32 ms.
+  - Two pistons take 49 ms, 13 ms of it unpitched.
+  - Crossing pistons (F4 -> F#4: valve 1 up, valve 2 down) settle in 34-52 ms over five
+    takes, with 0-18 ms unpitched, depending on which piston leads.
+- **Lip slurs and attacks are too slow.** The pitch arrives in 30-80 ms, but a change of
+  partial lets the oscillation collapse 15-30 dB, and the new regime regrows at ~13 dB per
+  100 ms. Lip slurs settle in 180-310 ms and a tongued note in 350 ms, where a real
+  trumpet's attack builds in tens of ms. Q 15 halves it all (`../trumpet_q15/`, a preview
+  without refitting).
+- **Tone** (`scripts/trumpet_tone.py`; reference: the Iowa MIS Bb trumpet, a Bach 180S37,
+  anechoic, non-vibrato, pp / mf / ff, in the untracked `real instrument samples/Iowa MIS
+  Bb trumpet/`; `reference.TRUMPET`). Against mf, ten notes:
+
+  | | Bands rms (dB) | 1.5-4 / 4-8 / >8 kHz vs mf (dB) | Harmonics rms (dB) |
+  |---|---|---|---|
+  | First renders (rigid closure, mu 5.45) | 15.5 | -3 / +3 / +28 | 11.4 |
+  | The build (lip Q 7, velocity 0.4) | 14.2 | -9 / -13 / +6 | 15.1 |
+  | Lip Q 15 | 12.1 | -5 / -2 / +18 | 9.7 |
+
+  - The lips' closure was the top octave's excess: the smooth area took 10 dB off >8 kHz.
+  - The low notes' fundamental is 15-20 dB too strong against h2-h6 (real: h1 20 dB under
+    the formant at 1.2-1.5 kHz), and the upper notes are too pure.
+  - Tried without effect on h1:
+    - the bell's spherical wavefront (Benade & Jansson's cap areas: 1-2 dB);
+    - the lips' Q, width and rest opening;
+    - the breath's level;
+    - the bell's on-axis gain.
+  - The model's cup-to-1 m transfer is physically consistent, so the real cup pressure must
+    be richer in h2-h6 than this lip makes.
+  - Iowa's ff is barely brighter than its mf; its pp is much darker than any note the model
+    holds (the one-mode lip jumps to a large oscillation at threshold, the clarinet's "pp
+    too rich").
+- **Cost:** 3.1x slower than real time in Python (513 nodes, 12 ports).
+
+### Options (the user's call)
+
+1. **Listen** (`reports/woodwind/trumpet/README.md`): the half-valved piston changes against
+   the crossfaded samples; then `trumpet_q15/` against the build.
+2. **Q 15** as the build: twice as fast, closer in tone, but outside the published 3-7. It
+   would be one more value fitted to Iowa, with the fits redone (~8 min).
+3. **A two-mode lip** (the lips' outward "swinging door" plus the upward "sliding door":
+   Cullen, Gilbert & Campbell 2000; Newton et al. 2008; a Forum Acusticum 2023 paper that
+   proposes it to fix the one-mode lip's sharp intonation). The physics candidate for the
+   slow regrowth, the strong fundamental and the lips' pull on pitch together. It needs a
+   sourced second mode.
+4. **The player:** a real attack's overpressure behind the tongue (a bigger seed), and
+   lips that retune faster or ahead of the valves in a slur.
+5. **Nonlinear propagation** in the cylinder, for a brassy ff. Iowa's ff hardly needs it.
+6. **Then the queue:** the double reeds.
+
 ## Queued (the user's, 2026-11-29)
 
-After the clarinet: brass (a trumpet or tuba: the lips as an outward-striking valve, a
-flared bore, valves switching tubing in and out, which is this experiment's question again)
-and the double reeds (an oboe or bassoon: a conical bore and a double reed, the same engine
-with a cone's profile).
+After the clarinet: brass (built: the trumpet, above; a tuba is the same engine with its own
+bore and four valves) and the double reeds (an oboe or bassoon: a conical bore and a double
+reed, the same engine with a cone's profile).

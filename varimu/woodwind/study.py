@@ -38,6 +38,9 @@ class Instrument:
     hole_b_m: np.ndarray
     hole_names: Sequence[str]
     label: Callable[[int], str] = name
+    # Each control's opening 0..1 per sample (n x hole_names) for the plots; None: the
+    # holes' open area over their full area.
+    openings: Callable[[Controls], np.ndarray] | None = None
 
 
 def to48(x: np.ndarray) -> np.ndarray:
@@ -118,13 +121,16 @@ def plot_waveforms(inst: Instrument, runs: list[tuple[str, dict]], path: Path, w
         ax.set_ylabel("kPa", fontsize=8)
         ax.set_title(label, fontsize=9, loc="left")
         tw = ax.twinx()
-        area = out["ctl"].hole_area_m2[i0:i1] / full
+        if inst.openings is not None:
+            area = inst.openings(out["ctl"])[i0:i1]
+        else:
+            area = out["ctl"].hole_area_m2[i0:i1] / full
         for k in range(area.shape[1]):
             if np.ptp(area[:, k]) > 0:
                 tw.plot(t_ms, area[:, k], lw=1.2, alpha=0.8, label=inst.hole_names[k])
         tw.set_ylim(-0.05, 1.6)
         tw.set_yticks([0, 1])
-        tw.set_ylabel("open", fontsize=8)
+        tw.set_ylabel("down" if inst.openings is not None else "open", fontsize=8)
         if tw.get_legend_handles_labels()[0]:
             tw.legend(fontsize=6, loc="upper right", ncol=6)
     np.atleast_1d(axes)[-1].set_xlabel(f"ms after the {what} key is pressed")

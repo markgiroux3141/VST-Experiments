@@ -1,0 +1,151 @@
+{
+  "geometry": {
+    "loops_m": [
+      0.2175,
+      0.1177,
+      0.3256
+    ],
+    "slide_m": -0.0128,
+    "lip_mu": 7.334,
+    "length_m": 1.3931
+  },
+  "source": "web: https://gitlab.inria.fr/openwind/openwind (OpenWInD 0.4.1, examples/frequential/Geom_trumpet_conical.txt)",
+  "set": [
+    "LIP_Q=15"
+  ],
+  "transitions_to_G4": {
+    "from F#4: one piston up (2)": {
+      "settle_ms": 33.0,
+      "unpitched_ms": 0,
+      "glide_ms": 34,
+      "steady_hz": 345.54
+    },
+    "from E4: two pistons up (1+2)": {
+      "settle_ms": 32.0,
+      "unpitched_ms": 10,
+      "glide_ms": 23,
+      "steady_hz": 345.54
+    },
+    "from D4: two pistons up (1+3)": {
+      "settle_ms": 45.0,
+      "unpitched_ms": 17,
+      "glide_ms": 24,
+      "steady_hz": 345.54
+    },
+    "from C4: a lip slur up": {
+      "settle_ms": 82.0,
+      "unpitched_ms": 33,
+      "glide_ms": 42,
+      "steady_hz": 345.54
+    },
+    "from C5: a lip slur down": {
+      "settle_ms": 136.0,
+      "unpitched_ms": 11,
+      "glide_ms": 113,
+      "steady_hz": 345.55
+    },
+    "from A4: pistons and lips (1+2, partial 4)": {
+      "settle_ms": 92.0,
+      "unpitched_ms": 25,
+      "glide_ms": 60,
+      "steady_hz": 345.54
+    },
+    "tongued from silence": {
+      "settle_ms": 185.0,
+      "unpitched_ms": 14,
+      "glide_ms": 136,
+      "steady_hz": 345.54
+    },
+    "from E4, ideal valves": {
+      "settle_ms": 26.0,
+      "unpitched_ms": 12,
+      "glide_ms": 11,
+      "steady_hz": 345.54
+    },
+    "from C4, ideal lips": {
+      "settle_ms": 76.0,
+      "unpitched_ms": 28,
+      "glide_ms": 41,
+      "steady_hz": 345.54
+    }
+  },
+  "crossing_takes": {
+    "settle_ms": [
+      44.0,
+      37.0,
+      26.0,
+      27.0,
+      25.0
+    ],
+    "unpitched_ms": [
+      15,
+      4,
+      0,
+      0,
+      6
+    ]
+  },
+  "phrase": {
+    "real_time_factor": {
+      "phrase_fingers": 3.23,
+      "phrase_fingers_take2": 3.27,
+      "phrase_ideal_fingers": 3.25
+    },
+    "notes": 64,
+    "seconds": 11.47
+  },
+  "compute_s": 328.7,
+  "takes": [
+    {
+      "take": "transitions_to_G4",
+      "seconds": 16.65,
+      "peak_dbfs_dry": 5.454540282656915,
+      "lowered_dry_db": -5.541836390705917,
+      "peak_dbfs_plate": 4.63580731403337,
+      "lowered_plate_db": -4.723103422082371,
+      "order": [
+        "from F#4: one piston up (2)",
+        "from E4: two pistons up (1+2)",
+        "from D4: two pistons up (1+3)",
+        "from C4: a lip slur up",
+        "from C5: a lip slur down",
+        "from A4: pistons and lips (1+2, partial 4)",
+        "tongued from silence",
+        "from E4, ideal valves",
+        "from C4, ideal lips"
+      ]
+    },
+    {
+      "take": "crossing_five_takes",
+      "seconds": 6.249895833333333,
+      "peak_dbfs_dry": -8.19018945744071,
+      "peak_dbfs_plate": -8.461417078583857
+    },
+    {
+      "take": "phrase_fingers",
+      "seconds": 11.47,
+      "peak_dbfs_dry": -8.617773627478325,
+      "peak_dbfs_plate": -6.9434121194538
+    },
+    {
+      "take": "phrase_fingers_take2",
+      "seconds": 11.47,
+      "peak_dbfs_dry": -8.589757084835977,
+      "peak_dbfs_plate": -6.649843573000565
+    },
+    {
+      "take": "phrase_ideal_fingers",
+      "seconds": 11.47,
+      "peak_dbfs_dry": 8.469414853362213,
+      "lowered_dry_db": -8.556710961411216,
+      "peak_dbfs_plate": 7.560922620051231,
+      "lowered_plate_db": -7.6482187281002325
+    },
+    {
+      "take": "phrase_crossfaded_samples",
+      "seconds": 11.47,
+      "peak_dbfs_dry": -9.916773910502748,
+      "peak_dbfs_plate": -7.517363721698308
+    }
+  ]
+}
