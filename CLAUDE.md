@@ -309,7 +309,25 @@ Second round (the user heard Bb3 / B3 warble, the top break up, the tuning off):
 (quasi-periodic, inharmonic first resonances) is gone and 26 of 27 notes speak cleanly at mf,
 but G#5 doesn't speak, pitch is only 48 -> 42 c rms, and the channel made the tone brighter
 (bands 7.3 -> 15.7 dB vs Iowa mf, +15-30 dB over 4 kHz). Open (the user's): that trade-off,
-the bell's shape, the octave keys' holes. Queued: a bassoon.
+the bell's shape, the octave keys' holes. **The tuba** (2026-11-29/30; the doc's "The tuba"):
+`tuba.py` on `brass.py` unchanged (the tuba's constants and breath law set per call by
+`tuba.engine()`; every impedance with valves through `tuba.input_impedance`: brass's trumpet
+stroke leaves a tuba port open). No measured tuba bore is public, so the BBb's bore is fitted to
+a measured Besson BE994's input impedance (Mattéoli et al. 2022 Fig. 3a, digitized by
+`scripts/digitize_be994_impedance.py` -> `data/datasheets/matteoli_2022_be994_impedance.csv`, the
+PDF in the ignored `cache/woodwind/sources/`; the user's choice over the Iowa CC, which stays the
+tone reference): published ends (PT-50 cup / throat, 18.54 mm bore, 483 mm bell), the lengths
+and a 5-knot branch fitted to its 12 resonances (12.3 c rms) **and** to valves 1 / 4 lowering
+resonances 2-6 alike (an assumption: the open impedance alone fitted a bore whose valves didn't
+work); four plain valves (the user's: compensation later), loops tuned on the impedance;
+Mattéoli's lips unfitted; the breath a power law through the model's thresholds; fits cached in
+`cache/woodwind/tuba_*` (the bore ~40 min, the rest ~25 min, keyed on the code's syntax tree) ->
+`scripts/tuba_study.py` -> `reports/woodwind/tuba/`, `scripts/tuba_tone.py` against the Iowa MIS
+tuba (`real instrument samples/Iowa MIS tuba/`, `reference.TUBA`: band-limited note finder,
+notes verified by pitch), `tests/test_tuba.py`. Found: F2-D4 in tune (17-20 c rms), the bottom
+octave ~60 c sharp from the lips, Eb1 / E1 the non-compensating flaw, no pedal Bb0, slurs and
+attacks slow (119-600 ms), h1 9-15 dB too strong: the one-mode lip's faults, larger than on the
+trumpet. Open (the user's): listen; a two-mode lip; the compensating valves. Queued: a bassoon.
 
 Invented instruments and processors (2026-11-06, a brainstorm with the user, parked; nothing
 built): [docs/INVENTED_DEVICES.md](docs/INVENTED_DEVICES.md). It has a method for designing

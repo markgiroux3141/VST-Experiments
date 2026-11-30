@@ -1,0 +1,40 @@
+device: Besson BE994 Sovereign Bb contrabass tuba (with a Perantucci PT-50 mouthpiece), for the tuba's bore
+document: >-
+  R. Mattéoli, J. Gilbert, S. Maugeais, C. Vergez, S. Terrien, F. Ablitzer, "Diversity of ghost
+  notes in tubas, euphoniums and saxhorns", arXiv:2207.05395v3 (22 Jul 2022); published in
+  Acta Acustica 6, 32 (2022), open access
+publisher: arXiv (preprint); EDP Sciences (Acta Acustica)
+date: 2022-07-22
+local_copy: ../../cache/woodwind/sources/matteoli_2022_ghost_notes_arxiv_2207.05395v3.pdf
+local_copy_sha256: ee81d6e807fe5f923aeb20d3349e4b81f76b3c47a283d1654725a7a9a339ed04
+local_copy_note: >-
+  Kept in the git-ignored cache: arXiv's licence for this paper is its non-exclusive
+  distribution licence, not one that lets the repo redistribute it. The Acta Acustica version
+  (CC BY) is bot-blocked; it can replace the local copy if fetched by hand.
+scan_source: "web: https://arxiv.org/pdf/2207.05395v3"
+digitized_with: >-
+  the measured curve's vector path (matplotlib's blue C0, 548 segments) on PDF page 5
+  (PyMuPDF; scripts/digitize_be994_impedance.py): segment end points mapped through the panel's
+  grid lines found in the same page (100 Hz at x 103.94 pt, 500 Hz at 190.80; 10^5 at y 123.43,
+  10^7 at 80.17, log), each point once
+digitized_by: Claude Code
+digitized_on: 2026-11-29
+files:
+  matteoli_2022_be994_impedance.csv:
+    figure: >-
+      Figure 3a, top: "modulus ... of the input impedance of the Bb-contrabass tuba with respect
+      to frequency. Blue curve: measured impedance" (Table 1: Besson BE994, Perantucci PT-50
+      mouthpiece); measured with the device of Macaluso & Dalmont 2011 mounted on the
+      mouthpiece (the photograph, Figure 3b), valves up
+    columns: "f_hz, z_pa_s_per_m3 (|Z|, kg m^-4 s^-1)"
+    coverage: "21.0 to 500.1 Hz, 548 points (~0.9 Hz apart)"
+estimated_error: >-
+  The path's points are the plotted samples: frequency to ~0.1 pt (~0.5 Hz) and the point
+  spacing (~0.9 Hz), so a resonance's frequency to ~0.3 Hz after a parabola through its top
+  three points (~9 c at 58 Hz, ~1.5 c at 350 Hz); |Z| within ~2 % on the smooth stretches. The
+  measurement's floor is noisy below ~50 Hz (the pedal resonance near 33 Hz is one peak among
+  wiggles). Resonances found by the script: 58.53, 85.63, 115.28, 145.94, 175.26, 203.4, 233.9,
+  262.7, 288.8, 321.3, 353.5 Hz.
+notes: >-
+  The paper gives no temperature for the measurement. Used to fit the tuba's bore
+  (varimu/woodwind/tuba.py): no measured tuba bore is public (docs/WOODWIND_PLAN.md "The tuba").

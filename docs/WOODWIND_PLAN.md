@@ -485,8 +485,169 @@ resonance alone per note, a note "speaking" if within 150 c):
 5. **The embouchure with dynamics** (players blow harder and loosen the lips together).
 6. **A bassoon** on the same engine (Almeida et al. measured a bassoon reed too).
 
+## The tuba (2026-11-29, the user's next step)
+
+`varimu/woodwind/tuba.py` (the instrument, on `brass.py` unchanged), `scripts/tuba_study.py` ->
+`reports/woodwind/tuba/` (README the listening guide), `scripts/tuba_tone.py`,
+`tests/test_tuba.py`. A BBb contrabass tuba: a keyboard key presses its four valves and sets
+the lips, as on the trumpet, on a 5.7 m horn that widens for most of its length.
+
+### The data: no measured tuba bore is public
+
+Looked for first (the lesson of the clarinet and the oboe), and not found:
+- OpenWInD's examples have a trumpet, a trombone and an oboe (its valved example is a toy);
+- the Edinburgh brass theses (Braden 2006, Woolley 2006, Newton 2009, Hendrie 2009, Logie 2012,
+  Harrison 2018) measure trumpets and trombones. Myers' 1998 thesis tabulates scalar parameters
+  per instrument, not bores;
+- Myers, "The Typology and Timbre of the Tuba" (Michaelstein 2014; Wissner 2019) has measured
+  tuba bores, but only in a print book. Campbell, Gilbert & Myers' *The Science of Brass
+  Instruments* (Springer 2021) has bore plots.
+
+What is measured and public: the **input impedance of a Besson BE994 Bb contrabass tuba** (with
+a Perantucci PT-50 mouthpiece, valves up), in Mattéoli et al., "Diversity of ghost notes in
+tubas, euphoniums and saxhorns" (arXiv:2207.05395; Acta Acustica 2022), Fig. 3a. Its curve is a
+vector path in the PDF:
+- digitized by `scripts/digitize_be994_impedance.py` ->
+  `data/datasheets/matteoli_2022_be994_impedance.csv`, with a provenance sidecar beside it;
+- the PDF itself is kept in the git-ignored `cache/woodwind/sources/`: arXiv's licence doesn't
+  let the repo redistribute it, and the journal's CC BY copy is bot-blocked;
+- it gives 12 resonances: the pedal's at 33.0 Hz above a noisy floor, then 58.3-353.3 Hz. They
+  lie nearly on Bb0's harmonic series, as a cone's do: the 3rd 38 c flat, the 4th 22 c flat,
+  the rest within 18 c.
+
+The Iowa MIS tuba is a Miraphone 1865U CC with five rotary valves (David Spies, 2003; an
+Earthworks mic at 5 feet). It is downloaded to the untracked `real instrument samples/Iowa MIS
+tuba/` (`reference.TUBA`). Nothing of that instrument is measured. The user chose:
+- **the BBb fitted to the BE994**, with Iowa as a family tone reference (a whole tone higher,
+  rotary valves);
+- **four plain valves first** (the BE994 is compensating, 3 + 1).
+
+The Iowa files need more care than the others:
+- **A hiss floor only 25-32 dB under the notes**, mostly above 5 kHz. The note finder reads its
+  envelope in 20 Hz-1.5 kHz (`Set.envelope_band_hz`).
+- **The C1-B1 files' lowest notes break into fragments.** Their runs pair from the file's end
+  (`Set.align_end`), and only notes whose measured f0 is within 50 c are used: mf F1-C4, ff
+  E1-C4, pp mostly the top octave.
+- **The hiss also sets the mf and pp bands above 1.5 kHz** (mf reads brighter there than ff).
+  For the tuba the harmonics are the measure, and the bands count only at ff.
+
+### The instrument (`tuba.py`)
+
+- **The bore is fitted to the measured impedance** (`fit_bore`): bore reconstruction with a small
+  family, on the simulation's own grid (`impedance.py` on `brass.build`'s network).
+  - **Published, fixed:** the PT-50's 33 mm cup and 8.3 mm throat, the BE994's 18.54 mm bore and
+    483 mm bell (sources in `tuba.SOURCES`).
+  - **Provisional, fixed:** the cup's depth (32 mm, a funnel) and the backbore to a 13.5 mm exit
+    (the PT-50's published "Schaft", read as that).
+  - **Fitted:** the leadpipe's length (a cone from the backbore to the valve bore), the valve
+    section's (a cylinder at the valve bore), and the expanding branch after it: its length and
+    its radius at five knots, a monotone cubic in log radius to the bell's rim.
+- **Three fits, and why the last one is kept** (each a differential evolution, then Nelder-Mead):
+
+  | Fit | Resonances | The valves | Pedal resonance |
+  |---|---|---|---|
+  | The 11 resonances from 58 Hz | 11.3 c rms | valve 1 lowers resonance 2 by 120 c, 3 by 76, 4 by 200 | 36.5 Hz (+180 c) |
+  | + valves 1 and 4 lowering resonances 2-6 alike | 7.0 c | spread 6.9 c | 23.4 Hz (-595 c) |
+  | + the measured pedal resonance (kept) | 12.3 c on all 12 | spread 14.6 c (valve 1: -169 to -199 c) | 32.6 Hz (-17 c) |
+
+  - **First fit:** the open impedance alone can't tell a bore whose valves work from one whose
+    don't. A cylinder spliced into a cone near its narrow end adds mass but little volume, so it
+    lowers a low mode by roughly k²: in a pure cone a 0.6 m loop moved resonance 2 by 54 c and
+    resonance 4 by 279. The trumpet's measured bore, by contrast, keeps its valves even (valve 1
+    -236 / -200 / -226 c on resonances 2-4). So the second fit adds a playable tuba's valves as an
+    assumption (model knowledge).
+  - **Second fit:** its long narrow front made the horn trumpet-like at the bottom and put the
+    pedal resonance 595 c low.
+  - **Third fit:** with the measured pedal resonance as a 12th target, one bore does both. It has
+    a short leadpipe (0.36 m), a short valve section (0.53 m) and a long, slowly widening branch
+    (4.66 m), 5.68 m in all with the slide.
+  - **The bounds:** the polish left the evolution's search box. The box's 0.5-1.3 m leadpipe was a
+    guess; the fitted lengths are the data's.
+  - **Not fitted, from the plot:** above 300 Hz the model's resonances stand ~2x higher than the
+    measured ones (`bore.png`).
+- **The valves:** provisional positions, 50 mm windways, loops at the valve bore.
+  - Each loop's length is tuned on the input impedance (`tune`): the 4th resonance (Bb2) with
+    that valve alone 2 / 1 / 3 / 5 semitones lower. That gives 848 / 450 / 1227 / 2021 mm; a
+    whole cone's needs longer loops than plain fractions of its length.
+  - The chart is the 4-valve one (4 for 5 semitones down, 2+4 for 6, 1+4 for 7), Eb1-D4.
+- **The engine is `brass.py` unchanged.** The tuba's constants (a 29 mm piston stroke, the
+  uncapped rest opening, slower pistons, its breath law) are set per call by `tuba.engine()`, so
+  the trumpet's fits stay cached. Every impedance with valves goes through it too
+  (`tuba.input_impedance`): with the trumpet's 18 mm stroke, shorter than the tuba port's
+  diameter, a tuba valve up left its loop port partly open (found by the tests).
+- **The lips are Mattéoli et al.'s, unfitted:** the values LAUM uses for every tuba in the
+  ghost-note paper (w 12 mm, Q 7, mu 9.09 kg/m², H = 0.074 / f_l).
+  - The rest opening is uncapped, as theirs (the trumpet capped it at 1 mm).
+  - Elliott & Bowsher's openings span lip resonances of 100-450 Hz, so the tuba's 25-100 Hz
+    extrapolate H.
+  - No measured tuba blowing thresholds were found (Bouhuys and Fletcher measured trumpets, horns
+    and woodwinds), so nothing is fitted to thresholds.
+- **The breath follows the model's own thresholds** (`fit_breath`). The tuba's thresholds aren't
+  proportional to f: 573 Pa at Bb1 to 3.5 kPa at Bb3 (8.4 to 15 Pa/Hz). So the law is a power
+  law, 9.85 Pa/Hz × 100 Hz × (f / 100 Hz)^1.29, and the player blows 1.25-3x it over velocity.
+  It is installed as brass's `breath_pa` inside `engine()`. A single K left the soft high notes
+  under threshold.
+- **Slots and slide**, as the trumpet's:
+  - the lips' ratio per note sits at the middle of its slot, counting only periodic notes (the
+    oboe's criterion);
+  - the main slide is the one played-pitch value, pulled 22 mm.
+- **The caches:** the bore is cached on its own code, constants and the measured curve
+  (`_bore_key`). Everything after it is cached on this module's syntax tree without docstrings
+  (`_code_key`), so fixing the prose costs no refit.
+
+### What it showed
+
+- **Pitch: F2-D4 plays about in tune** (all 22 notes speak, 17 / 20 c rms soft / loud). The
+  horn's own resonances there sit ~30 c flat, as the measured BE994's do, and the lips lift
+  them.
+- **The bottom octave plays ~60 c sharp** (Eb1-E2: +64 c soft, +53 c loud on average), although
+  the horn is in tune there on average (-1 c). This is the one-mode lip's sharpening (the
+  Forum Acusticum 2023 paper in the trumpet's options), far stronger at the tuba's low lip
+  frequencies.
+- **Eb1 (1+4) and E1 (2+4) barely speak.** Their resonances are 112 and 72 c sharp on the
+  impedance: a non-compensating tuba's flaw, as a prediction.
+- **The pedal Bb0 doesn't speak at Bb0.** It plays 230-510 c above, near the first resonance.
+  A real tuba's pedal is held by its upper resonances.
+- **Transitions differ by origin, as on the trumpet, but are slow:**
+
+  | Into Bb2 | Settles in | Unpitched |
+  |---|---|---|
+  | One valve | 119 ms | 0 ms |
+  | Two valves | ~180 ms | ~80 ms |
+  | Lip slurs | 257-334 ms | 61-77 ms |
+  | Tongued from silence | 596 ms | |
+
+  Five takes of a crossing settle in 91-198 ms. A change of partial or the tongue lets the
+  oscillation fall 10-25 dB, and it regrows slowly: the trumpet's problem, worse.
+- **Tone against Iowa:** harmonics 12.5 dB rms at mf, 13.3 at ff.
+  - **The low notes' fundamental is far too strong:** +9 dB on average at mf, +15 at ff. The
+    real tuba's F1-C2 have h1 13-29 dB under the strongest harmonic, with the energy at h4-h6;
+    the model's C2 has h1 on top.
+  - **The top notes are too pure.**
+  - **Lip Q 15 (a preview)** brings the harmonics to 11.3 dB and the ff bands from 9.9 to
+    6.4 dB, but leaves h1 where it is.
+- **Cost:** 6.2x slower than real time in Python (2572 nodes, 16 ports).
+
+### Options (the user's call)
+
+1. **Listen** (`reports/woodwind/tuba/README.md`): the valve changes against the crossfaded
+   samples, and `vs_iowa_mf.wav`.
+2. **The lip model.** The passive horn now matches a measured tuba, so the tuba's remaining
+   faults are the lips': the sharp bottom octave, the missing pedal, the slow attacks and
+   slurs, and the strong fundamental. All four are the one-mode lip's known faults, larger here.
+   A two-mode lip (the trumpet's option 3: Cullen, Gilbert & Campbell 2000; Newton et al. 2008)
+   is the physics candidate for all four. It is an engine change (a module beside `brass.py`,
+   so the trumpet's fits stay), and it needs a sourced second mode.
+3. **The compensating valves** (the BE994's real system): a 4th valve that routes the air back
+   through extra loops on valves 1-3. They are the cure for Eb1 / E1. The loops' lengths aren't
+   published; they would be tuned on the impedance as the others.
+4. **A measured bore** would replace the reconstruction: Myers' Michaelstein paper, or
+   Campbell, Gilbert & Myers 2021, if the user can get the pages.
+5. **The Iowa horn as built:** a CC with rotary valves (its 5th valve too), once a CC
+   measurement exists.
+
 ## Queued (the user's, 2026-11-29)
 
-After the clarinet: brass (built: the trumpet, above; a tuba is the same engine with its own
-bore and four valves) and the double reeds (built: the oboe, above; a bassoon is the same
-engine with its bore, its double reed's own figures and the boot's doubled holes).
+After the clarinet: brass (built: the trumpet and the tuba, above) and the double reeds (built:
+the oboe, above, parked; a bassoon is the same engine with its bore, its double reed's own
+figures and the boot's doubled holes).

@@ -41,6 +41,11 @@ class Instrument:
     # Each control's opening 0..1 per sample (n x hole_names) for the plots; None: the
     # holes' open area over their full area.
     openings: Callable[[Controls], np.ndarray] | None = None
+    # The analysis' windows: YIN's frame (at least ~a period of the lowest note), the pitch
+    # plot's span after the press, and the waveform plot's span before / after it (ms).
+    yin_frame_s: float = 0.016
+    plot_ms: float = 160.0
+    wave_ms: tuple[float, float] = (15.0, 45.0)
 
 
 def to48(x: np.ndarray) -> np.ndarray:
@@ -67,14 +72,14 @@ def transition(
     return inst.simulate(ctl) | {"ctl": ctl}
 
 
-def analyse(out: dict, fmin: float, fmax: float) -> dict:
+def analyse(out: dict, fmin: float, fmax: float, frame_s: float = 0.016) -> dict:
     """From the press on: the f0 track (cents re the steady target), the settle time (f0
     within +-10 c and level within 1 dB of the steady state for good), and within it the
     time with no pitch (YIN finds no period: the air column aperiodic) and the time with a
     pitch on its way (a glide)."""
     mp = signal.resample_poly(out["mouthpiece"], 1, 4)  # 24 kHz is plenty for f0
     fs = FS_SIM / 4
-    t, f0, rms = yin_track(mp, fs, fmin=fmin, fmax=fmax, frame_s=0.016, hop_s=0.001)
+    t, f0, rms = yin_track(mp, fs, fmin=fmin, fmax=fmax, frame_s=frame_s, hop_s=0.001)
     steady = (t > PRESS_S + 0.6) & (t < PRESS_S + 0.85)
     f_ss = float(np.nanmedian(f0[steady]))
     r_ss = float(np.median(rms[steady]))
@@ -113,7 +118,8 @@ def plot_waveforms(inst: Instrument, runs: list[tuple[str, dict]], path: Path, w
     """The mouthpiece pressure around the press, with each moving hole's open fraction."""
     plt = _plt()
     fig, axes = plt.subplots(len(runs), 1, figsize=(10, 1.6 * len(runs)), sharex=True)
-    i0, i1 = int((PRESS_S - 0.015) * FS_SIM), int((PRESS_S + 0.045) * FS_SIM)
+    before_s, after_s = inst.wave_ms[0] / 1000, inst.wave_ms[1] / 1000
+    i0, i1 = int((PRESS_S - before_s) * FS_SIM), int((PRESS_S + after_s) * FS_SIM)
     t_ms = 1000 * (np.arange(i0, i1) / FS_SIM - PRESS_S)
     full = np.pi * inst.hole_b_m**2
     for ax, (label, out) in zip(np.atleast_1d(axes), runs, strict=True):
@@ -159,7 +165,7 @@ def run_transitions(
     fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(10, 7), sharex=True)
     for label, origin, ideal in cases:
         out = transition(inst, origin, target, ideal, vel=vel)
-        a = analyse(out, fmin, fmax)
+        a = analyse(out, fmin, fmax, inst.yin_frame_s)
         keys = ("settle_ms", "unpitched_ms", "glide_ms", "steady_hz")
         results[label] = {k: a[k] for k in keys}
         runs.append((label, out))
@@ -177,7 +183,7 @@ def run_transitions(
     ax2.set_ylim(-30, 8)
     ax2.set_ylabel("level, dB re steady")
     ax2.set_xlabel(f"ms after the {what} key is pressed")
-    ax2.set_xlim(-40, 160)
+    ax2.set_xlim(-40, inst.plot_ms)
     ax1.legend(fontsize=8, loc="best")
     ax1.set_title(f"Reaching {what}: the mouthpiece pressure's pitch and level")
     fig.tight_layout()
@@ -207,7 +213,7 @@ def run_takes(
     settle, unpitched, audio = [], [], []
     for seed in range(1, n + 1):
         out = transition(inst, origin, target, seed=seed)
-        a = analyse(out, fmin, fmax)
+        a = analyse(out, fmin, fmax, inst.yin_frame_s)
         settle.append(a["settle_ms"])
         unpitched.append(a["unpitched_ms"])
         print(f"  seed {seed}: settle {a['settle_ms']} ms, unpitched {a['unpitched_ms']} ms")

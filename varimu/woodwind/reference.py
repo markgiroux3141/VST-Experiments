@@ -36,6 +36,12 @@ class Set:
     root: Path
     prefix: str
     octaves: dict
+    # The band the note finder's envelope is read in (None: the whole signal). The tuba's
+    # recordings have a hiss floor (mostly above 5 kHz) only 25-32 dB under the notes.
+    envelope_band_hz: tuple[float, float] | None = None
+    # Pair the runs with the notes from the file's end when fewer runs than notes are found
+    # (the tuba's lowest notes break into fragments; its top notes cut cleanly).
+    align_end: bool = False
 
 
 # The oboe (web: https://theremin.music.uiowa.edu/MISoboe.html): a Howarth S5, full
@@ -49,7 +55,14 @@ OBOE_OCTAVES = {
     "C6Ab6": range(84, 93),
 }
 
+# The tuba (web: https://theremin.music.uiowa.edu/MIStuba.html): a Miraphone 1865U CC tuba
+# (5 rotary valves), played by David Spies (2003), anechoic, an Earthworks mic at 5 feet,
+# downsampled to 16 bit / 44.1 kHz, chromatic, concert pitch; C1-B1, C2-B2, C3-C4.
+IOWA_TUBA = SAMPLES / "Iowa MIS tuba"
+TUBA_OCTAVES = {"C1B1": range(24, 36), "C2B2": range(36, 48), "C3C4": range(48, 61)}
+
 CLARINET = Set(IOWA, "BbClar", OCTAVES)
+TUBA = Set(IOWA_TUBA, "Tuba", TUBA_OCTAVES, envelope_band_hz=(20.0, 1500.0), align_end=True)
 TRUMPET = Set(IOWA_TRUMPET, "Trumpet.novib", TRUMPET_OCTAVES)
 OBOE = Set(IOWA_OBOE, "Oboe", OBOE_OCTAVES)
 BANDS_HZ = ((50, 1500), (1500, 4000), (4000, 8000), (8000, 16000))
@@ -95,7 +108,11 @@ def notes(dyn: str, octave: str, kind: Set = CLARINET) -> dict[int, np.ndarray]:
     if x.ndim > 1:
         x = x.mean(axis=1)
     hop = int(0.01 * fs)
-    env = np.sqrt(np.convolve(x * x, np.ones(hop) / hop, "same"))[::hop]
+    e = x
+    if kind.envelope_band_hz is not None:
+        sos = signal.butter(4, kind.envelope_band_hz, "bandpass", fs=fs, output="sos")
+        e = signal.sosfiltfilt(sos, x)
+    env = np.sqrt(np.convolve(e * e, np.ones(hop) / hop, "same"))[::hop]
     on = 20 * np.log10(np.maximum(env, 1e-12) / env.max()) > -35
     runs, start = [], None
     for i, v in enumerate(np.append(on, False)):
@@ -106,6 +123,8 @@ def notes(dyn: str, octave: str, kind: Set = CLARINET) -> dict[int, np.ndarray]:
                 runs.append((start * hop, i * hop))
             start = None
     midis = list(kind.octaves[octave])
+    if kind.align_end and len(runs) < len(midis):
+        midis = midis[len(midis) - len(runs) :]
     out = {}
     for m, (a, b) in zip(midis, runs, strict=False):
         q = (b - a) // 4
@@ -113,9 +132,15 @@ def notes(dyn: str, octave: str, kind: Set = CLARINET) -> dict[int, np.ndarray]:
     return out
 
 
-def reference_tones(dyn: str, kind: Set = CLARINET) -> dict[int, Tone]:
+def reference_tones(
+    dyn: str, kind: Set = CLARINET, verify_cents: float | None = None
+) -> dict[int, Tone]:
+    """Every note's tone; ``verify_cents``: only notes whose measured f0 is within that of
+    the note's (a cut that went wrong, or a note played out of its slot, is left out)."""
     out = {}
     for octave in kind.octaves:
         for m, seg in notes(dyn, octave, kind).items():
-            out[m] = tone(seg, 44100.0, hz(m))
+            t = tone(seg, 44100.0, hz(m))
+            if verify_cents is None or abs(1200 * np.log2(t.f0_hz / hz(m))) < verify_cents:
+                out[m] = t
     return out
