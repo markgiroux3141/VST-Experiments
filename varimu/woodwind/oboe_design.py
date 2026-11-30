@@ -1,9 +1,10 @@
 """The oboe: designed (docs/WOODWIND_PLAN.md, "The designed oboe", 2026-11-30).
 
 **The main oboe** is ``main_oboe()``: the design chosen by the user (the dark reed, candidate
-``v0p0756_lips2_held_pp``), frozen with its embouchures, its third octave and its per-note
-lips in ``config/woodwind/oboe.json`` (written by ``scripts/oboe_design_study.py --freeze``).
-What follows is how it was designed.
+``v0p0756_lips2_held_pp``), frozen with its embouchures, its third octave, its per-note
+lips and its ff embouchure (``Oboe.ff_slots`` / ``ff_lips``: the lips opened at ff, found by
+``--ff``) in ``config/woodwind/oboe.json`` (written by ``scripts/oboe_design_study.py
+--freeze``). What follows is how it was designed.
 
 The measured Strasser (``oboe.py``) is a copy of one instrument from incomplete data: its
 resonances are stretched (the 1979 table's cones lack a maker's reaming), Bb3 / B3 sat on
@@ -74,6 +75,20 @@ FIXED_HOLES = (17, 18)  # the trill keys: never opened by the chart, left as the
 STEP_M = 2e-3  # the designed bore's sampling
 PLAYER_VERSION = 1  # bump when ``perform`` / ``blow`` / ``played`` here change a note
 PP_VEL = 1 / 6  # velocities up to this play ``Oboe.pp_slots`` (pp is 0, mp 1/3: oboe.DYN_VEL)
+# Above mf the embouchure moves toward ``Oboe.ff_slots`` / ``ff_lips`` (2026-11-30, the main
+# oboe's ff): the share ((vel - MF_VEL) / (1 - MF_VEL))^2, 0 at and below mf (every note there
+# exactly as before), 1 at ff; squared so that the louder phrases of the music (0.7-0.8) move
+# little (0.01-0.16 of the way) and the change is smooth at mf. design: chosen, not measured
+# (players open the lips as they push into ff; how far per dynamic isn't published).
+MF_VEL = 2 / 3
+
+
+def ff_share(vel: float) -> float:
+    """How far toward the ff embouchure a note at ``vel`` is (0 up to mf, 1 at ff)."""
+    if vel <= MF_VEL:
+        return 0.0
+    return min((vel - MF_VEL) / (1.0 - MF_VEL), 1.0) ** 2
+
 
 _X0, _R0 = ob.bore_profile()
 _X0, _R0 = np.asarray(_X0), np.asarray(_R0)
@@ -111,6 +126,11 @@ class Oboe(ob.Geometry):
     # Empty: as before (the keys and the played notes unchanged).
     pp_slots: tuple[tuple[int, float, float], ...] = ()
     lips: tuple[tuple[int, float, float], ...] = ()
+    # The ff embouchure (2026-11-30, the main oboe's ff: the dark lips close the reed under
+    # ff's breath): (MIDI, reed Hz, beating Pa) and (MIDI, damping 1/s, smoothing x S0), what a
+    # note plays at vel 1, blended in above mf by ``ff_share``. Empty: as before.
+    ff_slots: tuple[tuple[int, float, float], ...] = ()
+    ff_lips: tuple[tuple[int, float, float], ...] = ()
     # Chart entries beyond oboe.CHART (the third octave: THIRD_OCTAVE): (MIDI, controls).
     extra: tuple[tuple[int, tuple[str, ...]], ...] = ()
 
@@ -119,22 +139,46 @@ class Oboe(ob.Geometry):
             f = next((f for m, f, _ in self.pp_slots if m == midi), None)
             if f is not None:
                 return f
-        return self.embouchure(midi)
+        f = self.embouchure(midi)
+        w = ff_share(vel)
+        if w > 0.0:
+            ff = next((f2 for m, f2, _ in self.ff_slots if m == midi), None)
+            if ff is not None:  # the lips' place: in log frequency
+                return ff if w >= 1.0 else f * (ff / f) ** w
+        return f
 
     def lip_pressure_at(self, midi: int, vel: float) -> float:
         if vel <= PP_VEL:
             pm = next((pm for m, _, pm in self.pp_slots if m == midi), None)
             if pm is not None:
                 return pm
-        return self.lip_pressure(midi)
+        pm = self.lip_pressure(midi)
+        w = ff_share(vel)
+        if w > 0.0:
+            ff = next((p2 for m, _, p2 in self.ff_slots if m == midi), None)
+            if ff is not None:
+                return ff if w >= 1.0 else pm + w * (ff - pm)
+        return pm
 
     def damping_at(self, midi: int, vel: float) -> float:
         own = dr.REED_DAMPING_S if self.damping_s is None else self.damping_s
-        return next((d for m, d, _ in self.lips if m == midi), own)
+        d = next((d for m, d, _ in self.lips if m == midi), own)
+        w = ff_share(vel)
+        if w > 0.0:
+            ff = next((d2 for m, d2, _ in self.ff_lips if m == midi), None)
+            if ff is not None:
+                return ff if w >= 1.0 else d + w * (ff - d)
+        return d
 
     def smoothing_at(self, midi: int, vel: float) -> float:
         own = dr.SMOOTH_S if self.smooth_s is None else self.smooth_s
-        return next((s for m, _, s in self.lips if m == midi), own)
+        s = next((s for m, _, s in self.lips if m == midi), own)
+        w = ff_share(vel)
+        if w > 0.0:
+            ff = next((s2 for m, _, s2 in self.ff_lips if m == midi), None)
+            if ff is not None:
+                return ff if w >= 1.0 else s + w * (ff - s)
+        return s
 
     def reed(self) -> dr.Reed:
         return dr.Reed(p_m_pa=self.p_m_pa, volume_m3=self.reed_volume_m3, damping_s=self.damping_s)
@@ -161,6 +205,7 @@ class Oboe(ob.Geometry):
             + ([] if self.damping_s is None and self.smooth_s is None
                else [self.damping_s, self.smooth_s])
             + ([] if not self.lips else [["lips", *self.lips]])
+            + ([] if not self.ff_lips else [["ff_lips", *self.ff_lips]])
             + ([] if not self.extra else [["extra", *self.extra]]),
             sort_keys=True,
         )  # fmt: skip
@@ -197,9 +242,11 @@ MAIN_CONFIG = Path(__file__).resolve().parents[2] / "config" / "woodwind" / "obo
 def main_oboe() -> Oboe:
     """The main oboe, from ``config/woodwind/oboe.json``: the designed tube (its 50
     variables on the Strasser), the reed, each note's embouchure (and pp embouchure), the
-    lips per note and the third octave."""
+    lips per note, the ff embouchure (``ff``: the cells and lips a note plays at ff, when it
+    has its own) and the third octave."""
     d = json.loads(MAIN_CONFIG.read_text())
     midi = ob.midi_of
+    ff = d.get("ff", {})
     base = replace(
         strasser(d["reed"]["volume_m3"]),
         name=d["name"],
@@ -213,6 +260,8 @@ def main_oboe() -> Oboe:
         pp_slots=tuple((midi(n), f, pm) for n, (f, pm) in d["embouchure"]["pp"].items()),
         lips=tuple((midi(n), dmp, sm) for n, (dmp, sm) in d["lips"]["per_note"].items()),
         extra=tuple((midi(n), tuple(c)) for n, c in d["third_octave"]["controls"].items()),
+        ff_slots=tuple((midi(n), f, pm) for n, (f, pm) in ff.get("slots", {}).items()),
+        ff_lips=tuple((midi(n), dmp, sm) for n, (dmp, sm) in ff.get("lips", {}).items()),
     )
 
 
@@ -557,7 +606,7 @@ def simulate(geo: Oboe, ctl) -> dict[str, np.ndarray]:
 
 
 def perform(geo: Oboe, events, seconds, seed=1, ideal=False, start_midi=None, breath=None):
-    lips = bool(geo.lips)
+    lips = bool(geo.lips or geo.ff_lips)
     return dr.perform(
         geo.keys(), geo.hole_b_m, events, seconds, breath or ob.breath_pa, seed, ideal,
         start_midi, geo.embouchure_at, geo.lip_pressure_at,
@@ -689,6 +738,8 @@ def survey(geo: Oboe, workers: int = 14) -> dict[str, dict[str, dict]]:
 
 def _slots_key(geo: Oboe) -> str:
     d = geo.slots if not geo.pp_slots else [geo.slots, "pp", geo.pp_slots]
+    if geo.ff_slots:
+        d = [d, "ff", geo.ff_slots]
     return hashlib.sha256(json.dumps(d).encode()).hexdigest()[:8]
 
 

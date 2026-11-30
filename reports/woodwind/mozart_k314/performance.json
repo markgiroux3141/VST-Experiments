@@ -867,38 +867,38 @@
   {
    "take": "k314_b32-47",
    "seconds": 31.483770833333335,
-   "peak_dbfs_dry": -5.3534330300470785,
-   "peak_dbfs_plate": -4.958156878173323
+   "peak_dbfs_dry": -5.3531838621867935,
+   "peak_dbfs_plate": -4.952190160589691
   },
   {
    "take": "k314_b32-47_take2",
    "seconds": 31.483770833333335,
-   "peak_dbfs_dry": -5.261817875121418,
-   "peak_dbfs_plate": -4.890725549852773
+   "peak_dbfs_dry": -5.264605899931008,
+   "peak_dbfs_plate": -4.791168353137198
   },
   {
    "take": "k314_b39-47",
    "seconds": 17.483770833333335,
-   "peak_dbfs_dry": -5.176423151121953,
-   "peak_dbfs_plate": -5.772282710925874
+   "peak_dbfs_dry": -5.188188843764926,
+   "peak_dbfs_plate": -5.717305583893932
   },
   {
    "take": "k314_b39-47_take2",
    "seconds": 17.483770833333335,
-   "peak_dbfs_dry": -5.555892121134439,
-   "peak_dbfs_plate": -5.605950512021501
+   "peak_dbfs_dry": -5.581832463300447,
+   "peak_dbfs_plate": -5.619496221162059
   },
   {
    "take": "k314_b82-90",
    "seconds": 18.408979166666665,
-   "peak_dbfs_dry": -5.59763464689818,
-   "peak_dbfs_plate": -5.363205547849245
+   "peak_dbfs_dry": -5.601314948393198,
+   "peak_dbfs_plate": -5.374883503330273
   },
   {
    "take": "k314_b82-90_take2",
    "seconds": 18.408979166666665,
-   "peak_dbfs_dry": -5.631053048454454,
-   "peak_dbfs_plate": -5.539302131127575
+   "peak_dbfs_dry": -5.633949296699903,
+   "peak_dbfs_plate": -5.5483920880415045
   },
   {
    "take": "long_notes_vibrato",

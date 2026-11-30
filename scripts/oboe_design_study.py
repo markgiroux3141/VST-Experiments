@@ -5,13 +5,15 @@ oboe (``oboe_design.main_oboe()``, config/woodwind/oboe.json).
 
     uv run --extra listen python scripts/oboe_design_study.py --render          # the main oboe
     uv run --extra listen python scripts/oboe_design_study.py --freeze CANDIDATE
+    uv run --extra listen python scripts/oboe_design_study.py --ff      # the main oboe's ff
     uv run --extra listen python scripts/oboe_design_study.py --design [--volumes CM3 ...]
 
 ``--design`` / ``--converge`` / ``--lips`` / ``--pp`` write reports/woodwind/oboe/design/
 rounds.json (every round of every candidate: targets, passive resonances, the played survey,
 the acceptance test) and tone.json (each candidate against the Iowa oboe). ``--freeze``
 writes a candidate, its third octave (design/high_notes.json, ``scripts/oboe_high_notes.py
---search``) and OWN_LIPS to config/woodwind/oboe.json. ``--render`` plays the main oboe into
+--search``), OWN_LIPS and the ff embouchure (design/ff.json, ``--ff``, when it was searched on
+that candidate) to config/woodwind/oboe.json. ``--render`` plays the main oboe into
 reports/woodwind/oboe/: the chromatic scale, the transitions into D5, five takes of the
 cross, a phrase, the A/B against Iowa, and plots of the tube against the Strasser's (the
 measured oboe it was designed from) in design/.
@@ -492,13 +494,284 @@ def run_pp(cand: str) -> None:
         (OUT / "tone.json").write_text(json.dumps(tone, indent=1))
 
 
+# --- the ff embouchure (2026-11-30, the main oboe's ff) ------------------------------------
+
+# At ff the dark lips (6000/s) close the reed under the breath: 10 of 27 notes silent. A player
+# opens the lips as they push. Per note failing at ff, the lips tried: the note's own at mf (the
+# dark ones, with a new cell), these, and the reed's own (3000/s, 0.1). design: chosen, the
+# damping between the reed's own and the dark lips', the smoothing (more lip on the blades:
+# darker) up to the dark lips'; the first search (only 4500 / 0.5 and the reed's own) passed
+# 26 of 27 but made F4, E5 and A5 brighter.
+FF_LIP_OPTIONS = ((4500.0, 0.5), (4500.0, 1.0), (3000.0, 0.5), (3000.0, 1.0))
+FF_PICKS = 3  # per lips, this many passing secure cells nearest the mf cell go to the tone check
+FF_STEP_DB = 0.5  # in the choice, each grid step away from the mf cell costs this (bands dB)
+FF_PATH = OUT / "ff.json"
+FF_PATH_TRIES = 4  # per note, this many of the best picks are played along the blend
+BETWEEN_VELS = (0.75, 0.8, 0.9)  # the blend's middle, checked after the choice
+
+
+def _ff_pass(c, off) -> bool:
+    return (
+        c is not None
+        and off is not None
+        and abs(c) <= od.ACCEPT["pitch_ppff_c"]
+        and off <= od.ACCEPT["periodic_ppff_db"]
+    )
+
+
+def _played_one(args):
+    """(cents or None, off-harmonic dB or None) of note m on geo at vel."""
+    geo, m, vel = args
+    f, off = od.played(geo, m, vel)
+    if not np.isfinite(f):
+        return None, None
+    return round(od.cents(f, dr.hz(m)), 2), None if not np.isfinite(off) else round(off, 2)
+
+
+def _ff_cell(args):
+    geo, m, lip, f, pm = args
+    g = replace(
+        geo, reed_hz=f, p_m_pa=pm, slots=(), pp_slots=(), ff_slots=(), ff_lips=(),
+        lips=((m, *lip),),
+    )  # fmt: skip
+    return _played_one((g, m, 1.0))
+
+
+def _ff_tone(args):
+    geo, m = args
+    t = _tone_one((geo, m, 1.0))
+    return None if t is None else t.bands_db.tolist()
+
+
+def _with_ff(geo: od.Oboe, slots: dict, lips: dict) -> od.Oboe:
+    return replace(
+        geo,
+        ff_slots=tuple((ob.midi_of(n), f, pm) for n, (f, pm) in slots.items()),
+        ff_lips=tuple((ob.midi_of(n), d, s) for n, (d, s) in lips.items()),
+    )
+
+
+def _all_notes(geo: od.Oboe) -> list[int]:
+    return list(ob.NOTES) + [m for m, _ in geo.extra]
+
+
+def ff_grid_path(base: od.Oboe) -> Path:
+    return od.CACHE / f"oboe_ff_grid_{base.key()}.json"
+
+
+def _ff_grids(base: od.Oboe, wanted: list[tuple[int, tuple]]) -> dict:
+    """Each (note, lips)'s embouchure grid at ff: 40 cells of (cents, off-harmonic dB), cached
+    by the tube's key (a cell's run replaces every embouchure field but the tube's)."""
+    path = ff_grid_path(base)
+    have = json.loads(path.read_text()) if path.exists() else {}
+
+    def k(m, lip):
+        return f"{m}|{lip[0]:g}|{lip[1]:g}"
+
+    todo = [(m, lip) for m, lip in wanted if k(m, lip) not in have]
+    jobs = [(base, m, lip, f, pm) for m, lip in todo for pm in ob.SLOT_PM for f in ob.SLOT_HZ]
+    if jobs:
+        t0 = time.time()
+        print(f"  the ff grid: {len(jobs)} runs", flush=True)
+        res = iter(ob.pmap(_ff_cell, jobs, 14))
+        for m, lip in todo:
+            have[k(m, lip)] = [list(next(res)) for _ in range(len(ob.SLOT_PM) * len(ob.SLOT_HZ))]
+        od.CACHE.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(have))
+        print(f"  ({time.time() - t0:.0f} s)", flush=True)
+    return {(m, lip): have[k(m, lip)] for m, lip in wanted}
+
+
+def run_ff() -> None:
+    """The main oboe's ff embouchure: every note (the third octave too) that fails at ff (vel
+    1) is searched over the lips (its mf lips, FF_LIP_OPTIONS, the reed's own) x the embouchure
+    grid (oboe.SLOT_HZ x SLOT_PM). Per lips the FF_PICKS passing cells (ACCEPT's pp / ff pitch
+    and periodicity) with >= ACCEPT's secure neighbours (cells that speak) nearest the note's
+    mf cell; then each pick's tone against Iowa's ff, scored as the bands error + FF_STEP_DB per
+    grid step, and the FF_PATH_TRIES best played along the blend (BETWEEN_VELS): the note takes
+    the best that breaks it at none of them where its mf embouchure played. Notes that pass
+    keep their mf embouchure at ff. Then the main oboe with the choice: the survey, every note
+    (the third octave too) at BETWEEN_VELS and ff before and after, the tone at ff. Written to
+    design/ff.json (``--freeze`` puts its choice in the config)."""
+    cfg = json.loads(od.MAIN_CONFIG.read_text())
+    base = replace(od.main_oboe(), ff_slots=(), ff_lips=())
+    notes = _all_notes(base)
+    print("the main oboe at ff:", flush=True)
+    runs = ob.pmap(_played_one, [(base, m, 1.0) for m in notes], 14)
+    before = dict(zip(notes, runs, strict=True))
+    fails = [m for m in notes if not _ff_pass(*before[m])]
+    print(f"  {len(fails)} fail: {[ob.name_of(m) for m in fails]}", flush=True)
+    own = (dr.REED_DAMPING_S, dr.SMOOTH_S)
+    options = {}
+    for m in fails:
+        mf = (base.damping_at(m, od.MF_VEL), base.smoothing_at(m, od.MF_VEL))
+        options[m] = list(dict.fromkeys([mf, *FF_LIP_OPTIONS, own]))
+    grids = _ff_grids(base, [(m, lip) for m in fails for lip in options[m]])
+    real = ref.reference_tones("ff", ref.OBOE)
+    table: dict = {}
+    picks = []  # (m, lip, (f, pm), steps)
+    shape = (len(ob.SLOT_PM), len(ob.SLOT_HZ))
+
+    def around(a):
+        pad = np.pad(a.astype(int), 1)
+        return sum(
+            pad[1 + di : 1 + di + shape[0], 1 + dj : 1 + dj + shape[1]]
+            for di in (-1, 0, 1)
+            for dj in (-1, 0, 1)
+            if (di, dj) != (0, 0)
+        )
+
+    for m in fails:
+        i0, j0 = ob.SLOT_PM.index(base.lip_pressure(m)), ob.SLOT_HZ.index(base.embouchure(m))
+        rows = []
+        for lip in options[m]:
+            cells = grids[(m, lip)]
+            c = np.array([np.nan if x[0] is None else x[0] for x in cells]).reshape(shape)
+            off = np.array([np.nan if x[1] is None else x[1] for x in cells]).reshape(shape)
+            ok = np.array([_ff_pass(*x) for x in cells]).reshape(shape)
+            speaks, passing = around(np.isfinite(c)), around(ok)
+            good = ok & (speaks >= od.ACCEPT["secure_neighbours"])
+            near = sorted(
+                zip(*np.nonzero(good), strict=True),
+                key=lambda ij: (abs(ij[0] - i0) + abs(ij[1] - j0), -passing[ij], abs(c[ij])),
+            )[:FF_PICKS]
+            row = {
+                "lips": list(lip),
+                "cents": np.where(np.isfinite(c), c, None).tolist(),
+                "off_db": np.where(np.isfinite(off), off, None).tolist(),
+                "passing": int(ok.sum()),
+                "picks": [],
+            }
+            for i, j in near:
+                steps = abs(int(i) - i0) + abs(int(j) - j0)
+                cell = (ob.SLOT_HZ[j], ob.SLOT_PM[i])
+                row["picks"].append({
+                    "cell": list(cell), "steps": steps, "speaking": int(speaks[i, j]),
+                    "passing": int(passing[i, j]), "cents": float(c[i, j]),
+                    "off_db": float(off[i, j]),
+                })  # fmt: skip
+                picks.append((m, lip, cell, steps))
+            rows.append(row)
+        table[ob.name_of(m)] = {"mf_cell": [ob.SLOT_HZ[j0], ob.SLOT_PM[i0]], "options": rows}
+    print(f"  the tone of {len(picks)} picks", flush=True)
+
+    def chosen(m, lip, cell):
+        mf_lip = (base.damping_at(m, od.MF_VEL), base.smoothing_at(m, od.MF_VEL))
+        mf_cell = (base.embouchure(m), base.lip_pressure(m))
+        slots = {} if cell == mf_cell else {ob.name_of(m): list(cell)}
+        lips = {} if lip == mf_lip else {ob.name_of(m): list(lip)}
+        return slots, lips
+
+    tones = ob.pmap(
+        _ff_tone, [(_with_ff(base, *chosen(m, lip, cell)), m) for m, lip, cell, _ in picks], 14
+    )
+    ranked: dict = {}  # per note, its picks by score: (score, m, lip, cell, err)
+    for (m, lip, cell, steps), bands in zip(picks, tones, strict=True):
+        n = ob.name_of(m)
+        err = None
+        if bands is not None and m in real:
+            err = float(np.sqrt(np.mean((np.array(bands) - real[m].bands_db) ** 2)))
+        for row in table[n]["options"]:
+            for p in row["picks"]:
+                if row["lips"] == list(lip) and p["cell"] == list(cell):
+                    p["bands_db"] = None if err is None else round(err, 2)
+        if bands is None:
+            continue
+        score = (err if err is not None else 0.0) + FF_STEP_DB * steps
+        ranked.setdefault(n, []).append((score, m, lip, cell, err))
+    # The path: a note's best picks played at BETWEEN_VELS (the blend's middle); the note takes
+    # the best that breaks it at none of them where its mf embouchure played (else the one that
+    # breaks it at the fewest).
+    tries = {n: sorted(r, key=lambda x: x[0])[:FF_PATH_TRIES] for n, r in ranked.items()}
+    print(f"  the path of {sum(map(len, tries.values()))} picks", flush=True)
+    jobs = [(base, ob.midi_of(n), v) for n in tries for v in BETWEEN_VELS]
+    jobs += [
+        (_with_ff(base, *chosen(m, lip, cell)), m, v)
+        for r in tries.values()
+        for _, m, lip, cell, _ in r
+        for v in BETWEEN_VELS
+    ]
+    runs = iter(ob.pmap(_played_one, jobs, 14))
+    was = {n: [_ff_pass(*next(runs)) for _ in BETWEEN_VELS] for n in tries}
+    choice: dict = {}
+    for n, r in tries.items():
+        best = None
+        for score, m, lip, cell, err in r:
+            now = [_ff_pass(*next(runs)) for _ in BETWEEN_VELS]
+            broken = [
+                f"{v:g}" for v, w, x in zip(BETWEEN_VELS, was[n], now, strict=True) if w and not x
+            ]
+            for row in table[n]["options"]:
+                for p in row["picks"]:
+                    if row["lips"] == list(lip) and p["cell"] == list(cell):
+                        p["breaks_at"] = broken
+            if best is None or len(broken) < len(best[1]):
+                best = ((score, m, lip, cell, err), broken)
+        choice[n] = best[0]
+        if best[1]:
+            table[n]["breaks_at"] = best[1]
+    slots, lips = {}, {}
+    for n, (_, m, lip, cell, err) in choice.items():
+        s, li = chosen(m, lip, cell)
+        slots |= s
+        lips |= li
+        table[n]["choice"] = {
+            "lips": list(lip), "cell": list(cell),
+            "bands_db": None if err is None else round(err, 2),
+        }  # fmt: skip
+    unplaced = [ob.name_of(m) for m in fails if ob.name_of(m) not in choice]
+    print(f"  placed {len(choice)}, none for {unplaced}", flush=True)
+    geo = _with_ff(base, slots, lips)
+
+    print("the result:", flush=True)
+    sv = od.survey(geo)
+    ver = od.verdict(sv, {"centre": {str(m): (f, pm) for m, f, pm in geo.slots}, "secure": {}})
+    jobs = [(g, m, v) for v in (*BETWEEN_VELS, 1.0) for g in (base, geo) for m in notes]
+    runs = iter(ob.pmap(_played_one, jobs, 14))
+    between: dict = {}
+    for v in (*BETWEEN_VELS, 1.0):
+        for label in ("before", "after"):
+            r = {ob.name_of(m): next(runs) for m in notes}
+            fail = {n: x for n, x in r.items() if not _ff_pass(*x)}
+            between[f"{v:g} {label}"] = {"passing": len(r) - len(fail), "fail": fail}
+    tone_after = tone_score(geo, "ff", 1.0)
+    tone_before = tone_score(base, "ff", 1.0)
+    out = {
+        "candidate": cfg["candidate"],
+        "vel": 1.0,
+        "slots": slots,
+        "lips": lips,
+        "source": "design: the ff search (scripts/oboe_design_study.py --ff, 2026-11-30): per"
+        " note failing at ff, its mf lips, FF_LIP_OPTIONS and the reed's own x the embouchure"
+        " grid; per lips the 3 passing secure cells nearest the mf cell, then the least bands"
+        " error vs the Iowa oboe's ff + 0.5 dB a grid step that breaks the note at none of"
+        " velocities 0.75 / 0.8 / 0.9 where it played before",
+        "fails_before": [ob.name_of(m) for m in fails],
+        "unplaced": unplaced,
+        "survey": sv,
+        "verdict": ver,
+        "all_notes_at": between,
+        "tone_ff": {"before": tone_before, "after": tone_after},
+        "table": table,
+    }
+    OUT.mkdir(parents=True, exist_ok=True)
+    FF_PATH.write_text(json.dumps(out, indent=1))
+    print(f"  slots {slots}\n  lips {lips}", flush=True)
+    print(f"  verdict ff: {ver['speaks_ff']}, fails {ver['fail']['ff']}", flush=True)
+    for k, v in between.items():
+        print(f"  vel {k}: {v['passing']} of {len(notes)} pass; {sorted(v['fail'])}", flush=True)
+    print(f"  tone ff: before {tone_before['bands_rms_db']} dB, after {tone_after['bands_rms_db']}")
+    print(f"wrote {FF_PATH}", flush=True)
+
+
 # --- the main oboe ------------------------------------------------------------------------
 
 
 def run_freeze(cand: str) -> None:
     """Writes config/woodwind/oboe.json: candidate ``cand``'s tube, reed and embouchures (mf
     and pp), its lips per note but OWN_LIPS, and the third octave (oboe_design.THIRD_OCTAVE:
-    each fingering's best cell with the dark lips from design/high_notes.json)."""
+    each fingering's best cell with the dark lips from design/high_notes.json), and the ff
+    embouchure from design/ff.json when ``--ff`` searched it on ``cand``."""
     rec = load(OUT / "rounds.json")[cand][-1]
     high = json.loads((OUT / "high_notes.json").read_text())["fingerings"]
     mf = dict(rec["slots"])
@@ -547,6 +820,15 @@ def run_freeze(cand: str) -> None:
             " (oboe_design.THIRD_OCTAVE)",
         },
     }
+    ff = load(FF_PATH)
+    if ff.get("candidate") == cand:  # the ff embouchure searched on this candidate (--ff)
+        cfg["ff"] = {
+            "slots": ff["slots"],
+            "lips": ff["lips"],
+            "blend": "oboe_design.ff_share: ((vel - 2/3) / (1/3))^2 of the way from the mf"
+            " embouchure above mf",
+            "source": ff["source"],
+        }
     od.MAIN_CONFIG.parent.mkdir(parents=True, exist_ok=True)
     od.MAIN_CONFIG.write_text(json.dumps(cfg, indent=1))
     print(f"wrote {od.MAIN_CONFIG}: {cand}, {len(mf)} notes", flush=True)
@@ -726,10 +1008,15 @@ def run_render(name: str | None) -> None:
         "tone": load(OUT / "tone.json").get(tone_of),
         "source": od.SOURCE,
     }
+    ff = load(FF_PATH)
+    if geo.ff_slots or geo.ff_lips:  # the main oboe's ff embouchure: its ff tone (mf unchanged)
+        summary["tone"] = dict(summary["tone"] or {}) | {"ff": ff["tone_ff"]["after"]}
+        summary["tone_ff_before_ff_embouchure"] = ff["tone_ff"]["before"]
     plot_tube(geo)
     plot_passive(geo, targets)
     plot_survey(sv)
     write_ab(geo)
+    write_ab(geo, "ff", 1.0)
     ev, t = [], 0.1
     for m in ob.NOTES:
         ev += [dr.Event(t, m, True, 2 / 3), dr.Event(t + 0.45, m, False)]
@@ -798,6 +1085,7 @@ def main() -> None:
     ap.add_argument("--name", help="--converge: the new candidate's name (a lips variant)")
     ap.add_argument("--lips", metavar="CAND", help="the darkest secure lips per note on CAND")
     ap.add_argument("--pp", metavar="CAND", help="pp embouchures for CAND's pp failures")
+    ap.add_argument("--ff", action="store_true", help="the main oboe's ff embouchure (ff.json)")
     args = ap.parse_args()
     vols = [v * 1e-6 for v in args.volumes]
     REED.update({k: v for k, v in (("damping_s", args.damping), ("smooth_s", args.smooth)) if v})
@@ -814,6 +1102,8 @@ def main() -> None:
         run_lips(args.lips)
     if args.pp:
         run_pp(args.pp)
+    if args.ff:
+        run_ff()
     if args.converge:
         run_converge(vols, args.iters, args.from_round, args.start_from)
     elif args.design:

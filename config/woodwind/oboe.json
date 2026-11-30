@@ -398,5 +398,105 @@
    "F6": "I 02- G# Eb|-23"
   },
   "source": "web: http://www.wfg.woodwind.org/oboe/ob_bas_3.html (oboe_design.THIRD_OCTAVE)"
+ },
+ "ff": {
+  "slots": {
+   "C#4": [
+    1951.0,
+    13000.0
+   ],
+   "D4": [
+    2306.0,
+    13000.0
+   ],
+   "D#4": [
+    1951.0,
+    16000.0
+   ],
+   "F4": [
+    2306.0,
+    16000.0
+   ],
+   "G#4": [
+    2726.0,
+    16000.0
+   ],
+   "B4": [
+    1951.0,
+    13000.0
+   ],
+   "C#5": [
+    2306.0,
+    16000.0
+   ],
+   "D#5": [
+    3221.0,
+    13000.0
+   ],
+   "E5": [
+    2726.0,
+    16000.0
+   ],
+   "G5": [
+    1397.0,
+    13000.0
+   ],
+   "A5": [
+    1397.0,
+    11000.0
+   ],
+   "A#5": [
+    1397.0,
+    13000.0
+   ],
+   "C#6": [
+    1651.0,
+    13000.0
+   ]
+  },
+  "lips": {
+   "D4": [
+    4500.0,
+    0.5
+   ],
+   "F4": [
+    4500.0,
+    1.0
+   ],
+   "F#4": [
+    4500.0,
+    0.5
+   ],
+   "A4": [
+    4500.0,
+    0.5
+   ],
+   "C5": [
+    4500.0,
+    0.5
+   ],
+   "C#5": [
+    4500.0,
+    1.0
+   ],
+   "G5": [
+    3000.0,
+    0.1
+   ],
+   "A5": [
+    3000.0,
+    0.5
+   ],
+   "A#5": [
+    4500.0,
+    1.0
+   ],
+   "C#6": [
+    3000.0,
+    0.1
+   ]
+  },
+  "blend": "oboe_design.ff_share: ((vel - 2/3) / (1/3))^2 of the way from the mf embouchure above mf",
+  "source": "design: the ff search (scripts/oboe_design_study.py --ff, 2026-11-30): per note failing at ff, its mf lips, FF_LIP_OPTIONS and the reed's own x the embouchure grid; per lips the 3 passing secure cells nearest the mf cell, then the least bands error vs the Iowa oboe's ff + 0.5 dB a grid step that breaks the note at none of velocities 0.75 / 0.8 / 0.9 where it played before"
  }
 }

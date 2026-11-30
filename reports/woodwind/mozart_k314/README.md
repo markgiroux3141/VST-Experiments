@@ -46,6 +46,8 @@ The two takes of each passage differ in the fingers' timing.
 | b82-90 | 51 of 52 | bar 83's F#5, slurred down from the D6 |
 | b82-90 take 2 | 50 of 52 | bar 83's F#5; bar 88's D5 at the end of a fast run |
 
-The D6s come out -8 to 0 c and the held C6s -1 to +9 c. The cracks are this tube's weak spot,
+Re-rendered 2026-11-30 with the ff embouchure: the louder notes (vel 0.7-0.8, fp) move
+6-16 % of the way to it; a pitch track of every note, old takes against new, found the same
+notes in tune and the same cracks. The D6s come out -8 to 0 c and the held C6s -1 to +9 c. The cracks are this tube's weak spot,
 fast notes in the second register: the octave-below regime its tuning holds up, overblowing
 when a note is short and tongued, and the octave keys' venting (an inference) after D6.

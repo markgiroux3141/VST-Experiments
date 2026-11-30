@@ -843,6 +843,46 @@ keywork, the breath, the embouchure grid, the measures). The old renders were de
 `reports/woodwind/oboe/` (`oboe_design_study.py --render`, `oboe_high_notes.py`) and
 `reports/woodwind/mozart_k314/` (`oboe_mozart_k314.py`).
 
+### The ff embouchure (2026-11-30, the main oboe's ff)
+
+At ff the dark lips (6000/s) close the reed under ff's breath: 10 of 27 notes were silent or in
+a wrong regime, 6 more out of tune or not periodic (11 of 27 passed). A player opens the lips as
+they push into ff, so the embouchure now has an ff setting per note:
+- **The model** (`oboe_design.py`): `Oboe.ff_slots` (MIDI, reed Hz, beating Pa) and
+  `Oboe.ff_lips` (MIDI, damping, smoothing), what a note plays at vel 1. Above mf they blend in
+  by `ff_share(vel) = ((vel - 2/3) / (1/3))^2` (the cell in log Hz, the rest linearly): 0 at and
+  below mf, so **pp and mf are bit for bit as before** (`test_the_main_oboe_up_to_mf_ignores_its_ff_embouchure`,
+  and a pp / mp / mf performance recorded before the change came out identical); 0.06 / 0.16
+  of the way at 0.75 / 0.8, the Mozart passages' loudest, 0.44 at 0.9. The square and the
+  shares are a design choice, not data. Notes without an ff entry play their mf embouchure at
+  every velocity. ff lips key the played notes' caches, ff cells the survey's.
+- **The search** (`oboe_design_study.py --ff` -> `design/ff.json`; the grids cached in
+  `cache/woodwind/oboe_ff_grid_<key>.json`): every note failing at ff (the third octave too: 17)
+  over the lips (its mf lips; 4500/s with smoothing 0.5 or 1.0; 3000/s with 0.5 or 1.0; the
+  reed's own 3000/s, 0.1) x the 40-cell embouchure grid at vel 1. Per lips, the 3 passing cells
+  (+-25 c, <= -15 dB off-harmonic) with >= 3 speaking neighbours nearest the mf cell; each
+  pick's tone against Iowa's ff (bands rms) + 0.5 dB a grid step from the mf cell; the 4 best
+  played along the blend (0.75 / 0.8 / 0.9), and the note takes the best that breaks it at
+  none of those where it played before. `--freeze` writes the result into
+  `config/woodwind/oboe.json`'s `ff` block (the rest of the file byte for byte unchanged).
+- **Three rounds:** (1) 4500 / 0.5 and the reed's own lips, the nearest cell: 26 of 27, but the
+  ff tone 5.0 dB (F4, E5 and A5 brighter: +7-12 dB in the top bands); (2) the darker options
+  and 3 cells per lips: 26 of 27, 3.3 dB, but the blend broke C#6 at 0.75 and E5 at 0.9 (they
+  crossed cells that don't speak); (3) with the path rule: the adopted one.
+
+**Result:** at ff **26 of 27 speak periodically within +-25 c** (was 11), 12.9 c rms, and all
+five third-octave notes (C#6 was +31 c). Tone vs Iowa's ff **3.86 dB** (bands' mean difference
+0.0 / +1.1 / +1.3 / +2.7 dB); the 4.27 dB before counted five notes that weren't playing the
+note (their noise scored 1.6-6.7 dB each). Thirteen notes take an ff cell, ten ff lips: 4500/s
+on D4, F4, F#4, A4, C5, C#5, A#5; 3000/s on G5, A5, C#6 (C#4's mf lips are already the reed's
+own); D#4, G#4, B4, D#5 and E5 keep the dark lips on a new cell (mostly firmer, 16 kPa). In
+between, every note that fails now failed before: 26 / 26 / 28 of 32 pass at 0.75 / 0.8 / 0.9
+(before 26 / 25 / 21); the failures left are C#4 and G4 flat (-26 to -35 c), D4 silent at
+0.75-0.9, G#4 silent or not periodic at 0.75-0.8, F#4 and B5 silent at 0.9, B5 not periodic at
+0.75 (-10 dB). Not fixed: **A#3 at ff** (two isolated cells
+speak, with the reed's own lips, none secure). Tests: `tests/test_oboe_design.py` (the blend,
+pp / mf unchanged, four formerly silent notes at ff).
+
 ## Queued (the user's, 2026-11-29)
 
 After the clarinet: brass (built: the trumpet and the tuba, above) and the double reeds (built:

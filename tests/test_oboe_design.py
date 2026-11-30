@@ -128,3 +128,61 @@ def test_the_main_oboe_speaks_across_its_range():
         assert np.isfinite(f), name
         assert abs(od.cents(f, ob.hz(m))) < 30, name
         assert off < od.ACCEPT["periodic_mf_db"], name
+
+
+def test_the_ff_embouchure_blends_in_above_mf_only():
+    """Oboe.ff_slots / ff_lips: nothing moves up to mf; at ff the ff values exactly; between,
+    a squared share; a note without ff entries plays its mf embouchure at every velocity."""
+    assert od.ff_share(0.0) == 0.0 and od.ff_share(2 / 3) == 0.0 and od.ff_share(1.0) == 1.0
+    assert 0.0 < od.ff_share(0.75) < od.ff_share(0.8) < 0.2 < od.ff_share(0.9) < 1.0
+    m, other = ob.midi_of("C5"), ob.midi_of("E5")
+    mf = replace(
+        od.strasser(),
+        slots=((m, 2306.0, 13000.0), (other, 2726.0, 13000.0)),
+        lips=((m, 6000.0, 1.0), (other, 6000.0, 1.0)),
+    )
+    geo = replace(mf, ff_slots=((m, 1651.0, 16000.0),), ff_lips=((m, 3000.0, 0.1),))
+    fns = ("embouchure_at", "lip_pressure_at", "damping_at", "smoothing_at")
+    for vel in (0.0, 0.1, 1 / 3, 0.5, 2 / 3):
+        for fn in fns:
+            assert getattr(geo, fn)(m, vel) == getattr(mf, fn)(m, vel)
+    assert (geo.embouchure_at(m, 1.0), geo.lip_pressure_at(m, 1.0)) == (1651.0, 16000.0)
+    assert (geo.damping_at(m, 1.0), geo.smoothing_at(m, 1.0)) == (3000.0, 0.1)
+    assert 1651.0 < geo.embouchure_at(m, 0.9) < 2306.0
+    assert 3000.0 < geo.damping_at(m, 0.9) < 6000.0
+    for vel in (0.0, 2 / 3, 0.9, 1.0):
+        for fn in fns:
+            assert getattr(geo, fn)(other, vel) == getattr(mf, fn)(other, vel)
+    # ff lips key the played notes' caches, ff cells the survey's (as lips and pp cells do);
+    # empty, both keys as before.
+    plain = od.strasser()
+    assert replace(plain, ff_slots=geo.ff_slots).key() == plain.key()
+    assert replace(plain, ff_lips=geo.ff_lips).key() != plain.key()
+    assert od._slots_key(replace(mf, ff_slots=geo.ff_slots)) != od._slots_key(mf)
+
+
+def test_the_main_oboe_up_to_mf_ignores_its_ff_embouchure():
+    """pp, mp and mf performances bit for bit as without the ff tables (the controls are all
+    a run depends on besides the instrument)."""
+    geo = od.main_oboe()
+    bare = replace(geo, ff_slots=(), ff_lips=())
+    ev, t = [], 0.02
+    for name, vel in (("D4", 0.0), ("A4", 0.5), ("C5", 2 / 3), ("E5", 0.6), ("A5", 0.1)):
+        m = ob.midi_of(name)
+        ev += [od.dr.Event(t, m, True, vel), od.dr.Event(t + 0.05, m, False)]
+        t += 0.07
+    a, b = od.perform(geo, ev, t + 0.02), od.perform(bare, ev, t + 0.02)
+    for f in ("mouth_pa", "reed_hz", "p_m_pa", "damping_s", "smooth_s", "hole_h_m"):
+        assert np.array_equal(getattr(a, f), getattr(b, f)), f
+
+
+def test_the_main_oboe_speaks_at_ff():
+    """Four notes the dark lips closed at ff (silent before the ff embouchure, 2026-11-30)."""
+    geo = od.main_oboe()
+    assert geo.ff_slots and geo.ff_lips
+    for name in ("D4", "A4", "C5", "E5"):
+        m = ob.midi_of(name)
+        f, off = od.played(geo, m, vel=1.0)
+        assert np.isfinite(f), name
+        assert abs(od.cents(f, ob.hz(m))) < od.ACCEPT["pitch_ppff_c"], name
+        assert off < od.ACCEPT["periodic_ppff_db"], name

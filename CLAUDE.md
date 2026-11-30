@@ -322,7 +322,7 @@ no warble. Second session (the doc's "Status (2026-11-30, second session)"): the
 per note and an embouchure per dynamic (`ReedControls.damping_s` / `smooth_s`, `Oboe.pp_slots`
 / `lips`, `--pp`, `--lips`; old calls bit for bit): `v0p0756_held_pp` speaks every note at pp /
 mf / ff; per-note dark lips give the best tone yet (9.2 dB vs
-Iowa mf, 4.3 ff) but 11 notes silent at ff; the slow transitions are
+Iowa mf, 4.3 ff) but 11 notes silent at ff (fixed by the ff embouchure, below); the slow transitions are
 the octave-below regime held up by the tuned tube (an opt-in `sub` residual fixes D5's, at a
 cost). The fit itself is stuck at its bounds on picked peaks: handed to Fable 5.2 with the
 played-regime solver, the two-mode lip, the reed's brightness and the violin's bowing in
@@ -333,7 +333,11 @@ reed (`v0p0756_lips2_held_pp`), and a vibrato on its long notes (`varimu/woodwin
 breath and lips together on the controls, set to Remley 1996's preferred oboists). **The main
 oboe** (2026-11-30, the user's call) is `oboe_design.main_oboe()`: that candidate frozen in
 `config/woodwind/oboe.json` (`oboe_design_study.py --freeze`) with the third octave to F6
-(`oboe_design.THIRD_OCTAVE`, the WFG's fingerings) and D5 on the reed's own lips; the old
+(`oboe_design.THIRD_OCTAVE`, the WFG's fingerings), D5 on the reed's own lips and an **ff
+embouchure** (`Oboe.ff_slots` / `ff_lips`, blended in above mf by `ff_share`, pp / mf bit for
+bit unchanged; found by `oboe_design_study.py --ff` -> `design/ff.json`, frozen as the config's
+`ff`; WOODWIND_PLAN.md "The ff embouchure"): at ff 26 of 27 speak in tune (was 11; A#3 still
+silent), tone 3.9 dB vs Iowa ff; the old
 instrument code (`oboe.py`'s playing functions, `scripts/oboe_study.py`, `oboe_tone.py`) and
 the old renders are gone, `oboe.py` is the foundation (the Strasser the design starts from).
 Renders: `reports/woodwind/oboe/`, `reports/woodwind/mozart_k314/`. **The tuba** (2026-11-29/30; the doc's "The tuba"):
