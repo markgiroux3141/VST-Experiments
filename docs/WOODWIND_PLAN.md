@@ -329,8 +329,164 @@ radiation load) generalized from one bore to a network of tubes:
 5. **Nonlinear propagation** in the cylinder, for a brassy ff. Iowa's ff hardly needs it.
 6. **Then the queue:** the double reeds.
 
+## The oboe (2026-11-29, the user's next step)
+
+`varimu/woodwind/double_reed.py` (the engine), `oboe.py` (the instrument),
+`scripts/oboe_study.py` -> `reports/woodwind/oboe/` (README the listening guide),
+`scripts/oboe_tone.py`, `tests/test_oboe.py`. A conservatory oboe played by its fingers and
+keys: the conical bore, a double reed, the conservatoire's interlocked keys, the half-hole
+and the two octave keys.
+
+### The engine (`double_reed.py`)
+
+`air.py`'s bore, holes, bell and radiation, line for line, with a double reed in place of
+the single one. It sits beside `air.py` rather than in it, so the clarinet's and trumpet's
+fits (cached by `air.py`'s bytes) stay valid.
+- **The reed**, after Almeida, Vergez & Caussé, "Quasistatic nonlinear characteristics of
+  double-reed instruments" (JASA 121, 2007; arXiv:physics/0607011). Its opening is an area
+  on a mass-spring driven by the pressure drop at the duct's constriction, with their
+  measured area stiffness k_s 1.04e10 Pa/m². The flow is Bernoulli through the slit, plus
+  their **pressure recovery** in the staple (a conical diffuser: C_P 0.8 at the 4 mm²
+  constriction). That recovery is what moves the double reed's flow maximum from p_M / 3 to
+  p_M / 4-5. It acts as a lump at the slit, so the quasistatic curve from mouth to staple
+  is their measured one (`tests/test_oboe.py` checks it in the running engine). The closure
+  is smooth (S² / (S + 0.1 S0)), there is no swept flow, and the blades beating together are
+  the clarinet's stiff contact.
+- **The reed's volume** (the blades' give; in the first round also the cane channel) is a
+  lump at the bore's first node, Plitnik & Strong's "reed cavity". The blades' swept flow is
+  there as `SWEPT_LENGTH_M`, off.
+- **The keywork** (`Keys`) has what the clarinet's lacks: keys that another finger's ring
+  holds shut (the conservatoire interlocks) and perforated plates (the half-hole).
+- **The player** is `air.perform`'s, plus a breath in pascals per note and velocity, the
+  embouchure per note (the reed's resonance and beating pressure, moved with the fingers on
+  a slur: `ReedControls`), and a
+  **measured attack**. Fuks & Sundberg (KTH TMH-QPSR 3/1996, Fig. 7, oboe G4 mf) measured the
+  pressure behind the tongue peaking 3-7 cm H₂O over the steady pressure, then falling after
+  the onset. The player builds 5 cm H₂O over, lets the tongue go at 25 ms (once the breath
+  is built) and falls back over 0.25 s.
+
+### The instrument (`oboe.py`)
+
+- **Bore and holes, measured:** a Strasser oboe with its staple, from Plitnik & Strong,
+  "Numerical method for calculating input impedances of the oboe" (JASA 65, 1979):
+  - Table III: the joints as cones (caliper, micrometer, meter stick);
+  - Table IV: all 20 tone holes (distance from the bell, diameter, length, pad diameter, the
+    pads' 3 mm lift, the two perforated plates' 1 mm holes);
+  - read off the scan by eye, row by row. Table III's second bell row says 7.53 cm, but
+    its distances say 3.53 (10.85 − 7.32), and the distances agree with every other row and
+    the 62.53 cm total, so they are used (the first build used 7.53 and squeezed the bell's
+    flare into 3 cm). The staple's 4.7 mm end steps onto the joint's 4.0 mm top, as the paper
+    notes. Kept fixed.
+- **The fingerings:** the Woodwind Fingering Guide's basic chart for the conservatory oboe
+  (T. Reichard, wfg.woodwind.org/oboe), Bb3-C6.
+- **The keywork is my inference (provisional), checked on the measured holes:** each hole
+  opened first, with all below it open, raises the input impedance's first peak about a
+  semitone. The fingers sit on holes 6 / 8 / 10 / 12 / 14 / 16 (R3 R2 R1 L3 L2 L1), with L1 and
+  R2 as the perforated plates. The pinky keys close 1-4; Eb, F and G# lift 5, 7 and 11; the
+  octave keys lift 19 (the thumb's, E5-G#5) and 20 (the side key, A5-C6). R1's ring also
+  closes hole 9 (the paper: open below C5, closed for it). The **conservatoire interlocks**
+  are what make 12-|1-- a Bb and 1--|1-- a C: R1 lifts the Bb vent (13) unless L3 is down
+  and the C vent (15) unless L2 is down. The vents then close as the blocking finger lands,
+  so their timing is the fingers'. The test checks every first-octave note's highest open
+  hole.
+- **The breath, measured:** player Ob1 of Fuks & Sundberg, Table A5, on a Marigaux
+  conservatoire oboe (Strasser is Marigaux's other name). Mouth pressures per note at pp /
+  mp / mf / ff, the arpeggio up and down averaged, are velocity 0 / ⅓ / ⅔ / 1. Ob1 played
+  3.8-6 kPa, and pp to ff moved the pressure only 5-30 %.
+- **The reed's channel, measured:** Almeida et al. 2007, Fig. 14 (an oboe reed's channel
+  measured on a mold, read off by eye): 28 mm from the tip, 2.6 → 6.6 mm², then the staple's
+  4.2 mm² (Plitnik & Strong's staple top: 4.15). The bore starts at the reed's tip (65.3 cm
+  in all). Added in the second round (below).
+- **The reed with the lips on:** Almeida et al.'s stiffness and recovery, the damping 3000/s
+  (provisional, chosen for playability). The beating pressure p_M was first one value for
+  every note (13 kPa). Fitting the threshold to Ob1's pp was tried and is ill-posed: the low
+  register's threshold is 0.3-0.6 × pp at every p_M, and it isn't monotonic in p_M.
+- **The embouchure per note, two-dimensional** (like the trumpet's lips): where the lips sit
+  on the reed (its resonance, 1.0-4.5 kHz) and how hard they press (its beating pressure,
+  9-16 kPa; Fuks & Sundberg: players change the embouchure's tightness). Each note is tongued
+  at mf over that grid, and the player settles where it speaks **periodically** (energy off
+  the harmonic series 10 dB or more under that on it) within 150 c, most securely: the
+  speaking cell with the most speaking neighbours (`oboe.most_secure`), not the one most in
+  tune (`slots.png`). The top notes take the loosest lips (9-11 kPa).
+- **The reed's volume** (now only the blades' give, the channel being in the bore) is the
+  one value tuned on played pitch: 0.076 cm³. The slots are found again at that volume.
+- **C6** plays the chart's alternate -23|12-: the basic II 1--|1-- speaks cleanly at no
+  embouchure (0 of 40 cells, the alternate 10).
+
+### What it showed
+
+**First round** (the reed a 0.264 cm³ lump at the staple's top, one beating pressure, the
+resonance alone per note, a note "speaking" if within 150 c):
+- every note spoke at Ob1's pp and mf, 26 at ff;
+- pitch rms 48 c;
+- the tone was close to Iowa without any fit (bands rms 7.3 dB vs mf, 6.1 vs ff; Bb3 h1 −11 /
+  h4 0 dB, real −8 / 0);
+- **Bb3 and B3 warbled** (heard by the user). They were quasi-periodic: next to the
+  harmonics of Bb3's 225.6 Hz ran a second, stronger series 11.7 Hz above them, with ±13 Hz
+  sidebands around the fundamental, and more energy off the harmonic series than on it
+  (+4.3 / +3.4 dB). This is the "pseudo-periodic" regime Dalmont & Gilbert (Forum Acusticum
+  2023) find when the first two resonances are inharmonic: these fingerings' f2 / f1 is
+  ~2.1. G5, G#5 and C6 broke up too.
+
+**What fixed the warble (second round, the user: "let's try to fix these issues"):**
+- A diagnosis per note (the grid's passive resonance against the played pitch) put most of
+  the error in the passive instrument: its resonances were stretched, −23 c at Bb3 to +121
+  at Bb4 and +243 at A5, and the reed pulled everything 30-60 c down. The reed volume,
+  tuned to the mean, can't fix a stretch.
+- The **reed's channel** (above) halved the second register's passive stretch (A5 +243 →
+  +110, C6 +137 → +55) and evened the first register's next resonance (1.98-2.01 × its own,
+  was 2.01-2.08). Bb3 and B3 kept their 2.09-2.10 (the bell).
+- The **periodic criterion** stopped the slots settling in a quasi-periodic regime; the
+  **2D embouchure** lets the low notes and the top take different lip pressures.
+- Tried without success: the blades' swept flow (`SWEPT_LENGTH_M`, kept off: 8 mm silences
+  Bb3-C4); extra losses (wall losses ×1.5 / ×2, for Plitnik & Strong's leaky pads and
+  joints: they silence the low notes); one reed setting for all notes (a grid over p_M,
+  damping and volume: at best 7 of 8 test notes). On the first round's bore with the new
+  criterion, Bb3 has no clean cell at all: the channel is what makes it clean.
+
+**Now:**
+- **No warble.** Every note is periodic at mf (−37 to −48 dB off the harmonics). At pp and
+  ff all are at −12 dB or below except G5 at pp (it jumps register) and G#5.
+- **Speaks:** 26 of 27 at mf, 25 at ff, 23 at pp. **G#5 speaks cleanly with none of the
+  chart's fingerings** (basic, C#4's twelfth, either octave key) and plays a wrong regime
+  (about −580 c). It sits at the seam between the two octave keys, whose holes are inferred.
+- **Pitch improved only a little:** rms 42 c at mf (was 48). The low notes are 55-85 c flat,
+  Bb4 +56, A5 +68, A#5 +80. The passive stretch remains in the first register (the bell
+  notes, and Bb4's vent).
+- **Transitions are cleaner and more consistent** (into D5, the report's README):
+  - the half-hole octave from D4 glides in 29 ms with no unpitched moment;
+  - one pinky key settles in 17 ms;
+  - the cross from C5 takes 33 ms, 11 of them unpitched (10 ms with ideal fingers);
+  - tongued from silence, 43 ms.
+  Five takes of the cross settle in 25-36 ms with 12-29 ms unpitched (the first round:
+  41-295 ms).
+- **The tone got brighter:** bands rms **15.7 dB vs Iowa mf** (was 7.3) and 9.0 vs ff. Every
+  note is +15-30 dB over 4 kHz, the low notes with their low embouchures included, so it is
+  the channel: the reed's flow pulses no longer pass through the first round's large
+  volume. The closure's smoothness (SMOOTH_S 0.3 / 0.6) and the lips' damping (6000 /
+  9000/s) move it by 1-3 dB.
+
+**Cost:** 3.4x slower than real time in Python.
+
+### Options (the user's call)
+
+1. **The trade-off, now:** the channel gives clean low notes, a slightly better pitch and
+   consistent transitions, but a bright tone (+16-23 dB over 4 kHz). Without it the tone is
+   right and Bb3 / B3 warble. Either keep the channel and find the brightness's physics (a
+   tone fit, as the clarinet's, is the fallback), or go back to the lump.
+2. **The remaining pitch stretch:** the bell's real shape (an oboe bell's inner rim, which
+   Table III's two cones leave out: no measured profile found), Bb4's vent (hole 13 looks too
+   effective), the reed pulling the low notes harder than the high ones.
+3. **The octave keys' holes and G#5:** which of Table IV's holes 17-20 each octave and trill
+   key opens is my inference; G#5 and A5 / A#5 point at them. A conservatory oboe's key map
+   would settle it.
+4. **The reed's resonance and damping with the lips** are provisional; a measured lip-loaded
+   double reed would replace the embouchure sweep.
+5. **The embouchure with dynamics** (players blow harder and loosen the lips together).
+6. **A bassoon** on the same engine (Almeida et al. measured a bassoon reed too).
+
 ## Queued (the user's, 2026-11-29)
 
 After the clarinet: brass (built: the trumpet, above; a tuba is the same engine with its own
-bore and four valves) and the double reeds (an oboe or bassoon: a conical bore and a double
-reed, the same engine with a cone's profile).
+bore and four valves) and the double reeds (built: the oboe, above; a bassoon is the same
+engine with its bore, its double reed's own figures and the boot's doubled holes).

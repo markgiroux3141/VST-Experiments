@@ -38,8 +38,20 @@ class Set:
     octaves: dict
 
 
+# The oboe (web: https://theremin.music.uiowa.edu/MISoboe.html): a Howarth S5, full
+# conservatoire with a third octave key, played by Kira Wharton (1997), anechoic, a KM 84 at
+# 5 feet, 16 bit / 44.1 kHz, chromatic, concert pitch; Bb3-B3, then octaves, C6-Ab6 on top.
+IOWA_OBOE = SAMPLES / "Iowa MIS oboe"
+OBOE_OCTAVES = {
+    "Bb3B3": range(58, 60),
+    "C4B4": range(60, 72),
+    "C5B5": range(72, 84),
+    "C6Ab6": range(84, 93),
+}
+
 CLARINET = Set(IOWA, "BbClar", OCTAVES)
 TRUMPET = Set(IOWA_TRUMPET, "Trumpet.novib", TRUMPET_OCTAVES)
+OBOE = Set(IOWA_OBOE, "Oboe", OBOE_OCTAVES)
 BANDS_HZ = ((50, 1500), (1500, 4000), (4000, 8000), (8000, 16000))
 N_HARMONICS = 20
 

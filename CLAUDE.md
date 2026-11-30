@@ -293,8 +293,23 @@ trumpet/`), `tests/test_trumpet.py`. Found: the 3rd partial's valve combinations
 sharp as on real trumpets (C#4 +53 c, D4 +33); piston changes glide through half-valve in
 32-49 ms; lip slurs and attacks regrow too slowly (180-350 ms) and the low notes' fundamental
 is 15-20 dB strong (the one-mode lip; Q 15 halves the times, `reports/woodwind/trumpet_q15/`,
-a preview). Open (the user's): listen, Q 15 or a two-mode lip. Queued: double reeds (oboe /
-bassoon).
+a preview). Open (the user's): listen, Q 15 or a two-mode lip. **The oboe** (same day; the
+doc's "The oboe"): `double_reed.py` (`air.py`'s bore and holes with Almeida, Vergez & Caussé
+2007's double reed, pressure recovery in the staple included; beside `air.py`, not in it, so
+the other fits' caches stay; `Keys` with interlocks and perforated plates; a measured attack
+behind the tongue; the embouchure per sample, `ReedControls`), `oboe.py` (Plitnik & Strong
+1979's measured Strasser oboe, Tables III-IV, 20 holes; Table III's second bell row reads 7.53
+for 3.53; Almeida's measured reed channel in front; the WFG conservatory chart, the keywork
+inferred and checked on the holes' impedance; Ob1's breath from Fuks & Sundberg 1996; the
+embouchure per note in 2D, resonance x lip pressure, where the note speaks periodically most
+securely; the reed's volume the one tuned value; fits cached in `cache/woodwind/oboe_*`, ~25
+min) -> `scripts/oboe_study.py` -> `reports/woodwind/oboe/`, `scripts/oboe_tone.py` against the
+Iowa MIS oboe (`real instrument samples/Iowa MIS oboe/`, `reference.OBOE`), `tests/test_oboe.py`.
+Second round (the user heard Bb3 / B3 warble, the top break up, the tuning off): the warble
+(quasi-periodic, inharmonic first resonances) is gone and 26 of 27 notes speak cleanly at mf,
+but G#5 doesn't speak, pitch is only 48 -> 42 c rms, and the channel made the tone brighter
+(bands 7.3 -> 15.7 dB vs Iowa mf, +15-30 dB over 4 kHz). Open (the user's): that trade-off,
+the bell's shape, the octave keys' holes. Queued: a bassoon.
 
 Invented instruments and processors (2026-11-06, a brainstorm with the user, parked; nothing
 built): [docs/INVENTED_DEVICES.md](docs/INVENTED_DEVICES.md). It has a method for designing
