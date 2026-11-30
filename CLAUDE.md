@@ -329,6 +329,23 @@ octave ~60 c sharp from the lips, Eb1 / E1 the non-compensating flaw, no pedal B
 attacks slow (119-600 ms), h1 9-15 dB too strong: the one-mode lip's faults, larger than on the
 trumpet. Open (the user's): listen; a two-mode lip; the compensating valves. Queued: a bassoon.
 
+**The human voice** ([docs/VOICE_PLAN.md](docs/VOICE_PLAN.md), 2026-11-29/30, the user's ask after
+the woodwinds; **parked by the user 2026-11-30**: "a good experiment", still far from a real voice).
+Offline Python, `varimu/voice/` (outside the render cache key): a male and a female voice as one
+coupled airway per sample (`sim.py`: lungs, trachea, Ishizaka-Flanagan two-mass folds, Story 2018's
+44-tubelet area functions with Story 2005's consonants as constrictions, `tract.py`, Pruthi 2007's
+nasal tract; yielding walls, visco-thermal losses, glottal and jet turbulence; 120 / 144 kHz),
+`speech.py` phonemes -> articulation tracks (`say`), checked against Hillenbrand 1995's hVd words
+(`reference.py`; the recordings in the untracked `real instrument samples/Hillenbrand 1995 vowels/`):
+formants 9-14 % rms, the sim within 1-2 % of a chain-matrix calculation. `scripts/voice_study.py
+hvd|words|phrases` -> `reports/voice/`. Singing (`singing.py`): Saitou 2005's F0 model, seven ways
+between notes (legato, straight, portamento, scoop, glottal, aspirated, staccato), one rehearsal per
+note, vowel shading from a measured stability map (a plain "ah" breaks where a harmonic meets a
+formant) -> `scripts/voice_sing.py` -> `reports/voice/singing/` (4-14 cents rms). Tests
+`tests/test_voice.py`; F0 tables and stability maps cached in `cache/voice/`. Open (VOICE_PLAN.md
+"Open"): too bright above 3 kHz (the two-mass closure), [h] before /i/ too loud, the female's
+breathiness, 14-18x slower than real time.
+
 Invented instruments and processors (2026-11-06, a brainstorm with the user, parked; nothing
 built): [docs/INVENTED_DEVICES.md](docs/INVENTED_DEVICES.md). It has a method for designing
 devices that never existed from parts we model, ten instruments (the Nickel Organ, a

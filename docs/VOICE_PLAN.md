@@ -7,6 +7,10 @@ provisional, checked against real recordings. Built in the worktree `voice` (bra
 beside the woodwinds' session on main; nothing outside `varimu/voice/`, `scripts/voice_study.py`,
 `tests/test_voice.py` and this file was touched.
 
+**Status (2026-11-30): parked by the user** after the singing experiment ("interesting, still
+a ways away from a real sounding human voice, but it was a good experiment"); merged into main.
+The "Open" list below is where to pick it up.
+
 ## The idea
 
 A voice is a woodwind whose reed is the vocal folds and whose bore is reshaped while it plays.
