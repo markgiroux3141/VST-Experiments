@@ -1,0 +1,51 @@
+# Mozart, Oboe Concerto in C, K. 314: passages on the oboe (2026-11-30)
+
+Three passages from the first movement (Allegro aperto), played on the main oboe
+(`oboe_design.main_oboe()`, `../oboe/`) by its fingers, tongue and breath. Rendered by
+`scripts/oboe_mozart_k314.py`. The played notes, times and velocities are in
+`performance*.json`. Every WAV is at -20 LUFS, with a `_plate` version through the EMT 140.
+
+**The score:** the solo oboe part typeset by Notenschreiber (IMSLP #33631, 2009, CC BY-SA 3.0,
+https://imslp.org/wiki/Special:ImagefromIndex/33631; the PDF is in the ignored
+`cache/woodwind/sources/`). Played as printed: slurs, staccato dots, grace notes, ties,
+trills, triplets and the fp accents. **Not printed, chosen as period practice:** the tempo
+(quarter = 120, easing into cadences), the dynamics (a phrase arc; the part prints only fp),
+the trills' upper-note start and their turn where none is written, short grace notes on the
+beat, the eighth-note appoggiatura taking half its note, and the messa di voce on the
+entrance's held C6.
+
+**How it is played:**
+- A slur: the next key goes down before the last comes up; the breath carries on, and only
+  the fingers move.
+- Every other note is tongued, on the beat. Staccato sounds 45 % of the note, unmarked notes
+  80-88 %, and a slur's last note 70 %.
+- A trill is the fingers alternating.
+- Vibrato on the notes of 0.4 s and longer: the breath and the lips pulsed together at
+  5.4 Hz, set to what Remley's preferred oboists measured (UNT 1996: 27-38 c and 2-3 dB peak
+  to trough).
+
+## Files
+
+| File | Bars | What's in it |
+|---|---|---|
+| `k314_b32-47.wav` (+ `_take2`) | 32-47 | the solo's entrance: the trill, the run, C6 held four bars swelling with vibrato, the turn up to D6, then the first phrase |
+| `k314_b39-47.wav` (+ `_take2`) | 39-47 | the first phrase alone |
+| `k314_b82-90.wav` (+ `_take2`) | 82-90 | the second solo's climb: D6 in bars 83, 85 (twice) and 90 (fp), staccato triplets |
+| `long_notes_vibrato.wav` | | G4, C5, C6 held 2 s each: plain, then with vibrato |
+
+The two takes of each passage differ in the fingers' timing.
+
+## Checked (a pitch track over every note longer than 80 ms)
+
+| Take | In tune | Cracks (a short note jumping an octave or into a wrong regime) |
+|---|---|---|
+| b32-47 | 75 of 78 | the trill's first D5 (bar 32); F5 in bars 41 and 43 |
+| b32-47 take 2 | 75 of 78 | the trill's first D5; D5 and C#5 in bar 41 |
+| b39-47 | 62 of 63 | E4 in bar 44 |
+| b39-47 take 2 | 63 of 63 | none |
+| b82-90 | 51 of 52 | bar 83's F#5, slurred down from the D6 |
+| b82-90 take 2 | 50 of 52 | bar 83's F#5; bar 88's D5 at the end of a fast run |
+
+The D6s come out -8 to 0 c and the held C6s -1 to +9 c. The cracks are this tube's weak spot,
+fast notes in the second register: the octave-below regime its tuning holds up, overblowing
+when a note is short and tongued, and the octave keys' venting (an inference) after D6.

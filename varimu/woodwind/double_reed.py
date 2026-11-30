@@ -132,10 +132,13 @@ class Reed:
 @dataclass
 class ReedControls(Controls):
     """``air.Controls`` plus the embouchure per sample: the reed's resonance (Hz: where the
-    lips sit) and its beating pressure (Pa: how hard they press); None: the reed's own."""
+    lips sit), its beating pressure (Pa: how hard they press), the lips' damping (1/s) and
+    the closure's smoothing (x S0: how much lip covers the blades); None: the reed's own."""
 
     reed_hz: np.ndarray | None = None
     p_m_pa: np.ndarray | None = None
+    damping_s: np.ndarray | None = None
+    smooth_s: np.ndarray | None = None
 
 
 def simulate(bore: Bore, ctl: Controls, reed: Reed) -> dict[str, np.ndarray]:
@@ -199,6 +202,9 @@ def simulate(bore: Bore, ctl: Controls, reed: Reed) -> dict[str, np.ndarray]:
     f_r = np.full(ctl.mouth_pa.size, f_fixed) if reed_hz is None else reed_hz
     w2_arr = (2 * math.pi * f_r) ** 2
     damping = REED_DAMPING_S if reed.damping_s is None else reed.damping_s
+    damp_ctl = getattr(ctl, "damping_s", None)
+    smooth = SMOOTH_S
+    smooth_ctl = getattr(ctl, "smooth_s", None)
     p_m_ctl = getattr(ctl, "p_m_pa", None)
     s0_arr = np.full(ctl.mouth_pa.size, reed.s0_m2) if p_m_ctl is None else p_m_ctl / K_S_PA_M2
     s0 = float(s0_arr[0])
@@ -240,7 +246,7 @@ def simulate(bore: Bore, ctl: Controls, reed: Reed) -> dict[str, np.ndarray]:
         w2_c = CONTACT_STIFFNESS * w2
         g_c = 2 * math.sqrt(w2_c)
         force = -(w2 / K_S_PA_M2) * dpc - w2 * (s - s0)
-        g = damping
+        g = damping if damp_ctl is None else damp_ctl[i]
         if s < 0:
             force -= w2_c * s
             g += g_c
@@ -263,7 +269,8 @@ def simulate(bore: Bore, ctl: Controls, reed: Reed) -> dict[str, np.ndarray]:
         # The staple's top with the reed's flow, implicit: p0' = base + kp0 q.
         base = p[0] + kp0 * (u_swept - q[0])
         d = pm - base
-        se = s * s / (s + SMOOTH_S * s0) if s > 0 else 0.0
+        sm = smooth if smooth_ctl is None else smooth_ctl[i]
+        se = s * s / (s + sm * s0) if s > 0 else 0.0
         if se > 1e-13 and d != 0:
             inv_s2 = 1.0 / (se * se)
             gq = max(inv_s2 - inv_sc2, RECOVERY_FLOOR * inv_s2) if d > 0 else inv_s2
@@ -345,31 +352,51 @@ def perform(
     seed: int = 1,
     ideal: bool = False,
     start_midi: int | None = None,
-    reed_hz: Callable[[int], float] | None = None,
-    reed_pm: Callable[[int], float] | None = None,
+    reed_hz: Callable[..., float] | None = None,
+    reed_pm: Callable[..., float] | None = None,
+    reed_damp: Callable[..., float] | None = None,
+    reed_smooth: Callable[..., float] | None = None,
 ) -> ReedControls:
     """``air.perform``'s player (monophonic, last-note priority, legato keeps the breath,
     a note from silence is tongued) on ``Keys``; ``breath_pa(midi, vel)`` the mouth
-    pressure a note is blown with, ``reed_hz(midi)`` and ``reed_pm(midi)`` the embouchure
-    for a note (the reed's resonance and beating pressure; None: the reed's own), moved over
-    EMBOUCHURE_S on a slur."""
+    pressure a note is blown with; the embouchure for a note, each ``(midi)`` or
+    ``(midi, vel)``: ``reed_hz`` and ``reed_pm`` the reed's resonance and beating pressure,
+    ``reed_damp`` and ``reed_smooth`` the lips' damping and the closure's smoothing (None: the
+    reed's own), moved over EMBOUCHURE_S on a slur."""
     n = int(round(seconds * FS_SIM))
     playable = [e for e in events if keys.fingering(e.midi) is not None]
-    first = next((e.midi for e in playable if e.on), None)
+    first_e = next((e for e in playable if e.on), None)
+    first = None if first_e is None else first_e.midi
     rest = keys.fingering(start_midi if start_midi is not None else first) if first else None
     rest = np.zeros(keys.n_controls) if rest is None else rest
     tracks = [_Track(n, float(rest[k])) for k in range(keys.n_controls)]
     breath = _Track(n, 0.0)
     tongue = _Track(n, 1.0)
-    lips = _Track(n, reed_hz(first) if reed_hz is not None and first is not None else REED_F_HZ)
-    tight = _Track(n, reed_pm(first) if reed_pm is not None and first is not None else 0.0)
+    emb = {
+        k: (f, _arity(f))
+        for k, f in (("hz", reed_hz), ("pm", reed_pm), ("damp", reed_damp), ("smooth", reed_smooth))
+        if f is not None
+    }
+
+    def at(k: str, midi: int, vel: float) -> float:
+        f, two = emb[k]
+        return f(midi, vel) if two else f(midi)
+
+    def start(k: str, own: float) -> float:
+        return at(k, first, first_e.vel) if k in emb and first_e is not None else own
+
+    lips = _Track(n, start("hz", REED_F_HZ))
+    tight = _Track(n, start("pm", 0.0))
+    damp = _Track(n, start("damp", REED_DAMPING_S))
+    smooth = _Track(n, start("smooth", SMOOTH_S))
+    emb_tracks = (("hz", lips), ("pm", tight), ("damp", damp), ("smooth", smooth))
     g = rng(seed, keys.rng_name)
     bias = g.uniform(0.0, FINGER_BIAS_S, keys.n_controls)
     target = np.asarray(rest, dtype=float).copy()
     held: list[int] = []
     sounding = False
 
-    def move_to(t: float, midi: int) -> None:
+    def move_to(t: float, midi: int, vel: float) -> None:
         nonlocal target
         new = np.asarray(keys.fingering(midi), dtype=float)
         for k in np.flatnonzero(new != target):
@@ -382,17 +409,16 @@ def perform(
                 dur = base * max(0.3, 1 + FINGER_SPEED_SPREAD * g.standard_normal())
             tracks[k].ramp(t + delay, dur, new[k], "press" if press else "release")
         target = new
-        if reed_hz is not None:
-            lips.ramp(t, 3e-4 if ideal else EMBOUCHURE_S, reed_hz(midi))
-        if reed_pm is not None:
-            tight.ramp(t, 3e-4 if ideal else EMBOUCHURE_S, reed_pm(midi))
+        for k, tr in emb_tracks:
+            if k in emb:
+                tr.ramp(t, 3e-4 if ideal else EMBOUCHURE_S, at(k, midi, vel))
 
     vel_of: dict[int, float] = {}
     for e in sorted(playable, key=lambda e: (e.t_s, e.on)):
         if e.on:
             vel_of[e.midi] = e.vel
             held = [h for h in held if h != e.midi] + [e.midi]
-            move_to(e.t_s, e.midi)
+            move_to(e.t_s, e.midi, e.vel)
             if sounding:
                 breath.ramp(e.t_s, LEGATO_BREATH_S, breath_pa(e.midi, e.vel))
             else:
@@ -408,7 +434,7 @@ def perform(
             if e.midi != was:
                 continue
             if held:
-                move_to(e.t_s, held[-1])
+                move_to(e.t_s, held[-1], vel_of[held[-1]])
                 breath.ramp(e.t_s, LEGATO_BREATH_S, breath_pa(held[-1], vel_of[held[-1]]))
             else:
                 tongue.ramp(e.t_s, TONGUE_MOVE_S, 1.0)
@@ -429,4 +455,18 @@ def perform(
         pressed,
         reed_hz=None if reed_hz is None else lips.a,
         p_m_pa=None if reed_pm is None else tight.a,
+        damping_s=None if reed_damp is None else damp.a,
+        smooth_s=None if reed_smooth is None else smooth.a,
     )
+
+
+def _arity(f: Callable[..., float]) -> bool:
+    """Whether an embouchure function takes the velocity too: ``f(midi, vel)``."""
+    import inspect
+
+    try:
+        params = inspect.signature(f).parameters.values()
+    except (TypeError, ValueError):
+        return False
+    pos = [p for p in params if p.kind in (p.POSITIONAL_ONLY, p.POSITIONAL_OR_KEYWORD)]
+    return len(pos) >= 2 or any(p.kind == p.VAR_POSITIONAL for p in params)

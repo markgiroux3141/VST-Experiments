@@ -1,74 +1,44 @@
-# The oboe played by its fingers and keys: listening guide
+# The oboe: listening guide (2026-11-30)
 
-From `uv run --extra listen python scripts/oboe_study.py` (docs/WOODWIND_PLAN.md, "The oboe").
-Every file is at -20 LUFS; `*_plate.wav` is the same through the EMT 140 plate (30 %). The
-sound is the radiated pressure 1 m away (every open hole and the bell as monopoles), with no
-room.
+The project's oboe is `oboe_design.main_oboe()`: a designed instrument, frozen in
+`config/woodwind/oboe.json`. Its tube is the measured Strasser oboe's (Plitnik & Strong 1979),
+moved by an optimizer until every note plays in tune with no warble and no dead notes. The
+user chose the version with the dark reed (more lip on the blades for a darker tone). It plays
+Bb3-F6: the third octave uses the Woodwind Fingering Guide's fingerings. D5 plays on the reed's
+own lips, because the dark lips overblow a short tongued D5. How it was designed is in
+docs/WOODWIND_PLAN.md, "The designed oboe". The measured Strasser played as built (the old
+oboe) is gone, code and renders.
 
-The instrument is a Strasser oboe as measured by Plitnik & Strong (JASA 65, 1979): its bore
-and staple, and all 20 tone holes with their pads. The fingerings are the conservatory
-oboe's basic chart. Which key moves which hole is inferred (the conservatoire interlocks,
-the half-hole, the two octave keys). The breath is a professional oboist's measured
-pressures (Fuks & Sundberg, player Ob1, on a Marigaux conservatoire oboe), with his measured
-attack behind the tongue. The double reed is Almeida et al.'s measured one (2007), with its
-measured cane channel in front of the staple. The player's embouchure (where the lips sit,
-how hard they press) is set per note where the note speaks most securely, and one value is
-tuned (the reed's volume). Played at mf (velocity ⅔). The oboe is in C; range Bb3-C6 (C6 by
-the chart's alternate fingering; G#5 doesn't speak: it plays a wrong note).
+Rendered by `scripts/oboe_design_study.py --render` and `scripts/oboe_high_notes.py`. Every
+WAV is at -20 LUFS, with a `_plate` version through the EMT 140. The music is in
+`../mozart_k314/`.
 
-| File | What to listen for |
+## Listen
+
+| File | What it is |
 |---|---|
-| `vs_iowa_mf.wav` | Nine notes (Bb3 D4 F4 A4 C5 E5 G5 A5 C6), each a real oboe first (Iowa MIS, a Howarth S5, mf, mid-note), then the model, each at -20 LUFS (no plate). From `scripts/oboe_tone.py --ab`. |
-| `chromatic_tongued.wav` | Every note tongued, Bb3 to C6. The low notes' reedy formant, the half-hole notes (C#5-Eb5), the thumb's octave key (E5-G#5), the side key (A5-C6). |
-| `transitions_to_D5.wav` | D5 reached eight ways, in this order: from D4 (the half-hole alone: an octave by one finger rolling), from C#5 (one pinky key), from C5 (the cross: the plate rolls and five fingers fall), from E5 (the thumb's octave key off), from A4, tongued from silence, from D4 with ideal fingers, from C5 with ideal fingers. Each starts 0.35 s before the D5 key. |
-| `cross_five_takes.wav` | The cross, C5 -> D5, five times. Only the fingers' timing draws change. |
-| `phrase_fingers.wav` | A phrase: a D major scale up and down, octave slurs by the half-hole and the thumb's key, a C5-D5 trill (the cross, twelve times), an arpeggio C4-C6, detached notes, a slur from A5 down to Bb3. |
-| `phrase_fingers_take2.wav` | The same keys, another take (seed 2). |
-| `phrase_ideal_fingers.wav` | The same keys, every finger and key moving at once. |
-| `phrase_crossfaded_samples.wav` | The control: each pitch recorded once from this same model and crossfaded at every slur (15 ms), as a sample player does. |
+| `vs_iowa_mf.wav` | nine notes, each twice: the real Iowa oboe, then this one |
+| `chromatic_tongued.wav` | every note Bb3-C6, tongued at mf |
+| `high_notes.wav` | A5 to F6 held: A5 -4, A#5 -9, B5 -3, C6 +3, C#6 +15, D6 -8, D#6 -19, E6 -1, F6 -18 c |
+| `transitions_to_D5.wav` | D5 reached from eight different notes and fingerings (order in summary.json) |
+| `cross_five_takes.wav` | C5 -> D5 five times, the fingers' timing drawn per take |
+| `phrase_fingers.wav`, `_take2` | a phrase played by the fingers |
+| `phrase_ideal_fingers.wav` | the same with ideal (simultaneous, instant) fingers |
+| `phrase_crossfaded_samples.wav` | the same as single-note samples crossfaded: what a sample player would do |
 
-Pictures:
-- `survey.png`: every note's pitch at Ob1's pp / mf / ff pressures (the predictions).
-- `slots.png`: where over the reed's resonance (the embouchure) each note speaks, with the
-  player's choice.
-- `transitions_to_D5_pitch.png`: pitch and level of each arrival.
-- `transitions_to_D5_waveforms.png`: the pressure at the staple's top around the press, with
-  each moving finger and key.
-- A spectrogram per file.
+## Numbers (`summary.json`)
 
-## What was measured
+- **Speaks:** 27 of 27 at pp (seven top notes with a pp embouchure of their own), 27 of 27
+  at mf, 17 of 27 at ff. At ff the dark lips close the reed: the open problem. Lips that
+  open at ff would pass about 24.
+- **Pitch at mf:** 13.2 c rms. Worst notes: C#4 -36 c; F#4, A#4 and G5 about +20 c.
+- **Tone vs Iowa** (bands rms): 9.2 dB at mf (the top two bands +10 dB), 4.3 dB at ff.
+- **Into D5 from D4** (the half-hole octave): 51 ms, through the octave-below regime the
+  in-tune tube holds up (docs/WOODWIND_PLAN.md).
 
-These files are the second round (2026-11-29). The first round's warble on Bb3 / B3 is gone,
-but the tone got brighter.
+## `design/`
 
-**Tone against the Iowa recordings (nine notes, nothing fitted to tone):** band energies rms
-15.7 dB vs mf and 9.0 dB vs ff (the first round: 7.3 / 6.1). Every note is +15-30 dB too
-bright over 4 kHz: listen for a harsher edge than the real oboe in `vs_iowa_mf.wav`.
-
-**Periodicity:** every note is periodic at mf (the first round's Bb3 and B3 carried more
-energy off the harmonic series than on it). G#5 never finds a clean embouchure and plays a
-wrong note (~-580 c); G5 at pp jumps register.
-
-**Pitch:** rms 42 c from equal temperament at mf (was 48). The low notes are 55-85 c flat,
-Bb4 +56, A5 +68, A#5 +80.
-
-**Arriving at D5 (mf):**
-
-| From | Settles (ms) | No pitch (ms) | Gliding (ms) |
-|---|---|---|---|
-| D4, the half-hole alone (octave) | 29 | 0 | 28 |
-| C#5, one pinky key | 17 | 0 | 18 |
-| C5, the cross | 33 | 11 | 23 |
-| E5, the thumb's octave key off | 20 | 1 | 20 |
-| A4, half-hole and 4 fingers | 24 | 18 | 5 |
-| tongued from silence | 43 | 5 | 6 |
-| D4, ideal fingers | 22 | 0 | 18 |
-| C5, ideal fingers | 10 | 5 | 2 |
-
-The half-hole octave slur glides without losing a cycle. The cross with real fingers goes
-unpitched for 11 ms, against 5 ms with ideal fingers.
-
-**The cross, five takes:** settles in 25-36 ms with 12-29 ms unpitched (the first round:
-41-295 ms; its slots sat in less stable regimes).
-
-**Cost:** 3.4x slower than real time in Python.
+The design's history and data: `rounds.json` (every candidate and round), `tone.json`,
+`high_notes.json` (the third-octave fingering search), and plots of this tube against the
+Strasser's: `tube.png` (bore and holes), `passive.png` (the tube's resonances) and
+`survey.png` (every note at pp / mf / ff).

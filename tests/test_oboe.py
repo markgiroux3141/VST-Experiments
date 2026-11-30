@@ -1,11 +1,10 @@
-"""The oboe on Plitnik & Strong's measured Strasser oboe (varimu/woodwind/oboe.py) and the
-double reed (varimu/woodwind/double_reed.py)."""
+"""The oboe's measured foundation (varimu/woodwind/oboe.py: the Strasser of Plitnik &
+Strong, its keywork, the breath) and the double reed (varimu/woodwind/double_reed.py)."""
 
 from __future__ import annotations
 
 import math
 
-import numpy as np
 import pytest
 
 from varimu.woodwind import double_reed as dr
@@ -95,27 +94,17 @@ def test_the_breath_is_ob1s():
 def test_the_reeds_flow_law_holds_in_the_engine():
     """Below threshold the reed sits still: the mouth-to-staple drop is Bernoulli through
     the slit less the staple's recovery (Almeida et al. 2007, eqs. 15-17)."""
-    geo = ob.Geometry(reed_volume_m3=0.0756e-6, reed_hz=1650.0)
-    out = ob.blow(geo, ob.midi_of("D4"), seconds=0.4, mouth_pa=1000.0)
+    from dataclasses import replace
+
+    from varimu.woodwind import oboe_design as od
+
+    geo = replace(od.strasser(0.0756e-6), reed_hz=1650.0)
+    m = ob.midi_of("D4")
+    ev = [dr.Event(0.02, m, True, 2 / 3), dr.Event(0.4, m, False)]
+    out = od.simulate(geo, od.perform(geo, ev, 0.41, ideal=True, breath=lambda _m, _v: 1000.0))
     i = slice(int(0.3 * dr.FS_SIM), int(0.4 * dr.FS_SIM))
     q, p0, s = out["flow"][i].mean(), out["mouthpiece"][i].mean(), out["reed"][i].mean()
     pm = 1000.0
     drop = 0.5 * dr.RHO * q * q * (1 / s**2 - dr.C_P / dr.S_C_M2**2)
     assert pm - p0 == pytest.approx(drop, rel=0.02)
     assert s < geo.reed().s0_m2  # the drop at the constriction closes it a little
-
-
-@pytest.mark.parametrize(
-    ("name", "reed_hz", "p_m_pa"),
-    [("A#3", 2306.0, 11e3), ("D4", 1651.0, 13e3), ("A4", 2726.0, 13e3), ("D5", 3807.0, 13e3)],
-)
-def test_notes_speak_in_their_own_register(name, reed_hz, p_m_pa):
-    """Tongued from silence at mf with the slot's embouchure (cache/woodwind/
-    oboe_slots_tuned_*.json, 2026-11-29) and Fuks & Sundberg's attack: the fundamental, not
-    the octave, and periodic (with the clarinet's reed and no attack the low notes jumped up
-    or stayed silent; Bb3 and B3 once warbled)."""
-    geo = ob.Geometry(reed_volume_m3=0.0756e-6, reed_hz=reed_hz, p_m_pa=p_m_pa)
-    m = ob.midi_of(name)
-    f = ob.played_hz(geo, m)
-    assert np.isfinite(f)
-    assert abs(1200 * math.log2(f / ob.hz(m))) < 120
