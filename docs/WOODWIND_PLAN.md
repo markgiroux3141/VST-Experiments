@@ -332,8 +332,9 @@ radiation load) generalized from one bore to a network of tubes:
 ## The oboe (2026-11-29, the user's next step)
 
 `varimu/woodwind/double_reed.py` (the engine), `oboe.py` (the instrument),
-`scripts/oboe_study.py` -> `reports/woodwind/oboe/` (README the listening guide),
-`scripts/oboe_tone.py`, `tests/test_oboe.py`. A conservatory oboe played by its fingers and
+(the measured Strasser played as an instrument by `scripts/oboe_study.py` and
+`scripts/oboe_tone.py`, both removed 2026-11-30 with its renders: the designed oboe below
+replaced it; `oboe.py` stays as its foundation), `tests/test_oboe.py`. A conservatory oboe played by its fingers and
 keys: the conical bore, a double reed, the conservatoire's interlocked keys, the half-hole
 and the two octave keys.
 
@@ -645,6 +646,242 @@ The Iowa files need more care than the others:
    Campbell, Gilbert & Myers 2021, if the user can get the pages.
 5. **The Iowa horn as built:** a CC with rotary valves (its 5th valve too), once a CC
    measurement exists.
+
+## The designed oboe (2026-11-30, the user's call)
+
+The constraint relaxed: not the Strasser, but **an instrument that sounds like an oboe**,
+in tune, with no warble and no dead notes; anything may change. The measured oboe (above)
+is the design's starting point (`oboe.py`). The design is
+`varimu/woodwind/oboe_design.py`, the loop `scripts/oboe_design_study.py` ->
+`reports/woodwind/oboe/` (the design's data in `design/`), tests `tests/test_oboe_design.py`. Every value that moved
+has the source `design: optimized` (`oboe_design.SOURCE`): a designed instrument, like the
+transformer designs and the invented devices, not a measurement.
+
+**Two layers.**
+1. **The tube on its input impedance** (`input_impedance`: `double_reed.simulate`'s own
+   grid solved in the frequency domain, all 27 fingerings in ~50 ms; checked on a closed-open
+   cylinder, whose quarter waves it puts where the boundary layer's dispersion says, and on
+   the Strasser's Bb3 at 2.10 x). A bounded least-squares fit moves 50 variables, starting
+   from the Strasser:
+   - the bore's radius at 10 points along the joints (+-8 %), the bell's flare at 3 (+-25 %);
+   - each of the 18 chart holes' place (+-15 mm a keyed hole, +-8 mm a finger's) and radius
+     (x 0.67-1.49), the half-hole's perforation; the trill keys (17, 18) left as they are.
+
+   Per fingering it aims the played resonance at the note plus the reed's pull, puts the
+   note's 2nd (and in the low register 3rd) harmonic on a resonance below the cutoff region
+   (2 / 1.5 kHz: the warble's cause), keeps the second register's octave-down resonance
+   under 0.55 x the played one (dead notes, G#5) and the first register's octave-up under
+   2 x (the Strasser's own 1.1-1.8 x plays). Limits that keep an oboe: holes no wider than
+   0.95 of the bore, neighbouring holes apart, the bore never narrowing toward the bell, a
+   smooth bore, a pull toward the Strasser.
+2. **The played check:** the double reed (unchanged) on the designed tube, the embouchure
+   found per note as before (`oboe.most_secure`), every note at pp / mf / ff. Each note's
+   played error moves its target (0.85 x per round), and the tube is refitted.
+
+**The outer sweep** is the reed's lumped volume (the blades' give): 0.0756 cm³ (the second
+round's), 0.15 and 0.264 (the first round's, whose tone matched Iowa's bands). A larger
+volume darkens the flow pulses; the designed bore can be made harmonic around it.
+
+**The acceptance test** (`oboe_design.ACCEPT`), every note Bb3-C6:
+| Criterion | Pass |
+|---|---|
+| Periodic | off-harmonic energy <= -18 dB at mf, <= -15 dB at pp / ff (calibrated: the Strasser's clean notes read -22 to -28 dB on this measure, its warble +3 / +4) |
+| Pitch | within +-10 c at mf, +-25 c at pp / ff |
+| Secure | the embouchure cell chosen has >= 3 speaking neighbours (of 8) |
+| No register jumps | covered by the two above (a wrong regime is > 150 c off) |
+| Transitions | into D5 settle in < 50 ms |
+| Tone | bands rms <= 8 dB vs the Iowa oboe at mf |
+
+### Status (2026-11-30, first session)
+
+Rendered then: `v0p0756_held` (its renders since replaced by the main oboe's, below). The Strasser's reed (0.0756 cm³), the tube tuned with each note's
+embouchure held:
+- **Fixed:** 27 of 27 notes speak at mf and ff (G#5 now does), pitch rms 9.9 c at mf (was
+  42), no warble (the low notes' 2nd resonance 0-6 c from 2 f, was 56-87).
+- **The tube stayed an oboe** (`tube.png`): the upper joint unchanged, the lower joint
+  ~0.5 mm wider, the bell flaring earlier with a smaller mouth, the octave holes 15 mm
+  toward the bell and smaller (G#5), holes 6 / 7 / 10 / 12 up to 43 % wider.
+- **Not fixed:** the tone, 12.9 dB vs Iowa (was 15.7; still +15 / +18 dB above 4 / 8 kHz);
+  the top notes silent at pp; B3 -26 c; transitions slower than the Strasser's (the
+  half-hole octave 65 ms, was 29; tongued 115, was 43; the cross 24-90 ms, was 25-36).
+
+What the session learned:
+1. **Hold the embouchure while tuning.** The first loop let the player re-pick its most
+   secure embouchure every round; that moved a note's pitch tens of cents, more than the
+   tube's change, so rounds 2-4 wandered (16 -> 21 -> 18 c rms). Held, six iterations of 27
+   notes went 16 -> 9 c (`run_converge`).
+2. **The reed's volume can't darken this reed.** 0.264 cm³ (the first round's, which matched
+   Iowa's bands) sits at the reed's tip now, in front of the measured channel: a cavity and
+   a narrow neck, its own low resonator. 8-19 of 27 notes speak, 60-130 c flat. The first
+   round had it at the staple with no channel.
+3. **The tone is in the reed's lips.** On the designed tube: damping 6000/s with closure
+   smoothing 1.0 gives bands 10.0 dB (top bands +6 / +5); retuned around it (`v0p0756_d6000_s1`)
+   8.1 dB, nearly passing, but Bb3 goes silent and pitch is 21 c rms. Damping 9000 alone made
+   it brighter; small volume steps (0.10, 0.12) barely help and detune.
+4. **Tuning with the lips** (`lipped`: the most in-tune cell among secure ones) gains little
+   on the converged tube (8.7 vs 9.9 c) and loses two ff notes; on an unconverged tube it
+   helps more (16 -> 7 c).
+5. The periodicity bar was miscalibrated at first (-30 dB): on this measure the Strasser's
+   clean notes read -22 to -28; the bar is -18 / -15.
+
+Options (the user's call):
+- the dark reed with the low register made secure (re-slot every few iterations, or let
+  the embouchure's damping vary per note as the lips' position already does);
+- the transitions: why the in-tune tube settles slower (a hypothesis to measure: harmonic
+  resonances lock the old regime longer);
+- the top notes at pp: an embouchure per dynamic (players tighten and loosen with it).
+
+### Status (2026-11-30, second session: the three options tried)
+
+The user: "keep going with your ideas". All three options were run; the candidates are in
+`rounds.json` / `tone.json`.
+
+**What the engine gained** (`double_reed.py`, every old call bit for bit unchanged, checked on
+a recorded legato pair): the lips' damping and the closure's smoothing per sample
+(`ReedControls.damping_s` / `smooth_s`), and embouchure functions that may take the velocity
+(`perform(..., reed_hz, reed_pm, reed_damp, reed_smooth)`, each `(midi)` or `(midi, vel)`). On
+the designed tube: `Oboe.pp_slots` (a cell per note at velocities <= `PP_VEL`, 1/6) and
+`Oboe.lips` (damping and smoothing per note); `oboe_design_study.py --pp CAND`, `--lips CAND`,
+`--converge --name N --start-from CAND:ROUND`, `--render-dir`. The converge loop now keeps
+its best iteration (rms + 5 c a silent note; the last one could be worse: 11.0 -> 17.8 c).
+
+**1. The slow transitions: diagnosed.** The fingers aren't the cause (ideal fingers were as
+slow), nor the embouchure: the Strasser's D5 cell on the designed tube stays slow (58 ms), the
+designed cell on the Strasser stays fast (22 ms). The pitch track shows the reed holding the
+**octave below** for ~50 ms after the key goes down, tongued too (`transitions_to_D5_pitch.png`
+of the first render). Tuning the low notes' harmonics onto resonances also made the second
+register's fingerings hold up the first register's regime: on D5's fingering |Z(3 f / 2)| / |Z(f)|
+went 0.34 -> 0.57 (C#5 0.38 -> 0.61, G#5 0.40 -> 0.91), and the leftover low peak moved from
+400 c above f / 2 to 268 c, just outside the fit's 250 c wrong-regime window, which never saw
+it. A new opt-in residual (`design(..., sub=True)`: |Z| at f / 2 and 3 f / 2 under the
+Strasser's 0.12 / 0.35, `Passive.sub_half` / `sub_3half`) confirms it: `v0p0756_sub_held`
+arrives at D5 from D4 in 34 ms (was 65), with ideal fingers 19 (55), tongued 61 (115), from A4
+27 (58), the Strasser's speed. But the fit paid elsewhere (C5 -> D5 21 -> 41 ms, C#4 -> C#5
+33 -> 53, C#4 / D4 / D#5 silent at ff; 26 failures against 19), and the converge wandered
+(17.9 -> 9.4 c over six iterations, three notes losing their cells). Not adopted; the fit
+itself is the limit (below).
+
+**2. The top notes at pp: fixed.** Every pp failure has a cell that speaks at pp (mostly at
+the 9 kPa beating pressure: the lips pressing harder). `v0p0756_held_pp`, the first tube with
+pp cells for B3, F#5, G5, G#5, A5, A#5 and C6: **27 of 27 speak at pp, mf and ff**, pp passes
+entirely; 13 failures left (was 19): mf B3 -26 c, F4 / G4 / A#4 +12-19 c, G5 -15, G#5 +14, A#5
+-13, A5 / B5 / C6 -12 to -18 dB off-harmonic; ff G5 -28 c, B5 -13 dB; A#3's cell 2 neighbours.
+The most playable candidate; rendered then (mf is the first
+render's tube and cells, so the mf takes sound as before).
+
+**3. The dark reed with the low register secure: the tone nearly passes, ff breaks.** Per note,
+the darkest lips (`LIP_OPTIONS`: 6000/s with smoothing 0.5 or 1.0) that keep a secure,
+periodic cell within 40 c, by the note's bands against Iowa: 21 of 27 notes take darker lips,
+the low notes Bb3-C#4 keep the reed's own (the register the dark reed broke). Retuned
+(`v0p0756_lips2_held`, then pp cells): **bands 9.2 dB vs Iowa mf** (12.9; the top bands +10 /
++10 dB, were +15 / +18), **4.3 dB vs ff**, the best tone of any oboe here; mf 12.9 c rms. But at
+ff 11 notes go silent: the damped lips close the reed under ff's pressure. Opening the lips at
+ff (the reed's own) brings ff from 11 to 19 of 27 passing; choosing per note whichever lips play
+would pass ~24. Rendered then; this is the candidate the user chose (below).
+
+**What the session also found:**
+- **The tube fit is stuck on the converged tube**: cost ~1850, many of the 50 variables at
+  their bounds, steps of 1e-6 with no gain, even with a new residual. Its residuals come from
+  picked peaks (non-smooth). This and the played regimes are handed to a stronger model:
+  `docs/fable/HANDOFF_WOODWINDS_STRINGS.md`, F1.
+- Pool workers re-import modules from disk: an edit to `oboe_design.py` during a run crashed it.
+
+**Mozart, K. 314, bars 39-47** (the user's ask, same day): `scripts/oboe_mozart_k314.py` ->
+`reports/woodwind/mozart_k314/` (README the guide), `tests/test_oboe_mozart.py`. The notes and
+articulation from IMSLP #33631 (Notenschreiber's typeset solo part, CC BY-SA 3.0; the PDF in
+the ignored `cache/woodwind/sources/`); slurs as legato keys, staccato and unmarked notes
+tongued on the beat, the grace note and the trill by the fingers; tempo, dynamics and the
+trill's upper start and turn are period practice, not printed. Both candidates, a deadpan
+version and ideal fingers: the playable takes put all 63 measured notes in tune (12 c rms);
+the dark take 1 cracks twice; with ideal fingers bar 42's octave slur into C6 doesn't land.
+
+**The dark reed chosen, and vibrato** (the user, same day: "go with the dark one"; "a bit of
+vibrato for notes that last longer"). `varimu/woodwind/vibrato.py` (`tests/test_vibrato.py`)
+pulses the breath and the lips' place on the reed together on the controls (no engine
+change), on notes >= 0.4 s, easing in after the attack, to Remley 1996 (UNT PhD, the preferred
+oboists: 5.4 Hz, ~15 % irregular, 27-38 c and 2.0-3.2 dB peak to trough, 61-86 % of a note).
+Found: on this reed breath alone moves the pitch only 2-6 c for +-10 % (mostly level; the
+lips' place moves pitch with little level), so the vibrato is breath +-12 % with lips +-14 %
+in phase; held notes come out G4 26.6 c / 3.2 dB, C5 38.3 / 2.6, C6 39.2 / 3.0. The weak
+pressure-to-pitch response may itself be a reed-model gap (a question for F3 in
+`docs/fable/HANDOFF_WOODWINDS_STRINGS.md`). Rendered: `mozart_k314/k314_b39-47*.wav`, `long_notes_vibrato.wav`.
+
+**The third octave** (the user, same day: "let me hear the high notes"):
+`scripts/oboe_high_notes.py --search` -> `reports/woodwind/oboe/design/high_notes.json` puts
+the WFG's third-octave
+fingerings (ob_bas_3: C#6-F6) on the dark tube unchanged (`HighOboe`: a chart entry added
+through `Keys.fingering`, no edit to `oboe.py`) and searches each one's embouchure: every
+fingering speaks cleanly, C#6 +15, D6 +3 / -8, D#6 -19 (the low-B fingering; the Eb one plays
+-117 c), E6 -5 / -1, F6 -18 c, 7-14 of 40 cells clean each (more with the dark lips). Then in
+the music (`oboe_mozart_k314.py`, passages "32-47" and "82-90"; triplets, appoggiaturas, a trill
+into a written turn, fp, a messa di voce on the held C6): the D6s -8 to 0 c, the held C6 +2 to
++9 c; 1-3 short notes crack per take (D5, F5, C#5, and bar 83's F#5 slurred down from D6,
+which locks a high regime in every cell but two). D5 on the reed's own lips fixed bar 41's
+staccato D5 (adopted, `OWN_LIPS`). Open: the fast second-register notes (the tube's
+octave-below regime, overblowing when short and tongued), the octave keys' inferred venting
+(bar 83).
+
+Options (the user's call):
+- lips per note **and** dynamic (the dark lips at pp / mf, open at ff): the dark candidate's ff;
+- the sub-octave residual with a smooth fit (after F1), for the transitions without the cost;
+- listen: `reports/woodwind/oboe/` and `reports/woodwind/mozart_k314/`.
+
+### The main oboe (2026-11-30, the user: "make this oboe the main oboe instrument")
+
+The dark candidate `v0p0756_lips2_held_pp` with its third octave (`oboe_design.THIRD_OCTAVE`,
+one fingering per note) and D5 on the reed's own lips is frozen in
+`config/woodwind/oboe.json` (`oboe_design_study.py --freeze`) and loaded by
+`oboe_design.main_oboe()` (bit for bit the instrument the Mozart passages were first rendered
+with). Range Bb3-F6. The old instrument code was removed: `oboe.py`'s playing / tuning
+functions (`simulate`, `perform`, `blow`, `find_slots`, `tune`, `instrument`, `survey`, ...),
+`scripts/oboe_study.py`, `scripts/oboe_tone.py` and the old test of the Strasser's notes;
+`oboe.py` keeps the measured foundation (the Strasser's tube the design starts from, the
+keywork, the breath, the embouchure grid, the measures). The old renders were deleted
+(`reports/woodwind/oboe/`'s Strasser takes, `oboe_designed/`, `oboe_designed_dark/`,
+`oboe_high_notes/`, the earlier `mozart_k314/` takes); the design history is kept in
+`reports/woodwind/oboe/design/` (rounds.json, tone.json, high_notes.json). Renders now:
+`reports/woodwind/oboe/` (`oboe_design_study.py --render`, `oboe_high_notes.py`) and
+`reports/woodwind/mozart_k314/` (`oboe_mozart_k314.py`).
+
+### The ff embouchure (2026-11-30, the main oboe's ff)
+
+At ff the dark lips (6000/s) close the reed under ff's breath: 10 of 27 notes were silent or in
+a wrong regime, 6 more out of tune or not periodic (11 of 27 passed). A player opens the lips as
+they push into ff, so the embouchure now has an ff setting per note:
+- **The model** (`oboe_design.py`): `Oboe.ff_slots` (MIDI, reed Hz, beating Pa) and
+  `Oboe.ff_lips` (MIDI, damping, smoothing), what a note plays at vel 1. Above mf they blend in
+  by `ff_share(vel) = ((vel - 2/3) / (1/3))^2` (the cell in log Hz, the rest linearly): 0 at and
+  below mf, so **pp and mf are bit for bit as before** (`test_the_main_oboe_up_to_mf_ignores_its_ff_embouchure`,
+  and a pp / mp / mf performance recorded before the change came out identical); 0.06 / 0.16
+  of the way at 0.75 / 0.8, the Mozart passages' loudest, 0.44 at 0.9. The square and the
+  shares are a design choice, not data. Notes without an ff entry play their mf embouchure at
+  every velocity. ff lips key the played notes' caches, ff cells the survey's.
+- **The search** (`oboe_design_study.py --ff` -> `design/ff.json`; the grids cached in
+  `cache/woodwind/oboe_ff_grid_<key>.json`): every note failing at ff (the third octave too: 17)
+  over the lips (its mf lips; 4500/s with smoothing 0.5 or 1.0; 3000/s with 0.5 or 1.0; the
+  reed's own 3000/s, 0.1) x the 40-cell embouchure grid at vel 1. Per lips, the 3 passing cells
+  (+-25 c, <= -15 dB off-harmonic) with >= 3 speaking neighbours nearest the mf cell; each
+  pick's tone against Iowa's ff (bands rms) + 0.5 dB a grid step from the mf cell; the 4 best
+  played along the blend (0.75 / 0.8 / 0.9), and the note takes the best that breaks it at
+  none of those where it played before. `--freeze` writes the result into
+  `config/woodwind/oboe.json`'s `ff` block (the rest of the file byte for byte unchanged).
+- **Three rounds:** (1) 4500 / 0.5 and the reed's own lips, the nearest cell: 26 of 27, but the
+  ff tone 5.0 dB (F4, E5 and A5 brighter: +7-12 dB in the top bands); (2) the darker options
+  and 3 cells per lips: 26 of 27, 3.3 dB, but the blend broke C#6 at 0.75 and E5 at 0.9 (they
+  crossed cells that don't speak); (3) with the path rule: the adopted one.
+
+**Result:** at ff **26 of 27 speak periodically within +-25 c** (was 11), 12.9 c rms, and all
+five third-octave notes (C#6 was +31 c). Tone vs Iowa's ff **3.86 dB** (bands' mean difference
+0.0 / +1.1 / +1.3 / +2.7 dB); the 4.27 dB before counted five notes that weren't playing the
+note (their noise scored 1.6-6.7 dB each). Thirteen notes take an ff cell, ten ff lips: 4500/s
+on D4, F4, F#4, A4, C5, C#5, A#5; 3000/s on G5, A5, C#6 (C#4's mf lips are already the reed's
+own); D#4, G#4, B4, D#5 and E5 keep the dark lips on a new cell (mostly firmer, 16 kPa). In
+between, every note that fails now failed before: 26 / 26 / 28 of 32 pass at 0.75 / 0.8 / 0.9
+(before 26 / 25 / 21); the failures left are C#4 and G4 flat (-26 to -35 c), D4 silent at
+0.75-0.9, G#4 silent or not periodic at 0.75-0.8, F#4 and B5 silent at 0.9, B5 not periodic at
+0.75 (-10 dB). Not fixed: **A#3 at ff** (two isolated cells
+speak, with the reed's own lips, none secure). Tests: `tests/test_oboe_design.py` (the blend,
+pp / mf unchanged, four formerly silent notes at ff).
 
 ## Queued (the user's, 2026-11-29)
 

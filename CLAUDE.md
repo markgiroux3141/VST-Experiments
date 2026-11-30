@@ -303,13 +303,44 @@ for 3.53; Almeida's measured reed channel in front; the WFG conservatory chart, 
 inferred and checked on the holes' impedance; Ob1's breath from Fuks & Sundberg 1996; the
 embouchure per note in 2D, resonance x lip pressure, where the note speaks periodically most
 securely; the reed's volume the one tuned value; fits cached in `cache/woodwind/oboe_*`, ~25
-min) -> `scripts/oboe_study.py` -> `reports/woodwind/oboe/`, `scripts/oboe_tone.py` against the
+min) (its instrument scripts and renders removed 2026-11-30: the designed oboe below is the
+oboe), against the
 Iowa MIS oboe (`real instrument samples/Iowa MIS oboe/`, `reference.OBOE`), `tests/test_oboe.py`.
 Second round (the user heard Bb3 / B3 warble, the top break up, the tuning off): the warble
 (quasi-periodic, inharmonic first resonances) is gone and 26 of 27 notes speak cleanly at mf,
 but G#5 doesn't speak, pitch is only 48 -> 42 c rms, and the channel made the tone brighter
 (bands 7.3 -> 15.7 dB vs Iowa mf, +15-30 dB over 4 kHz). Open (the user's): that trade-off,
-the bell's shape, the octave keys' holes. **The tuba** (2026-11-29/30; the doc's "The tuba"):
+the bell's shape, the octave keys' holes. **The designed oboe** (2026-11-30, the user's
+call: oboe-like, anything may change; WOODWIND_PLAN.md "The designed oboe"):
+`varimu/woodwind/oboe_design.py` (the tube's input impedance on the engine's own grid, a
+50-variable bounded fit of bore, bell and holes from the Strasser; values sourced `design:
+optimized`), `scripts/oboe_design_study.py (--design | --converge | --render)` ->
+`reports/woodwind/oboe/` (README the listening guide; the design's data in `design/`),
+`tests/test_oboe_design.py`.
+Tuned with each note's embouchure held: 27 of 27 speak at mf (G#5 too), 9.9 c rms (was 42),
+no warble. Second session (the doc's "Status (2026-11-30, second session)"): the engine's lips
+per note and an embouchure per dynamic (`ReedControls.damping_s` / `smooth_s`, `Oboe.pp_slots`
+/ `lips`, `--pp`, `--lips`; old calls bit for bit): `v0p0756_held_pp` speaks every note at pp /
+mf / ff; per-note dark lips give the best tone yet (9.2 dB vs
+Iowa mf, 4.3 ff) but 11 notes silent at ff (fixed by the ff embouchure, below); the slow transitions are
+the octave-below regime held up by the tuned tube (an opt-in `sub` residual fixes D5's, at a
+cost). The fit itself is stuck at its bounds on picked peaks: handed to Fable 5.2 with the
+played-regime solver, the two-mode lip, the reed's brightness and the violin's bowing in
+`docs/fable/HANDOFF_WOODWINDS_STRINGS.md` (outputs to `docs/fable/`). Mozart's K. 314, bars
+39-47, played with the printed articulation: `scripts/oboe_mozart_k314.py` ->
+`reports/woodwind/mozart_k314/` (score: IMSLP #33631, CC BY-SA 3.0); the user chose the dark
+reed (`v0p0756_lips2_held_pp`), and a vibrato on its long notes (`varimu/woodwind/vibrato.py`:
+breath and lips together on the controls, set to Remley 1996's preferred oboists). **The main
+oboe** (2026-11-30, the user's call) is `oboe_design.main_oboe()`: that candidate frozen in
+`config/woodwind/oboe.json` (`oboe_design_study.py --freeze`) with the third octave to F6
+(`oboe_design.THIRD_OCTAVE`, the WFG's fingerings), D5 on the reed's own lips and an **ff
+embouchure** (`Oboe.ff_slots` / `ff_lips`, blended in above mf by `ff_share`, pp / mf bit for
+bit unchanged; found by `oboe_design_study.py --ff` -> `design/ff.json`, frozen as the config's
+`ff`; WOODWIND_PLAN.md "The ff embouchure"): at ff 26 of 27 speak in tune (was 11; A#3 still
+silent), tone 3.9 dB vs Iowa ff; the old
+instrument code (`oboe.py`'s playing functions, `scripts/oboe_study.py`, `oboe_tone.py`) and
+the old renders are gone, `oboe.py` is the foundation (the Strasser the design starts from).
+Renders: `reports/woodwind/oboe/`, `reports/woodwind/mozart_k314/`. **The tuba** (2026-11-29/30; the doc's "The tuba"):
 `tuba.py` on `brass.py` unchanged (the tuba's constants and breath law set per call by
 `tuba.engine()`; every impedance with valves through `tuba.input_impedance`: brass's trumpet
 stroke leaves a tuba port open). No measured tuba bore is public, so the BBb's bore is fitted to

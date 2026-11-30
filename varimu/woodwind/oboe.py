@@ -1,5 +1,9 @@
-"""An oboe played by its fingers and keys (sketched 2026-11-29; docs/WOODWIND_PLAN.md, "The
-oboe").
+"""The oboe's measured foundation (2026-11-29; docs/WOODWIND_PLAN.md, "The oboe"): the
+Strasser's tube, its keywork, the player's breath and embouchure grid, the measures of a
+note speaking. **The playable oboe is ``oboe_design.main_oboe()``**, designed from this
+Strasser (``oboe_design.strasser()``); the Strasser itself, played as measured, warbled on
+Bb3 / B3, missed G#5 and was 42 c rms out of tune, and its instrument code was removed
+(2026-11-30, the user's call).
 
 The physics is ``double_reed.py``'s (``air.py``'s bore and holes, a double reed). The
 instrument:
@@ -43,16 +47,14 @@ octaves).
 
 from __future__ import annotations
 
-import json
 import math
-from dataclasses import dataclass, replace
+from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
 
 from . import double_reed as dr
-from .air import FINGER_UP_M, Bore, Event, hz, pitch_hz
-from .chalumeau import source_key
+from .air import FINGER_UP_M, Bore, hz, pitch_hz
 
 CACHE = Path(__file__).resolve().parents[2] / "cache" / "woodwind"
 SOURCE = (
@@ -292,7 +294,7 @@ def breath_pa(midi: int, vel: float) -> float:
     return float(np.interp(min(max(vel, 0.0), 1.0), DYN_VEL, per_dyn))
 
 
-# --- the instrument ---------------------------------------------------------------------
+# --- the player's embouchure and the measures --------------------------------------------
 
 # The embouchure's beating pressure: provisional, chosen for playability (2026-11-29). The
 # threshold of oscillation can't be fitted to Ob1's pp (the first fit's target): with
@@ -336,46 +338,6 @@ class Geometry:
         return next((pm for m, _, pm in self.slots if m == midi), self.p_m_pa)
 
 
-def simulate(geo: Geometry, ctl) -> dict[str, np.ndarray]:
-    return dr.simulate(geo.bore(), ctl, geo.reed())
-
-
-def perform(
-    geo: Geometry,
-    events: list[Event],
-    seconds: float,
-    seed: int = 1,
-    ideal: bool = False,
-    start_midi: int | None = None,
-    breath=breath_pa,
-):
-    return dr.perform(
-        KEYS,
-        HOLE_B,
-        events,
-        seconds,
-        breath,
-        seed,
-        ideal,
-        start_midi,
-        geo.embouchure,
-        geo.lip_pressure,
-    )
-
-
-def blow(
-    geo: Geometry,
-    midi: int,
-    seconds: float = 0.5,
-    vel: float = 2 / 3,
-    mouth_pa: float | None = None,
-) -> dict:
-    """One fingering blown steadily (tongued at 0.02 s); ``mouth_pa`` overrides the breath."""
-    ev = [Event(0.02, midi, True, vel), Event(seconds, midi, False)]
-    br = breath_pa if mouth_pa is None else (lambda _m, _v: mouth_pa)
-    return simulate(geo, perform(geo, ev, seconds + 0.01, ideal=True, breath=br))
-
-
 def sounding(
     out: dict, midi: int, t0: float = 0.3, t1: float | None = None, tol_c: float = 150.0
 ) -> float:
@@ -417,17 +379,6 @@ def off_harmonic_db(seg: np.ndarray, f0: float) -> float:
     return float(10 * np.log10(p[band & ~harm].sum() / max(p[band & harm].sum(), 1e-30)))
 
 
-def played_hz(geo: Geometry, midi: int, vel: float = 2 / 3) -> float:
-    """The note held 0.9 s (tongued), measured over 0.45-0.9 s: nan unless it speaks
-    periodically within 150 c."""
-    return sounding(blow(geo, midi, seconds=0.9, vel=vel), midi, 0.45)
-
-
-def cents(geo: Geometry, midi: int, vel: float = 2 / 3) -> float:
-    f = played_hz(geo, midi, vel)
-    return 1200 * math.log2(f / hz(midi)) if np.isfinite(f) else float("nan")
-
-
 def pmap(fn, items, workers: int):
     if workers <= 1:
         return [fn(x) for x in items]
@@ -435,18 +386,6 @@ def pmap(fn, items, workers: int):
 
     with ProcessPoolExecutor(workers) as ex:
         return list(ex.map(fn, items))
-
-
-def _cache(name: str) -> Path:
-    return CACHE / f"oboe_{name}_{source_key('air.py', 'double_reed.py', 'oboe.py')}.json"
-
-
-def _slot_row(args) -> list[list[float]]:
-    geo, m = args
-    return [
-        [played_hz(replace(geo, reed_hz=f, p_m_pa=pm, slots=()), m) for f in SLOT_HZ]
-        for pm in SLOT_PM
-    ]
 
 
 def most_secure(ok: np.ndarray) -> tuple[int, int] | None:
@@ -467,102 +406,3 @@ def most_secure(ok: np.ndarray) -> tuple[int, int] | None:
     score = [(nb[i, j], -float(np.hypot(i - centroid[0], j - centroid[1]))) for i, j in cells]
     i, j = cells[max(range(len(cells)), key=lambda k: score[k])]
     return int(i), int(j)
-
-
-def find_slots(
-    geo: Geometry | None = None, workers: int = 7, verbose: bool = True, name: str = "slots"
-):
-    """The player's embouchure per note: the reed's resonance over SLOT_HZ and its
-    beating pressure over SLOT_PM, each note tongued at mf; the player settles where the
-    note speaks (periodic, within 150 c) most securely (``most_secure``), not where it is
-    most in tune (its pitch is a prediction). Cached by the sources (as ``name``);
-    ``slot_table`` has the sweep."""
-    geo = geo or Geometry()
-    path = _cache(name)
-    if path.exists():
-        d = json.loads(path.read_text())
-        return replace(geo, slots=tuple((int(k), f, pm) for k, (f, pm) in d["centre"].items()))
-    rows = pmap(_slot_row, [(geo, m) for m in NOTES], workers)
-    centre, table = {}, {}
-    for m, grid in zip(NOTES, rows, strict=True):
-        ok = np.isfinite(np.asarray(grid, dtype=float))
-        cell = most_secure(ok)
-        if cell is not None:
-            centre[m] = (SLOT_HZ[cell[1]], SLOT_PM[cell[0]])
-        table[m] = [[None if not np.isfinite(f) else round(f, 2) for f in r] for r in grid]
-        if verbose:
-            print(f"  {name_of(m)}: {int(ok.sum())} cells speak, slot {centre.get(m)}", flush=True)
-    CACHE.mkdir(parents=True, exist_ok=True)
-    path.write_text(
-        json.dumps(
-            {"reed_hz": SLOT_HZ, "p_m_pa": SLOT_PM, "centre": centre, "played_hz": table},
-            indent=1,
-        )
-    )
-    return replace(geo, slots=tuple((m, f, pm) for m, (f, pm) in centre.items()))
-
-
-def slot_table(name: str = "slots_tuned") -> dict:
-    return json.loads(_cache(name).read_text())
-
-
-def _note_cents(args) -> float:
-    geo, m = args
-    return cents(geo, m)
-
-
-def tune(geo: Geometry | None = None, workers: int = 7, verbose: bool = True) -> Geometry:
-    """The reed's volume, the one value tuned on played pitch (an oboist chooses and
-    places a reed): the slotted notes' mean in tune at mf (secant, steps clipped to
-    +-40 %). Cached."""
-    geo = geo or find_slots(verbose=verbose)
-    path = _cache("reed_volume")
-    if path.exists():
-        return replace(geo, reed_volume_m3=json.loads(path.read_text())["reed_volume_m3"])
-    notes = [m for m, *_ in geo.slots]
-
-    def err(v: float) -> float:
-        c = pmap(_note_cents, [(replace(geo, reed_volume_m3=v), m) for m in notes], workers)
-        if verbose:
-            print(f"  reed volume {v * 1e6:.3f} cm3: {np.round(c, 0)} c", flush=True)
-        return float(np.nanmean(c))
-
-    xa, xb = geo.reed_volume_m3, geo.reed_volume_m3 * 1.3
-    fa = err(xa)
-    fb = fa
-    for _ in range(8):
-        fb = err(xb)
-        if abs(fb) < 0.5 or fb == fa:
-            break
-        step = max(-0.4 * xb, min(0.4 * xb, -fb * (xb - xa) / (fb - fa)))
-        xa, xb, fa = xb, xb + step, fb
-    CACHE.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps({"reed_volume_m3": xb, "mean_cents": fb}))
-    return replace(geo, reed_volume_m3=xb)
-
-
-def instrument(verbose: bool = True) -> Geometry:
-    """The slots found, the reed's volume tuned on them, then the slots found again at
-    that volume (a note's slot moves with the reed's volume). Each cached."""
-    geo = tune(find_slots(verbose=verbose), verbose=verbose)
-    return find_slots(geo, verbose=verbose, name="slots_tuned")
-
-
-def survey(geo: Geometry, vel: float = 2 / 3, workers: int = 7) -> dict[str, dict]:
-    """Every note blown: its pitch in cents from equal temperament (A4 = 440)."""
-    cs = pmap(_note_cents_vel, [(geo, m, vel) for m in NOTES], workers)
-    out = {}
-    for m, c in zip(NOTES, cs, strict=True):
-        out[name_of(m)] = {
-            "cents": None if not np.isfinite(c) else round(c, 1),
-            "reed_hz": geo.embouchure(m),
-            "lip_pressure_pa": geo.lip_pressure(m),
-            "open": [str(h) for h in open_holes(m)],
-            "breath_pa": round(breath_pa(m, vel)),
-        }
-    return out
-
-
-def _note_cents_vel(args) -> float:
-    geo, m, vel = args
-    return cents(geo, m, vel)
