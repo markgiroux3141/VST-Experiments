@@ -21,14 +21,21 @@ The notes and articulation are read from the solo part "Solo Clarinet in A with 
 dots, ties, grace notes, trills, triplets and sextuplets as printed. Not printed, chosen as
 period practice (provisional: model knowledge of Classical style):
 - the tempi: Allegro at quarter = 120, Adagio at quarter = 50, easing into cadences;
-- the dynamics (only bar 57's p is printed in these bars): a phrase arc as breath, a messa di
-  voce on the Adagio's long G5 and A5 (bars 50-51);
+- the dynamics (only bar 57's p is printed in these bars): a phrase arc as breath, followed
+  through every note, and hairpins on the long notes (``varimu/woodwind/dynamics.py``): messa di
+  voce on the held notes (the Adagio's G5 and A5 in bars 50-51 the largest), the phrase ends
+  dying away (the Adagio's last F4 to almost nothing), a crescendo into bar 63;
 - a trill's upper-note start (bar 92's ends in its printed turn); a grace note short, on the
   beat;
 - the lengths: a slur's last note lifted (70 %), staccato 45 %, unmarked 80-88 % in the
   Allegro, 92 % in the Adagio (legato tonguing);
 - the slur from bar 92's turn into bar 93's F5 (the turn's slur stops at the barline);
 - no vibrato (Classical clarinet playing, and the German / Austrian school today).
+
+Dynamics within a note (2026-12-01): the breath follows each note's dynamic, relative to
+where the note started (the clarinet sets no embouchure per dynamic). ``*_flat`` takes hold
+every note at the velocity it started with (as before 2026-12-01, without the old messa di
+voce), for comparison.
 
 How the articulation becomes physics (``air.perform``): a slurred note's key goes down before
 the last one's comes up (the breath carries on, only the fingers move); every other note is
@@ -46,7 +53,7 @@ import argparse
 import json
 import math
 import sys
-from dataclasses import dataclass, replace
+from dataclasses import dataclass
 from fractions import Fraction
 from multiprocessing import Pool
 from pathlib import Path
@@ -58,8 +65,13 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from varimu.invented import common  # noqa: E402
-from varimu.woodwind import air, study  # noqa: E402
+from varimu.woodwind import (  # noqa: E402
+    air,
+    loudness,  # noqa: E402
+    study,
+)
 from varimu.woodwind import clarinet as cl  # noqa: E402
+from varimu.woodwind import dynamics as dy  # noqa: E402
 
 NAME = "mozart_k622"
 SOURCE = (
@@ -78,27 +90,29 @@ T = Fraction(2, 3)  # a 16th triplet (or a sextuplet 16th), in 16ths
 # Pitches carry their accidentals explicitly ("Bb4", "B3" = B natural). Marks: "(" a slur
 # starts on the note, ")" it ends, "." staccato, "~" tied to the next, "g" a short grace note
 # (length 0: taken from the next note's time), "tr" a trill with a Nachschlag, "tr0" one
-# ending into a written turn.
+# ending into a written turn; a hairpin through the note (not printed: performance practice,
+# ``dynamics.hairpin``): "<NN" a crescendo to velocity NN / 100, ">NN" a diminuendo to it,
+# "<>NN" a messa di voce peaking at it.
 I_57_64: list[list[tuple]] = [
     # 57 (p)
-    [("G5", 8, ""), ("E5", 6, "("), ("F5", 2, ")")],
+    [("G5", 8, "<>22"), ("E5", 6, "("), ("F5", 2, ")")],
     # 58
     [("A5", 2, "("), ("G5", 2, ")"), ("F5", 2, "."), ("E5", 2, "."), ("E5", 4, ""), ("r", 4, "")],
     # 59
     [("F5", 4, "("), ("D5", 2, ")"), ("r", 2, ""), ("F5", 4, "("), ("D5", 2, ")"), ("r", 2, "")],
     # 60
-    [("C5", 8, "("), ("B4", 4, ")"), ("r", 4, "")],
+    [("C5", 8, "("), ("B4", 4, ")>06"), ("r", 4, "")],
     # 61
-    [("C5", 8, "~"), ("C5", 1, ""), ("B4", 1, ""), ("C5", 1, ""), ("B4", 1, ""),
+    [("C5", 8, "~<>22"), ("C5", 1, ""), ("B4", 1, ""), ("C5", 1, ""), ("B4", 1, ""),
      ("D5", 0, "g("), ("C5", 2, ""), ("B4", 1, ""), ("A4", 1, ")")],
     # 62
-    [("G4", 2, "("), ("F5", 2, ")"), ("F5", 8, "("), ("E5", 4, ")")],
+    [("G4", 2, "("), ("F5", 2, ")"), ("F5", 8, "(<30"), ("E5", 4, ")")],
     # 63
     [("D5", 1, "("), ("E5", 1, ""), ("F5", 1, ""), ("G5", 1, ""),
      ("G#5", 1, ""), ("A5", 1, ""), ("F5", 1, ""), ("D5", 1, ")"),
      ("C5", 4, ""), ("E5", 2, "("), ("D5", 2, ")")],
     # 64
-    [("C5", 4, ""), ("r", 4, ""), ("r", 8, "")],
+    [("C5", 4, ">08"), ("r", 4, ""), ("r", 8, "")],
 ]  # fmt: skip
 
 
@@ -118,32 +132,33 @@ I_134_140: list[list[tuple]] = [
     sum((_slurred(g.split()) for g in ("G3 B3 D4 G4", "B4 G4 D4 B3") * 2), []),  # 138
     sum((_slurred(g.split()) for g in ("C4 E4 G4 C5", "E5 C5 G4 E4") * 2), []),  # 139
     # 140: unmarked 16ths, then the cadence
-    [*((n, 1, "") for n in "D4 G4 B4 D5 G5 D5 B4 G4".split()), ("D4", 4, ""), ("r", 4, "")],
+    [*((n, 1, "") for n in "D4 G4 B4 D5 G5 D5 B4 G4".split()), ("D4", 4, ">25"), ("r", 4, "")],
 ]
 II_43_51: list[list[tuple]] = [  # 3/4, F major as written (the A clarinet's D major)
     # 43
-    [("C5", 6, ""), ("C#5", 2, "("), ("D5", 2, ""), ("G5", 2, ")")],
+    [("C5", 6, "<>30"), ("C#5", 2, "("), ("D5", 2, ""), ("G5", 2, ")")],
     # 44
-    [("F5", 3, "("), ("G5", H, ""), ("F5", H, ")"), ("E5", 4, ""), ("r", 4, "")],
+    [("F5", 3, "("), ("G5", H, ""), ("F5", H, ")"), ("E5", 4, ">12"), ("r", 4, "")],
     # 45 (F)
-    [("G3", 4, "~"), ("G3", 1, ""), ("A3", H, "("), ("B3", H, ")"), ("C4", 1, ""), ("B3", 1, ""),
+    [("G3", 4, "~<>24"), ("G3", 1, ""), ("A3", H, "("), ("B3", H, ")"), ("C4", 1, ""),
+     ("B3", 1, ""),
      ("A3", 1, "("), ("G3", 1, ""), ("F4", 1, ""), ("E4", 1, ")")],
     # 46
-    [("C#4", 4, "("), ("D4", 4, ")"), ("r", 4, "")],
+    [("C#4", 4, "("), ("D4", 4, ")>08"), ("r", 4, "")],
     # 47
     [("E4", T, "("), ("D4", T, ""), ("C4", T, ""), ("D4", T, ""), ("E4", T, ""), ("F4", T, ")"),
      ("G4", T, "("), ("F4", T, ""), ("E4", T, ""), ("F4", T, ""), ("G4", T, ""), ("A4", T, ")"),
      ("Bb4", 1, ""), ("C5", 1, ""), ("D5", 1, ""), ("E4", 1, "")],
     # 48
-    [("G4", 4, "("), ("F4", 4, ")"), ("r", 4, "")],
+    [("G4", 4, "("), ("F4", 4, ")>08"), ("r", 4, "")],
     # 49
     [("F4", 4, "~"), ("F4", H, ""), ("G4", H, "("), ("A4", H, ""), ("G4", H, ""), ("F4", H, ""),
      ("E4", H, ""), ("D4", H, ""), ("C4", H, ")"),
      ("B3", T, ""), ("A3", T, ""), ("G3", T, ""), ("F4", T, ""), ("E4", T, ""), ("D4", T, "")],
     # 50
-    [("C4", 2, ""), ("r", 2, ""), ("G5", 8, "")],
+    [("C4", 2, ""), ("r", 2, ""), ("G5", 8, "<>34")],
     # 51
-    [("D4", 2, ""), ("r", 2, ""), ("A5", 8, "")],
+    [("D4", 2, ""), ("r", 2, ""), ("A5", 8, "<>38")],
 ]  # fmt: skip
 II_92_98: list[list[tuple]] = [
     # 92: G5 trilled (upper A5), its printed turn (two 32nd grace notes) taken from its time
@@ -152,16 +167,16 @@ II_92_98: list[list[tuple]] = [
     [("F5", 4, ")"), ("r", 4, ""), ("F5", 1, "("), ("E5", 1, ")"),
      ("G5", T, "("), ("F5", T, ""), ("D5", T, ")")],
     # 94
-    [("C5", 8, "("), ("B4", 2, ""), ("Bb4", 2, ")")],
+    [("C5", 8, "(<>24"), ("B4", 2, ""), ("Bb4", 2, ")")],
     # 95
-    [("A4", 4, ""), ("r", 4, ""), ("G3", T, "("), ("Bb3", T, ""), ("A3", T, ""),
+    [("A4", 4, ">08"), ("r", 4, ""), ("G3", T, "("), ("Bb3", T, ""), ("A3", T, ""),
      ("G3", T, ""), ("Bb3", T, ""), ("D4", T, ")")],
     # 96
-    [("C4", 6, ""), ("C4", 2, "("), ("D4", 2, ""), ("E4", 2, ")")],
+    [("C4", 6, "<>18"), ("C4", 2, "("), ("D4", 2, ""), ("E4", 2, ")")],
     # 97
     [("F4", 4, ""), ("F4", 4, ""), ("F4", 4, "")],
     # 98
-    [("F4", 8, ""), ("r", 4, "")],
+    [("F4", 8, ">04"), ("r", 4, "")],
 ]  # fmt: skip
 
 
@@ -173,13 +188,13 @@ class Passage:
     arc: dict[int, tuple[float, float]]  # velocity at the bar's start and end
     detached_long: float = 0.88  # unmarked quarters and longer
     detached_short: float = 0.80  # unmarked 16ths and 8ths
-    swells: dict[int, float] | None = None  # bar -> a messa di voce's peak velocity
     trill_note_s: tuple[float, float] = (0.075, 0.058)  # from this, accelerating to this
 
 
 ALLEGRO, ADAGIO = 120, 50
-# Velocity -> breath (air.BREATH_GAMMA, 0.47-0.60 p_M): the tone fit matched the Iowa
-# clarinet's mf at ~0.25 and ff at ~0.85 (docs/WOODWIND_PLAN.md "Tone"); here p ~0.12,
+# Velocity -> breath (``loudness.clarinet_gamma``): the tone fit matched the Iowa clarinet's mf
+# at ~0.25 and ff at ~0.85 (docs/WOODWIND_PLAN.md "Tone"); below mf, since 2026-12-01, levels
+# linear in dB down to pp at 0 (~11 dB under mf, "Loudness"). Here p ~0.12 (~6 dB under mf),
 # mp ~0.2, mf ~0.28, a crescendo to ~0.4.
 PASSAGES = {
     "I_b57-64": Passage(
@@ -197,7 +212,7 @@ PASSAGES = {
         {43: (0.16, 0.20), 44: (0.20, 0.14), 45: (0.12, 0.16), 46: (0.16, 0.12),
          47: (0.14, 0.22), 48: (0.20, 0.14), 49: (0.14, 0.20), 50: (0.16, 0.16),
          51: (0.18, 0.18)},
-        detached_long=0.92, detached_short=0.92, swells={50: 0.34, 51: 0.38},
+        detached_long=0.92, detached_short=0.92,
     ),
     "II_b92-98": Passage(
         92, II_92_98, {b: ADAGIO for b in range(92, 96)} | {96: 48, 97: 45, 98: 40},
@@ -233,6 +248,7 @@ class Played:
     slurred_in: bool
     bar: int = 0
     written: str = ""  # as written for clarinet in A
+    marks: str = ""  # the score's marks on the note (its hairpin)
 
 
 def perform(key: str) -> list[Played]:
@@ -291,11 +307,11 @@ def perform(key: str) -> list[Played]:
                     gm, gv, gs, gname = grace
                     out.append(Played(t, GRACE_S, gm, gv, gs, b, gname))
                     dur = max(value * frac - GRACE_S, 0.5 * (value - GRACE_S))
-                    p = Played(t + GRACE_S, dur, m, vel, True, b, pitch)
+                    p = Played(t + GRACE_S, dur, m, vel, True, b, pitch, marks)
                     grace = None
                 else:
                     accent = 0.03 if starts else 0.0
-                    p = Played(t, value * frac, m, vel + accent, slurred_in, b, pitch)
+                    p = Played(t, value * frac, m, vel + accent, slurred_in, b, pitch, marks)
                 out.append(p)
                 if "~" in marks:
                     tie_from = p
@@ -357,25 +373,26 @@ def events(played: list[Played]) -> list[air.Event]:
     return ev
 
 
-def gamma(vel: float) -> float:
-    lo, hi = air.BREATH_GAMMA
-    return lo + (hi - lo) * min(max(vel, 0.0), 1.0)
+def bar_arc(key: str) -> list[tuple[float, float, float, float]]:
+    """The phrase arc in time: (start, end, v_start, v_end) per bar (``perform``'s clock)."""
+    ps = PASSAGES[key]
+    out, t = [], 0.3
+    for bi, bar in enumerate(ps.bars):
+        b = ps.first_bar + bi
+        dur = float(sum(Fraction(n) for _, n, _ in bar)) * 60.0 / ps.tempo[b] / 4
+        out.append((t, t + dur, *ps.arc[b]))
+        t += dur
+    return out
 
 
-def swell(ctl: air.Controls, played: list[Played], ps: Passage) -> air.Controls:
-    """A messa di voce: the breath of the note starting each SWELLS bar rises from its
-    velocity's to the peak's and back, sin(pi s) over its 10-90 %."""
-    if not ps.swells:
+def with_dynamics(ctl: air.Controls, played: list[Played], key: str, mode: str) -> air.Controls:
+    """The breath following each note's dynamic (the arc through it, its hairpin); ``mode``
+    "flat": none (each note at the velocity it started with)."""
+    if mode == "flat":
         return ctl
-    mouth = ctl.mouth_pa.copy()
-    t = np.arange(mouth.size) / air.FS_SIM
-    for bar, v_peak in ps.swells.items():
-        p = next(q for q in played if q.bar == bar and q.dur_s > 0.5)
-        a, b = p.t_s + 0.1 * p.dur_s, p.t_s + 0.9 * p.dur_s
-        r = gamma(v_peak) / gamma(p.vel)
-        s = np.clip((t - a) / (b - a), 0, 1)
-        mouth *= 1 + (r - 1) * np.sin(np.pi * s) * ((t >= a) & (t <= b))
-    return replace(ctl, mouth_pa=mouth)
+    arc = dy.arc_knots(bar_arc(key))
+    shapes = [dy.curve(p.t_s, p.t_s + p.dur_s, p.midi, p.vel, arc, p.marks) for p in played]
+    return dy.apply(ctl, shapes, loudness.clarinet_gamma, None, air.LEGATO_BREATH_S)
 
 
 def check(played: list[Played], mouthpiece: np.ndarray) -> list[dict]:
@@ -414,16 +431,15 @@ def check(played: list[Played], mouthpiece: np.ndarray) -> list[dict]:
 
 
 def _render(args):
-    take, seed, key = args
+    take, seed, key, mode = args
     geo = cl.tune(verbose=False)
-    ps = PASSAGES[key]
     played = perform(key)
     missing = sorted({p.written for p in played if cl.fingering(p.midi) is None})
     if missing:
         raise ValueError(f"{key}: no fingering for written-for-A {missing}")
     ev = events(played)
     seconds = max(e.t_s for e in ev) + 0.6
-    ctl = swell(cl.perform(ev, seconds, seed=seed), played, ps)
+    ctl = with_dynamics(cl.perform(ev, seconds, seed=seed), played, key, mode)
     out = cl.simulate(geo, ctl)
     return take, key, study.to48(out["radiated"]), check(played, out["mouthpiece"]), seconds
 
@@ -432,7 +448,8 @@ def _score(key: str) -> list[dict]:
     return [
         {"t_s": round(p.t_s, 4), "dur_s": round(p.dur_s, 4), "written_a": p.written,
          "fingered_bb": cl.name_of(p.midi + cl.WRITTEN_SHIFT), "concert": cl.name_of(p.midi),
-         "vel": round(p.vel, 3), "slurred_in": p.slurred_in, "bar": p.bar}
+         "vel": round(p.vel, 3), "slurred_in": p.slurred_in, "bar": p.bar,
+         **({"marks": p.marks} if dy.hairpin(p.marks) else {})}
         for p in perform(key)
     ]  # fmt: skip
 
@@ -443,13 +460,16 @@ def main() -> None:
     args = ap.parse_args()
     cl.tune()  # once, before the workers (cached by the sources)
     jobs = [
-        (f"k622_{key}{'_take2' if seed == 2 else ''}", seed, key)
+        (f"k622_{key}{'_take2' if seed == 2 else ''}", seed, key, "breath")
         for key in PASSAGES
         for seed in (1, 2)
     ]
+    jobs += [  # what the dynamics within notes add
+        (f"k622_{key}_flat", 1, key, "flat") for key in ("I_b57-64", "II_b43-51", "II_b92-98")
+    ]
     if args.only:
         jobs = [j for j in jobs if j[0] in args.only]
-    with Pool(max(1, min(8, len(jobs)))) as p:
+    with Pool(max(1, min(11, len(jobs)))) as p:
         res = p.map(_render, jobs)
     out = study.ROOT / NAME
     old = out / "check.json"

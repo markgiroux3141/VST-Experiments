@@ -108,32 +108,32 @@
     13000.0
    ],
    "C#4": [
-    1651.0,
-    13000.0
+    2100.0,
+    16000.0
    ],
    "D4": [
-    1951.0,
+    1651.0,
     13000.0
    ],
    "D#4": [
-    1951.0,
+    2306.0,
     13000.0
    ],
    "E4": [
-    1951.0,
+    3221.0,
     13000.0
    ],
    "F4": [
-    2306.0,
-    13000.0
+    3221.0,
+    16000.0
    ],
    "F#4": [
-    2306.0,
-    13000.0
+    1951.0,
+    16000.0
    ],
    "G4": [
-    1651.0,
-    13000.0
+    1951.0,
+    16000.0
    ],
    "G#4": [
     2726.0,
@@ -225,10 +225,6 @@
    ]
   },
   "pp": {
-   "C#4": [
-    1951.0,
-    13000.0
-   ],
    "F#5": [
     1397.0,
     9000.0
@@ -247,28 +243,28 @@
  "lips": {
   "per_note": {
    "D4": [
-    6000.0,
-    0.5
+    3000.0,
+    0.3
    ],
    "D#4": [
     6000.0,
-    1.0
+    0.5
    ],
    "E4": [
     6000.0,
-    1.0
-   ],
-   "F4": [
-    6000.0,
     0.5
    ],
+   "F4": [
+    3000.0,
+    0.3
+   ],
    "F#4": [
-    6000.0,
-    1.0
+    3000.0,
+    0.5
    ],
    "G4": [
     6000.0,
-    1.0
+    0.5
    ],
    "G#4": [
     6000.0,
@@ -345,12 +341,16 @@
    "F6": [
     6000.0,
     0.5
+   ],
+   "C#4": [
+    3000.0,
+    0.3
    ]
   },
   "own_lips": [
    "D5"
   ],
-  "source": "design: the darkest secure lips per note (--lips), D5 on the reed's own (OWN_LIPS), the third octave on the dark lips"
+  "source": "design: the darkest secure lips per note (--lips), D5 on the reed's own (OWN_LIPS), the third octave on the dark lips; C#4's (2026-12-01, its warble): one embouchure for every dynamic, cell 2100 Hz / 16 kPa with lips 3000 1/s / 0.3, from a search at pp / mp / mf / ff and swells (its old cells, 1651 Hz at mf and 1951 Hz at pp / ff, warbled through 53 % of a swell); D4, D#4, E4, F4, F#4, G4's (2026-12-01, the low register's slow tongued attacks): one embouchure for every dynamic each, from a search scored on the attack's settling at pp / mp / mf / ff (scratch low_search / low_verify: median settle 50-175 ms on three seeds, was 100-650, none failing to settle; F#4 failed 8 of 12, G4 3 of 12); B3 kept its own cell: its searched one (1651 Hz / 16 kPa) failed the first note of a tongued run at ff and the C4 after it (12 failed notes of 108 in a run through C#4, 4 with B3's own)"
  },
  "third_octave": {
   "controls": {
@@ -401,22 +401,6 @@
  },
  "ff": {
   "slots": {
-   "C#4": [
-    1951.0,
-    13000.0
-   ],
-   "D4": [
-    2306.0,
-    13000.0
-   ],
-   "D#4": [
-    1951.0,
-    16000.0
-   ],
-   "F4": [
-    2306.0,
-    16000.0
-   ],
    "G#4": [
     2726.0,
     16000.0
@@ -455,18 +439,6 @@
    ]
   },
   "lips": {
-   "D4": [
-    4500.0,
-    0.5
-   ],
-   "F4": [
-    4500.0,
-    1.0
-   ],
-   "F#4": [
-    4500.0,
-    0.5
-   ],
    "A4": [
     4500.0,
     0.5
@@ -498,5 +470,380 @@
   },
   "blend": "oboe_design.ff_share: ((vel - 2/3) / (1/3))^2 of the way from the mf embouchure above mf",
   "source": "design: the ff search (scripts/oboe_design_study.py --ff, 2026-11-30): per note failing at ff, its mf lips, FF_LIP_OPTIONS and the reed's own x the embouchure grid; per lips the 3 passing secure cells nearest the mf cell, then the least bands error vs the Iowa oboe's ff + 0.5 dB a grid step that breaks the note at none of velocities 0.75 / 0.8 / 0.9 where it played before"
+ },
+ "soft": {
+  "slots": {
+   "G#4": [
+    2726.0,
+    10400.0
+   ],
+   "A4": [
+    2306.0,
+    10400.0
+   ],
+   "A#4": [
+    2306.0,
+    10400.0
+   ],
+   "B4": [
+    2726.0,
+    10400.0
+   ],
+   "C5": [
+    2306.0,
+    10400.0
+   ],
+   "C#5": [
+    2306.0,
+    13000.0
+   ],
+   "D5": [
+    2726.0,
+    10400.0
+   ],
+   "D#5": [
+    2726.0,
+    13000.0
+   ],
+   "E5": [
+    2726.0,
+    10400.0
+   ],
+   "F5": [
+    3221.0,
+    13000.0
+   ],
+   "F#5": [
+    1397.0,
+    7200.0
+   ],
+   "G5": [
+    1651.0,
+    10400.0
+   ],
+   "G#5": [
+    1397.0,
+    11000.0
+   ],
+   "A5": [
+    1651.0,
+    7200.0
+   ],
+   "A#5": [
+    1651.0,
+    7200.0
+   ],
+   "B5": [
+    1651.0,
+    11000.0
+   ],
+   "C6": [
+    1951.0,
+    11000.0
+   ],
+   "C#6": [
+    1651.0,
+    9000.0
+   ],
+   "D6": [
+    1951.0,
+    9000.0
+   ],
+   "D#6": [
+    3221.0,
+    7200.0
+   ],
+   "E6": [
+    4500.0,
+    13000.0
+   ],
+   "F6": [
+    3807.0,
+    7200.0
+   ],
+   "D4": [
+    1651.0,
+    10400.0
+   ],
+   "D#4": [
+    2306.0,
+    10400.0
+   ],
+   "E4": [
+    3221.0,
+    10400.0
+   ],
+   "F4": [
+    3221.0,
+    12800.0
+   ],
+   "F#4": [
+    1951.0,
+    12800.0
+   ],
+   "G4": [
+    1951.0,
+    12800.0
+   ]
+  },
+  "lips": {
+   "G#4": [
+    20000.0,
+    1.0
+   ],
+   "A4": [
+    20000.0,
+    1.0
+   ],
+   "A#4": [
+    20000.0,
+    1.0
+   ],
+   "B4": [
+    20000.0,
+    1.0
+   ],
+   "C5": [
+    12000.0,
+    1.0
+   ],
+   "C#5": [
+    20000.0,
+    1.0
+   ],
+   "D5": [
+    20000.0,
+    1.0
+   ],
+   "D#5": [
+    20000.0,
+    1.0
+   ],
+   "E5": [
+    12000.0,
+    1.0
+   ],
+   "F5": [
+    20000.0,
+    1.0
+   ],
+   "F#5": [
+    12000.0,
+    1.0
+   ],
+   "G5": [
+    12000.0,
+    1.0
+   ],
+   "G#5": [
+    6000.0,
+    1.0
+   ],
+   "A5": [
+    12000.0,
+    1.0
+   ],
+   "A#5": [
+    12000.0,
+    1.0
+   ],
+   "B5": [
+    6000.0,
+    1.0
+   ],
+   "C6": [
+    6000.0,
+    1.0
+   ],
+   "C#6": [
+    6000.0,
+    1.0
+   ],
+   "D6": [
+    6000.0,
+    1.0
+   ],
+   "D#6": [
+    6000.0,
+    1.0
+   ],
+   "E6": [
+    20000.0,
+    1.0
+   ],
+   "F6": [
+    6000.0,
+    1.0
+   ],
+   "D4": [
+    3000.0,
+    0.3
+   ],
+   "D#4": [
+    12000.0,
+    1.0
+   ],
+   "E4": [
+    20000.0,
+    1.0
+   ],
+   "F4": [
+    12000.0,
+    1.0
+   ],
+   "F#4": [
+    12000.0,
+    1.0
+   ],
+   "G4": [
+    12000.0,
+    1.0
+   ]
+  },
+  "breath": {
+   "G#4": 0.8,
+   "A4": 0.8,
+   "A#4": 0.8,
+   "B4": 0.8,
+   "C5": 0.7,
+   "C#5": 1.0,
+   "D5": 0.8,
+   "D#5": 0.9,
+   "E5": 0.7,
+   "F5": 0.8,
+   "F#5": 0.9,
+   "G5": 0.9,
+   "G#5": 0.8,
+   "A5": 0.7,
+   "A#5": 0.8,
+   "B5": 0.7,
+   "C6": 0.7,
+   "C#6": 0.7,
+   "D6": 0.7,
+   "D#6": 0.7,
+   "E6": 0.8,
+   "F6": 0.9,
+   "D4": 0.7,
+   "D#4": 0.8,
+   "E4": 0.8,
+   "F4": 0.9,
+   "F#4": 0.9,
+   "G4": 0.9
+  },
+  "measured": {
+   "G#4": {
+    "under_mf_db": 6.0,
+    "cents": -18.5
+   },
+   "A4": {
+    "under_mf_db": 5.8,
+    "cents": -10.9
+   },
+   "A#4": {
+    "under_mf_db": 6.7,
+    "cents": 4.0
+   },
+   "B4": {
+    "under_mf_db": 6.4,
+    "cents": 16.1
+   },
+   "C5": {
+    "under_mf_db": 5.7,
+    "cents": -0.9
+   },
+   "C#5": {
+    "under_mf_db": 6.4,
+    "cents": -13.4
+   },
+   "D5": {
+    "under_mf_db": 7.7,
+    "cents": 0.5
+   },
+   "D#5": {
+    "under_mf_db": 5.6,
+    "cents": -15.3
+   },
+   "E5": {
+    "under_mf_db": 5.2,
+    "cents": -9.0
+   },
+   "F5": {
+    "under_mf_db": 7.9,
+    "cents": -17.3
+   },
+   "F#5": {
+    "under_mf_db": 8.8,
+    "cents": -17.7
+   },
+   "G5": {
+    "under_mf_db": 8.7,
+    "cents": 11.6
+   },
+   "G#5": {
+    "under_mf_db": 8.8,
+    "cents": -5.2
+   },
+   "A5": {
+    "under_mf_db": 9.1,
+    "cents": -12.8
+   },
+   "A#5": {
+    "under_mf_db": 8.7,
+    "cents": -5.8
+   },
+   "B5": {
+    "under_mf_db": 9.2,
+    "cents": 6.9
+   },
+   "C6": {
+    "under_mf_db": 8.1,
+    "cents": -3.6
+   },
+   "C#6": {
+    "under_mf_db": 7.2,
+    "cents": 12.1
+   },
+   "D6": {
+    "under_mf_db": 6.0,
+    "cents": -6.2
+   },
+   "D#6": {
+    "under_mf_db": 5.8,
+    "cents": -13.0
+   },
+   "E6": {
+    "under_mf_db": 11.1,
+    "cents": 18.6
+   },
+   "F6": {
+    "under_mf_db": 4.8,
+    "cents": -8.1
+   },
+   "D4": {
+    "under_mf_db": 3.7,
+    "settle_ms": "<= 200 (two seeds)"
+   },
+   "D#4": {
+    "under_mf_db": 5.4,
+    "settle_ms": "<= 200 (two seeds)"
+   },
+   "E4": {
+    "under_mf_db": 5.3,
+    "settle_ms": "<= 200 (two seeds)"
+   },
+   "F4": {
+    "under_mf_db": 4.3,
+    "settle_ms": "<= 200 (two seeds)"
+   },
+   "F#4": {
+    "under_mf_db": 5.7,
+    "settle_ms": "<= 200 (two seeds)"
+   },
+   "G4": {
+    "under_mf_db": 5.6,
+    "settle_ms": "<= 200 (two seeds)"
+   }
+  },
+  "source": "design: the soft embouchure search (scripts/woodwind_loudness_study.py steady --vel 0 --set rel=1 damp=.. smooth=1.0 pm=.. then oboe-soft, 2026-12-01): per note tongued at Ob1's pp breath x 0.7-1.0, the lips' damping and beating pressure varied; the setting nearest -10.8 dB under the note's mf (the Iowa oboe's median) that speaks within 20 c, if 1 dB under the stock pp; D4 left out (2026-12-01: its soft lips, 3 dB, break it in a swell, 25 % of windows clean against 97 % without: scripts/woodwind_swell_study.py); B3-G4 (2026-12-01, after the low register's new cells): searched again on those cells with the tongued attack's settling required (<= 200 ms, two seeds; scratch soft_low)"
  }
 }

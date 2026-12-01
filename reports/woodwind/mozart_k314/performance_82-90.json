@@ -28,7 +28,8 @@
    "note": "G5",
    "vel": 0.8,
    "slurred_in": false,
-   "bar": 82
+   "bar": 82,
+   "marks": "(fp"
   },
   {
    "t_s": 0.55,
@@ -140,7 +141,8 @@
    "note": "D6",
    "vel": 0.69,
    "slurred_in": false,
-   "bar": 83
+   "bar": 83,
+   "marks": "(<82"
   },
   {
    "t_s": 4.05,
@@ -540,7 +542,8 @@
    "note": "E5",
    "vel": 0.595,
    "slurred_in": false,
-   "bar": 88
+   "bar": 88,
+   "marks": "<>80"
   },
   {
    "t_s": 13.8,
@@ -780,7 +783,8 @@
    "note": "D6",
    "vel": 0.8,
    "slurred_in": false,
-   "bar": 90
+   "bar": 90,
+   "marks": "fp"
   }
  ]
 }

@@ -1,0 +1,167 @@
+[
+{
+"note": "D4",
+"k": 0.6,
+"k0": 1.0,
+"hold_s": -0.015,
+"fall_s": 0.03,
+"ok": false,
+"spl_db": -86.0,
+"bump_db": 139.9,
+"rise_ms": 0
+},
+{
+"note": "D4",
+"k": 0.65,
+"k0": 1.0,
+"hold_s": -0.015,
+"fall_s": 0.03,
+"ok": false,
+"spl_db": -86.0,
+"bump_db": 140.5,
+"rise_ms": 0
+},
+{
+"note": "D4",
+"k": 0.7,
+"k0": 1.0,
+"hold_s": -0.015,
+"fall_s": 0.03,
+"ok": false,
+"spl_db": -86.0,
+"bump_db": 141.2,
+"rise_ms": 0
+},
+{
+"note": "G4",
+"k": 0.6,
+"k0": 1.0,
+"hold_s": -0.015,
+"fall_s": 0.03,
+"ok": false,
+"spl_db": -86.0,
+"bump_db": 137.6,
+"rise_ms": 0
+},
+{
+"note": "G4",
+"k": 0.65,
+"k0": 1.0,
+"hold_s": -0.015,
+"fall_s": 0.03,
+"ok": false,
+"spl_db": -86.0,
+"bump_db": 138.4,
+"rise_ms": 0
+},
+{
+"note": "G4",
+"k": 0.7,
+"k0": 1.0,
+"hold_s": -0.015,
+"fall_s": 0.03,
+"ok": false,
+"spl_db": -86.0,
+"bump_db": 139.2,
+"rise_ms": 0
+},
+{
+"note": "C5",
+"k": 0.6,
+"k0": 1.0,
+"hold_s": -0.015,
+"fall_s": 0.03,
+"ok": false,
+"spl_db": -86.0,
+"bump_db": 139.4,
+"rise_ms": 0
+},
+{
+"note": "C5",
+"k": 0.65,
+"k0": 1.0,
+"hold_s": -0.015,
+"fall_s": 0.03,
+"ok": false,
+"spl_db": 44.3,
+"bump_db": 10.7,
+"rise_ms": 0
+},
+{
+"note": "C5",
+"k": 0.7,
+"k0": 1.0,
+"hold_s": -0.015,
+"fall_s": 0.03,
+"ok": true,
+"spl_db": 73.9,
+"bump_db": 0.5,
+"rise_ms": 25
+},
+{
+"note": "G5",
+"k": 0.6,
+"k0": 1.0,
+"hold_s": -0.015,
+"fall_s": 0.03,
+"ok": false,
+"spl_db": -86.0,
+"bump_db": 143.0,
+"rise_ms": 0
+},
+{
+"note": "G5",
+"k": 0.65,
+"k0": 1.0,
+"hold_s": -0.015,
+"fall_s": 0.03,
+"ok": false,
+"spl_db": 65.0,
+"bump_db": 0.1,
+"rise_ms": 95
+},
+{
+"note": "G5",
+"k": 0.7,
+"k0": 1.0,
+"hold_s": -0.015,
+"fall_s": 0.03,
+"ok": false,
+"spl_db": 72.4,
+"bump_db": 0.1,
+"rise_ms": 45
+},
+{
+"note": "C6",
+"k": 0.6,
+"k0": 1.0,
+"hold_s": -0.015,
+"fall_s": 0.03,
+"ok": true,
+"spl_db": 73.5,
+"bump_db": 0.1,
+"rise_ms": 15
+},
+{
+"note": "C6",
+"k": 0.65,
+"k0": 1.0,
+"hold_s": -0.015,
+"fall_s": 0.03,
+"ok": true,
+"spl_db": 75.0,
+"bump_db": 0.1,
+"rise_ms": 10
+},
+{
+"note": "C6",
+"k": 0.7,
+"k0": 1.0,
+"hold_s": -0.015,
+"fall_s": 0.03,
+"ok": true,
+"spl_db": 76.2,
+"bump_db": 0.1,
+"rise_ms": 10
+}
+]

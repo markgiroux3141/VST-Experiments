@@ -1,0 +1,167 @@
+[
+{
+"note": "D4",
+"k": 0.6,
+"k0": 0.9,
+"hold_s": -0.01,
+"fall_s": 0.03,
+"ok": false,
+"spl_db": -86.0,
+"bump_db": 140.7,
+"rise_ms": 0
+},
+{
+"note": "D4",
+"k": 0.65,
+"k0": 0.9,
+"hold_s": -0.01,
+"fall_s": 0.03,
+"ok": false,
+"spl_db": -86.0,
+"bump_db": 141.2,
+"rise_ms": 0
+},
+{
+"note": "D4",
+"k": 0.7,
+"k0": 0.9,
+"hold_s": -0.01,
+"fall_s": 0.03,
+"ok": false,
+"spl_db": -86.0,
+"bump_db": 141.6,
+"rise_ms": 0
+},
+{
+"note": "G4",
+"k": 0.6,
+"k0": 0.9,
+"hold_s": -0.01,
+"fall_s": 0.03,
+"ok": false,
+"spl_db": -86.0,
+"bump_db": 138.6,
+"rise_ms": 0
+},
+{
+"note": "G4",
+"k": 0.65,
+"k0": 0.9,
+"hold_s": -0.01,
+"fall_s": 0.03,
+"ok": false,
+"spl_db": -86.0,
+"bump_db": 139.2,
+"rise_ms": 0
+},
+{
+"note": "G4",
+"k": 0.7,
+"k0": 0.9,
+"hold_s": -0.01,
+"fall_s": 0.03,
+"ok": false,
+"spl_db": -86.0,
+"bump_db": 139.7,
+"rise_ms": 0
+},
+{
+"note": "C5",
+"k": 0.6,
+"k0": 0.9,
+"hold_s": -0.01,
+"fall_s": 0.03,
+"ok": false,
+"spl_db": -86.0,
+"bump_db": 141.5,
+"rise_ms": 0
+},
+{
+"note": "C5",
+"k": 0.65,
+"k0": 0.9,
+"hold_s": -0.01,
+"fall_s": 0.03,
+"ok": true,
+"spl_db": 73.1,
+"bump_db": 0.6,
+"rise_ms": 45
+},
+{
+"note": "C5",
+"k": 0.7,
+"k0": 0.9,
+"hold_s": -0.01,
+"fall_s": 0.03,
+"ok": true,
+"spl_db": 73.9,
+"bump_db": 0.5,
+"rise_ms": 20
+},
+{
+"note": "G5",
+"k": 0.6,
+"k0": 0.9,
+"hold_s": -0.01,
+"fall_s": 0.03,
+"ok": false,
+"spl_db": -86.0,
+"bump_db": 145.7,
+"rise_ms": 0
+},
+{
+"note": "G5",
+"k": 0.65,
+"k0": 0.9,
+"hold_s": -0.01,
+"fall_s": 0.03,
+"ok": false,
+"spl_db": 65.0,
+"bump_db": 0.1,
+"rise_ms": 75
+},
+{
+"note": "G5",
+"k": 0.7,
+"k0": 0.9,
+"hold_s": -0.01,
+"fall_s": 0.03,
+"ok": false,
+"spl_db": 72.4,
+"bump_db": 0.1,
+"rise_ms": 40
+},
+{
+"note": "C6",
+"k": 0.6,
+"k0": 0.9,
+"hold_s": -0.01,
+"fall_s": 0.03,
+"ok": true,
+"spl_db": 73.5,
+"bump_db": 0.1,
+"rise_ms": 10
+},
+{
+"note": "C6",
+"k": 0.65,
+"k0": 0.9,
+"hold_s": -0.01,
+"fall_s": 0.03,
+"ok": true,
+"spl_db": 75.0,
+"bump_db": 0.1,
+"rise_ms": 10
+},
+{
+"note": "C6",
+"k": 0.7,
+"k0": 0.9,
+"hold_s": -0.01,
+"fall_s": 0.03,
+"ok": true,
+"spl_db": 76.2,
+"bump_db": 0.1,
+"rise_ms": 10
+}
+]

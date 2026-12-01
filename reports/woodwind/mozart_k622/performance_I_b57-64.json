@@ -11,7 +11,8 @@
    "concert": "F5",
    "vel": 0.12,
    "slurred_in": false,
-   "bar": 57
+   "bar": 57,
+   "marks": "<>22"
   },
   {
    "t_s": 1.3,
@@ -141,7 +142,8 @@
    "concert": "A4",
    "vel": 0.13,
    "slurred_in": true,
-   "bar": 60
+   "bar": 60,
+   "marks": ")>06"
   },
   {
    "t_s": 8.3,
@@ -151,7 +153,8 @@
    "concert": "A#4",
    "vel": 0.1,
    "slurred_in": false,
-   "bar": 61
+   "bar": 61,
+   "marks": "~<>22"
   },
   {
    "t_s": 9.425,
@@ -251,7 +254,8 @@
    "concert": "D#5",
    "vel": 0.22,
    "slurred_in": false,
-   "bar": 62
+   "bar": 62,
+   "marks": "(<30"
   },
   {
    "t_s": 11.8,
@@ -381,7 +385,8 @@
    "concert": "A#4",
    "vel": 0.14,
    "slurred_in": false,
-   "bar": 64
+   "bar": 64,
+   "marks": ">08"
   }
  ]
 }

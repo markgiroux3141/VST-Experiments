@@ -16,8 +16,17 @@ printed, performance practice (provisional: model knowledge of Classical style):
 - a trill's upper-note start and its Nachschlag (where the part writes none);
 - a short grace note on the beat; an eighth-note appoggiatura takes half its note;
 - the lengths: a slur's last note lifted (70 %), staccato 45 %, unmarked 80-88 %;
-- the dynamics (the part prints only fp here): a phrase arc as breath (velocity 0.5-0.8), and
-  a messa di voce on the entrance's held C6 (from 0.50 to 0.76 over the four bars).
+- the dynamics (the part prints only fp here): a phrase arc (velocity 0.45-0.8), followed
+  through every note, and hairpins on the long notes (``varimu/woodwind/dynamics.py``): the
+  entrance's held C6 a crescendo over its four bars (0.45 to 0.85), messa di voce on the tied
+  G5 of bars 37-38 and bar 88's E5, the phrase ends dying away (bars 38, 47), a crescendo up to
+  bar 83's D6; the fp a forte that falls to the piano at once.
+
+Dynamics within a note (2026-12-01): the breath and the embouchure (the main oboe's pp / mf /
+ff cells and lips, blended: ``oboe_design.Oboe.*_at``) follow each note's dynamic, relative to
+where the note started. ``--mode breath`` moves the breath only (the lips stay where the note
+began), ``--mode flat`` holds every note at the velocity it started with (as before
+2026-12-01, without the old messa di voce): takes ``*_breath`` / ``*_flat``.
 
 How the articulation becomes physics: a slurred note's key goes down before the last one's
 comes up (the player keeps the breath; only the fingers move: ``double_reed.perform``'s
@@ -39,14 +48,13 @@ from fractions import Fraction
 from multiprocessing import Pool
 from pathlib import Path
 
-import numpy as np
-
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from varimu.invented import common  # noqa: E402
 from varimu.woodwind import double_reed as dr  # noqa: E402
+from varimu.woodwind import dynamics as dy  # noqa: E402
 from varimu.woodwind import oboe as ob  # noqa: E402
 from varimu.woodwind import oboe_design as od  # noqa: E402
 from varimu.woodwind import study, vibrato  # noqa: E402
@@ -62,19 +70,21 @@ HALF = Fraction(1, 2)  # a 32nd
 # The score: per bar, (pitch or "r", length in 16ths, marks). Marks: "(" a slur starts on the
 # note, ")" it ends, "." staccato, "~" tied to the next, "g" a short grace note and "ga" an
 # appoggiatura (length 0: taken from the next note's time), "tr" a trill with a Nachschlag,
-# "tr0" one ending into a written turn, "fp" forte-piano (the note accented).
+# "tr0" one ending into a written turn, "fp" forte-piano (the note accented); a hairpin
+# through the note (not printed: performance practice, ``dynamics.hairpin``): "<NN" a crescendo
+# to velocity NN / 100, ">NN" a diminuendo to it, "<>NN" a messa di voce peaking at it.
 BARS_32_38: list[list[tuple]] = [
     # 32
     [("r", 2, ""), ("C5", 2, ""), ("C5", 3, "tr0"), ("B4", HALF, "("), ("C5", HALF, ")"),
      ("B4", 1, "."), ("C5", 1, "."), ("D5", 1, "."), ("E5", 1, "."),
      ("F5", 1, "."), ("G5", 1, "."), ("A5", 1, "."), ("B5", 1, ".")],
     # 33-36: C6 held, tied into bar 37
-    *[[("C6", 16, "~")] for _ in range(4)],
+    [("C6", 16, "~<85")], *[[("C6", 16, "~")] for _ in range(3)],
     # 37
     [("C6", 2, ""), ("B5", 1, "("), ("C6", 1, ")"), ("D6", 1, "("), ("C6", 1, ")"),
-     ("B5", 1, "."), ("A5", 1, "."), ("G5", 4, ""), ("G5", 4, "~")],
+     ("B5", 1, "."), ("A5", 1, "."), ("G5", 4, ""), ("G5", 4, "~<>80")],
     # 38
-    [("G5", 6, ""), ("A5", 1, "("), ("F#5", 1, ")"), ("G5", 4, ""), ("r", 4, "")],
+    [("G5", 6, ""), ("A5", 1, "("), ("F#5", 1, ")"), ("G5", 4, ">50"), ("r", 4, "")],
 ]  # fmt: skip
 BARS: list[list[tuple]] = [  # bars 39-47
     # 39
@@ -108,7 +118,7 @@ BARS: list[list[tuple]] = [  # bars 39-47
     [("E4", 1, "("), ("G4", 1, ")"), ("C5", 1, "."), ("E5", 1, "."),
      ("G5", 2, ""), ("r", 1, ""), ("C5", 1, ""), ("D5", 8, "tr")],
     # 47
-    [("C5", 4, ""), ("r", 4, ""), ("r", 8, "")],
+    [("C5", 4, ">45"), ("r", 4, ""), ("r", 8, "")],
 ]  # fmt: skip
 BARS_82_90: list[list[tuple]] = [
     # 82
@@ -116,7 +126,7 @@ BARS_82_90: list[list[tuple]] = [
      ("B4", 2, "."), ("C5", 2, ".")],
     # 83
     [("D5", 2, ""), ("E5", 1, "."), ("F#5", 1, "."), ("G5", 1, "."), ("A5", 1, "."),
-     ("B5", 1, "."), ("C6", 1, "."), ("D6", 6, "("), ("F#5", 2, ")")],
+     ("B5", 1, "."), ("C6", 1, "."), ("D6", 6, "(<82"), ("F#5", 2, ")")],
     # 84
     [("A5", 2, "("), ("G5", 2, ")"), ("r", 2, ""), ("B5", 2, "."),
      ("G#5", 2, "("), ("A5", 2, ")"), ("r", 2, ""), ("C6", 2, ".")],
@@ -134,7 +144,7 @@ BARS_82_90: list[list[tuple]] = [
      ("E5", 1, "("), ("D5", 1, ")"), ("C5", 1, "."), ("D5", 1, "."),
      ("C5", 1, "("), ("B4", 1, ")"), ("A4", 1, "."), ("B4", 1, ".")],
     # 88
-    [("A4", 1, "("), ("B4", 1, ""), ("C5", 1, ""), ("D5", 1, ")"), ("E5", 8, ""),
+    [("A4", 1, "("), ("B4", 1, ""), ("C5", 1, ""), ("D5", 1, ")"), ("E5", 8, "<>80"),
      ("D5", 0, "g("), ("C5", 2, ")"), ("B4", 1, "("), ("A4", 1, ")")],
     # 89
     [("D5", 4, ""), ("C5", 0, "ga("), ("B4", 2, ")"), ("A4", 1, "("), ("G4", 1, ")"),
@@ -149,15 +159,13 @@ PASSAGES = {"39-47": (39, BARS), "32-47": (32, BARS_32_38 + BARS), "82-90": (82,
 TEMPO = {b: 120 for b in range(32, 91)} | {45: 119, 46: 115, 47: 110, 89: 116}
 # The phrase arc as velocity (breath), per bar: (start, end), interpolated along the bar.
 ARC = {
-    32: (0.60, 0.70), 33: (0.50, 0.50), 34: (0.6, 0.6), 35: (0.6, 0.6), 36: (0.6, 0.6),
+    32: (0.60, 0.70), 33: (0.45, 0.45), 34: (0.45, 0.45), 35: (0.45, 0.45), 36: (0.45, 0.45),
     37: (0.72, 0.66), 38: (0.64, 0.60),
     39: (0.74, 0.60), 40: (0.60, 0.60), 41: (0.62, 0.70), 42: (0.70, 0.66),
     43: (0.66, 0.58), 44: (0.56, 0.58), 45: (0.58, 0.68), 46: (0.68, 0.72), 47: (0.62, 0.62),
     82: (0.56, 0.58), 83: (0.58, 0.74), 84: (0.68, 0.70), 85: (0.68, 0.74), 86: (0.64, 0.68),
     87: (0.66, 0.58), 88: (0.58, 0.64), 89: (0.62, 0.58), 90: (0.60, 0.72),
 }  # fmt: skip
-# A messa di voce: the note starting in this bar swells from its velocity to this one.
-SWELLS = {"32-47": {33: 0.76}}
 FP_VEL = 0.80
 SLUR_LAST = 0.70  # a slur's last note sounds this share of its value (lifted)
 STACCATO = 0.45
@@ -177,6 +185,7 @@ class Played:
     vel: float
     slurred_in: bool  # reached legato from the note before
     bar: int = 0
+    marks: str = ""  # the score's marks on the note (its hairpin, fp)
 
 
 def perform(deadpan: bool = False, passage: str = "39-47") -> list[Played]:
@@ -244,11 +253,11 @@ def perform(deadpan: bool = False, passage: str = "39-47") -> list[Played]:
                     gd = value / 2 if long else GRACE_S
                     out.append(Played(t, gd, gm, gv, gs, b))
                     dur = max(value * frac - gd, 0.5 * (value - gd))
-                    p = Played(t + gd, dur, m, vel, True, b)
+                    p = Played(t + gd, dur, m, vel, True, b, marks)
                     grace = None
                 else:
                     accent = 0.03 if (starts and not deadpan and "fp" not in marks) else 0.0
-                    p = Played(t, value * frac, m, min(vel + accent, FP_VEL), slurred_in, b)
+                    p = Played(t, value * frac, m, min(vel + accent, FP_VEL), slurred_in, b, marks)
                 out.append(p)
                 if "~" in marks:
                     tie_from = p
@@ -310,23 +319,35 @@ def events(played: list[Played]) -> list[dr.Event]:
     return ev
 
 
-def swell(ctl, played: list[Played], passage: str):
-    """The messa di voce: the breath of the note starting in each SWELLS bar rises from its
-    velocity's to the target's (``oboe.breath_pa``) over its first 85 %, held to its end,
-    then back to the controls' own over 30 ms."""
-    from dataclasses import replace
+def bar_arc(passage: str) -> list[tuple[float, float, float, float]]:
+    """The phrase arc in time: (start, end, v_start, v_end) per bar (``perform``'s clock)."""
+    first, bars = PASSAGES[passage]
+    out, t = [], 0.3
+    for bi, bar in enumerate(bars):
+        b = first + bi
+        dur = float(sum(Fraction(n) for _, n, _ in bar)) * 60.0 / TEMPO[b] / 4
+        out.append((t, t + dur, *ARC[b]))
+        t += dur
+    return out
 
-    mouth = ctl.mouth_pa.copy()
-    t = np.arange(mouth.size) / dr.FS_SIM
-    for bar, v_to in SWELLS.get(passage, {}).items():
-        p = next(q for q in played if q.bar == bar)
-        a, b = p.t_s + 0.1, p.t_s + 0.85 * p.dur_s
-        r_to = ob.breath_pa(p.midi, v_to) / ob.breath_pa(p.midi, p.vel)
-        f = 1 + (r_to - 1) * np.clip((t - a) / (b - a), 0, 1)
-        end = p.t_s + p.dur_s
-        f = np.where(t > end, 1 + (r_to - 1) * np.clip(1 - (t - end) / 0.03, 0, 1), f)
-        mouth *= np.where(t >= p.t_s, f, 1.0)
-    return replace(ctl, mouth_pa=mouth)
+
+def shapes(played: list[Played], passage: str) -> list[dy.Shaped]:
+    """Each note's dynamic: the arc through it, its hairpin, an fp's fall."""
+    arc = dy.arc_knots(bar_arc(passage))
+    return [
+        dy.curve(p.t_s, p.t_s + p.dur_s, p.midi, p.vel, arc, p.marks, fp="fp" in p.marks)
+        for p in played
+    ]
+
+
+def with_dynamics(ctl, played: list[Played], passage: str, mode: str, geo):
+    """The controls with each note's dynamic: ``mode`` "lips" the breath and the embouchure,
+    "breath" the breath only, "flat" none (each note at the velocity it started with)."""
+    if mode == "flat":
+        return ctl
+    emb = dy.oboe_embouchure(geo) if mode == "lips" else None
+    return dy.apply(ctl, shapes(played, passage), geo.breath_at, emb, dr.LEGATO_BREATH_S,
+                    dr.EMBOUCHURE_S)  # fmt: skip
 
 
 LONG_NOTES = ("G4", "C5", "C6")  # Remley's notes in the model's range, for the vibrato demo
@@ -340,7 +361,7 @@ def _geometry():
 
 
 def _render(args):
-    take, seed, passage = args
+    take, seed, passage, mode = args
     deadpan, ideal, vib = False, False, True
     inst = _geometry()
     played = perform(deadpan, passage)
@@ -348,7 +369,7 @@ def _render(args):
     seconds = max(e.t_s for e in ev) + 0.6
     ctl = inst.perform(ev, seconds, seed=seed, ideal=ideal)
     if not deadpan:
-        ctl = swell(ctl, played, passage)
+        ctl = with_dynamics(ctl, played, passage, mode, od.main_oboe())
     if vib:  # on the long notes (vibrato.Vibrato.min_note_s): the trill's notes are short
         spans = [(p.t_s, p.t_s + p.dur_s) for p in played]
         ctl = vibrato.apply(ctl, spans, vibrato.Vibrato(), seed)
@@ -378,7 +399,8 @@ def _long_notes(args):
 def _score(passage: str) -> list[dict]:
     return [
         {"t_s": round(p.t_s, 4), "dur_s": round(p.dur_s, 4), "note": ob.name_of(p.midi),
-         "vel": round(p.vel, 3), "slurred_in": p.slurred_in, "bar": p.bar}
+         "vel": round(p.vel, 3), "slurred_in": p.slurred_in, "bar": p.bar,
+         **({"marks": p.marks} if dy.hairpin(p.marks) or "fp" in p.marks else {})}
         for p in perform(passage=passage)
     ]  # fmt: skip
 
@@ -387,16 +409,21 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--only", nargs="*", default=None)
     args = ap.parse_args()
-    jobs = [  # (take, seed, passage): the main oboe, vibrato on the long notes
-        (f"k314_b{passage}{'_take2' if seed == 2 else ''}", seed, passage)
+    jobs = [  # (take, seed, passage, mode): the main oboe, vibrato on the long notes
+        (f"k314_b{passage}{'_take2' if seed == 2 else ''}", seed, passage, "lips")
         for passage in ("32-47", "39-47", "82-90")
         for seed in (1, 2)
+    ]
+    jobs += [  # what the dynamics within notes add, and what the lips add to the breath
+        (f"k314_b{passage}_{mode}", 1, passage, mode)
+        for passage in ("32-47", "82-90")
+        for mode in ("breath", "flat")
     ]
     longs = [("long_notes_vibrato", 1)]
     if args.only:
         jobs = [j for j in jobs if j[0] in args.only]
         longs = [j for j in longs if j[0] in args.only]
-    with Pool(max(1, min(8, len(jobs) + len(longs)))) as p:
+    with Pool(max(1, min(11, len(jobs) + len(longs)))) as p:
         res = p.map(_render, jobs) + p.map(_long_notes, longs)
     out = study.ROOT / NAME
     old = out / "performance.json"

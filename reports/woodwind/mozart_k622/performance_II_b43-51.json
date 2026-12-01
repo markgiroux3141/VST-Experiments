@@ -11,7 +11,8 @@
    "concert": "A#4",
    "vel": 0.16,
    "slurred_in": false,
-   "bar": 43
+   "bar": 43,
+   "marks": "<>30"
   },
   {
    "t_s": 2.1,
@@ -81,7 +82,8 @@
    "concert": "D5",
    "vel": 0.18,
    "slurred_in": false,
-   "bar": 44
+   "bar": 44,
+   "marks": ">12"
   },
   {
    "t_s": 7.5,
@@ -91,7 +93,8 @@
    "concert": "F3",
    "vel": 0.12,
    "slurred_in": false,
-   "bar": 45
+   "bar": 45,
+   "marks": "~<>24"
   },
   {
    "t_s": 9.0,
@@ -191,7 +194,8 @@
    "concert": "C4",
    "vel": 0.147,
    "slurred_in": true,
-   "bar": 46
+   "bar": 46,
+   "marks": ")>08"
   },
   {
    "t_s": 14.7,
@@ -371,7 +375,8 @@
    "concert": "D#4",
    "vel": 0.18,
    "slurred_in": true,
-   "bar": 48
+   "bar": 48,
+   "marks": ")>08"
   },
   {
    "t_s": 21.9,
@@ -531,7 +536,8 @@
    "concert": "F5",
    "vel": 0.16,
    "slurred_in": false,
-   "bar": 50
+   "bar": 50,
+   "marks": "<>34"
   },
   {
    "t_s": 29.25,
@@ -551,7 +557,8 @@
    "concert": "G5",
    "vel": 0.18,
    "slurred_in": false,
-   "bar": 51
+   "bar": 51,
+   "marks": "<>38"
   }
  ]
 }

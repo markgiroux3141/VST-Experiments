@@ -1,0 +1,322 @@
+[
+{
+"inst": "oboe",
+"note": "A#3",
+"k": 1.0,
+"vel": 0.6667,
+"spl_db": 81.7,
+"ok": true,
+"cents": -3.6,
+"centroid_h": 4.06
+},
+{
+"inst": "oboe",
+"note": "B3",
+"k": 1.0,
+"vel": 0.6667,
+"spl_db": 83.33,
+"ok": true,
+"cents": -14.9,
+"centroid_h": 4.52
+},
+{
+"inst": "oboe",
+"note": "C4",
+"k": 1.0,
+"vel": 0.6667,
+"spl_db": 82.2,
+"ok": true,
+"cents": -5.1,
+"centroid_h": 5.01
+},
+{
+"inst": "oboe",
+"note": "C#4",
+"k": 1.0,
+"vel": 0.6667,
+"spl_db": 84.1,
+"ok": true,
+"cents": -36.5,
+"centroid_h": 4.94
+},
+{
+"inst": "oboe",
+"note": "D4",
+"k": 1.0,
+"vel": 0.6667,
+"spl_db": 81.32,
+"ok": true,
+"cents": 6.4,
+"centroid_h": 3.85
+},
+{
+"inst": "oboe",
+"note": "D#4",
+"k": 1.0,
+"vel": 0.6667,
+"spl_db": 76.5,
+"ok": true,
+"cents": 2.2,
+"centroid_h": 3.43
+},
+{
+"inst": "oboe",
+"note": "E4",
+"k": 1.0,
+"vel": 0.6667,
+"spl_db": 77.17,
+"ok": true,
+"cents": -2.0,
+"centroid_h": 3.03
+},
+{
+"inst": "oboe",
+"note": "F4",
+"k": 1.0,
+"vel": 0.6667,
+"spl_db": 81.29,
+"ok": true,
+"cents": -3.2,
+"centroid_h": 3.6
+},
+{
+"inst": "oboe",
+"note": "F#4",
+"k": 1.0,
+"vel": 0.6667,
+"spl_db": 78.66,
+"ok": true,
+"cents": 20.0,
+"centroid_h": 3.0
+},
+{
+"inst": "oboe",
+"note": "G4",
+"k": 1.0,
+"vel": 0.6667,
+"spl_db": 76.43,
+"ok": true,
+"cents": 1.4,
+"centroid_h": 3.19
+},
+{
+"inst": "oboe",
+"note": "G#4",
+"k": 1.0,
+"vel": 0.6667,
+"spl_db": 78.49,
+"ok": true,
+"cents": -8.5,
+"centroid_h": 3.59
+},
+{
+"inst": "oboe",
+"note": "A4",
+"k": 1.0,
+"vel": 0.6667,
+"spl_db": 78.66,
+"ok": true,
+"cents": 11.1,
+"centroid_h": 3.0
+},
+{
+"inst": "oboe",
+"note": "A#4",
+"k": 1.0,
+"vel": 0.6667,
+"spl_db": 80.71,
+"ok": true,
+"cents": 20.9,
+"centroid_h": 2.92
+},
+{
+"inst": "oboe",
+"note": "B4",
+"k": 1.0,
+"vel": 0.6667,
+"spl_db": 78.1,
+"ok": true,
+"cents": 16.1,
+"centroid_h": 2.76
+},
+{
+"inst": "oboe",
+"note": "C5",
+"k": 1.0,
+"vel": 0.6667,
+"spl_db": 76.95,
+"ok": true,
+"cents": 17.0,
+"centroid_h": 2.84
+},
+{
+"inst": "oboe",
+"note": "C#5",
+"k": 1.0,
+"vel": 0.6667,
+"spl_db": 82.9,
+"ok": true,
+"cents": 9.1,
+"centroid_h": 2.04
+},
+{
+"inst": "oboe",
+"note": "D5",
+"k": 1.0,
+"vel": 0.6667,
+"spl_db": 86.45,
+"ok": true,
+"cents": -16.1,
+"centroid_h": 2.31
+},
+{
+"inst": "oboe",
+"note": "D#5",
+"k": 1.0,
+"vel": 0.6667,
+"spl_db": 78.68,
+"ok": true,
+"cents": 12.9,
+"centroid_h": 1.8
+},
+{
+"inst": "oboe",
+"note": "E5",
+"k": 1.0,
+"vel": 0.6667,
+"spl_db": 78.47,
+"ok": true,
+"cents": 8.6,
+"centroid_h": 1.94
+},
+{
+"inst": "oboe",
+"note": "F5",
+"k": 1.0,
+"vel": 0.6667,
+"spl_db": 82.62,
+"ok": true,
+"cents": 6.9,
+"centroid_h": 1.95
+},
+{
+"inst": "oboe",
+"note": "F#5",
+"k": 1.0,
+"vel": 0.6667,
+"spl_db": 79.26,
+"ok": true,
+"cents": -21.2,
+"centroid_h": 1.54
+},
+{
+"inst": "oboe",
+"note": "G5",
+"k": 1.0,
+"vel": 0.6667,
+"spl_db": 79.39,
+"ok": true,
+"cents": 18.8,
+"centroid_h": 1.55
+},
+{
+"inst": "oboe",
+"note": "G#5",
+"k": 1.0,
+"vel": 0.6667,
+"spl_db": 80.08,
+"ok": true,
+"cents": 2.8,
+"centroid_h": 1.29
+},
+{
+"inst": "oboe",
+"note": "A5",
+"k": 1.0,
+"vel": 0.6667,
+"spl_db": 77.74,
+"ok": true,
+"cents": -4.6,
+"centroid_h": 1.48
+},
+{
+"inst": "oboe",
+"note": "A#5",
+"k": 1.0,
+"vel": 0.6667,
+"spl_db": 79.89,
+"ok": true,
+"cents": -9.0,
+"centroid_h": 1.46
+},
+{
+"inst": "oboe",
+"note": "B5",
+"k": 1.0,
+"vel": 0.6667,
+"spl_db": 80.35,
+"ok": true,
+"cents": -2.9,
+"centroid_h": 1.21
+},
+{
+"inst": "oboe",
+"note": "C6",
+"k": 1.0,
+"vel": 0.6667,
+"spl_db": 80.02,
+"ok": true,
+"cents": 2.9,
+"centroid_h": 1.15
+},
+{
+"inst": "oboe",
+"note": "C#6",
+"k": 1.0,
+"vel": 0.6667,
+"spl_db": 82.58,
+"ok": true,
+"cents": 14.3,
+"centroid_h": 1.91
+},
+{
+"inst": "oboe",
+"note": "D6",
+"k": 1.0,
+"vel": 0.6667,
+"spl_db": 79.16,
+"ok": true,
+"cents": -8.2,
+"centroid_h": 1.42
+},
+{
+"inst": "oboe",
+"note": "D#6",
+"k": 1.0,
+"vel": 0.6667,
+"spl_db": 84.79,
+"ok": true,
+"cents": -19.6,
+"centroid_h": 1.04
+},
+{
+"inst": "oboe",
+"note": "E6",
+"k": 1.0,
+"vel": 0.6667,
+"spl_db": 83.34,
+"ok": true,
+"cents": -1.3,
+"centroid_h": 1.26
+},
+{
+"inst": "oboe",
+"note": "F6",
+"k": 1.0,
+"vel": 0.6667,
+"spl_db": 74.1,
+"ok": true,
+"cents": -18.6,
+"centroid_h": 1.97
+}
+]

@@ -1157,6 +1157,221 @@ between, every note that fails now failed before: 26 / 26 / 28 of 32 pass at 0.7
 speak, with the reed's own lips, none secure). Tests: `tests/test_oboe_design.py` (the blend,
 pp / mf unchanged, four formerly silent notes at ff).
 
+## Dynamics within a note (2026-12-01, the user's ask: the violin could, the reeds couldn't)
+
+**Built:** `varimu/woodwind/dynamics.py`, the violin's scheme (`varimu/violin/player.py`'s
+`dynamic`) for the reeds. A note's dynamic is its velocity over time while it sounds
+(`Shaped`); `apply` makes the controls follow it relative to the velocity the note started
+with: the breath by breath(midi, v(t)) / breath(midi, v0), the oboe's embouchure (its pp / mf /
+ff cells and lips: `oboe_design.Oboe.*_at`) the lips' place by its ratio, the beating pressure,
+damping and smoothing by their difference. Flat dynamics leave the controls untouched (bit for
+bit); after a note's end the change hands back over the instrument's legato ramps, so a slur
+out of a swell is continuous. The score's side (`curve`, `arc_knots`): the phrase arc followed
+through each note (a step at a barline moves over the 60 ms before it), hairpin marks in the
+scripts' scores (`<NN` crescendo to NN / 100, `>NN` diminuendo, `<>NN` messa di voce peaking
+at it) and an fp (forte for 40 ms, then the piano over 120 ms). The oboe's pp cells now blend
+into the mf ones between PP_VEL and mp (`oboe_design.pp_share`; until now a switch at 1/6; no
+fit plays in between, so PLAYER_VERSION and the caches stand). Tests
+`tests/test_woodwind_dynamics.py`. The Mozart scripts use it (their old breath-only `swell()`
+gone): K. 314 and K. 622 re-rendered with hairpins on the long notes, plus `_flat` takes (no
+dynamics within notes) and, on the oboe, `_breath` takes (the lips held).
+
+**The swell study** (`scripts/woodwind_swell_study.py` -> `reports/woodwind/swells/`): every
+note held 4 s pp -> ff -> pp. The oboe speaks throughout on 28 of 32 notes with the lips
+following, 25 of 32 with the breath alone (G#4, A4, C5 turn aperiodic near ff without the ff
+lips; the lips also halve G5's and E5's sharp drift). Two ff cells, found for notes attacked at
+ff, break a sounding note (D4 aperiodic, C#4 an octave up): they hold their lips
+(`dynamics.OBOE_HOLD_LIPS`). The clarinet speaks throughout on 32 of 33 (A4 silent below ~0.4).
+The Mozart takes: the same notes in tune and the same cracks with and without dynamics
+(K. 622 508 of 508).
+
+**What it showed: the level hardly follows the dynamics.** pp -> ff moves the radiated level a
+median 2.5 dB on the oboe and 5.0 dB on the clarinet; the Iowa MIS pp and ff files differ by 13
+dB (oboe) and 14 dB (clarinet), median over their notes. So a crescendo is heard as tone (the
+clarinet's A5 brighter by ~90 Hz of centroid) more than as loudness. Probes (one note held 1.2
+s at a fixed setting, nothing changed in the instruments):
+- *The reed's opening* (the oboe's beating pressure x0.7 / x1.3, the clarinet's H0 x0.8 / x1.25
+  with its stiffness kept): at most ~1 dB louder at ff, notes break (oboe G5 jumps), and on the
+  clarinet a wider reed at the same mouth pressure is quieter. Not the lever in these models.
+- *The clarinet's breath below its fitted range* (`air.BREATH_GAMMA` 0.47-0.60 of p_M): 0.43 ->
+  0.60 spans 12.7 / 10.2 / 8.9 / 9.9 dB on E3 / C4 / G4 / D5 (0.40 still speaks on E3-G4, at -19
+  / -15 / -13 dB re 0.60; D5 silent there), sharper at pp (G4 +26 c at 0.43; real clarinets go
+  sharp at pp too). The range is in the model; the velocity law doesn't reach it.
+- *The oboe's breath below Ob1's pp* (Fuks & Sundberg's measured pressures): x0.9 loses 0.4-1.5
+  dB on D4, G4, C5, then silence at x0.8 (C6 the exception: 14 dB between x0.6 and x1.0). The
+  model's oboe starts its oscillation at nearly full size (no quiet regime above threshold),
+  where a real oboist plays pp quietly with the same pressure: the double reed's onset, not the
+  breath.
+
+**Options (the user's call; each moves every render of the instrument; taken up the same day
+in "Loudness" below: 1 built per note, 2 researched and partly built):**
+1. *Clarinet: widen the breath law down to ~0.43 at velocity 0* (0.60 kept at 1): ~10-13 dB pp
+   to ff from the model as it is. Costs: the tone fit at pp ("Tone") redone, K. 622's p quieter
+   and sharper (re-render, re-check), a per-note floor (D5 silent at 0.40).
+2. *Oboe: find why the reed starts at full size*: the onset's type (direct or inverse
+   bifurcation) against the reed's damping, the staple's pressure recovery and the lips' cover
+   (smoothing), on a few notes; then, if a parameter gives a soft onset, a pp embouchure search
+   for quiet secure cells (as the ff search). Research first, a day or more.
+3. *Leave the level laws* and keep the dynamics as tone: they work and add no cracks; the swells
+   are subtle.
+
+## Loudness (2026-12-01, the user's ask: get close to the real instruments' dynamic range)
+
+**The target** (`scripts/woodwind_loudness_study.py iowa` -> `reports/woodwind/loudness/iowa.json`):
+the Iowa MIS files keep one gain for pp / mf / ff (their peaks differ), and per note the rms
+level differs by a median **mf - pp 10.9 dB, ff - mf 2.1 dB** (clarinet) and **10.8 / 2.5 dB**
+(oboe): most of the range is below mf; above it a beating reed's level saturates and ff is
+heard as tone. Real pp notes start without a bump (the onset's 10 ms peak -0.4 dB re the
+sustain, median) and rise more slowly than mf (60-70 ms from -20 to -3 dB, against 20-48).
+The literature (a review, with numbers):
+- Fuks & Sundberg 1999 (Acustica, blowing pressures): the clarinet's pressure grows from pp to
+  ff (2.3-3.2 to 3.6-6.4 kPa); the oboe's pp and mp pressures are nearly equal (the lips make
+  its pp).
+- Pamies-Vila, Hofmann & Chatziioannou 2018 (Frontiers in Psychology 9:617) and their 2019
+  ISMA paper: clarinettists play piano at ~1.1-1.35x the threshold pressure, forte at ~1.5-2x.
+- Almeida et al. 2013 (JASA 134:2247): a lighter lip gives more level than more breath does.
+- Weinzierl et al. 2018 (JASA 144:1347): the oboe's range is the smallest of the woodwinds
+  (15 dB between Beethoven-weighted pp and ff averages; the clarinet's is 33).
+- Dalmont et al. (Forum Acusticum 2023): a conical bore's low register starts at an inverse
+  bifurcation and can't play softly.
+
+**What the models do** (the study's `ramp`: a note held while the breath rises slowly and
+falls, the bifurcation diagram; `steady`: tongued notes at a fixed breath):
+- *The clarinet* starts and stops smoothly. On the way down its level falls ~30 dB to an
+  extinction at gamma 0.355-0.375: a direct bifurcation, as theory has it for a clarinet. On a
+  rising ramp the onset waits to ~0.53, the dynamic bifurcation's delay (Bergeot et al. 2013).
+  Tongued from silence, most notes speak from gamma 0.39-0.41 and the clarion from 0.41-0.45.
+  From there to 0.50 (mf) is ~12 dB, and to 0.60 another ~3. The fitted law (0.47-0.60)
+  played only the top. The lip (H0, its stiffness kept) moves the level ~1.5 dB per 15 %, but
+  its pitch the wrong way: a lighter lip flattens here, where players sharpen with it. Not
+  used.
+- *The oboe* starts at an inverse bifurcation on every note tried. The oscillation jumps to
+  full size at ~0.9-1.15x the mf breath and, once sounding, holds down to 0.5-0.8x on a lower
+  branch 18-28 dB deep. That branch is flat until near its end, then falls steeply, and a
+  tongued note at the pp breath lands only near its top. Tried:
+  - a breath kick at the attack (k0 x mf held behind the tongue, falling to the pp breath in
+    20-100 ms): it starts notes at 0.6-0.7x, but with a 2-10 dB bump the recordings don't
+    have, or the low notes don't start;
+  - pinching (the beating pressure down at a fixed breath): a few dB, then the low notes break;
+  - a stiffer reed (the lips' support: S0 down, p_M kept): every note silent but C6 (zeta too
+    small);
+  - the reed's damping, resonance, closure smoothing, the staple's recovery, the reed volume:
+    the hysteresis stays (`ramp --set ...`).
+
+  What works: heavy lip damping (12000-20000 1/s, the lips covering the reed), the closure
+  smoothed (1.0) and the breath at ~0.7-0.9x Ob1's pp. That gives 3-17 dB under mf,
+  depending on the note.
+
+**Built:**
+- `varimu/woodwind/loudness.py`, **the clarinet**:
+  - Below mf (velocity 0.25, its tone fit's), each note's breath is the gamma whose steady level
+    is the velocity's target re that note's mf. The target is linear in dB down to -10.9 at
+    velocity 0. It is read from each note's measured curve (`config/woodwind/clarinet_loudness.json`,
+    from `woodwind_loudness_study.py table`: 33 notes x gamma 0.36-0.54), and never goes below
+    the lowest gamma at which the note speaks tongued.
+  - From mf up the old law holds bit for bit, so the tuning and the tone fit stand.
+  - `clarinet.perform(..., law="level")` is the default ("linear" is the old law). It reshapes
+    `air.perform`'s breath by new / old per sample (`loudness.reshape_breath`). `air.py` is
+    untouched, so the trumpet's and the tuba's caches stand.
+  - The velocities keep their meaning (mf ~0.25, ff ~0.85); p ~0.12 is now ~6 dB under mf.
+    A4, silent below gamma 0.53, keeps the old law.
+- **The oboe**, a soft embouchure:
+  - `oboe_design.Oboe.pp_lips` (damping, smoothing) and `pp_breath` (x Ob1's breath) sit beside
+    its pp cells and blend into mf's by `pp_share`, as the pp cells do (pp up to 1/6, mp from
+    1/3). `Oboe.breath_at` is the breath law, `perform`'s default.
+  - They come from a search (`steady --vel 0 --set rel=1 damp=6000,12000,20000 smooth=1.0
+    pm=0.8,1.0 --k 0.7 0.8 0.9 1.0`, 32 notes), picked per note by `oboe-soft`: the setting
+    nearest -10.8 dB re mf from above that speaks within 20 c, if it is 1 dB under the stock
+    pp.
+  - They are frozen as `config/woodwind/oboe.json`'s `soft` block. A#3, B3, C4 and C#4 have none:
+    nothing quieter speaks. From mp up nothing changed (`tests/test_woodwind_loudness.py`). The
+    low register's entries (D4-G4) were searched again the same day on its new cells ("The low
+    register's warble" below; `woodwind_loudness_study.py`'s `OBOE_SOFT_SKIP` keeps them).
+
+**Result** (every note tongued, two seeds, `ideal`):
+- The clarinet: mf - pp median 10.8 dB, ff - mf 2.8 (Iowa 10.9 / 2.1).
+  - 32 of 33 notes speak at pp, p, mf and ff (A4 as before).
+  - The clarion spans 8-12 dB (Iowa's top notes 7.5-12).
+  - pp is sharper than mf by ~10-15 c on most notes (real clarinets sharpen at pp too).
+  - Its pp tone vs the Iowa pp: harmonics 13.8 dB rms, bands 9.6 (the old law's softest,
+    gamma 0.47: 18.6 / 12.3).
+- The oboe: mf - pp median 6.4 dB (was ~2), ff - mf 1.5, so **~8 dB pp -> ff against the real
+  13**.
+  - The upper register spans 8-11 dB, the middle 4-8, the four lowest notes nothing.
+  - Every note with a soft embouchure speaks at pp with both seeds. Over pp / p / mp / mf / ff
+    there are fewer failed runs than before (21 vs 34); the rest are at mp-ff, unchanged.
+  - The soft pp is darker than the Iowa pp above 8 kHz (-12 dB in that band; bands rms 11.7 dB,
+    the stock pp's 9.0); the harmonics score is the same (15.3).
+
+Re-rendered (2026-12-01): K. 622, 508 of 508 in tune (the `_flat` takes 148 of 149: bar 61's B4
+silent); the swells (`reports/woodwind/swells/`): the clarinet's level span 13.2 dB (was 5.0), 23 of 33
+throughout (the clarion's notes start a swell from pp late, 0.15-0.35 s, then speak), the oboe's 8.0 dB
+(was 2.5), 26 of 32 (A#5, E6, F6 near p, D#6 at 0.51 new). K. 314 isn't re-rendered: its dynamics
+stay at mp and above, where nothing changed.
+
+**Open (the user's):**
+1. *The oboe's last ~5 dB.* The model's double reed has no quiet regime above its threshold;
+   a real one does (Ob1 plays pp at mp's pressure). Candidates, none tried:
+   - the reed's flow law (Almeida et al.'s quasistatic curve peaks at p_M / 4-5; a lip on the
+     blades changes the curve's shape, not just its scale);
+   - a two-mode reed;
+   - a reed whose stiffness grows as it closes (the blades' contact along their length);
+   - the bore's first two resonances (Z1 / Z2, inharmonicity: what makes a conical bore's onset
+     inverse).
+
+   Research and a refit: days.
+2. *The clarinet's pp pitch* (+10-15 c re mf, G4 +29 c at pp): a pitch-correcting lip per
+   dynamic, if it is heard as a problem.
+3. *The oboe's pp brightness* above 8 kHz.
+
+## The low register's warble (2026-12-01, the user's ask after hearing the swells)
+
+**What warbled:** heard as a flutter in the low end of the swells; measured (`woodwind_swell_study.py`
+and scratch searches; numbers per note and seed below):
+- *C#4 in a swell* (47 % of the windows clean): its cells sat on islands; its lips moved from the pp
+  / ff cell (1951 Hz) to the mf one (1651 Hz) and back through ground where it doesn't speak cleanly.
+- *D4 in a swell* (25 %): my soft embouchure, 3 dB, held through the swell (`OBOE_HOLD_LIPS`).
+- *The low register's tongued attacks*: D4-G4 burbled for 200-850 ms after the tongue (pitch
+  jumping +30 to +300 c, aperiodic) before they settled, against ~20-60 ms in the Iowa recordings
+  (the -20 to -3 dB rise); F#4 at mf and G4 / D#4 at ff never settled (8 / 3 of 12 attacks); C5 and
+  up settle in 50-200 ms. Not the attack's own constants: a sweep of the overshoot behind the
+  tongue (0 / 490 / 1000 Pa), its fall (0.05 / 0.25 s) and the tongue's release (4 / 15 ms) on
+  B3-G4 moves the median 150-450 ms, and without the overshoot 10 of 28 attacks never settle.
+- Not the tube: C#4's resonances are like its neighbours' (`oboe_design.passive_table`).
+
+**The fix: one embouchure per note for every dynamic**, searched on tongued attacks at pp, mp, mf and
+ff (the lips' place 1000-4500 Hz, beating pressure 9-22 kPa, damping 3000-12000 1/s, closure
+smoothing 0.1-1.0; passing = the acceptance test's pitch and periodicity at each dynamic; ranked by
+the attack's settling, the first 50 ms window from which every window is within 20 c and periodic),
+then checked on three seeds and in a swell:
+
+| Note | Cell (Hz, kPa) | Lips (1/s, x S0) | Settle median / worst (ms), was | In tune (c) |
+|---|---|---|---|---|
+| C#4 | 2100, 16 | 3000, 0.3 | swell 100 % clean, was 47 % | -8 .. -4 |
+| D4 | 1651, 13 | 3000, 0.3 | 150 / 250, was 250 / 700 | -5 .. +2 |
+| D#4 | 2306, 13 | 6000, 0.5 | 175 / 200, was 225 / 300 | -2 .. +4 |
+| E4 | 3221, 13 | 6000, 0.5 | 50 / 50, was 200 / 600 | +7 .. +9 |
+| F4 | 3221, 16 | 3000, 0.3 | 150 / 350, was 350 / 500 | -7 .. 0 |
+| F#4 | 1951, 16 | 3000, 0.5 | 75 / 150, was 250 / 650 (8 of 12 never) | 0 .. +6 |
+| G4 | 1951, 16 | 6000, 0.5 | 75 / 150, was 100 / 700 (3 of 12 never) | -13 .. -1 |
+
+Their pp / ff cells and ff lips are gone (one embouchure), so `dynamics.OBOE_HOLD_LIPS` is empty
+now (the mechanism stays). Their soft embouchure was searched again on the new cells, with the
+attack's settling required (<= 200 ms on two seeds): pp under mf B3 -, D4 3.7, D#4 5.4, E4 5.3, F4
+4.3, F#4 5.7, G4 5.6 dB. Tried and set aside: B3's searched cell (1651 Hz / 16 kPa) failed the
+first note of a tongued run at ff and the C4 after it; darker lips on D4 / F4 (4500 1/s) gave back
+some tone but F4's ff attack never settled on one seed. A#3 and C4: no embouchure passed every
+dynamic; they keep theirs (C4 settles in 100-150 ms).
+
+**Result:**
+- *A run through C#4* (B3 C4 C#4 D4 C#4 C4 C#4 E4 C#4, legato and tongued, pp / mf / ff, two
+  seeds): 4 failed notes of 108 (this morning 18; the ff legato run fell apart from C#4 on).
+- *Every note tongued at five dynamics* (two seeds): 25 of 32 speak at all of them (was 23), 16
+  failed runs (was 21); the oboe's median mf - pp 7.9 dB (was 6.4).
+- *The swells*: 27 of 32 speak throughout (was 26; C#4 and D4 clean).
+- *The cost*: the mf tone is brighter above 4 kHz, bands 10.4 dB rms vs the Iowa mf (this morning
+  9.2; ff 5.2, was 3.9): D4's and F4's lighter lips. The darker options cost attacks.
+
 ## Queued (the user's, 2026-11-29)
 
 After the clarinet: brass (built: the trumpet and the tuba, above) and the double reeds (built:

@@ -53,6 +53,7 @@ from pathlib import Path
 
 import numpy as np
 
+from . import loudness
 from .air import (  # noqa: F401  (re-exported)
     FINGER_UP_M,
     FS_SIM,
@@ -386,8 +387,16 @@ def perform(
     seed: int = 1,
     ideal: bool = False,
     start_midi: int | None = None,
+    law: str = "level",
 ) -> Controls:
-    return _perform(KEYWORK, HOLE_B, events, seconds, seed, ideal, start_midi)
+    """``air.perform`` on the clarinet's keywork. ``law``: "level" (since 2026-12-01) the
+    breath below mf per note from its measured level curve, pp ~11 dB under the note's mf
+    (``loudness.clarinet_gamma``; from mf up, and so at every velocity >= 0.25, bit for bit
+    the old law); "linear" ``air.perform``'s own (0.47-0.60 p_M)."""
+    ctl = _perform(KEYWORK, HOLE_B, events, seconds, seed, ideal, start_midi)
+    if law == "linear":
+        return ctl
+    return loudness.reshape_breath(ctl, KEYWORK, events, seconds, loudness.clarinet_gamma)
 
 
 def blow(geo: Geometry, midi: int, seconds: float = 0.4, vel: float = 0.4) -> dict:

@@ -146,9 +146,10 @@
    "t_s": 2.3,
    "dur_s": 8.2,
    "note": "C6",
-   "vel": 0.5,
+   "vel": 0.45,
    "slurred_in": false,
-   "bar": 33
+   "bar": 33,
+   "marks": "~<85"
   },
   {
    "t_s": 10.55,
@@ -212,7 +213,8 @@
    "note": "G5",
    "vel": 0.675,
    "slurred_in": false,
-   "bar": 37
+   "bar": 37,
+   "marks": "~<>80"
   },
   {
    "t_s": 13.05,
@@ -236,7 +238,8 @@
    "note": "G5",
    "vel": 0.62,
    "slurred_in": false,
-   "bar": 38
+   "bar": 38,
+   "marks": ">50"
   },
   {
    "t_s": 14.3,
@@ -1076,7 +1079,8 @@
    "note": "C5",
    "vel": 0.62,
    "slurred_in": true,
-   "bar": 47
+   "bar": 47,
+   "marks": ">45"
   }
  ]
 }

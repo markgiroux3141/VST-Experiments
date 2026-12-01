@@ -381,6 +381,36 @@ brass is picked back up; nothing built): the faults are the lips' and the player
 BR0-BR9 (baselines and a stability analysis first, then the two-mode lip with contact, the airway,
 the player, mutes, radiation, compensating valves, brassiness with the trombone, a Rust port).
 
+**Dynamics within a note** (2026-12-01, the user's ask; WOODWIND_PLAN.md "Dynamics within a note"):
+`varimu/woodwind/dynamics.py` (the violin's scheme: a velocity per sample while a note sounds; the
+breath, and the oboe's embouchure, blended pp / mf / ff cells and lips, follow it relative to where
+the note started; flat = controls untouched), hairpin marks in the Mozart scripts' scores (`<NN`,
+`>NN`, `<>NN`, a real fp; the phrase arc followed through notes), `oboe_design.pp_share` (pp cells
+blend into mf up to mp), `dynamics.OBOE_HOLD_LIPS` (notes whose lips hold through a dynamic; empty since the warble fix below);
+`scripts/woodwind_swell_study.py` -> `reports/woodwind/swells/`, `tests/test_woodwind_dynamics.py`;
+K. 314 / K. 622 re-rendered (+ `_flat`, oboe `_breath`). Found: the level hardly follows dynamics
+(pp -> ff 2.5 dB oboe, 5 dB clarinet; Iowa 13-14 dB): a crescendo is heard as tone. Taken up below.
+
+**Loudness** (2026-12-01, the user's ask: the real dynamic range; WOODWIND_PLAN.md "Loudness"):
+`scripts/woodwind_loudness_study.py (iowa | ramp | steady | kick | table | oboe-soft)` ->
+`reports/woodwind/loudness/`. The target: the Iowa files' medians mf - pp 10.9 / ff - mf 2.1 dB
+(clarinet), 10.8 / 2.5 (oboe). The clarinet's onset is direct (quiet down to gamma ~0.36), the oboe's
+inverse (it jumps to full size; quiet only on a lower branch once sounding). Built: `varimu/woodwind/
+loudness.py`, the clarinet's breath below mf per note from its measured level curve
+(`config/woodwind/clarinet_loudness.json`; `clarinet.perform(law="level")` the default, from mf up the
+old law bit for bit, `air.py` untouched): mf - pp 10.8, ff - mf 2.8, 32 of 33 notes speak; the oboe's
+soft embouchure (`oboe_design.Oboe.pp_lips` / `pp_breath` / `breath_at`, `config/woodwind/oboe.json`'s
+`soft` block: heavy lip damping and less breath, from a search; the low register's searched again below): mf - pp 6.4 dB (was ~2),
+~8 dB pp -> ff against the real 13, nothing on the four lowest notes. Tests
+`tests/test_woodwind_loudness.py`. Open (the user's): the oboe's last ~5 dB (the double reed's flow law
+or bore: research), the clarinet's pp +10-15 c, the oboe's pp dark above 8 kHz.
+**The low register's warble** (same day, WOODWIND_PLAN.md section of that name): C#4 warbled in swells
+(its cells on islands) and D4-G4's tongued attacks burbled 200-850 ms; fixed by one embouchure per note
+for every dynamic (C#4, D4, D#4, E4, F4, F#4, G4 in `config/woodwind/oboe.json`, searched on attack
+settling at pp-ff, checked on three seeds), their soft layer searched again on the new cells;
+`dynamics.OBOE_HOLD_LIPS` empty. A run through C#4 4 failed notes of 108 (was 18); cost: the mf tone
+1.2 dB brighter above 4 kHz (D4 / F4's lighter lips).
+
 **The human voice** ([docs/VOICE_PLAN.md](docs/VOICE_PLAN.md), 2026-11-29/30, the user's ask after
 the woodwinds; **parked by the user 2026-11-30**: "a good experiment", still far from a real voice).
 Offline Python, `varimu/voice/` (outside the render cache key): a male and a female voice as one

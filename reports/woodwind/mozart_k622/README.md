@@ -18,8 +18,11 @@ down a semitone, as a Bb player reads an A part; that put easy passages across t
 (`scripts/clarinet_k622_diagnose.py` measured it) and was dropped.
 
 **Not printed, chosen as period practice:** the tempi (Allegro at quarter = 120, Adagio at quarter = 50,
-easing into cadences); the dynamics (only bar 57's p is printed here), as phrase arcs plus a messa di
-voce on the Adagio's long G5 and A5 (bars 50-51); the trill's upper-note start; short grace notes on the
+easing into cadences); the dynamics (only bar 57's p is printed here), as phrase arcs followed through
+every note plus hairpins on the long notes (since 2026-12-01, `varimu/woodwind/dynamics.py`: messa di
+voce on the held notes, the largest on the Adagio's G5 and A5 in bars 50-51; the phrase ends dying
+away, the Adagio's last F4 to almost nothing; a crescendo into bar 63); the breath follows each note's
+dynamic; the trill's upper-note start; short grace notes on the
 beat; the lengths (a slur's last note 70 %, staccato 45 %, unmarked notes 80-88 % in the Allegro and
 92 % in the Adagio); the slur from bar 92's turn into bar 93; no vibrato.
 
@@ -31,12 +34,18 @@ beat; the lengths (a slur's last note 70 %, staccato 45 %, unmarked notes 80-88 
 | `k622_I_b134-140.wav` (+ `_take2`) | I, 134-140 | the chalumeau: four bars of slurred Alberti figures over a D pedal, then arpeggios across the break (bars 138-139) and tongued 16ths into the cadence |
 | `k622_II_b43-51.wav` (+ `_take2`) | II, 43-51 | the Adagio: down into the low register (bar 45's G3), triplets and a sextuplet, then the leaps C4 -> G5 and D4 -> A5, each long note swelling |
 | `k622_II_b92-98.wav` (+ `_take2`) | II, 92-98 | the Adagio's close: a 3.3 s trill on G5 with its printed turn, the descent and the low cadence |
+| `k622_I_b57-64_flat.wav`, `k622_II_b43-51_flat.wav`, `k622_II_b92-98_flat.wav` | | no dynamics within notes: each note at the velocity it starts with (as before 2026-12-01, without the old messa di voce) |
 
 ## Checked: a pitch track over every note longer than 80 ms (the mouthpiece, YIN)
 
-The current renders (2026-11-30, the main clarinet): **508 of 508 in tune** (within 50 c), both takes
-of all four passages, 8.2 c rms from equal temperament, the worst note 30 c. No squeaks, no notes an
-octave off, none silent.
+The current renders (2026-12-01, the main clarinet with dynamics within notes and, since the same
+day, its loudness law: docs/WOODWIND_PLAN.md "Loudness"): **508 of 508 in tune** (within 50 c), both
+takes of all four passages; the `_flat` takes 148 of 149 (bar 61's B4 silent at its starting velocity).
+
+Below mf (velocity 0.25) the breath now falls per note toward the reed's threshold, linear in dB to ~11
+dB under mf at velocity 0, where before the whole range moved ~5 dB: these passages' p (~0.12) sits ~6
+dB under mf, and the hairpins move the level as well as the tone (a swell from p to mf ~6 dB). From mf
+up nothing changed.
 
 How it got there, the same passages each time (docs/WOODWIND_PLAN.md):
 
@@ -60,9 +69,8 @@ of it each blocks:
 1. **The altissimo.** Written B5 / C6 speak now; the A part reaches F#6 (I, bar 146), so written C#6
    to F#6 and up need altissimo fingerings in the chart (cross fingerings with the register key and
    the vented L1 ring).
-2. **Dynamic range.** From velocity 0 to 1 the radiated level moves ~5 dB; a real clarinet spans about
-   30 dB from pp to ff. Needed: a breath range down to threshold and an embouchure that changes with
-   dynamics (as the oboe's pp / ff slots do).
+2. **Dynamic range.** Built 2026-12-01 (docs/WOODWIND_PLAN.md "Loudness"): pp ~11 dB under mf, ff ~3
+   over, as the Iowa clarinet's files. Open: pp plays ~10-15 c sharp of mf on most notes.
 3. **Intonation by the lips.** One fixed embouchure: E3 / F3 ~-28 c, G5 +18 c, C6 -18 c. Players lip
    these in tune; a per-note embouchure would do it.
 4. **More alternate fingerings.** The throat notes are right hand down; the chart still has one

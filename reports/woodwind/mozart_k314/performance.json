@@ -860,51 +860,76 @@
    "note": "C5",
    "vel": 0.62,
    "slurred_in": true,
-   "bar": 47
+   "bar": 47,
+   "marks": ">45"
   }
  ],
  "takes": [
   {
    "take": "k314_b32-47",
    "seconds": 31.483770833333335,
-   "peak_dbfs_dry": -5.3531838621867935,
-   "peak_dbfs_plate": -4.952190160589691
+   "peak_dbfs_dry": -5.553843003078386,
+   "peak_dbfs_plate": -5.1114602294347025
   },
   {
    "take": "k314_b32-47_take2",
    "seconds": 31.483770833333335,
-   "peak_dbfs_dry": -5.264605899931008,
-   "peak_dbfs_plate": -4.791168353137198
+   "peak_dbfs_dry": -5.482409530807926,
+   "peak_dbfs_plate": -5.040016334736941
   },
   {
    "take": "k314_b39-47",
    "seconds": 17.483770833333335,
-   "peak_dbfs_dry": -5.188188843764926,
-   "peak_dbfs_plate": -5.717305583893932
+   "peak_dbfs_dry": -5.600850753494906,
+   "peak_dbfs_plate": -6.031428991771507
   },
   {
    "take": "k314_b39-47_take2",
    "seconds": 17.483770833333335,
-   "peak_dbfs_dry": -5.581832463300447,
-   "peak_dbfs_plate": -5.619496221162059
+   "peak_dbfs_dry": -5.920639910966433,
+   "peak_dbfs_plate": -6.017572772844975
   },
   {
    "take": "k314_b82-90",
    "seconds": 18.408979166666665,
-   "peak_dbfs_dry": -5.601314948393198,
-   "peak_dbfs_plate": -5.374883503330273
+   "peak_dbfs_dry": -5.694623727660063,
+   "peak_dbfs_plate": -5.34266968177215
   },
   {
    "take": "k314_b82-90_take2",
    "seconds": 18.408979166666665,
-   "peak_dbfs_dry": -5.633949296699903,
-   "peak_dbfs_plate": -5.5483920880415045
+   "peak_dbfs_dry": -5.710543392449827,
+   "peak_dbfs_plate": -5.617612834539937
   },
   {
    "take": "long_notes_vibrato",
    "seconds": 15.9,
-   "peak_dbfs_dry": -10.78217018241878,
-   "peak_dbfs_plate": -9.799311881525473
+   "peak_dbfs_dry": -11.682727118218434,
+   "peak_dbfs_plate": -9.810517597405058
+  },
+  {
+   "take": "k314_b32-47_breath",
+   "seconds": 31.483770833333335,
+   "peak_dbfs_dry": -5.551570377434981,
+   "peak_dbfs_plate": -5.112556576398889
+  },
+  {
+   "take": "k314_b32-47_flat",
+   "seconds": 31.483770833333335,
+   "peak_dbfs_dry": -5.362378424155305,
+   "peak_dbfs_plate": -4.826995628919226
+  },
+  {
+   "take": "k314_b82-90_breath",
+   "seconds": 18.408979166666665,
+   "peak_dbfs_dry": -5.692710351187702,
+   "peak_dbfs_plate": -5.3614263958547035
+  },
+  {
+   "take": "k314_b82-90_flat",
+   "seconds": 18.408979166666665,
+   "peak_dbfs_dry": -5.667499009944387,
+   "peak_dbfs_plate": -5.4415427247273
   }
  ]
 }
