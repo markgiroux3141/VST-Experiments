@@ -56,7 +56,7 @@ REED_OPENING_M = 4.0e-4  # H0, the slit at rest
 REED_CLOSING_PA = 4000.0  # p_M = K H0, the pressure that shuts the reed statically
 REED_WIDTH_M = 12e-3  # the slit's effective width
 REED_F_HZ = 2500.0  # the reed's resonance with the lip on it
-REED_DAMPING_S = 9000.0  # g in x'' + g x' + ..., mostly the lip (fitted, see "Tone" below)
+REED_DAMPING_S = 6000.0  # g in x'' + g x' + ..., mostly the lip (Q 2.6; "Tone" below)
 REED_SWEPT_M2 = 0.0  # the reed area whose motion pumps air into the mouthpiece (off: below)
 LAY_STIFFNESS = 20.0  # the lay's contact stiffness, times the reed's (numerics: stiff)
 CURL_START = 0.0  # the reed starts curling onto the lay below this opening, x H0 (0: off)
@@ -74,6 +74,35 @@ HOLE_OUTER_CORR = 0.7  # x b: the outer (radiation) end correction, on a cylinde
 HOLE_LOSS = 1.0  # Bernoulli's coefficient on rho / (2 A^2) U |U| (jet separation)
 HOLE_RADIATION = True  # the outer end as a mass in parallel with rho c / A (as the bell)
 LISTENER_M = 1.0  # the listener's distance from the bore's middle, abeam (0: in phase, 1 m)
+# Viscous loss in each open hole's chimney (with its inner end correction): a tube's series
+# resistance R = omega L delta_v / b with the boundary layer delta_v = sqrt(2 mu / (rho
+# omega)), so R grows as sqrt(f) (e.g. Keefe, JASA 72, 1982, the series term's real part),
+# times HOLE_VISCOUS (1 = the wide-tube theory; 0 = off, the engine as before 2026-11-30, bit
+# for bit). The sqrt(f) law is the walls' (``loss_terms``: a constant plus resistances on the
+# high-passed flow). Without it the register vent hardly weakened the clarion fingerings'
+# first resonance: 10-13 dB over the UNSW clarinet's measured impedance; with it, within ~1 dB
+# (scripts/clarinet_impedance_check.py; docs/WOODWIND_PLAN.md, "The clarion's attacks").
+HOLE_VISCOUS = 1.0
+
+
+def hole_loss_terms(
+    l_in: np.ndarray, b: np.ndarray, factor: float | None = None
+) -> tuple[np.ndarray, np.ndarray]:
+    """The open holes' viscous resistance (Pa s / m^3) as (R_0 per hole, R_k per corner and
+    hole): R(f) ~ R_0 + sum R_k f^2 / (f^2 + f_k^2) ~ factor L sqrt(4 pi mu f / rho) / b,
+    the walls' fitted sqrt(f) shape (``loss_terms``) rescaled; ``factor`` HOLE_VISCOUS unless
+    given. In the frequency domain each R_k acts on the flow high-passed at f_k:
+    R_k j w / (j w + w_k)."""
+    alpha0, alpha_k = loss_terms()
+    shape = LOSS_REF_RADIUS_M / VISCOTHERMAL  # loss_terms' fit / shape ~ sqrt(f)
+    coef = (
+        (HOLE_VISCOUS if factor is None else factor)
+        * l_in
+        * math.sqrt(4 * math.pi * AIR_VISCOSITY / RHO)
+        / b
+    )
+    return coef * alpha0 * shape, np.outer(alpha_k * shape, coef)
+
 
 # Wall losses: the visco-thermal law alpha = 3.0e-5 sqrt(f) / a Np/m (a in m; Fletcher &
 # Rossing, "The Physics of Musical Instruments", 2nd ed., 8.2), as a constant plus three
@@ -129,7 +158,10 @@ BREATH_NOISE = 0.003  # the mouth pressure's turbulence, relative rms, below 2 k
 # - REED_SWEPT_M2 1e-4 -> 0: a rigid one-mode reed striking a rigid lay turns each impact
 #   into an impulse of swept flow (7-14 dB of the excess above 4 kHz); a real reed touches
 #   down along its length;
-# - REED_DAMPING_S 3000 -> 9000 (Q ~1.7: a firm lip), 1-3 dB.
+# - REED_DAMPING_S 3000 -> 9000 (Q ~1.7: a firm lip), 1-3 dB; since 2026-11-30 6000 (Q 2.6),
+#   the user's choice by ear (reports/woodwind/clarinet_reed_ab/, reed B): with the tone holes'
+#   viscous loss the tone is no worse (bands rms 7.53 dB re mf, was 7.68) and written B5
+#   speaks (scripts/clarinet_reed_fit.py).
 # Tried without effect: hole radiation and the listener's geometry (kept: more physical),
 # viscous flow in the reed channel (REED_CHANNEL_M), a 192 kHz grid (no aliasing),
 # a softer lay (LAY_STIFFNESS). The reed curling onto the lay (CURL_START) made it worse.
@@ -176,9 +208,11 @@ def hole_area(h_m: np.ndarray, b: float | np.ndarray) -> np.ndarray:
     return np.minimum(math.pi * b * b, 2 * math.pi * b * np.maximum(h_m, 0.0))
 
 
-def simulate(bore: Bore, ctl: Controls) -> dict[str, np.ndarray]:
+def simulate(bore: Bore, ctl: Controls, tract=None) -> dict[str, np.ndarray]:
     """Runs the instrument over the controls. Returns 'radiated' (Pa at 1 m), 'mouthpiece'
-    (Pa) and 'reed' (the slit's opening, m), all at FS_SIM."""
+    (Pa) and 'reed' (the slit's opening, m), all at FS_SIM. ``tract``: the player's airway
+    upstream of the reed (``varimu.woodwind.tract.Tract``; then also 'mouth', Pa), its mean
+    pressure held at ``ctl.mouth_pa``; None: the mouth an ideal pressure source (as before)."""
     dt = 1.0 / FS_SIM
     dx = C * dt / COURANT
     n_cells = int(bore.length_m / dx)
@@ -215,6 +249,11 @@ def simulate(bore: Bore, ctl: Controls) -> dict[str, np.ndarray]:
     l_out = RHO * HOLE_OUTER_CORR * b / ah
     l_hole = l_in + l_out
     k_hole = HOLE_LOSS * RHO / (2 * ah * ah)
+    if HOLE_VISCOUS:  # u's low-passed parts per corner (the walls' km below)
+        r0_h, rk_h = hole_loss_terms(l_in, b)
+        r_visc = r0_h + rk_h.sum(axis=0)
+        km_h = np.array([[1 - math.exp(-2 * math.pi * fk * dt)] for fk in LOSS_CORNERS_HZ])
+        mh = np.zeros((len(LOSS_CORNERS_HZ), nh))
     if HOLE_RADIATION:  # p_o = g (U - Phi_o / L_o), g = 1 / (1 / R_o + dt / L_o)
         g_rad = 1.0 / (ah / (RHO * C) + dt / l_out)
     # Cells: a cell's mass over dt is z / COURANT; wall losses trapezoidal on the constant
@@ -244,6 +283,31 @@ def simulate(bore: Bore, ctl: Controls) -> dict[str, np.ndarray]:
     kp0 = float(kp[0])
     h_curl = CURL_START * REED_OPENING_M
     visc = 12 * AIR_VISCOSITY * REED_CHANNEL_M / REED_WIDTH_M
+    if tract is not None:  # the airway: the bore's scheme on the tract's areas
+        from .tract import wall_area_m2, wall_constants
+
+        at = np.asarray(tract.area_m2)
+        nt = at.size
+        vol_t = at * dx
+        vol_t[0] /= 2
+        vol_t[-1] /= 2
+        kpt = dt * RHO * C * C / vol_t
+        at_half = 0.5 * (at[1:] + at[:-1])
+        scale_t = LOSS_REF_RADIUS_M / np.sqrt(at_half / math.pi)
+        a0_t = COURANT * alpha0 * dx * scale_t
+        c0_t = (1 - a0_t) / (1 + a0_t)
+        c1_t = COURANT / (RHO * C / at_half * (1 + a0_t))
+        c2_t = 2 * COURANT * dx * alpha_k[:, None] * scale_t[None, :] / (1 + a0_t)[None, :]
+        wm, wr, wk = wall_constants()
+        wall_a = wall_area_m2(tract)
+        k_hold = 1 - math.exp(-2 * math.pi * tract.hold_hz * dt)
+        pt = np.zeros(nt)
+        qt = np.zeros(nt - 1)
+        mt = np.zeros((len(LOSS_CORNERS_HZ), nt - 1))
+        wv = np.zeros(nt)
+        wy = np.zeros(nt)
+        ug = ug_lp = 0.0
+        out_mouth = np.zeros(ctl.mouth_pa.size)
 
     n = ctl.mouth_pa.size
     p = np.zeros(nn)
@@ -271,16 +335,41 @@ def simulate(bore: Bore, ctl: Controls) -> dict[str, np.ndarray]:
         if HOLE_RADIATION:
             lo = l_out[i]
             gr = g_rad[i]
-            u = (l_in * u / dt + ph + gr * phi_o / lo) / (l_in / dt + k_hole[i] * np.abs(u) + gr)
+            if HOLE_VISCOUS:
+                u = (l_in * u / dt + ph + gr * phi_o / lo + (rk_h * mh).sum(axis=0)) / (
+                    l_in / dt + k_hole[i] * np.abs(u) + gr + r_visc
+                )
+                mh += km_h * (u - mh)
+            else:
+                den = l_in / dt + k_hole[i] * np.abs(u) + gr
+                u = (l_in * u / dt + ph + gr * phi_o / lo) / den
             phi_o += dt * gr * (u - phi_o / lo)
         else:
             lh = l_hole[i]
             phi += dt * ph
-            u = phi / (lh + dt * k_hole[i] * np.abs(u))
+            if HOLE_VISCOUS:
+                u = (phi + dt * (rk_h * mh).sum(axis=0)) / (
+                    lh + dt * (k_hole[i] * np.abs(u) + r_visc)
+                )
+                mh += km_h * (u - mh)
+            else:
+                u = phi / (lh + dt * k_hole[i] * np.abs(u))
             phi = lh * u
+        if tract is not None:  # the airway's flows and walls from its pressures at step i
+            dqt = qt - mt
+            mt += km * dqt
+            qt *= c0_t
+            qt -= c1_t * (pt[1:] - pt[:-1])
+            qt -= (c2_t * dqt).sum(axis=0)
+            lg, rg = tract.glottis_l, tract.glottis_r
+            ug = (lg * ug / dt + pm_arr[i] - pt[0] + rg * ug_lp) / (lg / dt + rg)
+            ug_lp += k_hold * (ug - ug_lp)
+            wv = (wv + dt / wm * (pt - wk * wy)) / (1 + dt * wr / wm)
+            wy += dt * wv
+            u_wall = wall_a * wv
         # The reed, from the pressure difference at step i.
         p0 = p[0]
-        pm = pm_arr[i]
+        pm = pm_arr[i] if tract is None else pt[-1]
         tg = tongue_arr[i]
         force = -(pm - p0) / mu - w2 * x
         g = REED_DAMPING_S
@@ -311,15 +400,28 @@ def simulate(bore: Bore, ctl: Controls) -> dict[str, np.ndarray]:
         # The mouthpiece node with the reed's flow, implicit: p0' = A + B U.
         base = p0 + kp0 * (u_swept - q[0])
         h = x + REED_OPENING_M
-        d = pm - base
+        if tract is None:
+            d = pm - base
+            kpm = 0.0
+        else:  # the mouth node loses the reed's flow, implicit too: pm' = A_m - B_m U
+            pt[0] += kpt[0] * (ug - qt[0] - u_wall[0])
+            pt[1:-1] -= kpt[1:-1] * (qt[1:] - qt[:-1] + u_wall[1:-1])
+            base_m = pt[-1] + kpt[-1] * (qt[-1] - u_wall[-1])
+            kpm = kpt[-1]
+            d = base_m - base
         if h > 1e-9 and d != 0:
-            # a U|U| + c U = d with a = 1 / (w h sqrt(2 / rho))^2, c = viscous + kp0
+            # a U|U| + c U = d with a = 1 / (w h sqrt(2 / rho))^2, c = viscous + kp0 (+ kpm)
             gg = gflow * h
             c = kp0 + visc / (h * h * h)
+            if tract is not None:
+                c += kpm
             u_reed = math.copysign(2 * abs(d) / (c + math.sqrt(c * c + 4 * abs(d) / (gg * gg))), d)
         else:
             u_reed = 0.0
         p[0] = base + kp0 * u_reed
+        if tract is not None:
+            pt[-1] = base_m - kpm * u_reed
+            out_mouth[i] = pt[-1]
         out_flow[i] = bell_out + u.sum()
         u_hist[i] = u
         bell_hist[i] = bell_out
@@ -338,7 +440,10 @@ def simulate(bore: Bore, ctl: Controls) -> dict[str, np.ndarray]:
         radiated *= RHO / (4 * math.pi)
     else:
         radiated = RHO / (4 * math.pi) * np.gradient(out_flow, dt)
-    return {"radiated": radiated, "mouthpiece": out_mp, "reed": out_h}
+    out = {"radiated": radiated, "mouthpiece": out_mp, "reed": out_h}
+    if tract is not None:
+        out["mouth"] = out_mouth
+    return out
 
 
 # --- the player -------------------------------------------------------------------------

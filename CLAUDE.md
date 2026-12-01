@@ -280,7 +280,18 @@ guide); written B5 / C6 don't speak (range to A#5). **Tone** fitted to the Iowa 
 bands rms 21.8 -> 7.7 dB vs mf (breath noise down, gentler breath, no reed swept flow, a firm lip;
 WOODWIND_PLAN.md "Tone"); the chalumeau's h4-h8 still rich. Tests `tests/test_woodwind.py`,
 `tests/test_clarinet.py`. Found: one finger glides, several go unpitched, the break varies most
-take to take (39-76 ms). ~3x slower than real time. **The trumpet** (same day; the doc's "The
+take to take (39-76 ms). ~3x slower than real time. Mozart's K. 622 on it (2026-11-30):
+`scripts/clarinet_mozart_k622.py` -> `reports/woodwind/mozart_k622/` (four passages in range, the A
+part played as written on the Bb, a semitone high: the user's call, never force one clarinet to play
+like the other; its README lists what the piece needs: the top C6-F#6, dynamic range (velocity spans
+only ~5 dB), the clarion's tongued attacks (47-155 ms through a sub-octave vs 5-17 ms real), ...).
+Measured against the UNSW clarinet's impedance (`scripts/clarinet_impedance_check.py`,
+`clarinet_attack_sweep.py`): the chimneys lacked viscous loss; `air.HOLE_VISCOUS` (off by default,
+bit for bit) at 1 matches the register vent within ~1 dB; **adopted 2026-11-30** (sqrt(f) law,
+mouthpiece re-tuned 21.3 mm). A vocal tract after Fritz & Wolfe 2005 (`varimu/woodwind/tract.py`,
+`air.simulate(..., tract=)`, off by default) matches their players but doesn't fix the clarion
+attacks (excess first mode vs Iowa, `clarinet_attack_modes.py`; cause still open); the reed's
+resonance / damping decide B5 / C6 against the tone (`clarinet_reed_fit.py`: the user's call). **The trumpet** (same day; the doc's "The
 trumpet"): `brass.py` (`air.py`'s scheme as a network of tubes: profiles integrated per cell,
 piston valves whose ports are two circles' overlap so a half press opens both paths, Matteoli
 et al. 2022's outward-striking lips, closure smoothed), `trumpet.py` (OpenWInD's pointwise Bb

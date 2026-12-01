@@ -203,6 +203,104 @@ Open:
 - **Slower transitions:** with the firmer lip they settle ~1.5x slower (tongued 120 ms,
   the break 57-100 ms). Unchecked against real slurs; the Iowa set has none.
 
+### Mozart's K. 622 on it (2026-11-30, the user's ask)
+
+`scripts/clarinet_mozart_k622.py` -> `reports/woodwind/mozart_k622/` (README: files, the check, the
+gaps). Four passages that fit the range (I bars 57-64 and 134-140, II bars 43-51 and 92-98), the
+A part played on the Bb down a semitone, articulation as printed (the K. 314 script's reader).
+Pitch-tracked: 491 of 506 notes in tune, 10.5 c rms; the trill alternates cleanly. Found:
+- tongued clarion notes start 30-50 ms late, then 30-60 ms an octave low (period-doubled);
+- slurred 16ths across the break don't settle within the note; soft chalumeau notes can stay up a
+  twelfth after a clarion note (take-dependent);
+- **the velocity range is only 4.5-5 dB** (vs ~30 dB pp-ff): the breath floor 0.47 p_M is far above
+  threshold, so p doesn't exist.
+
+What the whole piece needs, in order (the README's list): the top (written C6 up to F#6 in the A
+part: the Adagio's and Rondo's themes), an A clarinet (written E3 = concert C#3; the transposition
+puts easy passages across the Bb's break), dynamic range, tongued attacks, the break at speed, regime
+capture, alternate / resonance fingerings and trill keys, per-note lipping, and the score reader's
+multi-note graces, tied trills, keyed trill intervals and fermatas.
+
+After the user's listen (the README's "Diagnosis"; `scripts/clarinet_k622_diagnose.py`,
+`scripts/clarinet_attack_anatomy.py`): the strange attacks are the clarion's alone (47-155 ms to
+pitch through a sub-octave, vs 5-17 ms on the Iowa clarinet; chalumeau 5 ms), unchanged by ideal
+fingers or the A fingerings, so physics, likely shared with B5 / C6 not speaking. The squeak (a
+throat note locked in its 3rd-harmonic regime, +10 dB) and the fast passages' lag are finger timing at
+break crossings (ideal fingers: gone, 2-4 ms). Since then the part is played **as written** on the
+Bb, a semitone high (the user's call: don't force one clarinet to play like the other; it also
+removed the squeak): 492 of 508 in tune, 8.4 c rms, the misses nearly all clarion attacks.
+
+**The clarion's attacks, measured (2026-11-30; nothing adopted, the user's call):**
+- `scripts/clarinet_attack_sweep.py` (single levers, tongued from silence) ->
+  `reports/woodwind/clarinet/attack_sweep.json`;
+- `scripts/clarinet_impedance_check.py`: the model's input impedance on the engine's grid against
+  the UNSW clarinet's measured spectra (Wolfe, Dickens, Smith; `ImpedClarinet.xlsx` exported to
+  the ignored `cache/woodwind/sources/unsw_clarinet/`).
+
+Found:
+- The model's resonance frequencies match the real clarinet's within a few Hz on every fingering,
+  the register vent's detuning too.
+- But the vent hardly weakens the first resonance: 10-13 dB too strong, since the tone holes'
+  chimneys have no viscous loss.
+- `air.HOLE_VISCOUS` (a tube's boundary-layer resistance on each open chimney, held at 300 Hz;
+  1 = theory, 0 = off, bit for bit, the default) at 1 brings the vented first peak within
+  0.5-1.3 dB of the measured clarinet's.
+- In the engine at 1: B5 speaks (+13 c); clarion attacks 15-30 % faster (C#5 67 -> 47 ms, F5 93
+  -> 77, A5 143 -> 125); tone 1-3 dB less bright above 1.5 kHz (bands rms 7.65 -> 7.83); pitch
+  within 1 c.
+- The attacks still pass through a sub-octave reading: the vented first mode and the playing
+  mode grow together for ~50 ms.
+- A real C6's first peak is +3.4 dB over its playing peak too (it doesn't speak here): what is
+  left is the player's side, the tongue's release (1 ms: A5 109 ms) and the vocal tract, not the
+  tube.
+- Every peak is still 2-3 dB over the measured ones, even all holes shut (the bore's losses).
+- A halved register chimney makes B5 and C6 speak, but moves the vent's frequencies 10-14 % off
+  the measured ones: not physical, set aside.
+
+**Adopted (2026-11-30, the user's OK): `air.HOLE_VISCOUS = 1`**, its sqrt(f) law on the walls'
+scheme (`air.hole_loss_terms`: a constant plus resistances on the high-passed hole flow), the
+impedance check on the same law (vented first peaks within 0.1-1.5 dB of UNSW's). The mouthpiece
+re-tuned 20.8 -> 21.3 mm. Clarion attacks C#5 67 -> 55 ms, F5 93 -> 85, A5 unchanged; B5 back on
+the edge (speaks with a softer lip or a faster tongue); tone bands 1.5-4 / 4-8 / >8 kHz +6.2 / +8.1
+/ +5.0 -> +5.1 / +5.3 / +1.5 dB re Iowa mf. Every `air.simulate` instrument hears it (the chalumeau
+too; its and the trumpet's caches refit when next used).
+
+**The attack, against real ones** (`scripts/clarinet_attack_modes.py`: the vented first resonance's
+level re the fundamental after the first sound, Iowa vs model): real -12 to -33 dB in the first
+30 ms, falling fast; the model's 0 to +5 dB, ~100 ms to fall. Sources read (UNSW): Li, Almeida,
+Smith & Wolfe, JASA 139, 825 (2016) (experts' clarion C5: mouth pressure built 100-150 ms before
+the release, ~2.5 kPa at it, ~3 kPa steady; the fundamental grows ~1000 dB/s); Almeida, Li, Smith &
+Wolfe, JASA 142, 3376 (2017) (tongue releases take 2-5 ms; the aperture's step makes a water-hammer
+pulse, p = rho c u / A: the engine already has this physics, at a 4 ms release). Ruled out as the
+cause, each measured: the tube (its impedance now matches), the vocal tract (below), the reed's
+resonance and damping over 1.5-3 kHz x Q 1-6 (`scripts/clarinet_reed_fit.py` ->
+`reports/woodwind/clarinet/reed_fit.json`: +22 to +35 dB excess everywhere), the swept flow, the
+closing pressure. A harder breath shortens it (vel 0.7: the first mode gone by 60-100 ms). Left:
+the excitation (a note grown from below threshold out of turbulence, as Li's normal articulation,
+vs the model's tongue step) or the one-mode reed. Open.
+
+**The vocal tract** (built, off by default: `varimu/woodwind/tract.py`, `air.simulate(..., tract=)`,
+`clarinet.simulate(geo, ctl, tract)`): Fritz & Wolfe 2005's model (JASA 118, 3306; web:
+https://arxiv.org/abs/physics/0505195) on the engine's grid: Story's male area function (the voice
+model's), the walls' visco-thermal losses and Sondhi & Schroeter's yielding walls (the voice
+model's constants), an expert's 15 mm^2 glottis (4.7 mm effective length), their 1.5 MPa s m^-3
+glottal resistance, a resistive 9 mm subglottal load; the player holds the mean mouth pressure (the
+control), so the tract adds only its acoustic load. Checked: the schwa tract's input impedance 338
+Hz 3.6 MPa s m^-3, 1233 Hz 6.2, 2432 Hz 8.1 against their 16 players' 200-300 Hz 1.8-5.6, 1.0-1.4
+kHz ~3-10, 2.1-2.4 kHz; "ee" gives 749 Hz 65 (theirs: a strong peak at 560-1000 Hz); playing, the
+mouth's acoustic pressure is 6-15x under the mouthpiece's (32x on A5; Li et al.: 5-10x); pitch moves
+a few cents, level < 1 dB. It doesn't calm the attacks, and no voicing (schwa, i, u, I, e) makes
+B5 / C6 speak ("ee" drives squeaks off its own resonance). Cost: 3.8x -> 6.1x slower than real
+time. Kept for pitch bends and the altissimo later.
+
+**The reed decides the top** (`clarinet_reed_fit.py`; listening files `scripts/clarinet_reed_ab.py` ->
+`reports/woodwind/clarinet_reed_ab/`; **the user chose B by ear, 2026-11-30: `REED_DAMPING_S` 6000**,
+the mouthpiece re-tuned 20.6 mm, written B5 in the chart, K. 622 re-rendered: 494 of 508 in tune;
+"still a bit of a weird attack"): at the tone fit's
+2500 Hz / 9000 1/s (Q 1.75) neither speaks; 2500 / 6000 (Q 2.6): B5 +15 c, tone bands rms 7.53 dB
+(7.68 now, the top bands 1-2 dB brighter); 2000 / 4500 (Q 2.8): B5 +12 c and C6 +16 c, tone 9.39 dB
+(+6 dB at 4-8 kHz); 1500 / 4500: both in tune, tone 10.07 dB.
+
 ## The trumpet (2026-11-29, the user's next step)
 
 `varimu/woodwind/brass.py` (the engine), `trumpet.py` (the instrument), `impedance.py` (the

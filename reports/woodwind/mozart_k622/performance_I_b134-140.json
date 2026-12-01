@@ -1,0 +1,1057 @@
+{
+ "source": "Mozart, Clarinet Concerto in A, K. 622, 'Solo Clarinet in A with articulation' (worldofclarinet.com; cache/woodwind/sources/Mozart_Clarinet_Concerto_Solo_part_Clarinet_in_A_with_articulation.pdf)",
+ "instrument": "clarinet.py (Y250, Bb), the A part as written (a semitone high)",
+ "passage": "I_b134-140",
+ "notes": [
+  {
+   "t_s": 0.3,
+   "dur_s": 0.125,
+   "written_a": "G3",
+   "fingered_bb": "G3",
+   "concert": "F3",
+   "vel": 0.27,
+   "slurred_in": false,
+   "bar": 134
+  },
+  {
+   "t_s": 0.425,
+   "dur_s": 0.125,
+   "written_a": "D4",
+   "fingered_bb": "D4",
+   "concert": "C4",
+   "vel": 0.241,
+   "slurred_in": true,
+   "bar": 134
+  },
+  {
+   "t_s": 0.55,
+   "dur_s": 0.125,
+   "written_a": "B3",
+   "fingered_bb": "B3",
+   "concert": "A3",
+   "vel": 0.242,
+   "slurred_in": true,
+   "bar": 134
+  },
+  {
+   "t_s": 0.675,
+   "dur_s": 0.125,
+   "written_a": "D4",
+   "fingered_bb": "D4",
+   "concert": "C4",
+   "vel": 0.244,
+   "slurred_in": true,
+   "bar": 134
+  },
+  {
+   "t_s": 0.8,
+   "dur_s": 0.125,
+   "written_a": "A3",
+   "fingered_bb": "A3",
+   "concert": "G3",
+   "vel": 0.245,
+   "slurred_in": true,
+   "bar": 134
+  },
+  {
+   "t_s": 0.925,
+   "dur_s": 0.125,
+   "written_a": "D4",
+   "fingered_bb": "D4",
+   "concert": "C4",
+   "vel": 0.246,
+   "slurred_in": true,
+   "bar": 134
+  },
+  {
+   "t_s": 1.05,
+   "dur_s": 0.125,
+   "written_a": "C4",
+   "fingered_bb": "C4",
+   "concert": "A#3",
+   "vel": 0.247,
+   "slurred_in": true,
+   "bar": 134
+  },
+  {
+   "t_s": 1.175,
+   "dur_s": 0.125,
+   "written_a": "D4",
+   "fingered_bb": "D4",
+   "concert": "C4",
+   "vel": 0.249,
+   "slurred_in": true,
+   "bar": 134
+  },
+  {
+   "t_s": 1.3,
+   "dur_s": 0.125,
+   "written_a": "A3",
+   "fingered_bb": "A3",
+   "concert": "G3",
+   "vel": 0.25,
+   "slurred_in": true,
+   "bar": 134
+  },
+  {
+   "t_s": 1.425,
+   "dur_s": 0.125,
+   "written_a": "D4",
+   "fingered_bb": "D4",
+   "concert": "C4",
+   "vel": 0.251,
+   "slurred_in": true,
+   "bar": 134
+  },
+  {
+   "t_s": 1.55,
+   "dur_s": 0.125,
+   "written_a": "B3",
+   "fingered_bb": "B3",
+   "concert": "A3",
+   "vel": 0.253,
+   "slurred_in": true,
+   "bar": 134
+  },
+  {
+   "t_s": 1.675,
+   "dur_s": 0.125,
+   "written_a": "D4",
+   "fingered_bb": "D4",
+   "concert": "C4",
+   "vel": 0.254,
+   "slurred_in": true,
+   "bar": 134
+  },
+  {
+   "t_s": 1.8,
+   "dur_s": 0.125,
+   "written_a": "F#3",
+   "fingered_bb": "F#3",
+   "concert": "E3",
+   "vel": 0.255,
+   "slurred_in": true,
+   "bar": 134
+  },
+  {
+   "t_s": 1.925,
+   "dur_s": 0.125,
+   "written_a": "D4",
+   "fingered_bb": "D4",
+   "concert": "C4",
+   "vel": 0.256,
+   "slurred_in": true,
+   "bar": 134
+  },
+  {
+   "t_s": 2.05,
+   "dur_s": 0.125,
+   "written_a": "A3",
+   "fingered_bb": "A3",
+   "concert": "G3",
+   "vel": 0.258,
+   "slurred_in": true,
+   "bar": 134
+  },
+  {
+   "t_s": 2.175,
+   "dur_s": 0.0875,
+   "written_a": "D4",
+   "fingered_bb": "D4",
+   "concert": "C4",
+   "vel": 0.259,
+   "slurred_in": true,
+   "bar": 134
+  },
+  {
+   "t_s": 2.3,
+   "dur_s": 0.125,
+   "written_a": "G3",
+   "fingered_bb": "G3",
+   "concert": "F3",
+   "vel": 0.29,
+   "slurred_in": false,
+   "bar": 135
+  },
+  {
+   "t_s": 2.425,
+   "dur_s": 0.125,
+   "written_a": "D4",
+   "fingered_bb": "D4",
+   "concert": "C4",
+   "vel": 0.261,
+   "slurred_in": true,
+   "bar": 135
+  },
+  {
+   "t_s": 2.55,
+   "dur_s": 0.125,
+   "written_a": "B3",
+   "fingered_bb": "B3",
+   "concert": "A3",
+   "vel": 0.263,
+   "slurred_in": true,
+   "bar": 135
+  },
+  {
+   "t_s": 2.675,
+   "dur_s": 0.125,
+   "written_a": "D4",
+   "fingered_bb": "D4",
+   "concert": "C4",
+   "vel": 0.264,
+   "slurred_in": true,
+   "bar": 135
+  },
+  {
+   "t_s": 2.8,
+   "dur_s": 0.125,
+   "written_a": "A3",
+   "fingered_bb": "A3",
+   "concert": "G3",
+   "vel": 0.265,
+   "slurred_in": true,
+   "bar": 135
+  },
+  {
+   "t_s": 2.925,
+   "dur_s": 0.125,
+   "written_a": "D4",
+   "fingered_bb": "D4",
+   "concert": "C4",
+   "vel": 0.266,
+   "slurred_in": true,
+   "bar": 135
+  },
+  {
+   "t_s": 3.05,
+   "dur_s": 0.125,
+   "written_a": "C4",
+   "fingered_bb": "C4",
+   "concert": "A#3",
+   "vel": 0.268,
+   "slurred_in": true,
+   "bar": 135
+  },
+  {
+   "t_s": 3.175,
+   "dur_s": 0.125,
+   "written_a": "D4",
+   "fingered_bb": "D4",
+   "concert": "C4",
+   "vel": 0.269,
+   "slurred_in": true,
+   "bar": 135
+  },
+  {
+   "t_s": 3.3,
+   "dur_s": 0.125,
+   "written_a": "A3",
+   "fingered_bb": "A3",
+   "concert": "G3",
+   "vel": 0.27,
+   "slurred_in": true,
+   "bar": 135
+  },
+  {
+   "t_s": 3.425,
+   "dur_s": 0.125,
+   "written_a": "D4",
+   "fingered_bb": "D4",
+   "concert": "C4",
+   "vel": 0.271,
+   "slurred_in": true,
+   "bar": 135
+  },
+  {
+   "t_s": 3.55,
+   "dur_s": 0.125,
+   "written_a": "B3",
+   "fingered_bb": "B3",
+   "concert": "A3",
+   "vel": 0.273,
+   "slurred_in": true,
+   "bar": 135
+  },
+  {
+   "t_s": 3.675,
+   "dur_s": 0.125,
+   "written_a": "D4",
+   "fingered_bb": "D4",
+   "concert": "C4",
+   "vel": 0.274,
+   "slurred_in": true,
+   "bar": 135
+  },
+  {
+   "t_s": 3.8,
+   "dur_s": 0.125,
+   "written_a": "F#3",
+   "fingered_bb": "F#3",
+   "concert": "E3",
+   "vel": 0.275,
+   "slurred_in": true,
+   "bar": 135
+  },
+  {
+   "t_s": 3.925,
+   "dur_s": 0.125,
+   "written_a": "D4",
+   "fingered_bb": "D4",
+   "concert": "C4",
+   "vel": 0.276,
+   "slurred_in": true,
+   "bar": 135
+  },
+  {
+   "t_s": 4.05,
+   "dur_s": 0.125,
+   "written_a": "A3",
+   "fingered_bb": "A3",
+   "concert": "G3",
+   "vel": 0.278,
+   "slurred_in": true,
+   "bar": 135
+  },
+  {
+   "t_s": 4.175,
+   "dur_s": 0.0875,
+   "written_a": "D4",
+   "fingered_bb": "D4",
+   "concert": "C4",
+   "vel": 0.279,
+   "slurred_in": true,
+   "bar": 135
+  },
+  {
+   "t_s": 4.3,
+   "dur_s": 0.125,
+   "written_a": "G3",
+   "fingered_bb": "G3",
+   "concert": "F3",
+   "vel": 0.29,
+   "slurred_in": false,
+   "bar": 136
+  },
+  {
+   "t_s": 4.425,
+   "dur_s": 0.125,
+   "written_a": "D4",
+   "fingered_bb": "D4",
+   "concert": "C4",
+   "vel": 0.261,
+   "slurred_in": true,
+   "bar": 136
+  },
+  {
+   "t_s": 4.55,
+   "dur_s": 0.125,
+   "written_a": "B3",
+   "fingered_bb": "B3",
+   "concert": "A3",
+   "vel": 0.263,
+   "slurred_in": true,
+   "bar": 136
+  },
+  {
+   "t_s": 4.675,
+   "dur_s": 0.125,
+   "written_a": "D4",
+   "fingered_bb": "D4",
+   "concert": "C4",
+   "vel": 0.264,
+   "slurred_in": true,
+   "bar": 136
+  },
+  {
+   "t_s": 4.8,
+   "dur_s": 0.125,
+   "written_a": "A3",
+   "fingered_bb": "A3",
+   "concert": "G3",
+   "vel": 0.265,
+   "slurred_in": true,
+   "bar": 136
+  },
+  {
+   "t_s": 4.925,
+   "dur_s": 0.125,
+   "written_a": "D4",
+   "fingered_bb": "D4",
+   "concert": "C4",
+   "vel": 0.266,
+   "slurred_in": true,
+   "bar": 136
+  },
+  {
+   "t_s": 5.05,
+   "dur_s": 0.125,
+   "written_a": "C4",
+   "fingered_bb": "C4",
+   "concert": "A#3",
+   "vel": 0.268,
+   "slurred_in": true,
+   "bar": 136
+  },
+  {
+   "t_s": 5.175,
+   "dur_s": 0.125,
+   "written_a": "D4",
+   "fingered_bb": "D4",
+   "concert": "C4",
+   "vel": 0.269,
+   "slurred_in": true,
+   "bar": 136
+  },
+  {
+   "t_s": 5.3,
+   "dur_s": 0.125,
+   "written_a": "A3",
+   "fingered_bb": "A3",
+   "concert": "G3",
+   "vel": 0.27,
+   "slurred_in": true,
+   "bar": 136
+  },
+  {
+   "t_s": 5.425,
+   "dur_s": 0.125,
+   "written_a": "D4",
+   "fingered_bb": "D4",
+   "concert": "C4",
+   "vel": 0.271,
+   "slurred_in": true,
+   "bar": 136
+  },
+  {
+   "t_s": 5.55,
+   "dur_s": 0.125,
+   "written_a": "B3",
+   "fingered_bb": "B3",
+   "concert": "A3",
+   "vel": 0.273,
+   "slurred_in": true,
+   "bar": 136
+  },
+  {
+   "t_s": 5.675,
+   "dur_s": 0.125,
+   "written_a": "D4",
+   "fingered_bb": "D4",
+   "concert": "C4",
+   "vel": 0.274,
+   "slurred_in": true,
+   "bar": 136
+  },
+  {
+   "t_s": 5.8,
+   "dur_s": 0.125,
+   "written_a": "F#3",
+   "fingered_bb": "F#3",
+   "concert": "E3",
+   "vel": 0.275,
+   "slurred_in": true,
+   "bar": 136
+  },
+  {
+   "t_s": 5.925,
+   "dur_s": 0.125,
+   "written_a": "D4",
+   "fingered_bb": "D4",
+   "concert": "C4",
+   "vel": 0.276,
+   "slurred_in": true,
+   "bar": 136
+  },
+  {
+   "t_s": 6.05,
+   "dur_s": 0.125,
+   "written_a": "A3",
+   "fingered_bb": "A3",
+   "concert": "G3",
+   "vel": 0.278,
+   "slurred_in": true,
+   "bar": 136
+  },
+  {
+   "t_s": 6.175,
+   "dur_s": 0.0875,
+   "written_a": "D4",
+   "fingered_bb": "D4",
+   "concert": "C4",
+   "vel": 0.279,
+   "slurred_in": true,
+   "bar": 136
+  },
+  {
+   "t_s": 6.3,
+   "dur_s": 0.125,
+   "written_a": "G3",
+   "fingered_bb": "G3",
+   "concert": "F3",
+   "vel": 0.31,
+   "slurred_in": false,
+   "bar": 137
+  },
+  {
+   "t_s": 6.425,
+   "dur_s": 0.125,
+   "written_a": "D4",
+   "fingered_bb": "D4",
+   "concert": "C4",
+   "vel": 0.281,
+   "slurred_in": true,
+   "bar": 137
+  },
+  {
+   "t_s": 6.55,
+   "dur_s": 0.125,
+   "written_a": "B3",
+   "fingered_bb": "B3",
+   "concert": "A3",
+   "vel": 0.283,
+   "slurred_in": true,
+   "bar": 137
+  },
+  {
+   "t_s": 6.675,
+   "dur_s": 0.125,
+   "written_a": "D4",
+   "fingered_bb": "D4",
+   "concert": "C4",
+   "vel": 0.284,
+   "slurred_in": true,
+   "bar": 137
+  },
+  {
+   "t_s": 6.8,
+   "dur_s": 0.125,
+   "written_a": "F#3",
+   "fingered_bb": "F#3",
+   "concert": "E3",
+   "vel": 0.285,
+   "slurred_in": true,
+   "bar": 137
+  },
+  {
+   "t_s": 6.925,
+   "dur_s": 0.125,
+   "written_a": "D4",
+   "fingered_bb": "D4",
+   "concert": "C4",
+   "vel": 0.286,
+   "slurred_in": true,
+   "bar": 137
+  },
+  {
+   "t_s": 7.05,
+   "dur_s": 0.125,
+   "written_a": "A3",
+   "fingered_bb": "A3",
+   "concert": "G3",
+   "vel": 0.288,
+   "slurred_in": true,
+   "bar": 137
+  },
+  {
+   "t_s": 7.175,
+   "dur_s": 0.125,
+   "written_a": "D4",
+   "fingered_bb": "D4",
+   "concert": "C4",
+   "vel": 0.289,
+   "slurred_in": true,
+   "bar": 137
+  },
+  {
+   "t_s": 7.3,
+   "dur_s": 0.125,
+   "written_a": "G3",
+   "fingered_bb": "G3",
+   "concert": "F3",
+   "vel": 0.29,
+   "slurred_in": true,
+   "bar": 137
+  },
+  {
+   "t_s": 7.425,
+   "dur_s": 0.125,
+   "written_a": "D4",
+   "fingered_bb": "D4",
+   "concert": "C4",
+   "vel": 0.291,
+   "slurred_in": true,
+   "bar": 137
+  },
+  {
+   "t_s": 7.55,
+   "dur_s": 0.125,
+   "written_a": "B3",
+   "fingered_bb": "B3",
+   "concert": "A3",
+   "vel": 0.292,
+   "slurred_in": true,
+   "bar": 137
+  },
+  {
+   "t_s": 7.675,
+   "dur_s": 0.125,
+   "written_a": "D4",
+   "fingered_bb": "D4",
+   "concert": "C4",
+   "vel": 0.294,
+   "slurred_in": true,
+   "bar": 137
+  },
+  {
+   "t_s": 7.8,
+   "dur_s": 0.125,
+   "written_a": "F#3",
+   "fingered_bb": "F#3",
+   "concert": "E3",
+   "vel": 0.295,
+   "slurred_in": true,
+   "bar": 137
+  },
+  {
+   "t_s": 7.925,
+   "dur_s": 0.125,
+   "written_a": "D4",
+   "fingered_bb": "D4",
+   "concert": "C4",
+   "vel": 0.296,
+   "slurred_in": true,
+   "bar": 137
+  },
+  {
+   "t_s": 8.05,
+   "dur_s": 0.125,
+   "written_a": "A3",
+   "fingered_bb": "A3",
+   "concert": "G3",
+   "vel": 0.297,
+   "slurred_in": true,
+   "bar": 137
+  },
+  {
+   "t_s": 8.175,
+   "dur_s": 0.0875,
+   "written_a": "D4",
+   "fingered_bb": "D4",
+   "concert": "C4",
+   "vel": 0.299,
+   "slurred_in": true,
+   "bar": 137
+  },
+  {
+   "t_s": 8.3,
+   "dur_s": 0.125,
+   "written_a": "G3",
+   "fingered_bb": "G3",
+   "concert": "F3",
+   "vel": 0.33,
+   "slurred_in": false,
+   "bar": 138
+  },
+  {
+   "t_s": 8.425,
+   "dur_s": 0.125,
+   "written_a": "B3",
+   "fingered_bb": "B3",
+   "concert": "A3",
+   "vel": 0.304,
+   "slurred_in": true,
+   "bar": 138
+  },
+  {
+   "t_s": 8.55,
+   "dur_s": 0.125,
+   "written_a": "D4",
+   "fingered_bb": "D4",
+   "concert": "C4",
+   "vel": 0.307,
+   "slurred_in": true,
+   "bar": 138
+  },
+  {
+   "t_s": 8.675,
+   "dur_s": 0.0875,
+   "written_a": "G4",
+   "fingered_bb": "G4",
+   "concert": "F4",
+   "vel": 0.311,
+   "slurred_in": true,
+   "bar": 138
+  },
+  {
+   "t_s": 8.8,
+   "dur_s": 0.125,
+   "written_a": "B4",
+   "fingered_bb": "B4",
+   "concert": "A4",
+   "vel": 0.345,
+   "slurred_in": false,
+   "bar": 138
+  },
+  {
+   "t_s": 8.925,
+   "dur_s": 0.125,
+   "written_a": "G4",
+   "fingered_bb": "G4",
+   "concert": "F4",
+   "vel": 0.319,
+   "slurred_in": true,
+   "bar": 138
+  },
+  {
+   "t_s": 9.05,
+   "dur_s": 0.125,
+   "written_a": "D4",
+   "fingered_bb": "D4",
+   "concert": "C4",
+   "vel": 0.323,
+   "slurred_in": true,
+   "bar": 138
+  },
+  {
+   "t_s": 9.175,
+   "dur_s": 0.0875,
+   "written_a": "B3",
+   "fingered_bb": "B3",
+   "concert": "A3",
+   "vel": 0.326,
+   "slurred_in": true,
+   "bar": 138
+  },
+  {
+   "t_s": 9.3,
+   "dur_s": 0.125,
+   "written_a": "G3",
+   "fingered_bb": "G3",
+   "concert": "F3",
+   "vel": 0.36,
+   "slurred_in": false,
+   "bar": 138
+  },
+  {
+   "t_s": 9.425,
+   "dur_s": 0.125,
+   "written_a": "B3",
+   "fingered_bb": "B3",
+   "concert": "A3",
+   "vel": 0.334,
+   "slurred_in": true,
+   "bar": 138
+  },
+  {
+   "t_s": 9.55,
+   "dur_s": 0.125,
+   "written_a": "D4",
+   "fingered_bb": "D4",
+   "concert": "C4",
+   "vel": 0.337,
+   "slurred_in": true,
+   "bar": 138
+  },
+  {
+   "t_s": 9.675,
+   "dur_s": 0.0875,
+   "written_a": "G4",
+   "fingered_bb": "G4",
+   "concert": "F4",
+   "vel": 0.341,
+   "slurred_in": true,
+   "bar": 138
+  },
+  {
+   "t_s": 9.8,
+   "dur_s": 0.125,
+   "written_a": "B4",
+   "fingered_bb": "B4",
+   "concert": "A4",
+   "vel": 0.375,
+   "slurred_in": false,
+   "bar": 138
+  },
+  {
+   "t_s": 9.925,
+   "dur_s": 0.125,
+   "written_a": "G4",
+   "fingered_bb": "G4",
+   "concert": "F4",
+   "vel": 0.349,
+   "slurred_in": true,
+   "bar": 138
+  },
+  {
+   "t_s": 10.05,
+   "dur_s": 0.125,
+   "written_a": "D4",
+   "fingered_bb": "D4",
+   "concert": "C4",
+   "vel": 0.352,
+   "slurred_in": true,
+   "bar": 138
+  },
+  {
+   "t_s": 10.175,
+   "dur_s": 0.0875,
+   "written_a": "B3",
+   "fingered_bb": "B3",
+   "concert": "A3",
+   "vel": 0.356,
+   "slurred_in": true,
+   "bar": 138
+  },
+  {
+   "t_s": 10.3,
+   "dur_s": 0.125,
+   "written_a": "C4",
+   "fingered_bb": "C4",
+   "concert": "A#3",
+   "vel": 0.39,
+   "slurred_in": false,
+   "bar": 139
+  },
+  {
+   "t_s": 10.425,
+   "dur_s": 0.125,
+   "written_a": "E4",
+   "fingered_bb": "E4",
+   "concert": "D4",
+   "vel": 0.364,
+   "slurred_in": true,
+   "bar": 139
+  },
+  {
+   "t_s": 10.55,
+   "dur_s": 0.125,
+   "written_a": "G4",
+   "fingered_bb": "G4",
+   "concert": "F4",
+   "vel": 0.367,
+   "slurred_in": true,
+   "bar": 139
+  },
+  {
+   "t_s": 10.675,
+   "dur_s": 0.0875,
+   "written_a": "C5",
+   "fingered_bb": "C5",
+   "concert": "A#4",
+   "vel": 0.371,
+   "slurred_in": true,
+   "bar": 139
+  },
+  {
+   "t_s": 10.8,
+   "dur_s": 0.125,
+   "written_a": "E5",
+   "fingered_bb": "E5",
+   "concert": "D5",
+   "vel": 0.405,
+   "slurred_in": false,
+   "bar": 139
+  },
+  {
+   "t_s": 10.925,
+   "dur_s": 0.125,
+   "written_a": "C5",
+   "fingered_bb": "C5",
+   "concert": "A#4",
+   "vel": 0.379,
+   "slurred_in": true,
+   "bar": 139
+  },
+  {
+   "t_s": 11.05,
+   "dur_s": 0.125,
+   "written_a": "G4",
+   "fingered_bb": "G4",
+   "concert": "F4",
+   "vel": 0.383,
+   "slurred_in": true,
+   "bar": 139
+  },
+  {
+   "t_s": 11.175,
+   "dur_s": 0.0875,
+   "written_a": "E4",
+   "fingered_bb": "E4",
+   "concert": "D4",
+   "vel": 0.386,
+   "slurred_in": true,
+   "bar": 139
+  },
+  {
+   "t_s": 11.3,
+   "dur_s": 0.125,
+   "written_a": "C4",
+   "fingered_bb": "C4",
+   "concert": "A#3",
+   "vel": 0.42,
+   "slurred_in": false,
+   "bar": 139
+  },
+  {
+   "t_s": 11.425,
+   "dur_s": 0.125,
+   "written_a": "E4",
+   "fingered_bb": "E4",
+   "concert": "D4",
+   "vel": 0.394,
+   "slurred_in": true,
+   "bar": 139
+  },
+  {
+   "t_s": 11.55,
+   "dur_s": 0.125,
+   "written_a": "G4",
+   "fingered_bb": "G4",
+   "concert": "F4",
+   "vel": 0.397,
+   "slurred_in": true,
+   "bar": 139
+  },
+  {
+   "t_s": 11.675,
+   "dur_s": 0.0875,
+   "written_a": "C5",
+   "fingered_bb": "C5",
+   "concert": "A#4",
+   "vel": 0.401,
+   "slurred_in": true,
+   "bar": 139
+  },
+  {
+   "t_s": 11.8,
+   "dur_s": 0.125,
+   "written_a": "E5",
+   "fingered_bb": "E5",
+   "concert": "D5",
+   "vel": 0.435,
+   "slurred_in": false,
+   "bar": 139
+  },
+  {
+   "t_s": 11.925,
+   "dur_s": 0.125,
+   "written_a": "C5",
+   "fingered_bb": "C5",
+   "concert": "A#4",
+   "vel": 0.409,
+   "slurred_in": true,
+   "bar": 139
+  },
+  {
+   "t_s": 12.05,
+   "dur_s": 0.125,
+   "written_a": "G4",
+   "fingered_bb": "G4",
+   "concert": "F4",
+   "vel": 0.412,
+   "slurred_in": true,
+   "bar": 139
+  },
+  {
+   "t_s": 12.175,
+   "dur_s": 0.0875,
+   "written_a": "E4",
+   "fingered_bb": "E4",
+   "concert": "D4",
+   "vel": 0.416,
+   "slurred_in": true,
+   "bar": 139
+  },
+  {
+   "t_s": 12.3,
+   "dur_s": 0.1034,
+   "written_a": "D4",
+   "fingered_bb": "D4",
+   "concert": "C4",
+   "vel": 0.42,
+   "slurred_in": false,
+   "bar": 140
+  },
+  {
+   "t_s": 12.4293,
+   "dur_s": 0.1034,
+   "written_a": "G4",
+   "fingered_bb": "G4",
+   "concert": "F4",
+   "vel": 0.415,
+   "slurred_in": false,
+   "bar": 140
+  },
+  {
+   "t_s": 12.5586,
+   "dur_s": 0.1034,
+   "written_a": "B4",
+   "fingered_bb": "B4",
+   "concert": "A4",
+   "vel": 0.41,
+   "slurred_in": false,
+   "bar": 140
+  },
+  {
+   "t_s": 12.6879,
+   "dur_s": 0.1034,
+   "written_a": "D5",
+   "fingered_bb": "D5",
+   "concert": "C5",
+   "vel": 0.405,
+   "slurred_in": false,
+   "bar": 140
+  },
+  {
+   "t_s": 12.8172,
+   "dur_s": 0.1034,
+   "written_a": "G5",
+   "fingered_bb": "G5",
+   "concert": "F5",
+   "vel": 0.4,
+   "slurred_in": false,
+   "bar": 140
+  },
+  {
+   "t_s": 12.9466,
+   "dur_s": 0.1034,
+   "written_a": "D5",
+   "fingered_bb": "D5",
+   "concert": "C5",
+   "vel": 0.395,
+   "slurred_in": false,
+   "bar": 140
+  },
+  {
+   "t_s": 13.0759,
+   "dur_s": 0.1034,
+   "written_a": "B4",
+   "fingered_bb": "B4",
+   "concert": "A4",
+   "vel": 0.39,
+   "slurred_in": false,
+   "bar": 140
+  },
+  {
+   "t_s": 13.2052,
+   "dur_s": 0.1034,
+   "written_a": "G4",
+   "fingered_bb": "G4",
+   "concert": "F4",
+   "vel": 0.385,
+   "slurred_in": false,
+   "bar": 140
+  },
+  {
+   "t_s": 13.3345,
+   "dur_s": 0.4552,
+   "written_a": "D4",
+   "fingered_bb": "D4",
+   "concert": "C4",
+   "vel": 0.38,
+   "slurred_in": false,
+   "bar": 140
+  }
+ ]
+}

@@ -51,8 +51,8 @@ def test_the_chromatic_notes_open_one_closed_pad_each():
 
 
 def test_the_range_ends_where_the_model_speaks():
-    assert min(cl.NOTES) == W("E3") and max(cl.NOTES) == W("A#5")
-    assert cl.fingering(W("B5")) is None
+    assert min(cl.NOTES) == W("E3") and max(cl.NOTES) == W("B5")
+    assert cl.fingering(W("C6")) is None
 
 
 def test_the_register_key_overblows_to_the_twelfth():

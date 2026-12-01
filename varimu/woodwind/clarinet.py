@@ -33,8 +33,8 @@ a prediction of the measured instrument: ``survey`` plays them all and compares 
 equal temperament.
 
 Keys are concert pitch (MIDI); the clarinet sounds a tone below written: written E3 (MIDI
-52) sounds D3 (50). Range written E3-A#5, concert D3-G#5 (written B5 and C6 don't speak
-here yet).
+52) sounds D3 (50). Range written E3-B5, concert D3-A5 (written C6 doesn't speak here yet;
+B5 since 2026-11-30, the tone holes' viscous loss and a softer lip: docs/WOODWIND_PLAN.md).
 """
 
 from __future__ import annotations
@@ -185,11 +185,12 @@ def name_of(midi: int) -> str:
 
 def _chart() -> dict[int, tuple[str, ...]]:
     """Written MIDI -> controls: the chalumeau and throat as listed, the clarion (written B4
-    to A#5) as the chalumeau a twelfth down plus the register key. Written B5 and C6 (E4 /
-    F4 + the register key) don't speak in this model: the reed stays in the low regime at
-    any blowing pressure (2026-11-29; docs/WOODWIND_PLAN.md, "The clarinet")."""
+    to B5) as the chalumeau a twelfth down plus the register key. Written C6 (F4 + the
+    register key) doesn't speak in this model: the reed stays in the vented first resonance's
+    regime at any blowing pressure (B5 joined 2026-11-30 with the tone holes' viscous loss
+    and the softer lip; docs/WOODWIND_PLAN.md, "The clarion's attacks")."""
     chart = {midi_of(k): v for k, v in CHALUMEAU.items()}
-    for w in range(midi_of("B4"), midi_of("A#5") + 1):
+    for w in range(midi_of("B4"), midi_of("B5") + 1):
         chart[w] = chart[w - 19] + ("Reg",)
     return chart
 
@@ -270,8 +271,12 @@ class Geometry:
         return float(bore.radius(np.array([bore.length_m]))[0])
 
 
-def simulate(geo: Geometry, ctl: Controls) -> dict[str, np.ndarray]:
-    return _simulate(geo.bore(), ctl)
+def simulate(geo: Geometry, ctl: Controls, tract=None) -> dict[str, np.ndarray]:
+    """``tract``: the player's airway (``varimu.woodwind.tract``; None, the default: the mouth
+    an ideal pressure source. The neutral tract, ``tract.from_story`` with the schwa, matches
+    Fritz & Wolfe's clarinettists but changes little: a few cents, under 1 dB;
+    docs/WOODWIND_PLAN.md)."""
+    return _simulate(geo.bore(), ctl, tract)
 
 
 def perform(

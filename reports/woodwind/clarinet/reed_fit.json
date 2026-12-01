@@ -1,0 +1,290 @@
+[
+ {
+  "reed_f_hz": 1500.0,
+  "damping": 3000.0,
+  "q": 3.14,
+  "tone_bands_rms_db": 11.88,
+  "tone_bands_mean_db": [
+   -0.2,
+   6.7,
+   16.1,
+   14.1
+  ],
+  "attack_excess_mean_db": 22.0,
+  "attack_excess_rms_db": 24.8,
+  "top_cents": {
+   "B5": 4,
+   "C6": 6
+  }
+ },
+ {
+  "reed_f_hz": 1500.0,
+  "damping": 4500.0,
+  "q": 2.09,
+  "tone_bands_rms_db": 10.07,
+  "tone_bands_mean_db": [
+   -0.2,
+   6.1,
+   13.5,
+   11.3
+  ],
+  "attack_excess_mean_db": 23.3,
+  "attack_excess_rms_db": 25.6,
+  "top_cents": {
+   "B5": -1,
+   "C6": 1
+  }
+ },
+ {
+  "reed_f_hz": 1500.0,
+  "damping": 6000.0,
+  "q": 1.57,
+  "tone_bands_rms_db": 9.04,
+  "tone_bands_mean_db": [
+   -0.1,
+   4.9,
+   12.0,
+   9.9
+  ],
+  "attack_excess_mean_db": 27.4,
+  "attack_excess_rms_db": 29.8,
+  "top_cents": {
+   "B5": -7,
+   "C6": -1707
+  }
+ },
+ {
+  "reed_f_hz": 1500.0,
+  "damping": 9000.0,
+  "q": 1.05,
+  "tone_bands_rms_db": 7.71,
+  "tone_bands_mean_db": [
+   -0.0,
+   0.1,
+   4.3,
+   1.9
+  ],
+  "attack_excess_mean_db": 35.0,
+  "attack_excess_rms_db": 38.3,
+  "top_cents": {
+   "B5": -1692,
+   "C6": -1718
+  }
+ },
+ {
+  "reed_f_hz": 2000.0,
+  "damping": 3000.0,
+  "q": 4.19,
+  "tone_bands_rms_db": 10.18,
+  "tone_bands_mean_db": [
+   -0.3,
+   6.9,
+   12.9,
+   11.1
+  ],
+  "attack_excess_mean_db": 26.7,
+  "attack_excess_rms_db": 28.4,
+  "top_cents": {
+   "B5": 16,
+   "C6": 19
+  }
+ },
+ {
+  "reed_f_hz": 2000.0,
+  "damping": 4500.0,
+  "q": 2.79,
+  "tone_bands_rms_db": 9.39,
+  "tone_bands_mean_db": [
+   -0.2,
+   6.1,
+   11.7,
+   10.0
+  ],
+  "attack_excess_mean_db": 26.5,
+  "attack_excess_rms_db": 28.8,
+  "top_cents": {
+   "B5": 12,
+   "C6": 16
+  }
+ },
+ {
+  "reed_f_hz": 2000.0,
+  "damping": 6000.0,
+  "q": 2.09,
+  "tone_bands_rms_db": 8.53,
+  "tone_bands_mean_db": [
+   -0.2,
+   6.0,
+   10.7,
+   8.5
+  ],
+  "attack_excess_mean_db": 27.8,
+  "attack_excess_rms_db": 30.2,
+  "top_cents": {
+   "B5": 9,
+   "C6": -1695
+  }
+ },
+ {
+  "reed_f_hz": 2000.0,
+  "damping": 9000.0,
+  "q": 1.4,
+  "tone_bands_rms_db": 7.77,
+  "tone_bands_mean_db": [
+   -0.1,
+   4.4,
+   6.9,
+   4.4
+  ],
+  "attack_excess_mean_db": 30.4,
+  "attack_excess_rms_db": 33.1,
+  "top_cents": {
+   "B5": -1679,
+   "C6": -1701
+  }
+ },
+ {
+  "reed_f_hz": 2500.0,
+  "damping": 3000.0,
+  "q": 5.24,
+  "tone_bands_rms_db": 8.54,
+  "tone_bands_mean_db": [
+   -0.3,
+   7.6,
+   10.1,
+   7.0
+  ],
+  "attack_excess_mean_db": 28.5,
+  "attack_excess_rms_db": 31.0,
+  "top_cents": {
+   "B5": 1523,
+   "C6": 1447
+  }
+ },
+ {
+  "reed_f_hz": 2500.0,
+  "damping": 4500.0,
+  "q": 3.49,
+  "tone_bands_rms_db": 7.71,
+  "tone_bands_mean_db": [
+   -0.2,
+   6.5,
+   7.4,
+   4.7
+  ],
+  "attack_excess_mean_db": 28.9,
+  "attack_excess_rms_db": 31.3,
+  "top_cents": {
+   "B5": 18,
+   "C6": -1685
+  }
+ },
+ {
+  "reed_f_hz": 2500.0,
+  "damping": 6000.0,
+  "q": 2.62,
+  "tone_bands_rms_db": 7.53,
+  "tone_bands_mean_db": [
+   -0.2,
+   6.0,
+   6.7,
+   3.7
+  ],
+  "attack_excess_mean_db": 29.3,
+  "attack_excess_rms_db": 31.8,
+  "top_cents": {
+   "B5": 15,
+   "C6": -1688
+  }
+ },
+ {
+  "reed_f_hz": 2500.0,
+  "damping": 9000.0,
+  "q": 1.75,
+  "tone_bands_rms_db": 7.68,
+  "tone_bands_mean_db": [
+   -0.1,
+   5.1,
+   5.3,
+   1.5
+  ],
+  "attack_excess_mean_db": 30.3,
+  "attack_excess_rms_db": 32.9,
+  "top_cents": {
+   "B5": -1680,
+   "C6": -1692
+  }
+ },
+ {
+  "reed_f_hz": 3000.0,
+  "damping": 3000.0,
+  "q": 6.28,
+  "tone_bands_rms_db": 18.44,
+  "tone_bands_mean_db": [
+   -14.4,
+   11.8,
+   17.6,
+   12.6
+  ],
+  "attack_excess_mean_db": 30.8,
+  "attack_excess_rms_db": 33.7,
+  "top_cents": {
+   "B5": 1990,
+   "C6": 1903
+  }
+ },
+ {
+  "reed_f_hz": 3000.0,
+  "damping": 4500.0,
+  "q": 4.19,
+  "tone_bands_rms_db": 7.62,
+  "tone_bands_mean_db": [
+   -0.1,
+   5.6,
+   5.9,
+   0.7
+  ],
+  "attack_excess_mean_db": 30.2,
+  "attack_excess_rms_db": 32.7,
+  "top_cents": {
+   "B5": 1990,
+   "C6": -1683
+  }
+ },
+ {
+  "reed_f_hz": 3000.0,
+  "damping": 6000.0,
+  "q": 3.14,
+  "tone_bands_rms_db": 7.45,
+  "tone_bands_mean_db": [
+   -0.1,
+   5.4,
+   5.2,
+   0.3
+  ],
+  "attack_excess_mean_db": 30.3,
+  "attack_excess_rms_db": 32.9,
+  "top_cents": {
+   "B5": -1674,
+   "C6": -1684
+  }
+ },
+ {
+  "reed_f_hz": 3000.0,
+  "damping": 9000.0,
+  "q": 2.09,
+  "tone_bands_rms_db": 7.48,
+  "tone_bands_mean_db": [
+   -0.1,
+   4.9,
+   4.4,
+   -0.7
+  ],
+  "attack_excess_mean_db": 30.8,
+  "attack_excess_rms_db": 33.4,
+  "top_cents": {
+   "B5": -1666,
+   "C6": -1688
+  }
+ }
+]
