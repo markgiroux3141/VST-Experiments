@@ -398,6 +398,13 @@ formant) -> `scripts/voice_sing.py` -> `reports/voice/singing/` (4-14 cents rms)
 "Open"): too bright above 3 kHz (the two-mass closure), [h] before /i/ too loud, the female's
 breathiness, 14-18x slower than real time.
 
+**Scores from machine-readable files** ([docs/SCORES_PLAN.md](docs/SCORES_PLAN.md), 2026-12-01,
+the user's ask: test pieces from MusicXML instead of hand-typed PDFs): SC0 done, `data/scores/`
+(README: sources, licences, faults) holds Beethoven Symphonies 6, 7, 9 (OpenScore, CC0) and
+Tchaikovsky 6 (MCTL, MIT), one `.mxl` per movement; next SC1, a music21 importer into the players'
+per-bar format, then one shared performer, an excerpt catalogue, a lint. Its "Open decisions" are
+the user's.
+
 **Conducting from the webcam** ([docs/CONDUCTING_PLAN.md](docs/CONDUCTING_PLAN.md), 2026-11-30, a
 brainstorm with the user; nothing built): the user conducts and the scored instruments follow, timing
 first. The gesture's output is a tempo map (the scores' per-bar `tempo` replaced by beat times), so only
