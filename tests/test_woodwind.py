@@ -73,3 +73,25 @@ def test_a_slur_keeps_the_air_column_ringing():
     seg = mp[int(0.15 * ch.FS_SIM) : int(0.40 * ch.FS_SIM)]
     rms = np.sqrt(np.mean(seg[: seg.size // block * block].reshape(-1, block) ** 2, axis=1))
     assert 20 * np.log10(rms.min() / np.median(rms)) > -6
+
+
+def test_a_mechanism_can_require_or_block_a_pad():
+    """air.Keywork's requires / blocked_by (a saxophone's automatic octave vents): a pad moves
+    only while a required control is pressed too, and stays put while a blocking one is."""
+    from varimu.woodwind import air
+
+    kw = air.Keywork(
+        n_controls=3,
+        fingering=lambda m: None,
+        standing=("C", "C", "C"),
+        links=((0,), (0,), (0,)),
+        lift_m=(1e-3, 1e-3, 1e-3),
+        rng_name="test keys",
+        requires=((1,), (), ()),
+        blocked_by=((), (1,), ()),
+    )
+    pressed = np.array([[1.0, 1.0, 0.0], [1.0, 0.0, 0.0], [1.0, 0.5, 0.0]])
+    h = air.hole_heights(kw, pressed)
+    assert np.allclose(h[0], [1e-3, 0.0, 1e-3])  # control 1 down: the first pad, not the second
+    assert np.allclose(h[1], [0.0, 1e-3, 1e-3])  # control 1 up: the second
+    assert np.allclose(h[2], [0.5e-3, 0.5e-3, 1e-3])  # halfway: both halfway

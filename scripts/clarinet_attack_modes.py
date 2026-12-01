@@ -30,6 +30,31 @@ from varimu.woodwind import reference as ref  # noqa: E402
 
 NOTES = ("B4", "C#5", "E5", "F5", "A5")  # written; clarion, the register key open
 WINDOWS_MS = ((0, 30), (30, 60), (60, 100), (150, 300))
+KEY_S = 0.2  # a single note's key, in the studies that play one from silence
+
+
+def time_to_pitch_ms(y: np.ndarray, fs: float, f0: float, on: int) -> float:
+    """From sample ``on``: the first of 20 YIN frames in a row within 30 c of the note's
+    steady pitch (the last 100 frames' median), ms; nan if it never gets there."""
+    seg = y[on : on + int(0.5 * fs)]
+    t, f, _ = air.yin_track(seg, fs, fmin=0.4 * f0, fmax=2.5 * f0, frame_s=0.012, hop_s=0.001)
+    steady = np.nanmedian(f[-100:])
+    ok = np.abs(1200 * np.log2(np.where(np.isnan(f), 1.0, f) / steady)) < 30
+    ok &= ~np.isnan(f)
+    run = 0
+    for k, v in enumerate(ok):
+        run = run + 1 if v else 0
+        if run >= 20:
+            return float(1000 * t[k - 19])
+    return float("nan")
+
+
+def onset(x: np.ndarray, fs: float) -> int:
+    """The first sound: where the 4 ms envelope first passes -35 dB re the steady level."""
+    hop = int(0.002 * fs)
+    env = np.sqrt(np.convolve(x * x, np.ones(2 * hop) / (2 * hop), "same"))[::hop]
+    steady = np.median(env[np.argmax(env > 0.3 * env.max()) :][:400])
+    return int(np.argmax(env > steady * 10 ** (-35 / 20)) * hop)
 
 
 def first_mode_db(x: np.ndarray, fs: float, f0: float) -> list[float]:

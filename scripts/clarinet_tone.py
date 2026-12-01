@@ -73,7 +73,10 @@ def main() -> None:
     ap.add_argument("--set", nargs="*", default=[])
     ap.add_argument("--quiet", action="store_true")
     ap.add_argument("--ab", action="store_true")
+    ap.add_argument("--vents", default="designed", help="clarinet.use_vents: designed | y250")
+    ap.add_argument("--throat", default="rh_down", help="clarinet.THROAT: rh_down | open")
     args = ap.parse_args()
+    cl.use_vents(args.vents, args.throat)
     for kv in args.set:
         k, v = kv.split("=")
         setattr(air, k, type(getattr(air, k))(float(v)))

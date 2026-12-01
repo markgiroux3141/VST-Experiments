@@ -466,7 +466,7 @@ def main() -> None:
     (out / "check.json").write_text(json.dumps(checks, indent=1))
     for key in PASSAGES:
         (out / f"performance_{key}.json").write_text(
-            json.dumps({"source": SOURCE, "instrument": "clarinet.py (Y250, Bb), the A part "
+            json.dumps({"source": SOURCE, "instrument": "clarinet.py (Bb), the A part "
                         "as written (a semitone high)", "passage": key, "notes": _score(key)},
                        indent=1)
         )  # fmt: skip

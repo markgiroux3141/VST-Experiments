@@ -72,7 +72,7 @@ def run_survey(inst: study.Instrument, takes: list[dict]) -> dict:
     ax.set_xticks(x, names, rotation=90, fontsize=8)
     ax.set_ylim(-60, 60)
     ax.set_ylabel("cents from equal temperament")
-    ax.set_title("Y250 as measured, one tuned value (the mouthpiece): every fingering blown")
+    ax.set_title("The clarinet (designed vents), one tuned value (the mouthpiece): every fingering")
     ax.legend(fontsize=8)
     fig.tight_layout()
     fig.savefig(study.ROOT / inst.name / "survey.png", dpi=100)

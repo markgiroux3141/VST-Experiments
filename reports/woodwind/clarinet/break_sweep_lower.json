@@ -1,0 +1,280 @@
+[
+ {
+  "b_mm": 1.05,
+  "chimney_mm": 2.5,
+  "x_mm": 156.5,
+  "notes": 284,
+  "missed": 11,
+  "misses": [
+   "I_b57-64#1: b61 B4 octave down",
+   "I_b57-64#1: b61 C5 silent",
+   "I_b57-64#1: b61 B4 silent",
+   "I_b57-64#2: b60 B4 octave down",
+   "I_b57-64#2: b61 B4 octave down",
+   "I_b134-140#1: b138 B4 octave down",
+   "I_b134-140#1: b139 C5 wrong",
+   "I_b134-140#1: b139 C5 wrong",
+   "I_b134-140#1: b140 B4 octave down",
+   "I_b134-140#2: b139 C5 wrong",
+   "I_b134-140#2: b140 B4 octave down"
+  ]
+ },
+ {
+  "b_mm": 1.05,
+  "chimney_mm": 2.5,
+  "x_mm": 166.5,
+  "notes": 284,
+  "missed": 1,
+  "misses": [
+   "I_b134-140#1: b139 C5 wrong"
+  ]
+ },
+ {
+  "b_mm": 1.05,
+  "chimney_mm": 2.5,
+  "x_mm": 176.5,
+  "notes": 284,
+  "missed": 1,
+  "misses": [
+   "I_b134-140#1: b139 C5 wrong"
+  ]
+ },
+ {
+  "b_mm": 1.05,
+  "chimney_mm": 4.0,
+  "x_mm": 156.5,
+  "notes": 284,
+  "missed": 4,
+  "misses": [
+   "I_b134-140#1: b138 B4 octave down",
+   "I_b134-140#1: b139 C5 wrong",
+   "I_b134-140#2: b138 B4 octave down",
+   "I_b134-140#2: b140 B4 octave down"
+  ]
+ },
+ {
+  "b_mm": 1.05,
+  "chimney_mm": 4.0,
+  "x_mm": 166.5,
+  "notes": 284,
+  "missed": 1,
+  "misses": [
+   "I_b134-140#1: b139 C5 wrong"
+  ]
+ },
+ {
+  "b_mm": 1.05,
+  "chimney_mm": 4.0,
+  "x_mm": 176.5,
+  "notes": 284,
+  "missed": 2,
+  "misses": [
+   "I_b134-140#1: b139 C5 wrong",
+   "I_b134-140#2: b139 C5 wrong"
+  ]
+ },
+ {
+  "b_mm": 1.2,
+  "chimney_mm": 2.5,
+  "x_mm": 156.5,
+  "notes": 284,
+  "missed": 4,
+  "misses": [
+   "I_b57-64#1: b61 B4 silent",
+   "I_b57-64#2: b61 B4 octave down",
+   "I_b134-140#1: b139 C5 octave down",
+   "I_b134-140#1: b140 B4 octave down"
+  ]
+ },
+ {
+  "b_mm": 1.2,
+  "chimney_mm": 2.5,
+  "x_mm": 166.5,
+  "notes": 284,
+  "missed": 2,
+  "misses": [
+   "I_b134-140#1: b138 B4 silent",
+   "I_b134-140#2: b139 C5 wrong"
+  ]
+ },
+ {
+  "b_mm": 1.2,
+  "chimney_mm": 2.5,
+  "x_mm": 176.5,
+  "notes": 284,
+  "missed": 1,
+  "misses": [
+   "I_b134-140#1: b139 C5 wrong"
+  ]
+ },
+ {
+  "b_mm": 1.2,
+  "chimney_mm": 4.0,
+  "x_mm": 156.5,
+  "notes": 284,
+  "missed": 6,
+  "misses": [
+   "I_b57-64#2: b61 B4 octave down",
+   "I_b134-140#1: b138 B4 silent",
+   "I_b134-140#1: b139 C5 wrong",
+   "I_b134-140#1: b139 C5 wrong",
+   "I_b134-140#2: b139 C5 wrong",
+   "I_b134-140#2: b139 C5 wrong"
+  ]
+ },
+ {
+  "b_mm": 1.2,
+  "chimney_mm": 4.0,
+  "x_mm": 166.5,
+  "notes": 284,
+  "missed": 3,
+  "misses": [
+   "I_b134-140#1: b139 C5 wrong",
+   "I_b134-140#2: b139 C5 wrong",
+   "I_b134-140#2: b140 B4 octave down"
+  ]
+ },
+ {
+  "b_mm": 1.2,
+  "chimney_mm": 4.0,
+  "x_mm": 176.5,
+  "notes": 284,
+  "missed": 1,
+  "misses": [
+   "I_b57-64#2: b58 F5 octave down"
+  ]
+ },
+ {
+  "b_mm": 1.35,
+  "chimney_mm": 2.5,
+  "x_mm": 156.5,
+  "notes": 284,
+  "missed": 6,
+  "misses": [
+   "I_b57-64#2: b61 B4 octave down",
+   "I_b134-140#1: b139 C5 wrong",
+   "I_b134-140#2: b138 B4 wrong",
+   "I_b134-140#2: b139 C5 octave down",
+   "I_b134-140#2: b139 C5 wrong",
+   "I_b134-140#2: b140 B4 octave down"
+  ]
+ },
+ {
+  "b_mm": 1.35,
+  "chimney_mm": 2.5,
+  "x_mm": 166.5,
+  "notes": 284,
+  "missed": 2,
+  "misses": [
+   "I_b134-140#1: b139 C5 wrong",
+   "I_b134-140#1: b139 C5 wrong"
+  ]
+ },
+ {
+  "b_mm": 1.35,
+  "chimney_mm": 2.5,
+  "x_mm": 176.5,
+  "notes": 284,
+  "missed": 0,
+  "misses": []
+ },
+ {
+  "b_mm": 1.35,
+  "chimney_mm": 4.0,
+  "x_mm": 156.5,
+  "notes": 284,
+  "missed": 4,
+  "misses": [
+   "I_b57-64#1: b61 B4 octave down",
+   "I_b57-64#2: b61 B4 octave down",
+   "I_b134-140#1: b139 C5 wrong",
+   "I_b134-140#1: b139 C5 wrong"
+  ]
+ },
+ {
+  "b_mm": 1.35,
+  "chimney_mm": 4.0,
+  "x_mm": 166.5,
+  "notes": 284,
+  "missed": 1,
+  "misses": [
+   "I_b134-140#1: b139 C5 wrong"
+  ]
+ },
+ {
+  "b_mm": 1.35,
+  "chimney_mm": 4.0,
+  "x_mm": 176.5,
+  "notes": 284,
+  "missed": 2,
+  "misses": [
+   "I_b57-64#2: b58 F5 wrong",
+   "I_b134-140#1: b139 C5 wrong"
+  ]
+ },
+ {
+  "b_mm": 1.5,
+  "chimney_mm": 2.5,
+  "x_mm": 156.5,
+  "notes": 284,
+  "missed": 6,
+  "misses": [
+   "I_b57-64#1: b61 B4 silent",
+   "I_b57-64#1: b61 B4 silent",
+   "I_b57-64#2: b61 B4 silent",
+   "I_b57-64#2: b61 B4 wrong",
+   "I_b134-140#1: b139 C5 wrong",
+   "I_b134-140#2: b139 C5 octave down"
+  ]
+ },
+ {
+  "b_mm": 1.5,
+  "chimney_mm": 2.5,
+  "x_mm": 166.5,
+  "notes": 284,
+  "missed": 1,
+  "misses": [
+   "I_b134-140#1: b139 C5 wrong"
+  ]
+ },
+ {
+  "b_mm": 1.5,
+  "chimney_mm": 2.5,
+  "x_mm": 176.5,
+  "notes": 284,
+  "missed": 1,
+  "misses": [
+   "I_b57-64#2: b58 F5 silent"
+  ]
+ },
+ {
+  "b_mm": 1.5,
+  "chimney_mm": 4.0,
+  "x_mm": 156.5,
+  "notes": 284,
+  "missed": 2,
+  "misses": [
+   "I_b57-64#2: b61 B4 octave down",
+   "I_b134-140#1: b139 C5 wrong"
+  ]
+ },
+ {
+  "b_mm": 1.5,
+  "chimney_mm": 4.0,
+  "x_mm": 166.5,
+  "notes": 284,
+  "missed": 2,
+  "misses": [
+   "I_b57-64#1: b58 F5 wrong",
+   "I_b134-140#1: b139 C5 wrong"
+  ]
+ },
+ {
+  "b_mm": 1.5,
+  "chimney_mm": 4.0,
+  "x_mm": 176.5,
+  "notes": 284,
+  "missed": 0,
+  "misses": []
+ }
+]

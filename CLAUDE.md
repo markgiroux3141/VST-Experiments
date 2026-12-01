@@ -275,7 +275,7 @@ with their own timing, legato vs tongued), `study.py` the shared experiments. Th
 arXiv:1101.4742), the Boehm keywork and bell provisional, one tuned value (the mouthpiece's volume
 deficit, 20.8 mm); every note's pitch a prediction (rms 10.2 c; wide twelfths, sharp throat as real
 clarinets) -> `scripts/clarinet_study.py` -> `reports/woodwind/clarinet/` (README the listening
-guide); written B5 / C6 don't speak (range to A#5). **Tone** fitted to the Iowa MIS anechoic clarinet
+guide; the measured Y250's B5 / C6 didn't speak, the designed clarinet's do). **Tone** fitted to the Iowa MIS anechoic clarinet
 (`real instrument samples/Iowa MIS Bb clarinet/`, `reference.py`, `scripts/clarinet_tone.py [--ab]`):
 bands rms 21.8 -> 7.7 dB vs mf (breath noise down, gentler breath, no reed swept flow, a firm lip;
 WOODWIND_PLAN.md "Tone"); the chalumeau's h4-h8 still rich. Tests `tests/test_woodwind.py`,
@@ -283,15 +283,21 @@ WOODWIND_PLAN.md "Tone"); the chalumeau's h4-h8 still rich. Tests `tests/test_wo
 take to take (39-76 ms). ~3x slower than real time. Mozart's K. 622 on it (2026-11-30):
 `scripts/clarinet_mozart_k622.py` -> `reports/woodwind/mozart_k622/` (four passages in range, the A
 part played as written on the Bb, a semitone high: the user's call, never force one clarinet to play
-like the other; its README lists what the piece needs: the top C6-F#6, dynamic range (velocity spans
-only ~5 dB), the clarion's tongued attacks (47-155 ms through a sub-octave vs 5-17 ms real), ...).
-Measured against the UNSW clarinet's impedance (`scripts/clarinet_impedance_check.py`,
-`clarinet_attack_sweep.py`): the chimneys lacked viscous loss; `air.HOLE_VISCOUS` (off by default,
-bit for bit) at 1 matches the register vent within ~1 dB; **adopted 2026-11-30** (sqrt(f) law,
-mouthpiece re-tuned 21.3 mm). A vocal tract after Fritz & Wolfe 2005 (`varimu/woodwind/tract.py`,
-`air.simulate(..., tract=)`, off by default) matches their players but doesn't fix the clarion
-attacks (excess first mode vs Iowa, `clarinet_attack_modes.py`; cause still open); the reed's
-resonance / damping decide B5 / C6 against the tone (`clarinet_reed_fit.py`: the user's call). **The trumpet** (same day; the doc's "The
+like the other; its README lists what the piece still needs). Measured against the UNSW clarinet's
+impedance (`scripts/clarinet_impedance_check.py`, on the measured Y250; `clarinet_attack_sweep.py`): the
+chimneys' viscous loss `air.HOLE_VISCOUS` **adopted**; reed B (`air.REED_DAMPING_S` 6000, the user's
+choice by ear; `clarinet_reed_fit.py`); a vocal tract after Fritz & Wolfe 2005 (`varimu/woodwind/tract.py`,
+`air.simulate(..., tract=)`, off by default). The clarion's growl (WOODWIND_PLAN.md "The tongue's release":
+tongue variants tried, the user kept today's tongue, "A"; the variants since removed) was fixed in the
+instrument: **the clarinet is the designed one since 2026-11-30** (the user's call, as the designed oboe
+became the oboe; WOODWIND_PLAN.md "Designing the register vent", "Crossing the break"): the Y250 with four
+designed register vents switched by the fingering as a saxophone's octave vents (`clarinet.DESIGN_VENTS`;
+`air.Keywork`'s `requires` / `blocked_by`) and the throat notes right hand down (`clarinet.THROAT`); the
+measured Y250 stays the foundation and reference (`use_vents("y250", "open")`). Its K. 622: 508 of 508 in
+tune (the Y250 494), attacks on pitch in 19-45 ms with a growl under the real one's after 30 ms, written
+B5 / C6 speak, tone 7.39 dB vs Iowa mf; the design's record `scripts/clarinet_register_design.py`,
+`clarinet_break_sweep.py`. Agreed next if trouble remains: a practised player (per-transition rehearsal,
+after the instrument's own fixes). **The trumpet** (same day; the doc's "The
 trumpet"): `brass.py` (`air.py`'s scheme as a network of tubes: profiles integrated per cell,
 piston valves whose ports are two circles' overlap so a half press opens both paths, Matteoli
 et al. 2022's outward-striking lips, closure smoothed), `trumpet.py` (OpenWInD's pointwise Bb
@@ -370,6 +376,10 @@ notes verified by pitch), `tests/test_tuba.py`. Found: F2-D4 in tune (17-20 c rm
 octave ~60 c sharp from the lips, Eb1 / E1 the non-compensating flaw, no pedal Bb0, slurs and
 attacks slow (119-600 ms), h1 9-15 dB too strong: the one-mode lip's faults, larger than on the
 trumpet. Open (the user's): listen; a two-mode lip; the compensating valves. Queued: a bassoon.
+**What the brass still lacks** ([docs/BRASS_PLAN.md](docs/BRASS_PLAN.md), 2026-11-30, for when the
+brass is picked back up; nothing built): the faults are the lips' and the player's, not the horns';
+BR0-BR9 (baselines and a stability analysis first, then the two-mode lip with contact, the airway,
+the player, mutes, radiation, compensating valves, brassiness with the trombone, a Rust port).
 
 **The human voice** ([docs/VOICE_PLAN.md](docs/VOICE_PLAN.md), 2026-11-29/30, the user's ask after
 the woodwinds; **parked by the user 2026-11-30**: "a good experiment", still far from a real voice).
@@ -387,6 +397,14 @@ formant) -> `scripts/voice_sing.py` -> `reports/voice/singing/` (4-14 cents rms)
 `tests/test_voice.py`; F0 tables and stability maps cached in `cache/voice/`. Open (VOICE_PLAN.md
 "Open"): too bright above 3 kHz (the two-mass closure), [h] before /i/ too loud, the female's
 breathiness, 14-18x slower than real time.
+
+**Conducting from the webcam** ([docs/CONDUCTING_PLAN.md](docs/CONDUCTING_PLAN.md), 2026-11-30, a
+brainstorm with the user; nothing built): the user conducts and the scored instruments follow, timing
+first. The gesture's output is a tempo map (the scores' per-bar `tempo` replaced by beat times), so only
+onsets move and the physics stays; the follower predicts the ictus (latency as a prediction horizon),
+a proxy plays live and the physics renders behind (MIDI takes' pattern). Milestones CN0-CN7 (the shared
+tempo map, the camera measured, ictus offline, the follower, a conducted render, an instrument proxy, the
+native app, an ensemble); its "Open decisions" are the user's.
 
 Invented instruments and processors (2026-11-06, a brainstorm with the user, parked; nothing
 built): [docs/INVENTED_DEVICES.md](docs/INVENTED_DEVICES.md). It has a method for designing

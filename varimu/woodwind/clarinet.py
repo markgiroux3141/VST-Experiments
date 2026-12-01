@@ -1,5 +1,12 @@
 """A Bb clarinet played by its fingers and keys (sketched 2026-11-29; docs/WOODWIND_PLAN.md).
 
+The clarinet (since 2026-11-30, the user's call, as the designed oboe became the oboe) is the
+measured Y250 below with designed register vents (``DESIGN_VENTS``, four switched by the
+fingering) and its throat notes fingered right hand down (``THROAT``): docs/WOODWIND_PLAN.md,
+"Designing the register vent" and "Crossing the break". The measured instrument stays the
+foundation and the reference (``use_vents("y250", "open")``: its holes, keys and chart as
+measured, for checks against measured clarinets).
+
 The chalumeau's physics and player (``air.py``) on a real instrument's geometry: the 24
 tone holes of a Yamaha Y250 as measured by Moers & Kergomard ("On the cutoff frequency of
 clarinet-like instruments. Geometrical versus acoustical regularity", arXiv:1101.4742,
@@ -33,8 +40,8 @@ a prediction of the measured instrument: ``survey`` plays them all and compares 
 equal temperament.
 
 Keys are concert pitch (MIDI); the clarinet sounds a tone below written: written E3 (MIDI
-52) sounds D3 (50). Range written E3-B5, concert D3-A5 (written C6 doesn't speak here yet;
-B5 since 2026-11-30, the tone holes' viscous loss and a softer lip: docs/WOODWIND_PLAN.md).
+52) sounds D3 (50). Range written E3-C6, concert D3-A#5 (the measured Y250's E3-B5: its B5
+speaks only softly and its C6 not at all; docs/WOODWIND_PLAN.md).
 """
 
 from __future__ import annotations
@@ -145,6 +152,45 @@ LINKS = {
     23: ("C", (), False),
     24: ("C", ("Reg",), False),
 }
+# The designed register vents (2026-11-30; docs/WOODWIND_PLAN.md, "Designing the register vent";
+# the user's rule, as for the oboe: the clarinet needn't copy the Y250, any physical change is
+# allowed if it sounds like a clarinet). The clarinet's since the same day (VENTS "designed";
+# "y250" the measured instrument). Values "design: optimized" on the engine's clarion attacks
+# (scripts/clarinet_register_design.py): the measured vent (r 1.5 mm, chimney 12.5 mm) lets the
+# vented first resonance stand as tall as the playing one, which the reed can't tell apart early in
+# a note (the growl). Three vents instead, switched by the fingering as a saxophone's octave key
+# switches its two vents: the register key opens
+# - the lower vent (hole 24 narrowed and shortened) while R1 is down: the clarion B4-F#5 (the
+#   chalumeau E3-B3 + the key);
+# - a second lower vent, 35 mm lower, too while R3 is down without the G# key: B4-D5, the
+#   longest clarion fingerings, which the lower vent alone starts slowly (B4 ~100 ms) and in fast
+#   staccato and slurs leaves in the vented first resonance's regime or on the chalumeau note
+#   (K. 622 bars 60-61 and 138-140; sized on those passages and the attacks by
+#   scripts/clarinet_break_sweep.py --grid split2; "Crossing the break" in the plan);
+# - the upper vent, 50 mm higher, while R1 and the A key are up: G5-C6;
+# - the throat vent while the A key is down: the throat A#4, whose vent is its own tone hole (a
+#   pinhole sends it ~1800 c up). It is the Y250's register vent itself, 10 mm lower, on the back
+#   of the tube (hole 23, a side trill key, is at the same height).
+# Rows as Y250_HOLES: (no., x mm from the reed tip, b mm, a mm, chimney mm).
+VENTS = "designed"
+DESIGN_VENTS = {
+    25: (25, 106.50, 0.90, 7.53, 2.00),  # the upper vent
+    24: (24, 156.50, 1.05, 7.53, 2.50),  # the lower vent
+    26: (26, 166.50, 1.50, 7.53, 12.50),  # the throat vent
+    27: (27, 191.50, 1.20, 7.53, 2.50),  # the second lower vent
+}
+DESIGN_REQUIRES = {24: ("R1",), 26: ("A",), 27: ("R3",)}
+DESIGN_BLOCKED = {24: ("A",), 25: ("R1", "A"), 27: ("G#", "A")}
+# The throat notes' fingering: "rh_down" (the clarinet's: the right hand's rings stay down on
+# written G4-A#4, as players cross the break: fewer fingers move, and with the designed vents R1
+# keeps the upper vent shut when the register key lifts late), or "open" (the measured Y250's
+# chart).
+THROAT = "rh_down"
+THROAT_NOTES = ("G4", "G#4", "A4", "A#4")
+RH_DOWN = ("R1", "R2", "R3")
+LINKS[25] = ("C", ("Reg",), False)
+LINKS[26] = ("C", ("Reg",), False)
+LINKS[27] = ("C", ("Reg",), False)
 PAD_LIFT_B = 0.6  # a pad's lift over its hole, x b
 PAD_LIFT_MIN_M = 1.5e-3
 
@@ -185,13 +231,20 @@ def name_of(midi: int) -> str:
 
 def _chart() -> dict[int, tuple[str, ...]]:
     """Written MIDI -> controls: the chalumeau and throat as listed, the clarion (written B4
-    to B5) as the chalumeau a twelfth down plus the register key. Written C6 (F4 + the
-    register key) doesn't speak in this model: the reed stays in the vented first resonance's
-    regime at any blowing pressure (B5 joined 2026-11-30 with the tone holes' viscous loss
-    and the softer lip; docs/WOODWIND_PLAN.md, "The clarion's attacks")."""
+    to B5) as the chalumeau a twelfth down plus the register key, the throat notes as
+    ``THROAT`` says. Written C6 (F4 + the register key) speaks with the designed vents; on
+    the measured Y250's it doesn't: the reed stays in the vented first resonance's regime at
+    any blowing pressure (docs/WOODWIND_PLAN.md, "The clarion's attacks")."""
     chart = {midi_of(k): v for k, v in CHALUMEAU.items()}
+    if THROAT == "rh_down":
+        for w in THROAT_NOTES:
+            chart[midi_of(w)] = CHALUMEAU[w] + RH_DOWN
+    elif THROAT != "open":
+        raise ValueError(f"unknown throat fingering {THROAT!r}")
     for w in range(midi_of("B4"), midi_of("B5") + 1):
         chart[w] = chart[w - 19] + ("Reg",)
+    if VENTS == "designed":  # written C6 speaks with the designed vents
+        chart[midi_of("C6")] = chart[midi_of("F4")] + ("Reg",)
     return chart
 
 
@@ -209,29 +262,77 @@ def fingering(concert_midi: int) -> np.ndarray | None:
 
 
 def open_holes(concert_midi: int) -> list[int]:
-    """The paper's hole numbers open for a note's fingering (for checks)."""
+    """The hole numbers open for a note's fingering (for checks)."""
     pressed = fingering(concert_midi)
+    req = DESIGN_REQUIRES if VENTS == "designed" else {}
+    blk = DESIGN_BLOCKED if VENTS == "designed" else {}
     out = []
-    for no, (st, links, _) in LINKS.items():
+    for no in (r[0] for r in HOLES):
+        st, links, _ = LINKS[no]
         down = any(pressed[CI[c]] for c in links)
+        if no in req:
+            down = down and any(pressed[CI[c]] for c in req[no])
+        if no in blk:
+            down = down and not any(pressed[CI[c]] for c in blk[no])
         if (st == "O" and not down) or (st == "C" and down):
             out.append(no)
     return out
 
 
-HOLES = [row for row in Y250_HOLES]  # top to bottom, as the table lists them
+def _holes(vents: str) -> list[tuple]:
+    """The hole table top to bottom (as the paper lists it) for a vent design."""
+    if vents == "y250":
+        return list(Y250_HOLES)
+    if vents != "designed":
+        raise ValueError(f"unknown vents {vents!r}")
+    rows = [DESIGN_VENTS.get(r[0], r) for r in Y250_HOLES]
+    added = [v for no, v in DESIGN_VENTS.items() if no > 24]
+    return sorted(rows + added, key=lambda r: r[1])
+
+
+def _keywork(holes: list[tuple], vents: str) -> Keywork:
+    req = DESIGN_REQUIRES if vents == "designed" else {}
+    blk = DESIGN_BLOCKED if vents == "designed" else {}
+    extra = {}
+    if req or blk:
+        extra = {
+            "requires": tuple(tuple(CI[c] for c in req.get(r[0], ())) for r in holes),
+            "blocked_by": tuple(tuple(CI[c] for c in blk.get(r[0], ())) for r in holes),
+        }
+    return Keywork(
+        n_controls=len(CONTROLS),
+        fingering=fingering,
+        standing=tuple(LINKS[r[0]][0] for r in holes),
+        links=tuple(tuple(CI[c] for c in LINKS[r[0]][1]) for r in holes),
+        lift_m=tuple(
+            FINGER_UP_M if LINKS[r[0]][2] else max(PAD_LIFT_B * r[2] * 1e-3, PAD_LIFT_MIN_M)
+            for r in holes
+        ),
+        rng_name="clarinet keys",
+        **extra,
+    )
+
+
+HOLES = _holes(VENTS)
 HOLE_B = tuple(r[2] * 1e-3 for r in HOLES)
-KEYWORK = Keywork(
-    n_controls=len(CONTROLS),
-    fingering=fingering,
-    standing=tuple(LINKS[r[0]][0] for r in HOLES),
-    links=tuple(tuple(CI[c] for c in LINKS[r[0]][1]) for r in HOLES),
-    lift_m=tuple(
-        FINGER_UP_M if LINKS[r[0]][2] else max(PAD_LIFT_B * r[2] * 1e-3, PAD_LIFT_MIN_M)
-        for r in HOLES
-    ),
-    rng_name="clarinet keys",
-)
+KEYWORK = _keywork(HOLES, VENTS)
+
+
+def use_vents(vents: str, throat: str | None = None) -> None:
+    """Switches the instrument's register vents: "designed" (``DESIGN_VENTS``, the clarinet's;
+    written C6 joins the chart) or "y250" (the measured clarinet), and the throat notes' fingering
+    (``THROAT``; None keeps it). Rebuilds the hole table, the keywork, the chart and the note
+    list; ``tune`` caches each apart. Pool workers must
+    call it too (module state)."""
+    global VENTS, HOLES, HOLE_B, KEYWORK, CHART, NOTES, THROAT
+    VENTS = vents
+    if throat is not None:
+        THROAT = throat
+    HOLES = _holes(vents)
+    HOLE_B = tuple(r[2] * 1e-3 for r in HOLES)
+    KEYWORK = _keywork(HOLES, vents)
+    CHART = _chart()
+    NOTES = tuple(sorted(w - WRITTEN_SHIFT for w in CHART))
 
 
 @dataclass(frozen=True)
@@ -318,7 +419,8 @@ def cents(geo: Geometry, written: str, vel: float = 0.4) -> float:
 def tune(verbose: bool = True) -> Geometry:
     """The one tuned value, the mouthpiece's deficit, by the secant method (steps clipped
     to +-30 %) on the reference notes' mean deviation. Cached by the sources."""
-    path = CACHE / f"clarinet_tuning_{source_key('air.py', 'clarinet.py')}.json"
+    tag = "" if (VENTS, THROAT) == ("designed", "rh_down") else f"_{VENTS}_{THROAT}"
+    path = CACHE / f"clarinet_tuning_{source_key('air.py', 'clarinet.py')}{tag}.json"
     if path.exists():
         return Geometry(json.loads(path.read_text())["mp_short_m"])
 

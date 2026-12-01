@@ -293,13 +293,189 @@ a few cents, level < 1 dB. It doesn't calm the attacks, and no voicing (schwa, i
 B5 / C6 speak ("ee" drives squeaks off its own resonance). Cost: 3.8x -> 6.1x slower than real
 time. Kept for pitch bends and the altissimo later.
 
-**The reed decides the top** (`clarinet_reed_fit.py`; listening files `scripts/clarinet_reed_ab.py` ->
-`reports/woodwind/clarinet_reed_ab/`; **the user chose B by ear, 2026-11-30: `REED_DAMPING_S` 6000**,
+**The reed decides the top** (`clarinet_reed_fit.py`; listening files by `scripts/clarinet_reed_ab.py`,
+removed with them once chosen; **the user chose B by ear, 2026-11-30: `REED_DAMPING_S` 6000**,
 the mouthpiece re-tuned 20.6 mm, written B5 in the chart, K. 622 re-rendered: 494 of 508 in tune;
 "still a bit of a weird attack"): at the tone fit's
 2500 Hz / 9000 1/s (Q 1.75) neither speaks; 2500 / 6000 (Q 2.6): B5 +15 c, tone bands rms 7.53 dB
 (7.68 now, the top bands 1-2 dB brighter); 2000 / 4500 (Q 2.8): B5 +12 c and C6 +16 c, tone 9.39 dB
-(+6 dB at 4-8 kHz); 1500 / 4500: both in tune, tone 10.07 dB.
+(+6 dB at 4-8 kHz); 1500 / 4500: both in tune, tone 10.07 dB. (These tone numbers are at velocity
+0.25, `clarinet_reed_fit.py`'s; `clarinet_tone.py`'s default 0.5 gives 10.5 dB for reed B.)
+
+### The tongue's release (2026-11-30, the user's next step 1; nothing adopted, the user's call)
+
+Tried as opt-in options in `air.py` (the tongue a one-sided stop that covers the slit's entrance and
+uncovers it as it leaves; a tongued note's pressure built before the release to a share of its target,
+then risen), scored by `clarinet_tongue_study.py` and `clarinet_growth_rates.py`, K. 622 rendered per
+variant, listening files by `clarinet_tongue_ab.py`. **All of it removed when the designed clarinet
+became the clarinet** (the user's "A" kept the tongue as it was; the numbers below are the record).
+Sources read: UNSW's articulation pages and papers
+(Inwood et al. 2016 poster; Almeida, Li, Inwood, Smith & Wolfe, ISMA 2019, "Clarinet tonguing: the
+mechanism for transient production"; web: https://newt.phys.unsw.edu.au/jw/clarinet-articulations.html):
+the tongue seals the channel, which "opens in about 7 milliseconds"; the lip overdamps the reed after
+the release; the mouthpiece pressure follows the aperture (the water hammer), so the release sets the
+note's starting amplitude; the note then grows exponentially (475 +- 20 dB/s on their machine).
+
+What the growl is (band envelopes of the mouthpiece and the radiated sound, model and Iowa):
+- the release's step of flow kicks the vented first mode to ~-28 dB re the steady note, level with the
+  note itself; the reed then holds it neutral until the note saturates (~100 ms). On the Iowa notes that
+  band stays at the recording's noise floor (-48 to -60 dB) throughout;
+- the playing mode grows from the kick at about the same rate in both when measured from the first
+  sound, but in the exponential stage proper the model's grows at 285-360 dB/s against the real notes'
+  470-730 (C#5 469, E5 523, F5 571, A5 732), while the first modes grow alike (real 24-295, model
+  13-367). On A5 the model's first mode grows faster than the note. The real clarinet's A5 first peak is
+  +2.4 dB over its playing peak (UNSW; the model's +2.8), yet it starts clean: the real reed and player
+  favour the note's frequency by more than that.
+
+Measured (excess = the first mode's level over the real note's in the first 60 ms, mean of five notes;
+today +21.7 dB):
+- every gentler release is worse at the same timing: the tongue sealing the slit at a 4 ms release
+  +40, the breath built to 0.83 at the release +22.6 (released at 0.75, near threshold, through a first
+  seal model since replaced: +28); a faster tongue (2 ms) +19.1, an overshoot at the release +20.7;
+- a **slow, smooth seal** (the slit uncovered over 7-20 ms) lowers both kicks 25-35 dB: excess +12 to
+  +21, E5 as clean as the real note, the growl gone on C#5-F5. But the note then grows out of the breath
+  noise and sounds 34-130 ms after the release (today 6 ms), and A5 still growls: its first mode grows by
+  itself. In K. 622: 479 / 480 of 508 in tune at 7 / 15 ms against 494
+  today; short tongued notes go silent (5 / 8: bar 58's staccato E5, bars 63 and 92), more notes land on
+  the twelfth (13 / 9 against 3), the sub-octave misses drop (6 / 3 against 8);
+- **the reed's swept flow** (0.5-2e-4 m^2): the notes fall into the low regime (+5 to +12 dB of first
+  mode at 150-300 ms), tone 10.5 -> 14.6-19.6 dB. Out;
+- **the reed's resonance and damping** (1500-3000 Hz, Q 1.7-5.2) and **a harder breath** (vel 0.25-1):
+  the note's growth reaches the real rates at vel 0.75-1, but the first mode's grows as much; the best
+  margin (the 1500 Hz reed at vel 0.75) is 460 / 290 / 250 / 140 dB/s on C#5 / E5 / F5 / A5 against the
+  real 445 / 344 / 392 / 437;
+- **a vocal tract tuned above the note** (Chen, Smith & Wolfe 2009: clarinettists tune a tract
+  resonance ~100 Hz above the note in the clarion; the earlier five vowels were untuned): a geometric
+  blend of Story's schwa and "ee" moves the tract's mid resonance 1234 -> 516 Hz. Tuned 50-85 Hz above
+  E5 / F5 / A5, the note grows at 470-780 dB/s while the first mode decays (F5 -134 dB/s); with the
+  smooth seal the first mode is -43 to -48 dB re the note (cleaner than real), on pitch in 8-24 ms; with
+  today's tongue the kick stays 30 ms, then is gone. But it pulls the pitch (E5 -20 c, F5 -52, A5 -5),
+  works only in that narrow band (further off the note jumps to the tract's frequency), never cleaned
+  C#5 or B4 (their tracts would need resonances under "ee"'s), and Story's "ee" is several times more
+  resonant than Fritz & Wolfe's measured players. The engine holds one tract per run: in a phrase it
+  can't be retuned per note yet.
+
+Options (the user's, from listening files since removed):
+1. **A vocal tract the player retunes per note** (Chen et al. 2009), the one lever measured to give the
+   real notes' growth margins: the engine's tract made time-varying, its resonance strength checked
+   against measured players' first (Story's "ee" may be too resonant: the narrow band, the pitch pull),
+   and a tuning rule per note; then the attacks and K. 622 again. B4 / C#5 need shapes below "ee".
+2. The smooth seal as an articulation (a soft, breathy start), not the default: it removes the growl
+   but sounds late, and costs K. 622 15 notes.
+3. A distributed reed (a beam rolling onto a curved lay) in place of the one-mode reed: unmeasured;
+   no one-mode setting reached the real margins.
+Not started: the user's steps 2-4 (break crossings at speed, dynamic range, vibrato).
+
+**The user's verdict (2026-11-30): "A" (today's tongue) sounds best.** The tongue stays as it was;
+the variants were removed with the designed clarinet's adoption.
+
+### Designing the register vent (2026-11-30, the user: the clarinet gets the oboe's freedom)
+
+The user's rule: the clarinet needn't copy the Y250; anything may change if it follows the physics
+(air, keys, reed) and the sound matches the Iowa clarinet. So the growl's cause was attacked in the
+instrument: the vented first resonance stands as tall as the playing one (A5 +2.8 dB), and the
+register vent's job is to destroy it. `scripts/clarinet_register_design.py` (the impedance: one
+vent's radius x chimney x position, every fingering with the register key; `--engine`: each vent
+sized in the engine on the notes it serves, tongued from silence with today's tongue) ->
+`reports/woodwind/clarinet/register_design.json`, `register_engine.json`.
+
+Found:
+- On the impedance a vent moves the first peak only ~2-4 dB (a narrower, shorter vent damps it by its
+  viscous loss; moving it toward the mouthpiece helps the top and detunes the bottom), but in the engine
+  a small vent kills the first mode (the jet loss through a small hole grows with the flow, which the
+  linear impedance leaves out): the first mode decays where it held or grew.
+- No one vent serves the whole clarion: the upper vent that cleans G5-C6 sends B4-F5 ~870 c up.
+
+**The design** (`clarinet.use_vents("designed")`, off by default: `VENTS = "y250"` is the measured
+clarinet, bit for bit; `DESIGN_VENTS`, values "design: optimized"; `air.Keywork`'s new `requires` /
+`blocked_by`, empty = as before): three vents, switched by the fingering as a saxophone's octave key
+switches its two:
+- the lower vent, hole 24 narrowed (b 1.5 -> 1.05 mm) and shortened (chimney 12.5 -> 2.5 mm), opened by
+  the register key while R1 is down: the clarion B4-F#5;
+- the upper vent (b 0.9 mm, chimney 2.0 mm) at 106.5 mm, 50 mm higher, while R1 and the A key are up:
+  G5-C6;
+- the throat vent, the Y250's own register vent 10 mm lower (166.5 mm, on the back: hole 23 is at that
+  height), while the A key is down: the throat A#4, which a pinhole sent ~1800 c up (its vent is its tone
+  hole).
+
+Measured (the designed clarinet tuned: mouthpiece 20.60 -> 20.26 mm):
+- **Attacks, today's tongue** (first mode re the note at 0-30 / 30-60 ms; real B4 -12 / -20, C#5 -15 /
+  -27, E5 -19 / -27, F5 -33 / -49, A5 -26 / -36): designed B4 -12 / -42, C#5 -12 / -53, E5 -12 / -43, F5
+  -11 / -41, A5 -14 / -53 (the Y250 -4 / -16 ... +4 / 0); on pitch in 19-33 ms (B4 99), the Y250 52-112.
+  The growl lasts ~30 ms, then the note is cleaner than the real one's.
+- **Range:** written B5 and C6 speak (-11 / -14 c at velocity 0.4; the Y250's B5 -693 c at 0.4), C6 in
+  the chart.
+- **Pitch** (velocity 0.4 against equal temperament): the throat A#4 +16 -> -11 c, B4 -15 -> -6, G5 +8 ->
+  +19, G#5 +10 -> +14, A#5 +7 -> -7; the chalumeau within 1-4 c of before.
+- **Tone** (`clarinet_tone.py`, bands rms vs Iowa mf): 7.59 -> 7.57 dB at velocity 0.25, 10.53 -> 10.15
+  at 0.5.
+- **K. 622** (rendered with these three vents, since removed):
+  476 of 508 in tune against the Y250's 494. Not the attacks: the misses are slurs across the break at
+  speed, bars 138-140 (19 notes on the twelfth against 3; C5 slurred up staying on its F3), and B4 an
+  octave down in bars 60-61. Cause, measured on the controls: **the switch flickers.** In a slur from C5
+  (register key + R1) down to G4 (all up), or a tongued B4 from G4, the fingers move at their own times,
+  and when R1 is up while the register key is still down the upper vent opens for 4-11 ms. Every failing
+  transition had that flicker (G4 in bar 138 8.9 ms, bar 139 9.7 ms, C5 4.9 ms); the same notes without it
+  played. A small vent flicked for 5-10 ms is enough to flip the regime (as a player's flicked key does).
+  Options: the switch latched (the vent's pad opens only if its condition holds ~15 ms: a damped linkage);
+  a player who moves the register key last going down and first going up (a fingering skill); one vent
+  without a switch (the narrow vent alone: excess +8.2 dB, B5 / C6 speak; the throat A#4 unmeasured).
+
+#### Crossing the break (2026-11-30, the same day; the user: "experiment until it gets figured out")
+
+The user heard the first design's K. 622 squeak (notes going up a register). The 32 misses (Y250 14),
+traced on the controls (which vents opened between the note before and 40 ms into the note):
+- **Twelfths, 20** (Y250 3): every one a slur or tongue from a clarion note (register key + R1) down to a
+  throat or high chalumeau note (G4, E4; then the regime held through the next D4 / B3). The upper vent
+  opened for 4-15 ms while R1 was up before the register key. The upper vent sits where it serves G5-C6,
+  which is also where throat fingerings' twelfths are favoured, so a flick captures them.
+- **Octave down, chalumeau note or silent, 13:** written B4 / C5 in fast staccato and slurs (bars 60-61,
+  138-140), the lower vent open as meant: the longest clarion fingerings start slowly on the lower vent
+  alone (B4 ~100 ms to pitch) and a short note never leaves the vented first resonance's regime (the
+  Y250 has the same misses, fewer).
+
+What was tried (K. 622's four passages, two takes each, per variant):
+- **The throat notes right hand down** (`clarinet.THROAT = "rh_down"`, `use_vents("designed", "rh_down")`;
+  default "open": the Y250 and its chart unchanged; R1-R3 stay down on written G4-A#4, as players cross
+  the break; the lower vent now blocked by the A key so A#4 still opens only its own vent): R1 down keeps
+  the upper vent shut when the register key lifts late, and fewer fingers move. **All twelfths gone:**
+  497 of 508 (the Y250 494). The throat notes move little (G4 +5 c, G#4 +3, A4 +13).
+- A one-way latch on the upper vent (a pad that opens only once its condition held 12 ms, a door
+  closer's dashpot): 485 alone, nothing added to the right hand down (identical counts). Removed.
+- **The lower vent sized on the passages** (`scripts/clarinet_break_sweep.py`, the two failing passages
+  x two takes, the mouthpiece pinned; `reports/woodwind/clarinet/break_sweep_{lower,split,split2}.json`):
+  moving hole 24 from 156.5 to 166.5-176.5 mm clears the misses (0-1 of 284, today's 11) and B4 / C5 speak
+  in 27-43 ms, but F5 / F#5 growl again (first mode at 30-60 ms -21 / -16 dB with r 1.35 at 176.5, today
+  -41 / -36). One position can't serve the lower clarion either, so **a second lower vent** (hole 27),
+  opened with the register key while R3 is down and neither the G# nor the A key (B4-D5), hole 24 kept
+  for all of B4-F#5: 0 misses at r 1.2 mm, chimney 2.5 mm, x 171.5-191.5 mm (r 1.05-1.35); the further
+  down and smaller, the less it sharpens B4 (two vents open: +43 c at 171.5 / r 1.35, +15 at 191.5 / r 1.2,
+  +9 at 191.5 / r 0.9, whose neighbours miss one or three). Adopted: **hole 27 at 191.5 mm, b 1.2, chimney
+  2.5** (on the back; hole 22 is 2.5 mm lower on the front), its neighbours all 0 misses.
+
+**The designed clarinet now** (four vents, the throat notes right hand down; mouthpiece 19.93 mm):
+- **K. 622: 508 of 508 in tune** in both takes of all four passages, 8.2 c rms (the Y250 494, 8.4 c).
+- **Attacks** (today's tongue, first mode at 0-30 / 30-60 ms; real B4 -12 / -20, C#5 -15 / -27, E5 -19 /
+  -27, F5 -33 / -49, A5 -26 / -36): B4 -16 / -48, C#5 -22 / -52, E5 -12 / -43, F5 -11 / -41, A5 -14 / -54;
+  on pitch in 19-45 ms (the Y250 52-112).
+- **Pitch** (velocity 0.4, all 33 notes speak): 10.4 c rms (the Y250 9.9 c over the 31 that speak; B5
+  doesn't, C6 isn't in its chart). Off by more than 15 c: E3 -29, F3 -27 (as the Y250's -27 / -24), G5
+  +18, B5 -14, C6 -18.
+- **Tone** vs Iowa mf (bands rms, velocity 0.25): 7.39 dB (the Y250 7.59).
+
+**The main clarinet (2026-11-30, the user's call, as the designed oboe became the oboe):** this is
+the clarinet now. `clarinet.VENTS = "designed"`, `THROAT = "rh_down"` by default; the measured Y250
+stays the foundation and the reference (`use_vents("y250", "open")`: `tests/test_clarinet.py`'s Table 2
+tests and `clarinet_impedance_check.py` against UNSW's measured clarinet run on it;
+`clarinet_register_design.py` and `clarinet_break_sweep.py` are the design's record). Removed with the
+adoption: the rejected tongue options and their scripts (`clarinet_tongue_study.py`,
+`clarinet_growth_rates.py`, `clarinet_tongue_ab.py`), the variant runner `clarinet_k622_variant.py`, the
+reed A/B (`clarinet_reed_ab.py`), and their renders (the variant K. 622 folders, both A/B folders, the
+first renders' diagnosis); `reports/woodwind/mozart_k622/` and `reports/woodwind/clarinet/` re-rendered
+on the main clarinet. Agreed next if trouble remains (the user's idea, 2026-11-30): a
+practised player, each transition of a piece rehearsed and its smallest physical fix logged (finger
+order, an alternate fingering, the breath, a half-tongue, later the lip), robust across takes, per
+instrument version; only after the instrument's own fixes, so practice never hides a design fault.
 
 ## The trumpet (2026-11-29, the user's next step)
 

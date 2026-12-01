@@ -47,12 +47,18 @@ REG = next(k for k, r in enumerate(cl.HOLES) if r[0] == 24)
 
 
 def model_impedance(
-    pressed: np.ndarray, r_f: float = 1.0, t_f: float = 1.0, chimney_loss: float | None = None
+    pressed: np.ndarray,
+    r_f: float = 1.0,
+    t_f: float = 1.0,
+    chimney_loss: float | None = None,
+    dx_m: float = 0.0,
+    geo: cl.Geometry | None = None,
 ) -> np.ndarray:
     """|Z| at the reed tip (Pa s / m^3) for one fingering (controls 0 / 1). ``chimney_loss``:
     the open chimneys' viscous loss factor (``air.HOLE_VISCOUS`` unless given; 0 = none), the
-    engine's own law (``air.hole_loss_terms``)."""
-    bore = cl.tune(verbose=False).bore()
+    engine's own law (``air.hole_loss_terms``). ``dx_m``: the register hole moved toward the bell
+    by this much; ``geo``: the geometry (``clarinet.tune()`` unless given)."""
+    bore = (geo or cl.tune(verbose=False)).bore()
     dt = 1.0 / air.FS_SIM
     dx = air.C * dt / air.COURANT
     n_cells = int(bore.length_m / dx)
@@ -70,7 +76,9 @@ def model_impedance(
     b[REG] *= r_f
     t[REG] *= t_f
     hole_s = math.pi * b * b
-    pos = np.asarray(bore.hole_x_m) / dx
+    x_h = np.asarray(bore.hole_x_m, dtype=float).copy()
+    x_h[REG] += dx_m
+    pos = x_h / dx
     j = np.floor(pos).astype(int)
     a = pos - j
     np.add.at(vol, j, (1 - a) * hole_s * t)
@@ -159,6 +167,7 @@ def main() -> None:
         "--chimney-loss", type=float, default=None, help="air.HOLE_VISCOUS unless given"
     )
     args = ap.parse_args()
+    cl.use_vents("y250", "open")  # the measured instrument against a measured clarinet
     for w, base in (("B5", "E4"), ("C6", "F4")):
         cl.CHART[cl.midi_of(w)] = cl.CHALUMEAU[base] + ("Reg",)
     fu, real = unsw()

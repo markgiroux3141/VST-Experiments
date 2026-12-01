@@ -159,7 +159,7 @@ BREATH_NOISE = 0.003  # the mouth pressure's turbulence, relative rms, below 2 k
 #   into an impulse of swept flow (7-14 dB of the excess above 4 kHz); a real reed touches
 #   down along its length;
 # - REED_DAMPING_S 3000 -> 9000 (Q ~1.7: a firm lip), 1-3 dB; since 2026-11-30 6000 (Q 2.6),
-#   the user's choice by ear (reports/woodwind/clarinet_reed_ab/, reed B): with the tone holes'
+#   the user's choice by ear (reed B of three): with the tone holes'
 #   viscous loss the tone is no worse (bands rms 7.53 dB re mf, was 7.68) and written B5
 #   speaks (scripts/clarinet_reed_fit.py).
 # Tried without effect: hole radiation and the listener's geometry (kept: more physical),
@@ -477,7 +477,10 @@ class Keywork:
     fingering(midi) -> 0 / 1 per control (1 pressed), or None for a note it can't play;
     per hole: ``standing`` 'O' (open until a linked control is pressed) or 'C' (closed until
     one is pressed), ``links`` the controls that move it, ``lift_m`` the cover's height
-    when the hole is open (a finger's lift or a pad's)."""
+    when the hole is open (a finger's lift or a pad's). Optional, per hole (empty: none),
+    for automatic mechanisms (a saxophone's octave vents): ``requires`` controls of which one
+    must also be pressed for the links to move it, ``blocked_by`` controls any of which,
+    pressed, keeps it where it stands."""
 
     n_controls: int
     fingering: Callable[[int], np.ndarray | None]
@@ -485,6 +488,8 @@ class Keywork:
     links: tuple[tuple[int, ...], ...]
     lift_m: tuple[float, ...]
     rng_name: str
+    requires: tuple[tuple[int, ...], ...] = ()
+    blocked_by: tuple[tuple[int, ...], ...] = ()
 
 
 class _Track:
@@ -516,6 +521,10 @@ def hole_heights(kw: Keywork, pressed: np.ndarray) -> np.ndarray:
         if not links:
             continue
         most = pressed[:, list(links)].max(axis=1)
+        if kw.requires and kw.requires[k]:
+            most = np.minimum(most, pressed[:, list(kw.requires[k])].max(axis=1))
+        if kw.blocked_by and kw.blocked_by[k]:
+            most = most * (1 - pressed[:, list(kw.blocked_by[k])].max(axis=1))
         out[:, k] = lift * (1 - most) if st == "O" else lift * most
     return out
 
