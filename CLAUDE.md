@@ -435,6 +435,16 @@ Tchaikovsky 6 (MCTL, MIT), one `.mxl` per movement; next SC1, a music21 importer
 per-bar format, then one shared performer, an excerpt catalogue, a lint. Its "Open decisions" are
 the user's.
 
+**The orchestration suite** ([docs/ORCHESTRATION_PLAN.md](docs/ORCHESTRATION_PLAN.md), 2026-12-01, a
+brainstorm with the user; nothing built): scores that say how an instrument is played (a clarinet line as
+one breath, a violin's tremolo or trill), in three layers: the score, an instrument-neutral interpretation
+(notes and spans, each field a style default, a score mark or an override), and each instrument's player
+turning it into its gestures and checking it (breath and bow budgets, feasibility against a capability
+manifest). The user's decisions: our own system with no dependencies (SCORES_PLAN.md's music21 importer
+becomes our own reader), classic notation as an option beside our extended form, Rust in the end. UI
+mockups (seven screens, standalone HTML): `docs/orchestration_mockups/index.html`. Milestones OR0-OR9;
+its "Open decisions" are the user's.
+
 **Conducting from the webcam** ([docs/CONDUCTING_PLAN.md](docs/CONDUCTING_PLAN.md), 2026-11-30, a
 brainstorm with the user; nothing built): the user conducts and the scored instruments follow, timing
 first. The gesture's output is a tempo map (the scores' per-bar `tempo` replaced by beat times), so only

@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Violin: bow and left hand</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Music&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#f0a238}a:hover{color:#ffc46e}
+.sl{stroke:#7f93a8;stroke-width:1;fill:none}
+.bl{stroke:#7f93a8;stroke-width:1.3}
+.blk{stroke:#7f93a8;stroke-width:4}
+.nh{fill:#d5dbe2}
+.hole{fill:#121519}
+.stem{stroke:#d5dbe2;stroke-width:1.4}
+.beam{stroke:#d5dbe2;stroke-width:5}
+.slash{stroke:#d5dbe2;stroke-width:3.5}
+.bow{fill:none;stroke:#d5dbe2;stroke-width:1.4}
+.clef{font-family:'Noto Music',serif;font-size:64px;fill:#d5dbe2}
+.ts{font-family:Georgia,serif;font-weight:700;font-size:26px;fill:#d5dbe2}
+.dyn{font-family:Georgia,serif;font-style:italic;font-weight:700;font-size:20px;fill:#d5dbe2}
+.word{font-family:Georgia,serif;font-style:italic;font-size:14px;fill:#d5dbe2}
+.tr{font-family:Georgia,serif;font-style:italic;font-weight:700;font-size:17px;fill:#d5dbe2}
+.wavy{fill:none;stroke:#d5dbe2;stroke-width:1.4}
+.tempo{font-family:'Segoe UI',system-ui,sans-serif;font-size:13px;fill:#c9d1da}
+.hp{fill:none;stroke:#d5dbe2;stroke-width:1.2}
+.grid{stroke:#2a2f36;stroke-width:1}
+.bowp{fill:none;stroke:#b07cd8;stroke-width:1.6}
+.force{fill:none;stroke:#d86a8a;stroke-width:1.8}
+.forcea{fill:rgba(216,106,138,.14)}
+.contact{fill:none;stroke:#f0a238;stroke-width:3}
+.pos{fill:none;stroke:#4fc4c4;stroke-width:2}
+.shift{fill:none;stroke:#4fc4c4;stroke-width:2;stroke-dasharray:3 3}
+.sG{fill:#b07cd8}.sA{fill:#4f9dd8}.sE{fill:#5fc086}
+.lbl{font-family:'Segoe UI',system-ui,sans-serif;font-size:11px;fill:#8b95a1}
+.mono{font-family:'Cascadia Mono',Consolas,monospace;font-size:11px;fill:#8b95a1}
+.fing{font-family:'Cascadia Mono',Consolas,monospace;font-size:12px;fill:#e3e7ec}
+.sname{font-family:'Cascadia Mono',Consolas,monospace;font-size:10px;font-weight:700;fill:#0f1114}
+.btn{border:1px solid #2a2f36;background:#1c2025;color:#e3e7ec;font:inherit;font-size:13px;padding:7px 14px;border-radius:4px;cursor:pointer}
+.tab{border:0;background:transparent;color:#8b95a1;font:inherit;font-size:13px;padding:14px 12px;cursor:pointer}
+.tab.on{color:#e3e7ec;box-shadow:inset 0 -2px 0 #f0a238}
+.chip{border:1px solid #2a2f36;background:#1c2025;color:#e3e7ec;font:inherit;font-size:12px;padding:5px 10px;border-radius:999px;cursor:pointer}
+.chip.on{border-color:#f0a238;color:#f0a238}
+.chip.off{color:#8b95a1;border-style:dashed}
+</style>
+<style>body{background:#0f1114}</style>
+</head>
+<body>
+<div id="root"></div>
+<template id="tpl">
+
+<div style="width: 1600px; height: 1000px; background: #0f1114; color: #e3e7ec; font-family: 'Segoe UI', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+  <header style="height: 48px; background: #16191d; border-bottom: 1px solid #2a2f36; display: flex; align-items: center; padding: 0 16px; gap: 8px">
+    <span style="font-weight: 700; letter-spacing: 0.5px; margin-right: 16px">varimu</span>
+    <button class="tab">Play</button>
+    <button class="tab">Session</button>
+    <button class="tab">Editor</button>
+    <button class="tab">Room</button>
+    <button class="tab on">Score</button>
+  </header>
+
+  <div style="height: 56px; background: #16191d; border-bottom: 1px solid #2a2f36; display: flex; align-items: center; padding: 0 16px; gap: 16px">
+    <div style="display: flex; flex-direction: column">
+      <span style="font-size: 14px; font-weight: 600">Violin I</span>
+      <span style="font-size: 11px; color: #8b95a1">solo · one player</span>
+    </div>
+    <span style="font-size: 12px; color: #8b95a1; margin-left: 24px">View: Layered</span>
+    <span style="flex-grow: 1"></span>
+    <span style="font-size: 12px; color: #8b95a1">Player</span>
+    <button class="btn">Romantic · Franco-Belgian ▾</button>
+    <button class="btn">Fingering: player ▾</button>
+    <button class="btn" style="background: #f0a238; color: #15120c; border-color: #f0a238; font-weight: 600">Render</button>
+  </div>
+
+  <div style="flex-grow: 1; display: flex; min-height: 0">
+    <main style="flex-grow: 1; background: #121519; padding: 20px 24px; display: flex; flex-direction: column; gap: 4px; overflow: hidden">
+
+      <div style="display: flex; align-items: flex-start">
+        <div style="width: 140px; padding-top: 52px">
+          <div style="font-size: 12px; font-weight: 600">Notation</div>
+          <div style="font-size: 11px; color: #8b95a1">what is written</div>
+        </div>
+        <svg width="1060" height="150" viewBox="0 0 1060 150" role="img" aria-label="Three bars for violin: an unmeasured tremolo on G and a measured sixteenth tremolo on D, sul ponticello, piano; a whole-note trill on E with a sharp; eight spiccato eighths with alternating bow marks, crescendo to mezzo-forte">
+          <text x="90" y="12" class="tempo">♩ = 72</text>
+          <text x="150" y="28" class="word">sul pont.</text>
+          <text x="470" y="12" class="word">ord.</text>
+          <text x="745" y="12" class="word">spicc.</text>
+          <line x1="0" y1="40" x2="1045" y2="40" class="sl"></line>
+          <line x1="0" y1="50" x2="1045" y2="50" class="sl"></line>
+          <line x1="0" y1="60" x2="1045" y2="60" class="sl"></line>
+          <line x1="0" y1="70" x2="1045" y2="70" class="sl"></line>
+          <line x1="0" y1="80" x2="1045" y2="80" class="sl"></line>
+          <line x1="395" y1="40" x2="395" y2="80" class="bl"></line>
+          <line x1="720" y1="40" x2="720" y2="80" class="bl"></line>
+          <line x1="1036" y1="40" x2="1036" y2="80" class="bl"></line>
+          <line x1="1043" y1="40" x2="1043" y2="80" class="blk"></line>
+          <text x="4" y="83" class="clef">𝄞</text>
+          <text x="62" y="59" class="ts">4</text>
+          <text x="62" y="79" class="ts">4</text>
+
+          <ellipse cx="90" cy="70" rx="6.6" ry="4.6" transform="rotate(-20 90 70)" class="nh"></ellipse>
+          <ellipse cx="90" cy="70" rx="3.6" ry="2" transform="rotate(-20 90 70)" class="hole"></ellipse>
+          <line x1="95.8" y1="69" x2="95.8" y2="33" class="stem"></line>
+          <line x1="89" y1="44" x2="103" y2="38" class="slash"></line>
+          <line x1="89" y1="51" x2="103" y2="45" class="slash"></line>
+          <line x1="89" y1="58" x2="103" y2="52" class="slash"></line>
+
+          <ellipse cx="250" cy="50" rx="6.6" ry="4.6" transform="rotate(-20 250 50)" class="nh"></ellipse>
+          <ellipse cx="250" cy="50" rx="3.6" ry="2" transform="rotate(-20 250 50)" class="hole"></ellipse>
+          <line x1="244.2" y1="51" x2="244.2" y2="87" class="stem"></line>
+          <line x1="237" y1="74" x2="251" y2="68" class="slash"></line>
+          <line x1="237" y1="81" x2="251" y2="75" class="slash"></line>
+
+          <ellipse cx="430" cy="45" rx="8.2" ry="5.4" class="nh"></ellipse>
+          <ellipse cx="430" cy="45" rx="3.2" ry="4.5" transform="rotate(-50 430 45)" class="hole"></ellipse>
+          <text x="420" y="27" class="tr">tr</text>
+          <text x="436" y="18" class="word" style="font-size: 11px; font-style: normal">♯</text>
+          <path d="M445 22 q4 -5 8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0" class="wavy"></path>
+          <path d="M424 36 L424 30 L436 30 L436 36" class="bow"></path>
+
+          <ellipse cx="745" cy="65" rx="6.2" ry="4.4" transform="rotate(-20 745 65)" class="nh"></ellipse>
+          <ellipse cx="781" cy="60" rx="6.2" ry="4.4" transform="rotate(-20 781 60)" class="nh"></ellipse>
+          <ellipse cx="817" cy="55" rx="6.2" ry="4.4" transform="rotate(-20 817 55)" class="nh"></ellipse>
+          <ellipse cx="853" cy="50" rx="6.2" ry="4.4" transform="rotate(-20 853 50)" class="nh"></ellipse>
+          <line x1="739.5" y1="66" x2="739.5" y2="100" class="stem"></line>
+          <line x1="775.5" y1="61" x2="775.5" y2="96" class="stem"></line>
+          <line x1="811.5" y1="56" x2="811.5" y2="92" class="stem"></line>
+          <line x1="847.5" y1="51" x2="847.5" y2="88" class="stem"></line>
+          <line x1="739" y1="100" x2="848" y2="88" class="beam"></line>
+          <ellipse cx="889" cy="45" rx="6.2" ry="4.4" transform="rotate(-20 889 45)" class="nh"></ellipse>
+          <ellipse cx="925" cy="50" rx="6.2" ry="4.4" transform="rotate(-20 925 50)" class="nh"></ellipse>
+          <ellipse cx="961" cy="55" rx="6.2" ry="4.4" transform="rotate(-20 961 55)" class="nh"></ellipse>
+          <ellipse cx="997" cy="60" rx="6.2" ry="4.4" transform="rotate(-20 997 60)" class="nh"></ellipse>
+          <line x1="883.5" y1="46" x2="883.5" y2="84" class="stem"></line>
+          <line x1="919.5" y1="51" x2="919.5" y2="88" class="stem"></line>
+          <line x1="955.5" y1="56" x2="955.5" y2="92" class="stem"></line>
+          <line x1="991.5" y1="61" x2="991.5" y2="96" class="stem"></line>
+          <line x1="883" y1="84" x2="992" y2="96" class="beam"></line>
+          <circle cx="745" cy="55" r="2" class="nh"></circle>
+          <circle cx="781" cy="50" r="2" class="nh"></circle>
+          <circle cx="817" cy="45" r="2" class="nh"></circle>
+          <circle cx="853" cy="40" r="2" class="nh"></circle>
+          <circle cx="889" cy="35" r="2" class="nh"></circle>
+          <circle cx="925" cy="40" r="2" class="nh"></circle>
+          <circle cx="961" cy="45" r="2" class="nh"></circle>
+          <circle cx="997" cy="50" r="2" class="nh"></circle>
+          <path d="M739 47 L739 41 L751 41 L751 47" class="bow"></path>
+          <path d="M776 33 L781 42 L786 33" class="bow"></path>
+          <path d="M811 37 L811 31 L823 31 L823 37" class="bow"></path>
+          <path d="M848 23 L853 32 L858 23" class="bow"></path>
+          <path d="M883 27 L883 21 L895 21 L895 27" class="bow"></path>
+          <path d="M920 23 L925 32 L930 23" class="bow"></path>
+          <path d="M955 37 L955 31 L967 31 L967 37" class="bow"></path>
+          <path d="M992 33 L997 42 L1002 33" class="bow"></path>
+
+          <text x="84" y="130" class="dyn">p</text>
+          <path d="M440 120 L700 113 M440 120 L700 127" class="hp"></path>
+          <text x="740" y="130" class="dyn">mf</text>
+        </svg>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 4px; border-top: 1px solid #2a2f36; padding-top: 8px">
+
+        <div style="display: flex; align-items: flex-start">
+          <div style="width: 140px; padding-top: 30px">
+            <div style="font-size: 12px; font-weight: 600; color: #b07cd8">Bow position</div>
+            <div style="font-size: 11px; color: #8b95a1">frog ↔ tip</div>
+          </div>
+          <svg width="1060" height="106" viewBox="0 0 1060 106" role="img" aria-label="Bow position: a fast narrow zigzag near the tip for the unmeasured tremolo, a slower zigzag of sixteenths, one whole down-bow from frog to tip through the trill, small alternating strokes near the balance point for the spiccato">
+            <line x1="80" y1="14" x2="1036" y2="14" class="grid"></line>
+            <line x1="80" y1="55" x2="1036" y2="55" class="grid"></line>
+            <line x1="80" y1="96" x2="1036" y2="96" class="grid"></line>
+            <text x="44" y="17" class="mono">tip</text>
+            <text x="38" y="99" class="mono">frog</text>
+            <path d="M90 23.5 l3 9 l3 -9 l3 9 l3 -9 l3 9 l3 -9 l3 9 l3 -9 l3 9 l3 -9 l3 9 l3 -9 l3 9 l3 -9 l3 9 l3 -9 l3 9 l3 -9 l3 9 l3 -9 l3 9 l3 -9 l3 9 l3 -9 l3 9 l3 -9 l3 9 l3 -9 l3 9 l3 -9 l3 9 l3 -9 l3 9 l3 -9 l3 9 l3 -9 l3 9 l3 -9 l3 9 l3 -9 l3 9 l3 -9 l3 9 l3 -9 l3 9 l3 -9 l3 9 l3 -9 l3 9 l3 -9 l3 9 l3 -9" class="bowp"></path>
+            <path d="M250 31 l10 15 l10 -15 l10 15 l10 -15 l10 15 l10 -15 l10 15 l10 -15 l10 15 l10 -15 l10 15 l10 -15 l10 15 l10 -15" class="bowp"></path>
+            <path d="M415 91 L712 14.5" class="bowp"></path>
+            <path d="M745 55 l36 7 l36 -7 l36 7 l36 -7 l36 7 l36 -7 l36 7 l36 -7" class="bowp"></path>
+            <text x="96" y="48" class="lbl">as fast as possible · ~14 strokes / s</text>
+            <text x="252" y="64" class="lbl">measured: 16ths</text>
+            <text x="540" y="84" class="lbl">one down-bow, 4.2 s · speed 13 cm/s</text>
+            <text x="748" y="80" class="lbl">balance point</text>
+          </svg>
+        </div>
+
+        <div style="display: flex; align-items: flex-start">
+          <div style="width: 140px; padding-top: 18px">
+            <div style="font-size: 12px; font-weight: 600; color: #d86a8a">Bow force</div>
+            <div style="font-size: 11px; color: #8b95a1">0 = off the string</div>
+          </div>
+          <svg width="1060" height="70" viewBox="0 0 1060 70" role="img" aria-label="Bow force: light through bar 1, rising through the trill with the crescendo, short pulses with zero between them for the spiccato bounces">
+            <line x1="80" y1="64" x2="1036" y2="64" class="grid"></line>
+            <path d="M90 64 L90 51 L240 51 L240 64 Z M250 64 L250 46 L390 46 L390 64 Z M415 64 L415 49 L712 19 L712 64 Z" class="forcea"></path>
+            <path d="M90 51 L240 51 M250 46 L390 46 M415 49 L712 19" class="force"></path>
+            <path d="M745 64 Q752 30 762 64 M781 64 Q788 30 798 64 M817 64 Q824 30 834 64 M853 64 Q860 28 870 64 M889 64 Q896 26 906 64 M925 64 Q932 28 942 64 M961 64 Q968 30 978 64 M997 64 Q1004 30 1014 64" class="force"></path>
+            <text x="874" y="14" class="lbl">each note one bounce</text>
+          </svg>
+        </div>
+
+        <div style="display: flex; align-items: flex-start">
+          <div style="width: 140px; padding-top: 14px">
+            <div style="font-size: 12px; font-weight: 600; color: #f0a238">Contact point</div>
+            <div style="font-size: 11px; color: #8b95a1">bridge ↔ fingerboard</div>
+          </div>
+          <svg width="1060" height="62" viewBox="0 0 1060 62" role="img" aria-label="Contact point: close to the bridge through bar 1 for sul ponticello, moving toward the bridge as the trill gets louder, mid-way for the spiccato">
+            <line x1="80" y1="6" x2="1036" y2="6" class="grid"></line>
+            <line x1="80" y1="54" x2="1036" y2="54" class="grid"></line>
+            <text x="30" y="9" class="mono">bridge</text>
+            <text x="2" y="57" class="mono">fingerbd</text>
+            <path d="M90 10 L390 10" class="contact"></path>
+            <path d="M415 28 L712 20" class="contact"></path>
+            <path d="M745 30 L1033 30" class="contact"></path>
+            <text x="150" y="26" class="lbl">sul pont. · β 0.02</text>
+            <text x="470" y="44" class="lbl">louder: closer to the bridge</text>
+          </svg>
+        </div>
+
+        <div style="display: flex; align-items: flex-start">
+          <div style="width: 140px; padding-top: 24px">
+            <div style="font-size: 12px; font-weight: 600; color: #4fc4c4">Left hand</div>
+            <div style="font-size: 11px; color: #8b95a1">finger · position · string</div>
+          </div>
+          <svg width="1060" height="112" viewBox="0 0 1060 112" role="img" aria-label="Left hand: open G, third finger on A in first position, a shift to third position for the trill with fingers 2 and 3, a shift back, then fingers 0 to 3 on A with one crossing to the open E string">
+            <text x="86" y="14" class="fing">0</text>
+            <text x="246" y="14" class="fing">3</text>
+            <text x="422" y="14" class="fing">2 ⇄ 3</text>
+            <text x="741" y="14" class="fing">0</text>
+            <text x="777" y="14" class="fing">1</text>
+            <text x="813" y="14" class="fing">2</text>
+            <text x="849" y="14" class="fing">3</text>
+            <text x="885" y="14" class="fing" style="fill: #5fc086">0</text>
+            <text x="921" y="14" class="fing">3</text>
+            <text x="957" y="14" class="fing">2</text>
+            <text x="993" y="14" class="fing">1</text>
+            <text x="44" y="38" class="mono">III</text>
+            <text x="50" y="64" class="mono">I</text>
+            <line x1="80" y1="34" x2="1036" y2="34" class="grid"></line>
+            <line x1="80" y1="60" x2="1036" y2="60" class="grid"></line>
+            <path d="M90 60 L392 60" class="pos"></path>
+            <path d="M392 60 L412 34" class="shift"></path>
+            <path d="M412 34 L718 34" class="pos"></path>
+            <path d="M718 34 L742 60" class="shift"></path>
+            <path d="M742 60 L1033 60" class="pos"></path>
+            <text x="300" y="30" class="lbl">shift 3 → 2 · 90 ms · no slide</text>
+            <text x="726" y="30" class="lbl">back on the open A</text>
+            <rect x="84" y="80" width="156" height="14" rx="3" class="sG"></rect>
+            <text x="90" y="91" class="sname">G</text>
+            <rect x="244" y="80" width="641" height="14" rx="3" class="sA"></rect>
+            <text x="250" y="91" class="sname">A</text>
+            <rect x="883" y="80" width="36" height="14" rx="3" class="sE"></rect>
+            <text x="889" y="91" class="sname">E</text>
+            <rect x="923" y="80" width="110" height="14" rx="3" class="sA"></rect>
+            <text x="929" y="91" class="sname">A</text>
+            <text x="86" y="108" class="lbl">vibrato: none (open string)</text>
+            <text x="420" y="108" class="lbl">vibrato: none (trill)</text>
+            <text x="745" y="108" class="lbl">vibrato: none (spiccato)</text>
+          </svg>
+        </div>
+      </div>
+    </main>
+
+    <aside style="width: 340px; background: #16191d; border-left: 1px solid #2a2f36; padding: 20px; display: flex; flex-direction: column; gap: 18px; overflow: hidden">
+      <div>
+        <div style="font-size: 11px; color: #f0a238; font-weight: 600; letter-spacing: 1px">SELECTED</div>
+        <div style="font-size: 17px; font-weight: 600; margin-top: 4px">Bowed tremolo, unmeasured</div>
+        <div style="font-size: 12px; color: #8b95a1">bar 1 · G4 half note · three slashes</div>
+      </div>
+      <div style="display: grid; grid-template-columns: 110px 1fr; gap: 10px 12px; font-size: 13px">
+        <span style="color: #8b95a1">Rate</span><span>as fast as possible <span style="color: #8b95a1">· ~14 / s at p</span></span>
+        <span style="color: #8b95a1">Bow region</span><span>upper third <span style="color: #8b95a1">· style</span></span>
+        <span style="color: #8b95a1">Contact</span><span>sul ponticello <span style="color: #f0a238">· from "sul pont."</span></span>
+        <span style="color: #8b95a1">Force</span><span>light, steady</span>
+        <span style="color: #8b95a1">Regularity</span><span>human · seed 3</span>
+      </div>
+      <div style="border-top: 1px solid #2a2f36; padding-top: 16px">
+        <div style="font-size: 11px; color: #8b95a1; font-weight: 600; letter-spacing: 1px; margin-bottom: 10px">CHANGE TECHNIQUE</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 6px">
+          <button class="chip on">Bowed tremolo</button>
+          <button class="chip">Fingered tremolo</button>
+          <button class="chip">Trill</button>
+          <button class="chip">Détaché</button>
+          <button class="chip">Martelé</button>
+          <button class="chip">Spiccato</button>
+          <button class="chip">Pizzicato</button>
+          <button class="chip">Harmonic</button>
+          <button class="chip off">Sautillé · not built</button>
+          <button class="chip off">Ricochet · not built</button>
+          <button class="chip off">Col legno · not built</button>
+        </div>
+      </div>
+      <div style="border-top: 1px solid #2a2f36; padding-top: 16px; font-size: 12px; color: #8b95a1; line-height: 1.5">
+        Dashed chips are in the vocabulary but the violin can't play them yet: the score keeps the mark, and the render says which notes fell back to what.
+      </div>
+    </aside>
+  </div>
+</div>
+</template>
+<script>
+// A minimal renderer for the mockups' templates: {{path}} holes, <sc-for>, <sc-if>,
+// on* handlers and a DCLogic base class with setState. Enough for these pages only.
+(function () {
+  const HOLE = /\{\{\s*([^}]+?)\s*\}\}/g;
+  const WHOLE = /^\{\{\s*([^}]+?)\s*\}\}$/;
+  function lookup(scope, expr) {
+    if (expr === 'true') return true;
+    if (expr === 'false') return false;
+    if (expr === 'null') return null;
+    if (/^-?\d+(\.\d+)?$/.test(expr)) return Number(expr);
+    if (/^'.*'$|^".*"$/.test(expr)) return expr.slice(1, -1);
+    let v = scope;
+    for (const k of expr.split('.')) {
+      if (v == null) return undefined;
+      v = v[k];
+    }
+    return v;
+  }
+  function interp(str, scope) {
+    return str.replace(HOLE, (_, e) => {
+      const v = lookup(scope, e);
+      return v == null ? '' : String(v);
+    });
+  }
+  function render(node, scope, out) {
+    if (node.nodeType === 3) {
+      out.push(document.createTextNode(interp(node.nodeValue, scope)));
+      return;
+    }
+    if (node.nodeType !== 1) return;
+    const tag = node.localName;
+    if (tag === 'helmet') return;
+    if (tag === 'sc-for') {
+      const list = lookup(scope, (node.getAttribute('list').match(WHOLE) || [])[1] || '') || [];
+      const as = node.getAttribute('as') || 'item';
+      list.forEach((item, i) => {
+        const s = Object.assign(Object.create(scope), { [as]: item, $index: i });
+        node.childNodes.forEach((c) => render(c, s, out));
+      });
+      return;
+    }
+    if (tag === 'sc-if') {
+      const m = (node.getAttribute('value') || '').match(WHOLE);
+      if (m && lookup(scope, m[1])) node.childNodes.forEach((c) => render(c, scope, out));
+      return;
+    }
+    const el = document.createElementNS(node.namespaceURI, tag);
+    for (const a of Array.from(node.attributes)) {
+      if (a.name.startsWith('hint-')) continue;
+      const m = a.value.match(WHOLE);
+      if (m) {
+        const v = lookup(scope, m[1]);
+        if (/^on[a-z]/i.test(a.name)) {
+          if (typeof v === 'function') el.addEventListener(a.name.slice(2).toLowerCase(), v);
+        } else if (a.name === 'checked') {
+          if (v) { el.setAttribute('checked', ''); el.checked = true; }
+        } else if (v !== false && v != null) {
+          el.setAttribute(a.name, String(v));
+        }
+      } else {
+        el.setAttribute(a.name, interp(a.value, scope));
+      }
+    }
+    const kids = [];
+    node.childNodes.forEach((c) => render(c, scope, kids));
+    kids.forEach((k) => el.appendChild(k));
+    out.push(el);
+  }
+  class DCLogic {
+    constructor(props) { this.props = props || {}; this.state = {}; }
+    setState(s) { Object.assign(this.state, s); this._draw(); }
+    forceUpdate() { this._draw(); }
+  }
+  window.DCLogic = DCLogic;
+  window.dcMount = function (Component) {
+    const tpl = document.getElementById('tpl').content;
+    const root = document.getElementById('root');
+    const c = new Component({});
+    c._draw = () => {
+      const out = [];
+      const vals = c.renderVals ? c.renderVals() : {};
+      tpl.childNodes.forEach((n) => render(n, vals, out));
+      root.replaceChildren(...out);
+    };
+    c._draw();
+  };
+})();
+
+</script>
+<script>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+dcMount(Component);
+</script>
+</body>
+</html>

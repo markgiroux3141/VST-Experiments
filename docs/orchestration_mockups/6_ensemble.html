@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ensemble view</title>
+<style>
+body{margin:0}
+a{color:#f0a238}a:hover{color:#ffc46e}
+.grid{stroke:#2a2f36;stroke-width:1}
+.gridb{stroke:#232830;stroke-width:1}
+.tempo{fill:none;stroke:#f0a238;stroke-width:1.8}
+.tempoa{fill:rgba(240,162,56,.10)}
+.mono{font-family:'Cascadia Mono',Consolas,monospace;font-size:11px;fill:#8b95a1}
+.reh{font-family:'Segoe UI',system-ui,sans-serif;font-size:12px;font-weight:700;fill:#0f1114}
+.rehb{fill:#d5dbe2}
+.rib{font-family:'Segoe UI',system-ui,sans-serif;font-size:10px;font-weight:600;fill:#0f1114}
+.tab{border:0;background:transparent;color:#8b95a1;font:inherit;font-size:13px;padding:14px 12px;cursor:pointer}
+.tab.on{color:#e3e7ec;box-shadow:inset 0 -2px 0 #f0a238}
+.btn{border:1px solid #2a2f36;background:#1c2025;color:#e3e7ec;font:inherit;font-size:12px;padding:5px 10px;border-radius:4px;cursor:pointer}
+.ms{border:1px solid #2a2f36;background:#1c2025;color:#8b95a1;font:inherit;font-size:10px;font-weight:700;width:22px;height:20px;border-radius:3px;cursor:pointer;padding:0}
+.badge{font-size:10px;font-weight:700;letter-spacing:.5px;padding:2px 6px;border-radius:3px}
+.b-phys{color:#5fd08a;border:1px solid #2c5a3d}
+.b-sect{color:#4fc4c4;border:1px solid #2b5a5a}
+.b-prox{color:#8b95a1;border:1px dashed #5d6672}
+.slider{width:100%;accent-color:#f0a238}
+</style>
+<style>body{background:#0f1114}</style>
+</head>
+<body>
+<div id="root"></div>
+<template id="tpl">
+
+<div style="width: 1600px; height: 1000px; background: #0f1114; color: #e3e7ec; font-family: 'Segoe UI', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+  <header style="height: 48px; background: #16191d; border-bottom: 1px solid #2a2f36; display: flex; align-items: center; padding: 0 16px; gap: 8px">
+    <span style="font-weight: 700; letter-spacing: 0.5px; margin-right: 16px">varimu</span>
+    <button class="tab">Play</button>
+    <button class="tab">Session</button>
+    <button class="tab">Editor</button>
+    <button class="tab">Room</button>
+    <button class="tab on">Score</button>
+    <span style="flex-grow: 1"></span>
+    <span style="font-size: 12px; color: #8b95a1">Full score · 12 parts · bars 1–16</span>
+  </header>
+
+  <div style="height: 48px; background: #16191d; border-bottom: 1px solid #2a2f36; display: flex; align-items: center; padding: 0 16px; gap: 10px">
+    <button class="btn">Score page</button>
+    <button class="btn" style="border-color: #f0a238; color: #f0a238">Tracks</button>
+    <span style="width: 16px"></span>
+    <span style="font-size: 12px; color: #8b95a1">Ribbons</span>
+    <button class="btn">Techniques ▾</button>
+    <span style="font-size: 12px; color: #8b95a1; margin-left: 12px">Tempo</span>
+    <button class="btn">Conducted take 3 ▾</button>
+    <span style="flex-grow: 1"></span>
+    <button class="btn">Audition all (proxy)</button>
+    <button class="btn" style="background: #f0a238; color: #15120c; border-color: #f0a238; font-weight: 600">Render 8 parts</button>
+  </div>
+
+  <div style="flex-grow: 1; display: flex; min-height: 0">
+    <main style="flex-grow: 1; display: flex; flex-direction: column; min-width: 0; background: #121519; padding-top: 6px">
+      <div style="display: flex; align-items: flex-end; height: 64px; border-bottom: 1px solid #2a2f36">
+        <div style="width: 230px; padding: 0 0 8px 16px; box-sizing: border-box">
+          <div style="font-size: 12px; font-weight: 600; color: #f0a238">Tempo map</div>
+          <div style="font-size: 11px; color: #8b95a1">conducted · ♩ 84–100</div>
+        </div>
+        <svg width="1080" height="64" viewBox="0 0 1080 64" role="img" aria-label="Tempo map: steady near 96, a broadening into rehearsal B at bar 9, back up, and a ritardando over the last two bars">
+          <sc-for list="{{bars}}" as="b" hint-placeholder-count="16">
+            <text x="{{b.tx}}" y="12" class="mono">{{b.n}}</text>
+          </sc-for>
+          <rect x="0" y="2" width="16" height="14" rx="2" class="rehb"></rect>
+          <text x="4" y="13" class="reh">A</text>
+          <rect x="540" y="2" width="16" height="14" rx="2" class="rehb"></rect>
+          <text x="544" y="13" class="reh">B</text>
+          <path d="{{tempoArea}}" class="tempoa"></path>
+          <path d="{{tempoPath}}" class="tempo"></path>
+        </svg>
+      </div>
+
+      <sc-for list="{{rows}}" as="r" hint-placeholder-count="12">
+        <div style="display: flex; height: 58px; border-bottom: 1px solid #1c2025">
+          <div style="width: 230px; padding: 6px 10px 6px 16px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: 3px; border-left: 3px solid {{r.color}}">
+            <div style="display: flex; align-items: center; gap: 6px">
+              <span style="font-size: 13px; font-weight: 600; flex-grow: 1; color: {{r.ink}}">{{r.name}}</span>
+              <button class="ms" aria-label="Mute">M</button>
+              <button class="ms" aria-label="Solo">S</button>
+            </div>
+            <div style="display: flex; align-items: center; gap: 6px">
+              <span class="{{r.badge}}">{{r.status}}</span>
+              <span style="font-size: 11px; color: #8b95a1">{{r.sub}}</span>
+            </div>
+          </div>
+          <svg width="1080" height="58" viewBox="0 0 1080 58" aria-hidden="true">
+            <sc-for list="{{barLines}}" as="b" hint-placeholder-count="17">
+              <line x1="{{b.x}}" y1="0" x2="{{b.x}}" y2="58" class="gridb"></line>
+            </sc-for>
+            <sc-for list="{{r.notes}}" as="n" hint-placeholder-count="20">
+              <rect x="{{n.x}}" y="{{n.y}}" width="{{n.w}}" height="4" rx="1" fill="{{r.noteFill}}" opacity="{{r.op}}"></rect>
+            </sc-for>
+            <sc-for list="{{r.ribbons}}" as="k" hint-placeholder-count="2">
+              <rect x="{{k.x}}" y="42" width="{{k.w}}" height="12" rx="3" fill="{{k.fill}}"></rect>
+              <text x="{{k.tx}}" y="51" class="rib">{{k.label}}</text>
+            </sc-for>
+          </svg>
+        </div>
+      </sc-for>
+    </main>
+
+    <aside style="width: 290px; background: #16191d; border-left: 1px solid #2a2f36; padding: 20px; display: flex; flex-direction: column; gap: 16px; box-sizing: border-box; overflow: hidden">
+      <div>
+        <div style="font-size: 11px; color: #f0a238; font-weight: 600; letter-spacing: 1px">SECTION</div>
+        <div style="font-size: 17px; font-weight: 600; margin-top: 4px">Violin I · 8 players</div>
+        <div style="font-size: 12px; color: #8b95a1">one part, eight bows and left hands</div>
+      </div>
+      <label style="font-size: 12px; display: flex; flex-direction: column; gap: 6px"><span style="display: flex; justify-content: space-between"><span style="color: #8b95a1">Players</span><span>8</span></span><input class="slider" type="range" min="1" max="16" value="8"></label>
+      <label style="font-size: 12px; display: flex; flex-direction: column; gap: 6px"><span style="display: flex; justify-content: space-between"><span style="color: #8b95a1">Onset spread</span><span>±18 ms</span></span><input class="slider" type="range" min="0" max="60" value="18"></label>
+      <label style="font-size: 12px; display: flex; flex-direction: column; gap: 6px"><span style="display: flex; justify-content: space-between"><span style="color: #8b95a1">Intonation spread</span><span>±6 cents</span></span><input class="slider" type="range" min="0" max="30" value="6"></label>
+      <label style="font-size: 12px; display: flex; flex-direction: column; gap: 6px"><span style="display: flex; justify-content: space-between"><span style="color: #8b95a1">Vibrato, player to player</span><span>moderate</span></span><input class="slider" type="range" min="0" max="10" value="5"></label>
+      <label style="font-size: 12px; display: flex; flex-direction: column; gap: 6px"><span style="display: flex; justify-content: space-between"><span style="color: #8b95a1">Bow changes</span><span>staggered</span></span><input class="slider" type="range" min="0" max="10" value="7"></label>
+      <div style="border-top: 1px solid #2a2f36; padding-top: 14px; display: flex; flex-direction: column; gap: 8px; font-size: 13px">
+        <div style="display: flex; justify-content: space-between"><span style="color: #8b95a1">Divisi</span><span>at bars 9–12: 4 + 4</span></div>
+        <div style="display: flex; justify-content: space-between"><span style="color: #8b95a1">Seating</span><a href="#">in the Room view</a></div>
+        <div style="display: flex; justify-content: space-between"><span style="color: #8b95a1">Tuning</span><span>chords pure, lines equal</span></div>
+      </div>
+      <div style="margin-top: auto; font-size: 12px; color: #8b95a1; line-height: 1.5">
+        Dashed parts have no physical instrument yet. They play a proxy so the score can be heard whole.
+      </div>
+    </aside>
+  </div>
+</div>
+</template>
+<script>
+// A minimal renderer for the mockups' templates: {{path}} holes, <sc-for>, <sc-if>,
+// on* handlers and a DCLogic base class with setState. Enough for these pages only.
+(function () {
+  const HOLE = /\{\{\s*([^}]+?)\s*\}\}/g;
+  const WHOLE = /^\{\{\s*([^}]+?)\s*\}\}$/;
+  function lookup(scope, expr) {
+    if (expr === 'true') return true;
+    if (expr === 'false') return false;
+    if (expr === 'null') return null;
+    if (/^-?\d+(\.\d+)?$/.test(expr)) return Number(expr);
+    if (/^'.*'$|^".*"$/.test(expr)) return expr.slice(1, -1);
+    let v = scope;
+    for (const k of expr.split('.')) {
+      if (v == null) return undefined;
+      v = v[k];
+    }
+    return v;
+  }
+  function interp(str, scope) {
+    return str.replace(HOLE, (_, e) => {
+      const v = lookup(scope, e);
+      return v == null ? '' : String(v);
+    });
+  }
+  function render(node, scope, out) {
+    if (node.nodeType === 3) {
+      out.push(document.createTextNode(interp(node.nodeValue, scope)));
+      return;
+    }
+    if (node.nodeType !== 1) return;
+    const tag = node.localName;
+    if (tag === 'helmet') return;
+    if (tag === 'sc-for') {
+      const list = lookup(scope, (node.getAttribute('list').match(WHOLE) || [])[1] || '') || [];
+      const as = node.getAttribute('as') || 'item';
+      list.forEach((item, i) => {
+        const s = Object.assign(Object.create(scope), { [as]: item, $index: i });
+        node.childNodes.forEach((c) => render(c, s, out));
+      });
+      return;
+    }
+    if (tag === 'sc-if') {
+      const m = (node.getAttribute('value') || '').match(WHOLE);
+      if (m && lookup(scope, m[1])) node.childNodes.forEach((c) => render(c, scope, out));
+      return;
+    }
+    const el = document.createElementNS(node.namespaceURI, tag);
+    for (const a of Array.from(node.attributes)) {
+      if (a.name.startsWith('hint-')) continue;
+      const m = a.value.match(WHOLE);
+      if (m) {
+        const v = lookup(scope, m[1]);
+        if (/^on[a-z]/i.test(a.name)) {
+          if (typeof v === 'function') el.addEventListener(a.name.slice(2).toLowerCase(), v);
+        } else if (a.name === 'checked') {
+          if (v) { el.setAttribute('checked', ''); el.checked = true; }
+        } else if (v !== false && v != null) {
+          el.setAttribute(a.name, String(v));
+        }
+      } else {
+        el.setAttribute(a.name, interp(a.value, scope));
+      }
+    }
+    const kids = [];
+    node.childNodes.forEach((c) => render(c, scope, kids));
+    kids.forEach((k) => el.appendChild(k));
+    out.push(el);
+  }
+  class DCLogic {
+    constructor(props) { this.props = props || {}; this.state = {}; }
+    setState(s) { Object.assign(this.state, s); this._draw(); }
+    forceUpdate() { this._draw(); }
+  }
+  window.DCLogic = DCLogic;
+  window.dcMount = function (Component) {
+    const tpl = document.getElementById('tpl').content;
+    const root = document.getElementById('root');
+    const c = new Component({});
+    c._draw = () => {
+      const out = [];
+      const vals = c.renderVals ? c.renderVals() : {};
+      tpl.childNodes.forEach((n) => render(n, vals, out));
+      root.replaceChildren(...out);
+    };
+    c._draw();
+  };
+})();
+
+</script>
+<script>
+class Component extends DCLogic {
+  renderVals() {
+    const BAR = 67.5;
+    const rng = (seed) => {
+      let a = seed >>> 0;
+      return () => {
+        a = (a + 0x6D2B79F5) >>> 0;
+        let t = a;
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    };
+    const RIB = {
+      legato: ['#3fd0c0', 'legato'],
+      breath: ['#3fd0c0', 'one breath'],
+      stacc: ['#f0a238', 'staccato'],
+      spicc: ['#b07cd8', 'spiccato'],
+      trem: ['#d86a8a', 'tremolo'],
+      pont: ['#f0c04a', 'sul pont.'],
+      pizz: ['#5fc086', 'pizz.'],
+      trill: ['#f0a238', 'trill'],
+      mute: ['#7aa2f0', 'con sord.'],
+      flz: ['#d86a8a', 'flutter']
+    };
+    const defs = [
+      { name: 'Flute', sub: 'proxy', status: 'NOT BUILT', badge: 'badge b-prox', color: '#5d6672', on: [[0, 4], [8, 12]], dens: 4, ribs: [[8, 12, 'flz']], proxy: true },
+      { name: 'Oboe', sub: 'designed oboe · dark reed', status: 'PHYSICS', badge: 'badge b-phys', color: '#d89a3f', on: [[0, 8], [12, 16]], dens: 2, ribs: [[0, 4, 'breath'], [4, 8, 'breath']] },
+      { name: 'Clarinet in B♭', sub: 'designed clarinet', status: 'PHYSICS', badge: 'badge b-phys', color: '#4f9dd8', on: [[2, 16]], dens: 4, ribs: [[2, 8, 'breath'], [9, 12, 'stacc'], [12, 16, 'legato']] },
+      { name: 'Bassoon', sub: 'proxy', status: 'NOT BUILT', badge: 'badge b-prox', color: '#5d6672', on: [[0, 16]], dens: 2, ribs: [], proxy: true },
+      { name: 'Horn in F', sub: 'proxy', status: 'NOT BUILT', badge: 'badge b-prox', color: '#5d6672', on: [[8, 16]], dens: 1, ribs: [], proxy: true },
+      { name: 'Trumpet in B♭', sub: 'one-mode lip', status: 'PHYSICS', badge: 'badge b-phys', color: '#d86a8a', on: [[8, 12]], dens: 2, ribs: [[8, 12, 'mute']] },
+      { name: 'Tuba', sub: 'BBb, fitted bore', status: 'PHYSICS', badge: 'badge b-phys', color: '#b07cd8', on: [[8, 16]], dens: 1, ribs: [] },
+      { name: 'Violin I', sub: '8 players', status: 'SECTION', badge: 'badge b-sect', color: '#5fc086', on: [[0, 16]], dens: 8, ribs: [[0, 4, 'trem'], [0, 4, 'pont'], [4, 8, 'legato'], [8, 12, 'spicc'], [12, 14, 'trill']] },
+      { name: 'Violin II', sub: '8 players', status: 'SECTION', badge: 'badge b-sect', color: '#5fc086', on: [[0, 16]], dens: 4, ribs: [[0, 4, 'trem'], [4, 12, 'legato'], [12, 16, 'pizz']] },
+      { name: 'Viola', sub: 'proxy · planned', status: 'NOT BUILT', badge: 'badge b-prox', color: '#5d6672', on: [[0, 16]], dens: 4, ribs: [[12, 16, 'pizz']], proxy: true },
+      { name: 'Cello', sub: 'proxy · planned', status: 'NOT BUILT', badge: 'badge b-prox', color: '#5d6672', on: [[0, 16]], dens: 2, ribs: [[12, 16, 'pizz']], proxy: true },
+      { name: 'Double bass', sub: 'proxy · planned', status: 'NOT BUILT', badge: 'badge b-prox', color: '#5d6672', on: [[0, 16]], dens: 1, ribs: [[12, 16, 'pizz']], proxy: true }
+    ];
+    const rows = defs.map((d, i) => {
+      const r = rng(1000 + i * 77);
+      const notes = [];
+      let y = 10 + r() * 22;
+      d.on.forEach(([b0, b1]) => {
+        for (let b = b0; b < b1; b++) {
+          const n = d.dens;
+          for (let k = 0; k < n; k++) {
+            y = Math.min(36, Math.max(4, y + (r() - 0.5) * 12));
+            const x = b * BAR + (k * BAR) / n + 1;
+            notes.push({ x: x.toFixed(1), y: y.toFixed(1), w: Math.max(BAR / n - 3, 2).toFixed(1) });
+          }
+        }
+      });
+      const ribbons = d.ribs.map(([b0, b1, kind], j) => {
+        const [fill, label] = RIB[kind];
+        const x = b0 * BAR + 2;
+        const w = (b1 - b0) * BAR - 4;
+        const stacked = d.ribs.some(([c0, c1], m) => m < j && c0 < b1 && c1 > b0);
+        return { x: stacked ? x + w / 2 : x, w: stacked ? w / 2 : w, tx: (stacked ? x + w / 2 : x) + 6, fill, label };
+      });
+      return {
+        name: d.name, sub: d.sub, status: d.status, badge: d.badge, color: d.color,
+        ink: d.proxy ? '#8b95a1' : '#e3e7ec',
+        noteFill: d.proxy ? '#5d6672' : '#d5dbe2',
+        op: d.proxy ? 0.8 : 1,
+        notes, ribbons
+      };
+    });
+    const bars = [];
+    const barLines = [];
+    for (let b = 0; b < 16; b++) bars.push({ tx: b * BAR + (b === 0 || b === 8 ? 20 : 4), n: b + 1 });
+    for (let b = 0; b <= 16; b++) barLines.push({ x: b * BAR });
+    const yT = (q) => 62 - (q - 80) * 2.0;
+    const pts = [];
+    for (let i = 0; i <= 160; i++) {
+      const bar = i / 10;
+      let q = 96 + Math.sin(bar * 1.3) * 1.5;
+      if (bar > 7.2 && bar < 9.5) q -= 8 * Math.sin(((bar - 7.2) / 2.3) * Math.PI);
+      if (bar > 14) q -= (bar - 14) * 6;
+      pts.push((bar * BAR).toFixed(1) + ' ' + yT(q).toFixed(1));
+    }
+    const tempoPath = 'M' + pts.join(' L');
+    const tempoArea = tempoPath + ' L1080 64 L0 64 Z';
+    return { rows, bars, barLines, tempoPath, tempoArea };
+  }
+}
+dcMount(Component);
+</script>
+</body>
+</html>

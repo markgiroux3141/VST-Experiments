@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Score, layered</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Music&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#f0a238}a:hover{color:#ffc46e}
+.sl{stroke:#7f93a8;stroke-width:1;fill:none}
+.bl{stroke:#7f93a8;stroke-width:1.3}
+.blk{stroke:#7f93a8;stroke-width:4}
+.nh{fill:#d5dbe2}
+.hole{fill:#121519}
+.stem{stroke:#d5dbe2;stroke-width:1.4}
+.beam{stroke:#d5dbe2;stroke-width:5}
+.slur{fill:none;stroke:#d5dbe2;stroke-width:1.4}
+.clef{font-family:'Noto Music',serif;font-size:64px;fill:#d5dbe2}
+.ts{font-family:Georgia,serif;font-weight:700;font-size:26px;fill:#d5dbe2}
+.dyn{font-family:Georgia,serif;font-style:italic;font-weight:700;font-size:20px;fill:#d5dbe2}
+.tempo{font-family:'Segoe UI',system-ui,sans-serif;font-size:13px;fill:#c9d1da}
+.hp{fill:none;stroke:#d5dbe2;stroke-width:1.2}
+.grid{stroke:#2a2f36;stroke-width:1}
+.br{fill:rgba(63,208,192,.16);stroke:#3fd0c0;stroke-width:1.6}
+.lung{fill:none;stroke:#3fd0c0;stroke-width:1.2;stroke-dasharray:5 4}
+.brk{fill:none;stroke:#3fd0c0;stroke-width:1.4}
+.tg{fill:#f0a238}
+.leg{stroke:#f0a238;stroke-width:2;opacity:.55}
+.fk{fill:#4f9dd8}
+.fko{fill:rgba(79,157,216,.12)}
+.mk{fill:#f0c04a}
+.lbl{font-family:'Segoe UI',system-ui,sans-serif;font-size:11px;fill:#8b95a1}
+.lbli{font-family:'Segoe UI',system-ui,sans-serif;font-size:12px;fill:#e3e7ec}
+.mono{font-family:'Cascadia Mono',Consolas,monospace;font-size:11px;fill:#8b95a1}
+.roll{fill:#d5dbe2}
+.rollst{fill:#d5dbe2;opacity:.6}
+.seg{border:0;background:transparent;color:#8b95a1;font:inherit;font-size:13px;padding:6px 14px;border-radius:4px;cursor:pointer}
+.seg.on{background:#f0a238;color:#15120c;font-weight:600}
+.btn{border:1px solid #2a2f36;background:#1c2025;color:#e3e7ec;font:inherit;font-size:13px;padding:7px 14px;border-radius:4px;cursor:pointer}
+.tab{border:0;background:transparent;color:#8b95a1;font:inherit;font-size:13px;padding:14px 12px;cursor:pointer}
+.tab.on{color:#e3e7ec;box-shadow:inset 0 -2px 0 #f0a238}
+.chk{accent-color:#f0a238}
+</style>
+<style>body{background:#0f1114}</style>
+</head>
+<body>
+<div id="root"></div>
+<template id="tpl">
+
+<div style="width: 1600px; height: 1000px; background: #0f1114; color: #e3e7ec; font-family: 'Segoe UI', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+  <header style="height: 48px; background: #16191d; border-bottom: 1px solid #2a2f36; display: flex; align-items: center; padding: 0 16px; gap: 8px">
+    <span style="font-weight: 700; letter-spacing: 0.5px; margin-right: 16px">varimu</span>
+    <button class="tab">Play</button>
+    <button class="tab">Session</button>
+    <button class="tab">Editor</button>
+    <button class="tab">Room</button>
+    <button class="tab on">Score</button>
+    <span style="flex-grow: 1"></span>
+    <span style="font-size: 12px; color: #8b95a1">Untitled score · 3 bars · ♩ = 96</span>
+  </header>
+
+  <div style="height: 56px; background: #16191d; border-bottom: 1px solid #2a2f36; display: flex; align-items: center; padding: 0 16px; gap: 16px">
+    <div style="display: flex; flex-direction: column">
+      <span style="font-size: 14px; font-weight: 600">Clarinet in B♭</span>
+      <span style="font-size: 11px; color: #8b95a1">written pitch · designed clarinet</span>
+    </div>
+    <div style="display: flex; gap: 2px; background: #0f1114; border: 1px solid #2a2f36; border-radius: 6px; padding: 3px; margin-left: 24px" role="group" aria-label="View">
+      <button class="{{segClassic}}" onClick="{{showClassic}}">Classic</button>
+      <button class="{{segLayered}}" onClick="{{showLayered}}">Layered</button>
+      <button class="{{segPerf}}" onClick="{{showPerf}}">Performance</button>
+    </div>
+    <span style="font-size: 12px; color: #8b95a1">{{viewHint}}</span>
+    <span style="flex-grow: 1"></span>
+    <span style="font-size: 12px; color: #8b95a1">Player</span>
+    <button class="btn">Classical · Viennese ▾</button>
+    <button class="btn">Audition (proxy)</button>
+    <button class="btn" style="background: #f0a238; color: #15120c; border-color: #f0a238; font-weight: 600">Render</button>
+  </div>
+
+  <div style="flex-grow: 1; display: flex; min-height: 0">
+    <main style="flex-grow: 1; background: #121519; padding: 20px 24px; display: flex; flex-direction: column; gap: 6px; overflow: hidden">
+
+      <div style="display: flex">
+        <div style="width: 140px"></div>
+        <svg width="1060" height="22" viewBox="0 0 1060 22" aria-hidden="true">
+          <text x="84" y="14" class="mono">1</text>
+          <text x="409" y="14" class="mono">2</text>
+          <text x="742" y="14" class="mono">3</text>
+          <line x1="395" y1="18" x2="395" y2="22" class="grid"></line>
+          <line x1="720" y1="18" x2="720" y2="22" class="grid"></line>
+        </svg>
+      </div>
+
+      <sc-if value="{{showStaff}}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; align-items: flex-start">
+        <div style="width: 140px; padding-top: 52px">
+          <div style="font-size: 12px; font-weight: 600">Notation</div>
+          <div style="font-size: 11px; color: #8b95a1">what is written</div>
+        </div>
+        <svg width="1060" height="150" viewBox="0 0 1060 150" role="img" aria-label="Three bars for clarinet: two slurred groups of eighths, a slurred pair of quarters, two staccato eighths, a quarter tied by slur into a whole note with a fermata; mf crescendo to f, decrescendo to p">
+          <text x="90" y="16" class="tempo">♩ = 96   Andante</text>
+          <line x1="0" y1="40" x2="1045" y2="40" class="sl"></line>
+          <line x1="0" y1="50" x2="1045" y2="50" class="sl"></line>
+          <line x1="0" y1="60" x2="1045" y2="60" class="sl"></line>
+          <line x1="0" y1="70" x2="1045" y2="70" class="sl"></line>
+          <line x1="0" y1="80" x2="1045" y2="80" class="sl"></line>
+          <line x1="395" y1="40" x2="395" y2="80" class="bl"></line>
+          <line x1="720" y1="40" x2="720" y2="80" class="bl"></line>
+          <line x1="1036" y1="40" x2="1036" y2="80" class="bl"></line>
+          <line x1="1043" y1="40" x2="1043" y2="80" class="blk"></line>
+          <text x="4" y="83" class="clef">𝄞</text>
+          <text x="62" y="59" class="ts">4</text>
+          <text x="62" y="79" class="ts">4</text>
+
+          <ellipse cx="90" cy="55" rx="6.2" ry="4.4" transform="rotate(-20 90 55)" class="nh"></ellipse>
+          <ellipse cx="130" cy="50" rx="6.2" ry="4.4" transform="rotate(-20 130 50)" class="nh"></ellipse>
+          <ellipse cx="170" cy="45" rx="6.2" ry="4.4" transform="rotate(-20 170 45)" class="nh"></ellipse>
+          <ellipse cx="210" cy="40" rx="6.2" ry="4.4" transform="rotate(-20 210 40)" class="nh"></ellipse>
+          <line x1="84.5" y1="56" x2="84.5" y2="95" class="stem"></line>
+          <line x1="124.5" y1="51" x2="124.5" y2="91" class="stem"></line>
+          <line x1="164.5" y1="46" x2="164.5" y2="87" class="stem"></line>
+          <line x1="204.5" y1="41" x2="204.5" y2="83" class="stem"></line>
+          <line x1="84" y1="95" x2="205" y2="83" class="beam"></line>
+
+          <ellipse cx="250" cy="35" rx="6.2" ry="4.4" transform="rotate(-20 250 35)" class="nh"></ellipse>
+          <line x1="281" y1="30" x2="299" y2="30" class="sl"></line>
+          <ellipse cx="290" cy="30" rx="6.2" ry="4.4" transform="rotate(-20 290 30)" class="nh"></ellipse>
+          <ellipse cx="330" cy="35" rx="6.2" ry="4.4" transform="rotate(-20 330 35)" class="nh"></ellipse>
+          <ellipse cx="370" cy="45" rx="6.2" ry="4.4" transform="rotate(-20 370 45)" class="nh"></ellipse>
+          <line x1="244.5" y1="36" x2="244.5" y2="76" class="stem"></line>
+          <line x1="284.5" y1="31" x2="284.5" y2="77.3" class="stem"></line>
+          <line x1="324.5" y1="36" x2="324.5" y2="78.7" class="stem"></line>
+          <line x1="364.5" y1="46" x2="364.5" y2="80" class="stem"></line>
+          <line x1="244" y1="76" x2="365" y2="80" class="beam"></line>
+
+          <ellipse cx="415" cy="40" rx="6.2" ry="4.4" transform="rotate(-20 415 40)" class="nh"></ellipse>
+          <line x1="409.5" y1="41" x2="409.5" y2="75" class="stem"></line>
+          <ellipse cx="495" cy="50" rx="6.2" ry="4.4" transform="rotate(-20 495 50)" class="nh"></ellipse>
+          <line x1="489.5" y1="51" x2="489.5" y2="85" class="stem"></line>
+          <ellipse cx="575" cy="45" rx="6.2" ry="4.4" transform="rotate(-20 575 45)" class="nh"></ellipse>
+          <ellipse cx="615" cy="55" rx="6.2" ry="4.4" transform="rotate(-20 615 55)" class="nh"></ellipse>
+          <line x1="569.5" y1="46" x2="569.5" y2="84" class="stem"></line>
+          <line x1="609.5" y1="56" x2="609.5" y2="88" class="stem"></line>
+          <line x1="569" y1="84" x2="610" y2="88" class="beam"></line>
+          <circle cx="575" cy="34" r="2" class="nh"></circle>
+          <circle cx="615" cy="44" r="2" class="nh"></circle>
+          <ellipse cx="655" cy="50" rx="6.2" ry="4.4" transform="rotate(-20 655 50)" class="nh"></ellipse>
+          <line x1="649.5" y1="51" x2="649.5" y2="85" class="stem"></line>
+
+          <ellipse cx="765" cy="55" rx="8.2" ry="5.4" class="nh"></ellipse>
+          <ellipse cx="765" cy="55" rx="3.2" ry="4.5" transform="rotate(-50 765 55)" class="hole"></ellipse>
+          <path d="M754 26 Q765 10 776 26" class="slur"></path>
+          <circle cx="765" cy="23" r="1.8" class="nh"></circle>
+
+          <path d="M90 45 Q150 20 210 31" class="slur"></path>
+          <path d="M250 25 Q310 6 370 35" class="slur"></path>
+          <path d="M415 31 Q455 20 495 41" class="slur"></path>
+          <path d="M655 41 Q710 20 765 45" class="slur"></path>
+
+          <text x="80" y="130" class="dyn">mf</text>
+          <path d="M120 120 L372 113 M120 120 L372 127" class="hp"></path>
+          <text x="407" y="130" class="dyn">f</text>
+          <path d="M790 113 L1010 120 M790 127 L1010 120" class="hp"></path>
+          <text x="1016" y="130" class="dyn">p</text>
+        </svg>
+      </div>
+      </sc-if>
+
+      <sc-if value="{{showRoll}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; align-items: flex-start">
+        <div style="width: 140px; padding-top: 30px">
+          <div style="font-size: 12px; font-weight: 600">Notes</div>
+          <div style="font-size: 11px; color: #8b95a1">as sounded</div>
+        </div>
+        <svg width="1060" height="90" viewBox="0 0 1060 90" role="img" aria-label="The same notes as bars at their pitch and sounding length">
+          <line x1="0" y1="85" x2="1045" y2="85" class="grid"></line>
+          <line x1="395" y1="0" x2="395" y2="85" class="grid"></line>
+          <line x1="720" y1="0" x2="720" y2="85" class="grid"></line>
+          <rect x="84" y="66" width="40" height="9" rx="2" class="roll"></rect>
+          <rect x="124" y="54" width="40" height="9" rx="2" class="roll"></rect>
+          <rect x="164" y="42" width="40" height="9" rx="2" class="roll"></rect>
+          <rect x="204" y="30" width="36" height="9" rx="2" class="roll"></rect>
+          <rect x="244" y="18" width="40" height="9" rx="2" class="roll"></rect>
+          <rect x="284" y="6" width="40" height="9" rx="2" class="roll"></rect>
+          <rect x="324" y="18" width="40" height="9" rx="2" class="roll"></rect>
+          <rect x="364" y="42" width="38" height="9" rx="2" class="roll"></rect>
+          <rect x="409" y="30" width="80" height="9" rx="2" class="roll"></rect>
+          <rect x="489" y="54" width="68" height="9" rx="2" class="roll"></rect>
+          <rect x="569" y="42" width="18" height="9" rx="2" class="rollst"></rect>
+          <rect x="609" y="66" width="18" height="9" rx="2" class="rollst"></rect>
+          <rect x="649" y="54" width="110" height="9" rx="2" class="roll"></rect>
+          <rect x="759" y="66" width="270" height="9" rx="2" class="roll"></rect>
+          <text x="1000" y="62" class="mono">C5</text>
+          <text x="290" y="4" class="mono" style="font-size: 9px">A5</text>
+        </svg>
+      </div>
+      </sc-if>
+
+      <sc-if value="{{showLanes}}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; flex-direction: column; gap: 6px; border-top: 1px solid #2a2f36; padding-top: 10px">
+
+        <div style="display: flex; align-items: flex-start">
+          <div style="width: 140px; padding-top: 22px">
+            <div style="font-size: 12px; font-weight: 600; color: #3fd0c0">Breath</div>
+            <div style="font-size: 11px; color: #8b95a1">mouth pressure ·<br>lungs (dashed)</div>
+          </div>
+          <svg width="1060" height="110" viewBox="0 0 1060 110" role="img" aria-label="One breath group over all three bars: pressure rises with the crescendo, holds through bar 2 and tapers to the end; lung volume falls from full to 22 percent">
+            <path d="M78 16 L78 10 L1036 10 L1036 16" class="brk"></path>
+            <rect x="472" y="2" width="132" height="16" rx="3" fill="#121519"></rect>
+            <text x="480" y="14" class="lbli" style="fill: #3fd0c0">breath 1 · 7.5 s</text>
+            <path d="M80 100 C82 62 86 58 92 56 L380 44 L415 34 L700 36 L760 38 C880 54 980 80 1030 92 L1036 100 Z" class="br"></path>
+            <path d="M80 26 L1036 86" class="lung"></path>
+            <text x="1040" y="90" class="mono" style="fill: #3fd0c0">22%</text>
+            <text x="44" y="30" class="mono" style="fill: #3fd0c0">100%</text>
+            <line x1="0" y1="100" x2="1045" y2="100" class="grid"></line>
+          </svg>
+        </div>
+
+        <div style="display: flex; align-items: flex-start">
+          <div style="width: 140px; padding-top: 6px">
+            <div style="font-size: 12px; font-weight: 600; color: #f0a238">Tongue</div>
+            <div style="font-size: 11px; color: #8b95a1">t hard · d soft</div>
+          </div>
+          <svg width="1060" height="50" viewBox="0 0 1060 50" role="img" aria-label="Tongue: a hard t on beat 1, soft d at the second slur, d on bar 2, hard t on the two staccatos, d on the last quarter; legato lines through slurred notes">
+            <line x1="90" y1="18" x2="248" y2="18" class="leg"></line>
+            <line x1="250" y1="18" x2="392" y2="18" class="leg"></line>
+            <line x1="415" y1="18" x2="560" y2="18" class="leg"></line>
+            <line x1="655" y1="18" x2="1030" y2="18" class="leg"></line>
+            <rect x="88.5" y="6" width="3" height="24" class="tg"></rect>
+            <text x="86" y="44" class="lbl">t</text>
+            <rect x="248.5" y="10" width="3" height="16" class="tg"></rect>
+            <text x="246" y="44" class="lbl">d</text>
+            <rect x="413.5" y="10" width="3" height="16" class="tg"></rect>
+            <text x="411" y="44" class="lbl">d</text>
+            <rect x="573.5" y="6" width="3" height="24" class="tg"></rect>
+            <text x="571" y="44" class="lbl">t</text>
+            <rect x="613.5" y="6" width="3" height="24" class="tg"></rect>
+            <text x="611" y="44" class="lbl">t</text>
+            <rect x="653.5" y="10" width="3" height="16" class="tg"></rect>
+            <text x="651" y="44" class="lbl">d</text>
+          </svg>
+        </div>
+
+        <div style="display: flex; align-items: flex-start">
+          <div style="width: 140px; padding-top: 2px">
+            <div style="font-size: 12px; font-weight: 600; color: #4f9dd8">Fingers</div>
+            <div style="font-size: 11px; color: #8b95a1">closed = filled</div>
+          </div>
+          <svg width="1060" height="124" viewBox="0 0 1060 124" role="img" aria-label="Fingers: thumb, register key and L1 held throughout; the other fingers lift one by one as the line climbs and come down again; two transitions where two fingers move together are marked">
+            <text x="40" y="14" class="mono">Th</text>
+            <text x="40" y="27" class="mono">Reg</text>
+            <text x="40" y="40" class="mono">L1</text>
+            <text x="40" y="53" class="mono">L2</text>
+            <text x="40" y="66" class="mono">L3</text>
+            <text x="40" y="79" class="mono">R1</text>
+            <text x="40" y="92" class="mono">R2</text>
+            <text x="40" y="105" class="mono">R3</text>
+            <rect x="84" y="5" width="945" height="10" class="fko"></rect>
+            <rect x="84" y="5" width="945" height="10" rx="2" class="fk"></rect>
+            <rect x="84" y="18" width="945" height="10" rx="2" class="fk"></rect>
+            <rect x="84" y="31" width="945" height="10" rx="2" class="fk"></rect>
+            <rect x="84" y="44" width="945" height="10" class="fko"></rect>
+            <rect x="84" y="44" width="200" height="10" rx="2" class="fk"></rect>
+            <rect x="324" y="44" width="705" height="10" rx="2" class="fk"></rect>
+            <rect x="84" y="57" width="945" height="10" class="fko"></rect>
+            <rect x="84" y="57" width="160" height="10" rx="2" class="fk"></rect>
+            <rect x="364" y="57" width="665" height="10" rx="2" class="fk"></rect>
+            <rect x="84" y="70" width="945" height="10" class="fko"></rect>
+            <rect x="84" y="70" width="120" height="10" rx="2" class="fk"></rect>
+            <rect x="364" y="70" width="45" height="10" rx="2" class="fk"></rect>
+            <rect x="489" y="70" width="540" height="10" rx="2" class="fk"></rect>
+            <rect x="84" y="83" width="945" height="10" class="fko"></rect>
+            <rect x="84" y="83" width="80" height="10" rx="2" class="fk"></rect>
+            <rect x="489" y="83" width="80" height="10" rx="2" class="fk"></rect>
+            <rect x="609" y="83" width="420" height="10" rx="2" class="fk"></rect>
+            <rect x="84" y="96" width="945" height="10" class="fko"></rect>
+            <rect x="84" y="96" width="40" height="10" rx="2" class="fk"></rect>
+            <rect x="609" y="96" width="40" height="10" rx="2" class="fk"></rect>
+            <rect x="759" y="96" width="270" height="10" rx="2" class="fk"></rect>
+            <path d="M364 112 L369 118 L364 124 L359 118 Z" class="mk"></path>
+            <text x="374" y="122" class="lbl" style="fill: #f0c04a">L3 + R1 together · 9 ms apart</text>
+            <path d="M609 112 L614 118 L609 124 L604 118 Z" class="mk"></path>
+            <text x="619" y="122" class="lbl" style="fill: #f0c04a">R2 + R3 · 6 ms</text>
+          </svg>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 8px; padding-left: 140px; margin-top: 4px">
+          <button class="btn" style="font-size: 12px; padding: 5px 10px">+ Lane</button>
+          <span style="font-size: 11px; color: #8b95a1">Embouchure · Vibrato · Timing · Air noise</span>
+        </div>
+      </div>
+      </sc-if>
+    </main>
+
+    <aside style="width: 340px; background: #16191d; border-left: 1px solid #2a2f36; padding: 20px; display: flex; flex-direction: column; gap: 18px; overflow: hidden">
+      <div>
+        <div style="font-size: 11px; color: #f0a238; font-weight: 600; letter-spacing: 1px">SELECTED</div>
+        <div style="font-size: 17px; font-weight: 600; margin-top: 4px">Breath group 1</div>
+        <div style="font-size: 12px; color: #8b95a1">bars 1–3 · 14 notes · 7.5 s at ♩ = 96</div>
+      </div>
+      <div style="display: grid; grid-template-columns: 120px 1fr; gap: 10px 12px; font-size: 13px">
+        <span style="color: #8b95a1">Onset</span><span>tongued, hard <span style="color: #8b95a1">· style</span></span>
+        <span style="color: #8b95a1">Pressure</span><span>follows dynamics <span style="color: #f0a238">· edited</span></span>
+        <span style="color: #8b95a1">Release</span><span>tapered, 0.4 s</span>
+        <span style="color: #8b95a1">Lungs</span><span>100% → 22%</span>
+        <span style="color: #8b95a1">Next breath</span><span>after bar 3 (fermata)</span>
+      </div>
+      <div style="border-top: 1px solid #2a2f36; padding-top: 16px">
+        <div style="font-size: 11px; color: #8b95a1; font-weight: 600; letter-spacing: 1px; margin-bottom: 10px">LAYERS</div>
+        <div style="display: flex; flex-direction: column; gap: 8px; font-size: 13px">
+          <label style="display: flex; gap: 8px; align-items: center"><input type="checkbox" class="chk" checked="{{ true }}"> Notation</label>
+          <label style="display: flex; gap: 8px; align-items: center"><input type="checkbox" class="chk" checked="{{ true }}"> Breath</label>
+          <label style="display: flex; gap: 8px; align-items: center"><input type="checkbox" class="chk" checked="{{ true }}"> Tongue</label>
+          <label style="display: flex; gap: 8px; align-items: center"><input type="checkbox" class="chk" checked="{{ true }}"> Fingers</label>
+          <label style="display: flex; gap: 8px; align-items: center"><input type="checkbox" class="chk"> Embouchure</label>
+          <label style="display: flex; gap: 8px; align-items: center"><input type="checkbox" class="chk"> Vibrato</label>
+        </div>
+      </div>
+      <div style="border-top: 1px solid #2a2f36; padding-top: 16px; font-size: 12px; color: #8b95a1; line-height: 1.5">
+        Lanes come from the instrument: a violin shows Bow, Contact, Force and Left hand instead. Drawing in a lane writes an override; the player fills the rest from the style.
+      </div>
+    </aside>
+  </div>
+</div>
+</template>
+<script>
+// A minimal renderer for the mockups' templates: {{path}} holes, <sc-for>, <sc-if>,
+// on* handlers and a DCLogic base class with setState. Enough for these pages only.
+(function () {
+  const HOLE = /\{\{\s*([^}]+?)\s*\}\}/g;
+  const WHOLE = /^\{\{\s*([^}]+?)\s*\}\}$/;
+  function lookup(scope, expr) {
+    if (expr === 'true') return true;
+    if (expr === 'false') return false;
+    if (expr === 'null') return null;
+    if (/^-?\d+(\.\d+)?$/.test(expr)) return Number(expr);
+    if (/^'.*'$|^".*"$/.test(expr)) return expr.slice(1, -1);
+    let v = scope;
+    for (const k of expr.split('.')) {
+      if (v == null) return undefined;
+      v = v[k];
+    }
+    return v;
+  }
+  function interp(str, scope) {
+    return str.replace(HOLE, (_, e) => {
+      const v = lookup(scope, e);
+      return v == null ? '' : String(v);
+    });
+  }
+  function render(node, scope, out) {
+    if (node.nodeType === 3) {
+      out.push(document.createTextNode(interp(node.nodeValue, scope)));
+      return;
+    }
+    if (node.nodeType !== 1) return;
+    const tag = node.localName;
+    if (tag === 'helmet') return;
+    if (tag === 'sc-for') {
+      const list = lookup(scope, (node.getAttribute('list').match(WHOLE) || [])[1] || '') || [];
+      const as = node.getAttribute('as') || 'item';
+      list.forEach((item, i) => {
+        const s = Object.assign(Object.create(scope), { [as]: item, $index: i });
+        node.childNodes.forEach((c) => render(c, s, out));
+      });
+      return;
+    }
+    if (tag === 'sc-if') {
+      const m = (node.getAttribute('value') || '').match(WHOLE);
+      if (m && lookup(scope, m[1])) node.childNodes.forEach((c) => render(c, scope, out));
+      return;
+    }
+    const el = document.createElementNS(node.namespaceURI, tag);
+    for (const a of Array.from(node.attributes)) {
+      if (a.name.startsWith('hint-')) continue;
+      const m = a.value.match(WHOLE);
+      if (m) {
+        const v = lookup(scope, m[1]);
+        if (/^on[a-z]/i.test(a.name)) {
+          if (typeof v === 'function') el.addEventListener(a.name.slice(2).toLowerCase(), v);
+        } else if (a.name === 'checked') {
+          if (v) { el.setAttribute('checked', ''); el.checked = true; }
+        } else if (v !== false && v != null) {
+          el.setAttribute(a.name, String(v));
+        }
+      } else {
+        el.setAttribute(a.name, interp(a.value, scope));
+      }
+    }
+    const kids = [];
+    node.childNodes.forEach((c) => render(c, scope, kids));
+    kids.forEach((k) => el.appendChild(k));
+    out.push(el);
+  }
+  class DCLogic {
+    constructor(props) { this.props = props || {}; this.state = {}; }
+    setState(s) { Object.assign(this.state, s); this._draw(); }
+    forceUpdate() { this._draw(); }
+  }
+  window.DCLogic = DCLogic;
+  window.dcMount = function (Component) {
+    const tpl = document.getElementById('tpl').content;
+    const root = document.getElementById('root');
+    const c = new Component({});
+    c._draw = () => {
+      const out = [];
+      const vals = c.renderVals ? c.renderVals() : {};
+      tpl.childNodes.forEach((n) => render(n, vals, out));
+      root.replaceChildren(...out);
+    };
+    c._draw();
+  };
+})();
+
+</script>
+<script>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { view: 'layered' };
+  }
+  renderVals() {
+    const v = this.state.view;
+    const hints = {
+      classic: 'only what is printed',
+      layered: 'the printed score with how it is played under it',
+      performance: 'the played notes and every control the player moves'
+    };
+    return {
+      segClassic: v === 'classic' ? 'seg on' : 'seg',
+      segLayered: v === 'layered' ? 'seg on' : 'seg',
+      segPerf: v === 'performance' ? 'seg on' : 'seg',
+      showClassic: () => this.setState({ view: 'classic' }),
+      showLayered: () => this.setState({ view: 'layered' }),
+      showPerf: () => this.setState({ view: 'performance' }),
+      showStaff: v !== 'performance',
+      showRoll: v === 'performance',
+      showLanes: v !== 'classic',
+      viewHint: hints[v]
+    };
+  }
+}
+dcMount(Component);
+</script>
+</body>
+</html>

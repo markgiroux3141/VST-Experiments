@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text form</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Music&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#f0a238}a:hover{color:#ffc46e}
+.sl{stroke:#7f93a8;stroke-width:1;fill:none}
+.bl{stroke:#7f93a8;stroke-width:1.3}
+.blk{stroke:#7f93a8;stroke-width:4}
+.nh{fill:#d5dbe2}
+.hole{fill:#121519}
+.stem{stroke:#d5dbe2;stroke-width:1.4}
+.beam{stroke:#d5dbe2;stroke-width:5}
+.slur{fill:none;stroke:#d5dbe2;stroke-width:1.4}
+.clef{font-family:'Noto Music',serif;font-size:64px;fill:#d5dbe2}
+.ts{font-family:Georgia,serif;font-weight:700;font-size:26px;fill:#d5dbe2}
+.dyn{font-family:Georgia,serif;font-style:italic;font-weight:700;font-size:20px;fill:#d5dbe2}
+.hp{fill:none;stroke:#d5dbe2;stroke-width:1.2}
+.band{fill:#3fd0c0;opacity:.55}
+.tl{font-family:'Cascadia Mono',Consolas,monospace;font-size:12px;font-weight:700;fill:#f0a238}
+.ovr{fill:#f0a238}
+.code{font-family:'Cascadia Mono',Consolas,monospace;font-size:14px;line-height:24px;white-space:pre;color:#e3e7ec}
+.ln{font-family:'Cascadia Mono',Consolas,monospace;font-size:12px;line-height:24px;color:#5d6672;text-align:right;white-space:pre}
+.k{color:#7aa2f0}
+.c{color:#8b95a1;font-style:italic}
+.p{color:#e3e7ec}
+.d{color:#4fc4c4}
+.m{color:#f0a238}
+.g{color:#3fd0c0;font-weight:700}
+.t{color:#b07cd8}
+.s{color:#5fc086}
+.o{background:rgba(240,162,56,.16);border-radius:3px;color:#ffc46e}
+.err{text-decoration:underline wavy #f0c04a;text-underline-offset:4px}
+.cur{background:rgba(255,255,255,.04)}
+.btn{border:1px solid #2a2f36;background:#1c2025;color:#e3e7ec;font:inherit;font-size:12px;padding:5px 10px;border-radius:4px;cursor:pointer}
+.tab{border:0;background:transparent;color:#8b95a1;font:inherit;font-size:13px;padding:14px 12px;cursor:pointer}
+.tab.on{color:#e3e7ec;box-shadow:inset 0 -2px 0 #f0a238}
+.cheat{display:grid;grid-template-columns:120px 1fr;gap:6px 14px;font-size:12px}
+.cheat code{font-family:'Cascadia Mono',Consolas,monospace;font-size:12px}
+</style>
+<style>body{background:#0f1114}</style>
+</head>
+<body>
+<div id="root"></div>
+<template id="tpl">
+
+<div style="width: 1600px; height: 900px; background: #0f1114; color: #e3e7ec; font-family: 'Segoe UI', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+  <header style="height: 48px; background: #16191d; border-bottom: 1px solid #2a2f36; display: flex; align-items: center; padding: 0 16px; gap: 8px">
+    <span style="font-weight: 700; letter-spacing: 0.5px; margin-right: 16px">varimu</span>
+    <button class="tab">Play</button>
+    <button class="tab">Session</button>
+    <button class="tab">Editor</button>
+    <button class="tab">Room</button>
+    <button class="tab on">Score</button>
+    <span style="flex-grow: 1"></span>
+    <span style="font-size: 12px; color: #8b95a1; font-family: 'Cascadia Mono', Consolas, monospace">scores/test_phrase.vscore</span>
+  </header>
+
+  <div style="flex-grow: 1; display: flex; min-height: 0">
+    <section style="width: 820px; background: #121519; border-right: 1px solid #2a2f36; display: flex; flex-direction: column">
+      <div style="height: 40px; display: flex; align-items: center; gap: 8px; padding: 0 16px; border-bottom: 1px solid #2a2f36; background: #16191d">
+        <span style="font-size: 12px; font-weight: 600">Text</span>
+        <span style="font-size: 11px; color: #8b95a1">edits here and in the score are the same edit</span>
+        <span style="flex-grow: 1"></span>
+        <button class="btn">Format</button>
+      </div>
+      <div style="display: flex; padding: 14px 0; gap: 14px">
+        <div class="ln" style="width: 36px">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24</div>
+        <div style="flex-grow: 1">
+          <div class="code"><span class="k">score</span> <span class="s">"Test phrase"</span>   <span class="k">time</span> <span class="d">4/4</span>   <span class="k">tempo</span> <span class="d">q=96</span></div>
+          <div class="code"> </div>
+          <div class="code"><span class="k">part</span> cl  <span class="t">clarinet.bb</span>     <span class="k">player</span> <span class="t">classical.viennese</span></div>
+          <div class="code"><span class="k">part</span> vn  <span class="t">violin</span>          <span class="k">player</span> <span class="t">romantic.franco_belgian</span></div>
+          <div class="code"> </div>
+          <div class="code"><span class="c">-- one breath through three bars; slurs inside it</span></div>
+          <div class="code"><span class="k">cl</span>:</div>
+          <div class="code">  <span class="m">mf</span> <span class="m">&lt;</span>  <span class="g">breath {</span></div>
+          <div class="code">  |  <span class="m">(</span><span class="p">c5</span><span class="d">/8</span> d5 e5 f5<span class="m">)</span>  <span class="m">(</span>g5<span class="m">:d</span> a5 g5 e5<span class="m">)</span></div>
+          <div class="code cur">  |  <span class="m">f</span>  <span class="m">(</span>f5<span class="d">/4</span> d5<span class="m">)</span>  <span class="o">e5<span class="d">/8</span><span class="m">.</span>@len=38%</span> c5<span class="m">.</span>  d5<span class="d">/4</span> <span class="m">(</span></div>
+          <div class="code">  |  <span class="m">&gt;</span>  c5<span class="d">/1</span> <span class="m">fermata</span><span class="m">)</span>  <span class="m">p</span></div>
+          <div class="code">     <span class="g">}</span>  <span class="k">release</span> <span class="t">taper</span> <span class="d">0.4s</span></div>
+          <div class="code"> </div>
+          <div class="code"><span class="c">-- techniques as spans: [name ... ]</span></div>
+          <div class="code"><span class="k">vn</span>:</div>
+          <div class="code">  |  <span class="m">p</span>  <span class="g">[sul_pont</span>  g4<span class="d">/2</span> <span class="m">trem</span>   d5<span class="d">/2</span> <span class="m">trem:16</span><span class="g">]</span></div>
+          <div class="code">  |  <span class="m">&lt;</span>  <span class="g">[ord</span>  e5<span class="d">/1</span> <span class="m">tr:f#5</span> <span class="m">bow:down</span><span class="g">]</span></div>
+          <div class="code">  |  <span class="m">mf</span> <span class="g">[spicc</span>  a4<span class="d">/8</span> b4 c5 d5  <span class="err">e5@string=E</span> d5 c5 b4<span class="g">]</span></div>
+          <div class="code"> </div>
+          <div class="code"><span class="c">-- a style rule: every staccato under p is soft-tongued</span></div>
+          <div class="code"><span class="k">rule</span> cl  <span class="m">.</span> <span class="k">where</span> <span class="m">dyn &lt; p</span>  <span class="k">=&gt;</span> <span class="m">onset:d</span></div>
+          <div class="code"> </div>
+          <div class="code"><span class="c">-- the player decides what the score leaves out</span></div>
+          <div class="code"><span class="k">plan</span> breaths: <span class="t">tell</span>   bows: <span class="t">tell</span></div>
+        </div>
+      </div>
+      <div style="margin-top: auto; border-top: 1px solid #2a2f36; padding: 10px 16px; display: flex; gap: 10px; align-items: center; font-size: 12px; background: #16191d">
+        <span style="width: 10px; height: 10px; border-radius: 2px; background: #f0c04a"></span>
+        <span style="font-family: 'Cascadia Mono', Consolas, monospace">18:31</span>
+        <span>e5 on the open E string inside spiccato: a string crossing. The player keeps it; say <span style="font-family: 'Cascadia Mono', Consolas, monospace; color: #ffc46e">@string=A</span> to stay on A.</span>
+      </div>
+    </section>
+
+    <section style="flex-grow: 1; display: flex; flex-direction: column; min-width: 0">
+      <div style="height: 40px; display: flex; align-items: center; gap: 8px; padding: 0 16px; border-bottom: 1px solid #2a2f36; background: #16191d">
+        <span style="font-size: 12px; font-weight: 600">Score</span>
+        <span style="font-size: 11px; color: #8b95a1">line 10 · bar 2</span>
+        <span style="flex-grow: 1"></span>
+        <button class="btn">Classic</button>
+        <button class="btn" style="border-color: #f0a238; color: #f0a238">Extended</button>
+      </div>
+      <div style="padding: 24px 20px 8px; background: #121519">
+        <svg width="740" height="118" viewBox="0 0 1060 168" role="img" aria-label="The clarinet's three bars rendered from the text, with the breath band and tongue letters; the overridden staccato E in bar 2 carries an amber dot">
+          <rect x="80" y="2" width="958" height="4" rx="2" class="band"></rect>
+          <text x="86" y="22" class="tl">t</text>
+          <text x="246" y="22" class="tl">d</text>
+          <text x="411" y="22" class="tl">d</text>
+          <text x="571" y="22" class="tl">t</text>
+          <text x="611" y="22" class="tl">t</text>
+          <text x="651" y="22" class="tl">d</text>
+          <g transform="translate(0 18)">
+          <line x1="0" y1="40" x2="1045" y2="40" class="sl"></line>
+          <line x1="0" y1="50" x2="1045" y2="50" class="sl"></line>
+          <line x1="0" y1="60" x2="1045" y2="60" class="sl"></line>
+          <line x1="0" y1="70" x2="1045" y2="70" class="sl"></line>
+          <line x1="0" y1="80" x2="1045" y2="80" class="sl"></line>
+          <line x1="395" y1="40" x2="395" y2="80" class="bl"></line>
+          <line x1="720" y1="40" x2="720" y2="80" class="bl"></line>
+          <line x1="1036" y1="40" x2="1036" y2="80" class="bl"></line>
+          <line x1="1043" y1="40" x2="1043" y2="80" class="blk"></line>
+          <text x="4" y="83" class="clef">𝄞</text>
+          <text x="62" y="59" class="ts">4</text>
+          <text x="62" y="79" class="ts">4</text>
+          <ellipse cx="90" cy="55" rx="6.2" ry="4.4" transform="rotate(-20 90 55)" class="nh"></ellipse>
+          <ellipse cx="130" cy="50" rx="6.2" ry="4.4" transform="rotate(-20 130 50)" class="nh"></ellipse>
+          <ellipse cx="170" cy="45" rx="6.2" ry="4.4" transform="rotate(-20 170 45)" class="nh"></ellipse>
+          <ellipse cx="210" cy="40" rx="6.2" ry="4.4" transform="rotate(-20 210 40)" class="nh"></ellipse>
+          <line x1="84.5" y1="56" x2="84.5" y2="95" class="stem"></line>
+          <line x1="124.5" y1="51" x2="124.5" y2="91" class="stem"></line>
+          <line x1="164.5" y1="46" x2="164.5" y2="87" class="stem"></line>
+          <line x1="204.5" y1="41" x2="204.5" y2="83" class="stem"></line>
+          <line x1="84" y1="95" x2="205" y2="83" class="beam"></line>
+          <ellipse cx="250" cy="35" rx="6.2" ry="4.4" transform="rotate(-20 250 35)" class="nh"></ellipse>
+          <line x1="281" y1="30" x2="299" y2="30" class="sl"></line>
+          <ellipse cx="290" cy="30" rx="6.2" ry="4.4" transform="rotate(-20 290 30)" class="nh"></ellipse>
+          <ellipse cx="330" cy="35" rx="6.2" ry="4.4" transform="rotate(-20 330 35)" class="nh"></ellipse>
+          <ellipse cx="370" cy="45" rx="6.2" ry="4.4" transform="rotate(-20 370 45)" class="nh"></ellipse>
+          <line x1="244.5" y1="36" x2="244.5" y2="76" class="stem"></line>
+          <line x1="284.5" y1="31" x2="284.5" y2="77.3" class="stem"></line>
+          <line x1="324.5" y1="36" x2="324.5" y2="78.7" class="stem"></line>
+          <line x1="364.5" y1="46" x2="364.5" y2="80" class="stem"></line>
+          <line x1="244" y1="76" x2="365" y2="80" class="beam"></line>
+          <ellipse cx="415" cy="40" rx="6.2" ry="4.4" transform="rotate(-20 415 40)" class="nh"></ellipse>
+          <line x1="409.5" y1="41" x2="409.5" y2="75" class="stem"></line>
+          <ellipse cx="495" cy="50" rx="6.2" ry="4.4" transform="rotate(-20 495 50)" class="nh"></ellipse>
+          <line x1="489.5" y1="51" x2="489.5" y2="85" class="stem"></line>
+          <circle cx="584" cy="30" r="3" class="ovr"></circle>
+          <ellipse cx="575" cy="45" rx="6.2" ry="4.4" transform="rotate(-20 575 45)" class="nh"></ellipse>
+          <ellipse cx="615" cy="55" rx="6.2" ry="4.4" transform="rotate(-20 615 55)" class="nh"></ellipse>
+          <line x1="569.5" y1="46" x2="569.5" y2="84" class="stem"></line>
+          <line x1="609.5" y1="56" x2="609.5" y2="88" class="stem"></line>
+          <line x1="569" y1="84" x2="610" y2="88" class="beam"></line>
+          <circle cx="575" cy="34" r="2" class="nh"></circle>
+          <circle cx="615" cy="44" r="2" class="nh"></circle>
+          <ellipse cx="655" cy="50" rx="6.2" ry="4.4" transform="rotate(-20 655 50)" class="nh"></ellipse>
+          <line x1="649.5" y1="51" x2="649.5" y2="85" class="stem"></line>
+          <ellipse cx="765" cy="55" rx="8.2" ry="5.4" class="nh"></ellipse>
+          <ellipse cx="765" cy="55" rx="3.2" ry="4.5" transform="rotate(-50 765 55)" class="hole"></ellipse>
+          <path d="M754 26 Q765 10 776 26" class="slur"></path>
+          <circle cx="765" cy="23" r="1.8" class="nh"></circle>
+          <path d="M90 45 Q150 20 210 31" class="slur"></path>
+          <path d="M250 25 Q310 6 370 35" class="slur"></path>
+          <path d="M415 31 Q455 20 495 41" class="slur"></path>
+          <path d="M655 41 Q710 20 765 45" class="slur"></path>
+          <text x="80" y="130" class="dyn">mf</text>
+          <path d="M120 120 L372 113 M120 120 L372 127" class="hp"></path>
+          <text x="407" y="130" class="dyn">f</text>
+          <path d="M790 113 L1010 120 M790 127 L1010 120" class="hp"></path>
+          <text x="1016" y="130" class="dyn">p</text>
+          </g>
+        </svg>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; padding: 20px 24px; border-top: 1px solid #2a2f36; flex-grow: 1">
+        <div>
+          <div style="font-size: 11px; color: #8b95a1; font-weight: 600; letter-spacing: 1px; margin-bottom: 12px">WHAT LINE 10 MEANS</div>
+          <div style="display: flex; flex-direction: column; gap: 8px; font-size: 13px">
+            <div><span style="color: #3fd0c0">breath 1</span> <span style="color: #8b95a1">›</span> bar 2</div>
+            <div style="padding-left: 16px">F5 ♩ <span style="color: #8b95a1">slur start · tongue d</span></div>
+            <div style="padding-left: 16px">D5 ♩ <span style="color: #8b95a1">slur end</span></div>
+            <div style="padding-left: 16px; background: rgba(255,255,255,.04); border-radius: 3px">E5 ♪ <span style="color: #8b95a1">staccato · tongue t ·</span> <span style="color: #ffc46e">length 38 % (you)</span></div>
+            <div style="padding-left: 16px">C5 ♪ <span style="color: #8b95a1">staccato · tongue t</span></div>
+            <div style="padding-left: 16px">D5 ♩ <span style="color: #8b95a1">tongue d · slur start into bar 3</span></div>
+          </div>
+        </div>
+        <div>
+          <div style="font-size: 11px; color: #8b95a1; font-weight: 600; letter-spacing: 1px; margin-bottom: 12px">SYNTAX</div>
+          <div class="cheat">
+            <code style="color: #e3e7ec">c5/8</code><span style="color: #c9d1da">pitch and value; the value carries on</span>
+            <code style="color: #f0a238">( … )</code><span style="color: #c9d1da">slur</span>
+            <code style="color: #3fd0c0">breath { … }</code><span style="color: #c9d1da">breath group (a bow stroke for strings)</span>
+            <code style="color: #3fd0c0">[name … ]</code><span style="color: #c9d1da">technique span: sul_pont, spicc, flz …</span>
+            <code style="color: #f0a238">. &gt; - trem tr:</code><span style="color: #c9d1da">marks on a note</span>
+            <code style="color: #f0a238">:d</code><span style="color: #c9d1da">tongue syllable</span>
+            <code style="color: #ffc46e">@key=value</code><span style="color: #c9d1da">override one property</span>
+            <code style="color: #7aa2f0">rule … =&gt; …</code><span style="color: #c9d1da">a style rule for many notes</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+</template>
+<script>
+// A minimal renderer for the mockups' templates: {{path}} holes, <sc-for>, <sc-if>,
+// on* handlers and a DCLogic base class with setState. Enough for these pages only.
+(function () {
+  const HOLE = /\{\{\s*([^}]+?)\s*\}\}/g;
+  const WHOLE = /^\{\{\s*([^}]+?)\s*\}\}$/;
+  function lookup(scope, expr) {
+    if (expr === 'true') return true;
+    if (expr === 'false') return false;
+    if (expr === 'null') return null;
+    if (/^-?\d+(\.\d+)?$/.test(expr)) return Number(expr);
+    if (/^'.*'$|^".*"$/.test(expr)) return expr.slice(1, -1);
+    let v = scope;
+    for (const k of expr.split('.')) {
+      if (v == null) return undefined;
+      v = v[k];
+    }
+    return v;
+  }
+  function interp(str, scope) {
+    return str.replace(HOLE, (_, e) => {
+      const v = lookup(scope, e);
+      return v == null ? '' : String(v);
+    });
+  }
+  function render(node, scope, out) {
+    if (node.nodeType === 3) {
+      out.push(document.createTextNode(interp(node.nodeValue, scope)));
+      return;
+    }
+    if (node.nodeType !== 1) return;
+    const tag = node.localName;
+    if (tag === 'helmet') return;
+    if (tag === 'sc-for') {
+      const list = lookup(scope, (node.getAttribute('list').match(WHOLE) || [])[1] || '') || [];
+      const as = node.getAttribute('as') || 'item';
+      list.forEach((item, i) => {
+        const s = Object.assign(Object.create(scope), { [as]: item, $index: i });
+        node.childNodes.forEach((c) => render(c, s, out));
+      });
+      return;
+    }
+    if (tag === 'sc-if') {
+      const m = (node.getAttribute('value') || '').match(WHOLE);
+      if (m && lookup(scope, m[1])) node.childNodes.forEach((c) => render(c, scope, out));
+      return;
+    }
+    const el = document.createElementNS(node.namespaceURI, tag);
+    for (const a of Array.from(node.attributes)) {
+      if (a.name.startsWith('hint-')) continue;
+      const m = a.value.match(WHOLE);
+      if (m) {
+        const v = lookup(scope, m[1]);
+        if (/^on[a-z]/i.test(a.name)) {
+          if (typeof v === 'function') el.addEventListener(a.name.slice(2).toLowerCase(), v);
+        } else if (a.name === 'checked') {
+          if (v) { el.setAttribute('checked', ''); el.checked = true; }
+        } else if (v !== false && v != null) {
+          el.setAttribute(a.name, String(v));
+        }
+      } else {
+        el.setAttribute(a.name, interp(a.value, scope));
+      }
+    }
+    const kids = [];
+    node.childNodes.forEach((c) => render(c, scope, kids));
+    kids.forEach((k) => el.appendChild(k));
+    out.push(el);
+  }
+  class DCLogic {
+    constructor(props) { this.props = props || {}; this.state = {}; }
+    setState(s) { Object.assign(this.state, s); this._draw(); }
+    forceUpdate() { this._draw(); }
+  }
+  window.DCLogic = DCLogic;
+  window.dcMount = function (Component) {
+    const tpl = document.getElementById('tpl').content;
+    const root = document.getElementById('root');
+    const c = new Component({});
+    c._draw = () => {
+      const out = [];
+      const vals = c.renderVals ? c.renderVals() : {};
+      tpl.childNodes.forEach((n) => render(n, vals, out));
+      root.replaceChildren(...out);
+    };
+    c._draw();
+  };
+})();
+
+</script>
+<script>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+dcMount(Component);
+</script>
+</body>
+</html>

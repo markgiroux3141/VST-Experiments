@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Note inspector</title>
+<style>
+body{margin:0}
+a{color:#f0a238}a:hover{color:#ffc46e}
+.sl{stroke:#7f93a8;stroke-width:1;fill:none}
+.bl{stroke:#7f93a8;stroke-width:1.3}
+.nh{fill:#d5dbe2}
+.stem{stroke:#d5dbe2;stroke-width:1.4}
+.beam{stroke:#d5dbe2;stroke-width:5}
+.slur{fill:none;stroke:#d5dbe2;stroke-width:1.4}
+.dyn{font-family:Georgia,serif;font-style:italic;font-weight:700;font-size:20px;fill:#d5dbe2}
+.band{fill:#3fd0c0;opacity:.55}
+.tl{font-family:'Cascadia Mono',Consolas,monospace;font-size:12px;font-weight:700;fill:#f0a238}
+.legm{fill:none;stroke:#f0a238;stroke-width:1.4}
+.selbox{fill:rgba(240,162,56,.12);stroke:#f0a238;stroke-width:1.2}
+.ovr{fill:#f0a238}
+.path{fill:none;stroke:#4f9dd8;stroke-width:1.4}
+.pathtxt{font-family:'Cascadia Mono',Consolas,monospace;font-size:10px;fill:#4f9dd8}
+.lbl{font-family:'Segoe UI',system-ui,sans-serif;font-size:11px;fill:#8b95a1}
+.spark{fill:none;stroke:#3fd0c0;stroke-width:1.6}
+.sparka{fill:rgba(63,208,192,.15)}
+.chip{border:1px solid #2a2f36;background:#1c2025;color:#e3e7ec;font:inherit;font-size:12px;padding:5px 10px;border-radius:999px;cursor:pointer}
+.chip.on{border-color:#f0a238;background:rgba(240,162,56,.14);color:#ffc46e}
+.chip.off{color:#8b95a1;border-style:dashed;background:transparent}
+.src{font-size:10px;font-weight:700;letter-spacing:.6px;padding:2px 6px;border-radius:3px}
+.s-style{color:#8b95a1;border:1px solid #2a2f36}
+.s-score{color:#4fc4c4;border:1px solid #2b5a5a}
+.s-you{color:#15120c;background:#f0a238}
+.reset{border:0;background:transparent;color:#8b95a1;font:inherit;font-size:13px;cursor:pointer;padding:0 4px}
+.sel{border:1px solid #2a2f36;background:#1c2025;color:#e3e7ec;font:inherit;font-size:12px;padding:5px 10px;border-radius:4px}
+.chg{fill:none;stroke:#f0c04a;stroke-dasharray:3 2}
+.axis{stroke:#2a2f36}
+.glyph{display:flex;gap:12px;align-items:center;font-size:12px;color:#c9d1da}
+</style>
+<style>body{background:#0f1114}</style>
+</head>
+<body>
+<div id="root"></div>
+<template id="tpl">
+
+<div style="width: 1200px; height: 900px; background: #0f1114; color: #e3e7ec; font-family: 'Segoe UI', system-ui, sans-serif; display: flex; overflow: hidden">
+
+  <section style="width: 680px; background: #121519; padding: 28px; display: flex; flex-direction: column; gap: 20px; box-sizing: border-box">
+    <div>
+      <div style="font-size: 11px; color: #8b95a1; font-weight: 600; letter-spacing: 1px">EXTENDED MARKS ON THE STAFF</div>
+      <div style="font-size: 13px; color: #c9d1da; margin-top: 6px; line-height: 1.5">An alternative to lanes: the extended layer drawn as small marks in the score itself, so a page still reads as a page.</div>
+    </div>
+    <svg width="624" height="266" viewBox="384 0 352 150" role="img" aria-label="Bar 2 of the clarinet line with extended marks: a teal breath band above the staff, tongue letters over each note, the selected staccato E highlighted with an override dot, and the fingering path R2 plus R3 under the move to C">
+      <rect x="395" y="6" width="330" height="4" rx="2" class="band"></rect>
+      <text x="398" y="4" class="lbl" style="font-size: 7px; fill: #3fd0c0">breath 1 →</text>
+      <text x="411" y="23" class="tl">d</text>
+      <path d="M489 20 Q495 14 501 20" class="legm"></path>
+      <text x="571" y="23" class="tl">t</text>
+      <text x="611" y="23" class="tl">t</text>
+      <text x="651" y="23" class="tl">d</text>
+      <line x1="390" y1="40" x2="730" y2="40" class="sl"></line>
+      <line x1="390" y1="50" x2="730" y2="50" class="sl"></line>
+      <line x1="390" y1="60" x2="730" y2="60" class="sl"></line>
+      <line x1="390" y1="70" x2="730" y2="70" class="sl"></line>
+      <line x1="390" y1="80" x2="730" y2="80" class="sl"></line>
+      <line x1="395" y1="40" x2="395" y2="80" class="bl"></line>
+      <line x1="720" y1="40" x2="720" y2="80" class="bl"></line>
+      <rect x="565" y="28" width="20" height="60" rx="3" class="selbox"></rect>
+      <circle cx="584" cy="30" r="2.6" class="ovr"></circle>
+      <ellipse cx="415" cy="40" rx="6.2" ry="4.4" transform="rotate(-20 415 40)" class="nh"></ellipse>
+      <line x1="409.5" y1="41" x2="409.5" y2="75" class="stem"></line>
+      <ellipse cx="495" cy="50" rx="6.2" ry="4.4" transform="rotate(-20 495 50)" class="nh"></ellipse>
+      <line x1="489.5" y1="51" x2="489.5" y2="85" class="stem"></line>
+      <ellipse cx="575" cy="45" rx="6.2" ry="4.4" transform="rotate(-20 575 45)" class="nh"></ellipse>
+      <ellipse cx="615" cy="55" rx="6.2" ry="4.4" transform="rotate(-20 615 55)" class="nh"></ellipse>
+      <line x1="569.5" y1="46" x2="569.5" y2="84" class="stem"></line>
+      <line x1="609.5" y1="56" x2="609.5" y2="88" class="stem"></line>
+      <line x1="569" y1="84" x2="610" y2="88" class="beam"></line>
+      <circle cx="575" cy="35" r="2" class="nh"></circle>
+      <circle cx="615" cy="45" r="2" class="nh"></circle>
+      <ellipse cx="655" cy="50" rx="6.2" ry="4.4" transform="rotate(-20 655 50)" class="nh"></ellipse>
+      <line x1="649.5" y1="51" x2="649.5" y2="85" class="stem"></line>
+      <path d="M415 31 Q455 20 495 41" class="slur"></path>
+      <path d="M580 100 Q597 108 612 100" class="path"></path>
+      <path d="M608 97 L612 100 L607 103" class="path"></path>
+      <text x="580" y="117" class="pathtxt">R2+R3</text>
+      <text x="408" y="135" class="dyn">f</text>
+    </svg>
+
+    <div style="border-top: 1px solid #2a2f36; padding-top: 16px">
+      <div style="font-size: 11px; color: #8b95a1; font-weight: 600; letter-spacing: 1px; margin-bottom: 12px">LEGEND</div>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px">
+        <div class="glyph"><svg width="40" height="12" aria-hidden="true"><rect x="0" y="4" width="40" height="4" rx="2" class="band"></rect></svg>breath group / bow stroke</div>
+        <div class="glyph"><svg width="40" height="14" aria-hidden="true"><text x="2" y="12" class="tl">t d</text></svg>tongue: hard / soft</div>
+        <div class="glyph"><svg width="40" height="14" aria-hidden="true"><path d="M8 11 Q20 2 32 11" class="legm"></path></svg>slurred in: no tongue</div>
+        <div class="glyph"><svg width="40" height="14" aria-hidden="true"><path d="M4 6 Q20 14 34 6" class="path"></path></svg>fingering path between notes</div>
+        <div class="glyph"><svg width="40" height="14" aria-hidden="true"><circle cx="20" cy="7" r="3" class="ovr"></circle></svg>overridden by you</div>
+        <div class="glyph"><svg width="40" height="14" aria-hidden="true"><rect x="12" y="1" width="16" height="12" rx="2" class="chg"></rect></svg>the player had to change it</div>
+      </div>
+    </div>
+    <div style="font-size: 12px; color: #8b95a1; line-height: 1.5; border-top: 1px solid #2a2f36; padding-top: 16px">
+      Classic view hides every coloured mark. Printing exports either the classic page or the page with its extended marks.
+    </div>
+  </section>
+
+  <aside style="width: 520px; background: #16191d; border-left: 1px solid #2a2f36; padding: 24px; display: flex; flex-direction: column; gap: 18px; box-sizing: border-box; overflow: hidden">
+    <div style="display: flex; align-items: flex-start; justify-content: space-between">
+      <div>
+        <div style="font-size: 11px; color: #f0a238; font-weight: 600; letter-spacing: 1px">NOTE</div>
+        <div style="font-size: 18px; font-weight: 600; margin-top: 4px">E5 · eighth · staccato</div>
+        <div style="font-size: 12px; color: #8b95a1">Clarinet in B♭ · bar 2, beat 3 · sounds D5</div>
+      </div>
+      <div style="display: flex; gap: 6px; align-items: center; font-size: 11px">
+        <span class="src s-style">STYLE</span><span class="src s-score">SCORE</span><span class="src s-you">YOU</span>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <div style="display: flex; align-items: center; gap: 8px"><span style="font-size: 12px; font-weight: 600; width: 92px">Onset</span><span class="src s-score">SCORE</span><span style="font-size: 11px; color: #8b95a1">from the staccato dot</span></div>
+      <div style="display: flex; flex-wrap: wrap; gap: 6px; padding-left: 100px">
+        <button class="chip on">Tongued · t</button>
+        <button class="chip">Soft · d</button>
+        <button class="chip">Breath attack</button>
+        <button class="chip">Slurred in</button>
+        <button class="chip off">Slap tongue · not built</button>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <div style="display: flex; align-items: center; gap: 8px"><span style="font-size: 12px; font-weight: 600; width: 92px">Length</span><span class="src s-you">YOU</span><button class="reset" aria-label="Reset length to the style">↺</button></div>
+      <div style="display: flex; align-items: center; gap: 12px; padding-left: 100px">
+        <input type="range" min="10" max="100" value="38" aria-label="Sounding length, percent of the written value" style="width: 220px; accent-color: #f0a238">
+        <span style="font-size: 13px">38 %</span>
+        <span style="font-size: 11px; color: #8b95a1">style: 45 %</span>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <div style="display: flex; align-items: center; gap: 8px"><span style="font-size: 12px; font-weight: 600; width: 92px">Dynamic</span><span class="src s-score">SCORE</span><span style="font-size: 11px; color: #8b95a1">f, inside breath 1</span></div>
+      <div style="padding-left: 100px">
+        <svg width="300" height="44" viewBox="0 0 300 44" role="img" aria-label="The note's level: a quick rise, a short hold and a fall as the tongue stops it">
+          <path d="M0 40 L12 8 L80 10 L110 40 Z" class="sparka"></path>
+          <path d="M0 40 L12 8 L80 10 L110 40" class="spark"></path>
+          <line x1="0" y1="40" x2="300" y2="40" class="axis"></line>
+          <text x="124" y="24" class="lbl">drag to shape · inside the breath's curve</text>
+        </svg>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <div style="display: flex; align-items: center; gap: 8px"><span style="font-size: 12px; font-weight: 600; width: 92px">Colour</span><span class="src s-style">STYLE</span></div>
+      <div style="display: flex; flex-wrap: wrap; gap: 6px; padding-left: 100px">
+        <button class="chip on">Normal</button>
+        <button class="chip">Sub-tone</button>
+        <button class="chip">Bright</button>
+        <button class="chip off">Flutter tongue · not built</button>
+        <button class="chip off">Growl · not built</button>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <div style="display: flex; align-items: center; gap: 8px"><span style="font-size: 12px; font-weight: 600; width: 92px">Vibrato</span><span class="src s-style">STYLE</span><span style="font-size: 11px; color: #8b95a1">none on short notes</span></div>
+      <div style="display: flex; flex-wrap: wrap; gap: 6px; padding-left: 100px">
+        <button class="chip on">None</button>
+        <button class="chip">Delayed</button>
+        <button class="chip">Throughout</button>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <div style="display: flex; align-items: center; gap: 8px"><span style="font-size: 12px; font-weight: 600; width: 92px">To next note</span><span class="src s-style">STYLE</span></div>
+      <div style="display: flex; align-items: center; gap: 10px; padding-left: 100px; flex-wrap: wrap">
+        <button class="chip on">Separated</button>
+        <button class="chip">Portato</button>
+        <button class="chip">Legato</button>
+        <label style="font-size: 12px; color: #8b95a1; display: flex; gap: 8px; align-items: center">Fingering path
+          <select class="sel"><option>R2 + R3 together</option><option>R3 first, then R2</option><option>alternate: side key</option></select>
+        </label>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <div style="display: flex; align-items: center; gap: 8px"><span style="font-size: 12px; font-weight: 600; width: 92px">Timing</span><span class="src s-style">STYLE</span></div>
+      <div style="display: flex; align-items: center; gap: 12px; padding-left: 100px; font-size: 13px">
+        <span>onset −4 ms</span><span style="color: #8b95a1">·</span><span>varies per take ±6 ms</span>
+      </div>
+    </div>
+
+    <div style="margin-top: auto; border-top: 1px solid #2a2f36; padding-top: 14px; display: flex; gap: 8px; align-items: center">
+      <button class="chip">Apply to the selection</button>
+      <button class="chip">Save as a style rule…</button>
+      <span style="flex-grow: 1"></span>
+      <button class="chip">Hear this note</button>
+    </div>
+  </aside>
+</div>
+</template>
+<script>
+// A minimal renderer for the mockups' templates: {{path}} holes, <sc-for>, <sc-if>,
+// on* handlers and a DCLogic base class with setState. Enough for these pages only.
+(function () {
+  const HOLE = /\{\{\s*([^}]+?)\s*\}\}/g;
+  const WHOLE = /^\{\{\s*([^}]+?)\s*\}\}$/;
+  function lookup(scope, expr) {
+    if (expr === 'true') return true;
+    if (expr === 'false') return false;
+    if (expr === 'null') return null;
+    if (/^-?\d+(\.\d+)?$/.test(expr)) return Number(expr);
+    if (/^'.*'$|^".*"$/.test(expr)) return expr.slice(1, -1);
+    let v = scope;
+    for (const k of expr.split('.')) {
+      if (v == null) return undefined;
+      v = v[k];
+    }
+    return v;
+  }
+  function interp(str, scope) {
+    return str.replace(HOLE, (_, e) => {
+      const v = lookup(scope, e);
+      return v == null ? '' : String(v);
+    });
+  }
+  function render(node, scope, out) {
+    if (node.nodeType === 3) {
+      out.push(document.createTextNode(interp(node.nodeValue, scope)));
+      return;
+    }
+    if (node.nodeType !== 1) return;
+    const tag = node.localName;
+    if (tag === 'helmet') return;
+    if (tag === 'sc-for') {
+      const list = lookup(scope, (node.getAttribute('list').match(WHOLE) || [])[1] || '') || [];
+      const as = node.getAttribute('as') || 'item';
+      list.forEach((item, i) => {
+        const s = Object.assign(Object.create(scope), { [as]: item, $index: i });
+        node.childNodes.forEach((c) => render(c, s, out));
+      });
+      return;
+    }
+    if (tag === 'sc-if') {
+      const m = (node.getAttribute('value') || '').match(WHOLE);
+      if (m && lookup(scope, m[1])) node.childNodes.forEach((c) => render(c, scope, out));
+      return;
+    }
+    const el = document.createElementNS(node.namespaceURI, tag);
+    for (const a of Array.from(node.attributes)) {
+      if (a.name.startsWith('hint-')) continue;
+      const m = a.value.match(WHOLE);
+      if (m) {
+        const v = lookup(scope, m[1]);
+        if (/^on[a-z]/i.test(a.name)) {
+          if (typeof v === 'function') el.addEventListener(a.name.slice(2).toLowerCase(), v);
+        } else if (a.name === 'checked') {
+          if (v) { el.setAttribute('checked', ''); el.checked = true; }
+        } else if (v !== false && v != null) {
+          el.setAttribute(a.name, String(v));
+        }
+      } else {
+        el.setAttribute(a.name, interp(a.value, scope));
+      }
+    }
+    const kids = [];
+    node.childNodes.forEach((c) => render(c, scope, kids));
+    kids.forEach((k) => el.appendChild(k));
+    out.push(el);
+  }
+  class DCLogic {
+    constructor(props) { this.props = props || {}; this.state = {}; }
+    setState(s) { Object.assign(this.state, s); this._draw(); }
+    forceUpdate() { this._draw(); }
+  }
+  window.DCLogic = DCLogic;
+  window.dcMount = function (Component) {
+    const tpl = document.getElementById('tpl').content;
+    const root = document.getElementById('root');
+    const c = new Component({});
+    c._draw = () => {
+      const out = [];
+      const vals = c.renderVals ? c.renderVals() : {};
+      tpl.childNodes.forEach((n) => render(n, vals, out));
+      root.replaceChildren(...out);
+    };
+    c._draw();
+  };
+})();
+
+</script>
+<script>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+dcMount(Component);
+</script>
+</body>
+</html>
