@@ -17,6 +17,7 @@ his level, the narrowest of his five excerpts: ``config/violin/vibrato_rules.jso
 
     OPENBLAS_NUM_THREADS=1 uv run --with mido python scripts/violin_air.py [--seed 1] [--name air]
         [--bars 1 19] [--vibrato-depth F] [--style elman_1919]
+        [--timing-rules STYLE [--rubato-amount A] [--timing-noise style|white|none]]
 
 -> reports/violin/air/<name>{,_plate}.wav, .png, .json
 """
@@ -52,6 +53,7 @@ TRILLS = [(19, 5)]  # bar 19's C#5 (``cis16^\trill``)
 # phrases for the rules' phrase ends and the arch (provisional: the Air's cadences, bars 2 / 6 /
 # 13 / 19)
 PHRASES = ((1, 2), (3, 6), (8, 13), (14, 19))
+KEYS = {0: 2}  # D major throughout, for the timing rules' melodic charge (provisional: no harmony)
 
 
 def midi_notes() -> list[tuple[float, float, int]]:
@@ -117,6 +119,14 @@ def main() -> None:
     ap.add_argument("--style", default="elman_1919")
     ap.add_argument("--vibrato-depth", type=float, default=None)
     ap.add_argument("--out", default=str(OUT))
+    ap.add_argument(
+        "--timing-rules",
+        default=None,
+        help="VN5b: the timing rules in this style (elman_1919, kth_defaults) in place of the arch "
+        "and the last bar's ritardando (the rules' final ritardando instead)",
+    )
+    ap.add_argument("--rubato-amount", type=float, default=None, help="the rules' amount")
+    ap.add_argument("--timing-noise", default="style", help="style | white | none")
     args = ap.parse_args()
     cfg = json.loads((ROOT / vr.RULES_FILE).read_bytes())
     bach = cfg["excerpt_factor_cnsm"]["Bach"]
@@ -135,6 +145,18 @@ def main() -> None:
         vm.SWELL_MIN_S,
         {"a": (1, 6), "b": (8, 19)},
     )
+    trules = None
+    if args.timing_rules:
+        pc.rall = {}  # the edition marks none: the rules' final ritardando ends the piece
+        trules = vm.rules_timing(
+            pc,
+            tuple(args.bars),
+            args.timing_rules,
+            args.rubato_amount,
+            args.timing_noise,
+            args.seed,
+            KEYS,
+        )
     vm.play(
         pc,
         tuple(args.bars),
@@ -146,6 +168,7 @@ def main() -> None:
             "vibrato_depth": depth,
             "vibrato_style": args.style,
             "bach_factor": bach,
+            "timing_rules": trules,
         },
     )
 

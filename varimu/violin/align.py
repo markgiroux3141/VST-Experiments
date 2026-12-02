@@ -207,6 +207,66 @@ def align(sp: Spectrogram, midis: list[int], tuning: float, t0_s: float, t1_s: f
     return list(zip(on[:-1], on[1:], strict=True)), emit[1:-1], times
 
 
+# VN5b: a semi-Markov alignment, each note's length under a soft prior (``align_durations``)
+DUR_SD = 0.6  # the prior's sd in log length (provisional: the soloist's phrase-level rubato ~0.7)
+DUR_W = 4.0  # the prior's weight, in the emission rows' units (provisional: breaks ties only)
+DUR_MAX = 4.0  # each note's lengths searched up to exp(DUR_MAX x DUR_SD) x its expected
+
+
+def align_durations(
+    sp: Spectrogram,
+    midis: list[int],
+    beats: list[float],
+    tuning: float,
+    t0_s: float,
+    t1_s: float,
+    beat_s: float | None = None,
+):
+    """``align`` with each note's length under a log-normal prior about its value at the take's
+    mean tempo (``beat_s``; default: the span between t0 and t1 over the score's beats): a note
+    whose own evidence is weak (a run of low sixteenths) keeps a length near its value instead of
+    being squeezed to ``MIN_FRAMES`` beside a neighbour that takes the time. Leading and trailing
+    frames are free (entry / exit, ``EMPTY`` per frame). -> as ``align``."""
+    f = (sp.t_s >= t0_s) & (sp.t_s <= t1_s)
+    fi = np.flatnonzero(f)
+    sim = similarity(sp, sorted(set(GRID) | set(midis)), tuning, fi)
+    best = np.max([sim[m] for m in GRID], axis=0)
+    rows = np.stack([(sim[m] - best) / SIM_SCALE for m in midis])
+    n, nf = rows.shape
+    hop_s = float(np.median(np.diff(sp.t_s)))
+    if beat_s is None:
+        beat_s = (t1_s - t0_s) / float(np.sum(beats))
+    exp_f = np.maximum(np.array(beats) * beat_s / hop_s, MIN_FRAMES)
+    cum = np.concatenate([np.zeros((n, 1)), np.cumsum(rows, axis=1)], axis=1)  # n x nf+1
+    cum_e = np.concatenate([[0.0], np.cumsum(np.full(nf, EMPTY))])
+    neg = -1e18
+    # end[j, t]: the best score with note j ending at frame t (exclusive); back: its length
+    end = np.full((n, nf + 1), neg)
+    back = np.zeros((n, nf + 1), dtype=np.int32)
+    tt = np.arange(nf + 1)
+    for j in range(n):
+        dmax = min(int(np.ceil(exp_f[j] * np.exp(DUR_MAX * DUR_SD))), nf)
+        prev = cum_e if j == 0 else end[j - 1]
+        for dur in range(MIN_FRAMES, dmax + 1):
+            prior = -DUR_W * 0.5 * (np.log(dur / exp_f[j]) / DUR_SD) ** 2
+            s = tt[dur:] - dur
+            sc = prev[s] + cum[j, dur:] - cum[j, s] + prior
+            better = sc > end[j, dur:]
+            end[j, dur:][better] = sc[better]
+            back[j, dur:][better] = dur
+    total = end[n - 1] + (cum_e[nf] - cum_e)
+    t_end = int(np.argmax(total))
+    t, ons = t_end, []
+    for j in range(n - 1, -1, -1):
+        t = t - int(back[j, t])
+        ons.append(t)
+    ons = ons[::-1]
+    times = sp.t_s[fi]
+    on_s = [float(times[min(i, nf - 1)]) for i in ons]
+    end_s = float(times[min(t_end, nf - 1)])
+    return list(zip(on_s, on_s[1:] + [end_s], strict=True)), rows, times
+
+
 def split_repeats(sp: Spectrogram, spans: list, midis: list[int], beats: list[float]) -> list:
     """Two neighbouring notes at the same pitch: the boundary at the score's proportion of the
     pair's span (``beats``), snapped to the level's deepest dip within ``SNAP_S`` (a vibrato's level

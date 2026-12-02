@@ -1,7 +1,7 @@
 # Violin: handoff for the next sessions
 
 Written 2026-11-30 at the end of the fifth violin session; "The work" rewritten at the end of the
-nineteenth (after its second round, the user's listening). Read this whole file, then
+twenty-first (VN5b, timing rules). Read this whole file, then
 `docs/VIOLIN_PLAN.md` (VN1-VN4, "Repertoire", "Gaps", "Status"), then the repo's `CLAUDE.md`.
 
 ## Where things are
@@ -45,8 +45,19 @@ nineteenth (after its second round, the user's listening). Read this whole file,
 - **Radiation fit:** `violin_radiation_fit.py` fits through each note's own bridge force (35
   notes from keys, cached in `cache/violin/bridge_notes_*.json`) at the CNSM scales' dynamic, f
   (`ANCHOR_VELOCITY` 0.7); `--rounding mean` is the old single rounding, `--out DIR` a study.
-- **Tests:** `tests/test_violin_{engine,body,variation,contact,soft,anchor,pizz,finger,phrasing,articulations,timbre,sympathy,chords,spiccato,stick,hair,expression,vibrato_rules}.py`,
-  124 pass (~4-12 min while another session's jobs share the CPU).
+- **Tests:** `tests/test_violin_{engine,body,variation,contact,soft,anchor,pizz,finger,phrasing,articulations,timbre,sympathy,chords,spiccato,stick,hair,expression,vibrato_rules,timing_rules}.py`,
+  131 pass (~4-12 min while another session's jobs share the CPU).
+- **Session 21 (VN5b, timing rules):** `varimu/violin/timing_rules.py` (features in their sources' shapes: the KTH rules of
+  Friberg 1991, F&S 1999's final ritardando, the phrase arch on phrase and sub-phrase level, a slurred run's body / end,
+  rall., louder-is-faster; `fit`, `timing` -> `score.Piece.timing`, `variation` / `onset_variation`), `scripts/violin_rubato.py
+  decompose | fit | check TAKE.wav | air TAKE.wav` (Elman's bars 3-14 fitted, 15-21 held out; a take aligned and compared with
+  him), `scripts/violin_rubato_cnsm.py align [--method durations|plain] | analyse` (the CNSM soloist's Bach BWV 1004 Allemanda
+  and Tchaikovsky Op. 35 bars 23-29, 9 takes each, scores from Mutopia in the ignored `cache/violin/sources/cnsm_scores/`) ->
+  `reports/violin/rubato/`; `align.align_durations` (a semi-Markov Viterbi with a soft note-length prior; `align.align`
+  unchanged); the styles `config/violin/timing_rules.json` (`elman_1919`, `cnsm_soloist`, `kth_defaults`, each with the
+  soloist's measured random part); `violin_meditation.py` / `violin_air.py --timing-rules STYLE [--rubato-amount A]
+  [--timing-noise style|white|none]` (an option: the default takes keep the arch); KTH sources in the ignored
+  `cache/violin/sources/kth/`. Tests `tests/test_violin_timing_rules.py` (7).
 - **Session 20 (VN5a, vibrato rules):** `varimu/violin/vibrato_rules.py` (`note_swing`: a sine per 0.3 s window, unbiased
   from a 0.2 s span; `pitch_curve`: the harmonic sum on a 2 c grid, chosen over the strongest harmonic and YIN; `track_notes`
   / `denoise` / `note_features` for a recording without a score; the forward model `hand_envelope` / `reading_gain`; the rules
@@ -322,6 +333,16 @@ nineteenth (after its second round, the user's listening). Read this whole file,
 - **An edit to a module that running renders already imported leaves them stale:** stop and relaunch them (session 20 changed
   the open-string rule while three takes rendered).
 
+- **A tuning from a circular mean can be a semitone off near +-50 c** (the CNSM Tchaikovsky: +145 c on five takes): take the
+  note tracker's median pitch, and check two estimators agree before trusting one.
+- **A Viterbi without a length prior squeezes weak notes:** six of nine Bach takes had bar 2's low sixteenths at 35 ms beside a
+  note held x 15, and the take-to-take "random part" read 0.40 (0.09 once fixed). Check an alignment against an independent
+  estimator (the tracker's onsets) before measuring variation on it.
+- **A rule must be the one its source writes:** Faster Uphill first marked every note before a rise and looked strong (held out
+  0.34); as written it holds out nothing. Read a rule's conditions off its page.
+- **A rule fitted on one piece may not fire on another:** Elman's runs are all slurred; the Air's sixteenths aren't, so his
+  landing moves 6 of its 141 notes. Check what a fitted rule does to the new piece before rendering it.
+
 ## The work, in order (each item: measure, then build, then check against a reference)
 
 Done: gentle playing (sessions 6-7); the strings' losses (session 8); pizzicato by either hand (session 8); the
@@ -338,8 +359,17 @@ rules** (docs/VIOLIN_PLAN.md "Vibrato rules": one level per style shaped by the 
 stopped, the rules every take's default), the Méditation's bars 15-21, the Bach Air.
 
 The user's verdict on session 20 (2026-12-02): the vibrato rules "sound really good. It definitely works"; the Air "too robotic
-because of the timing". Next: rubato rules that transfer (VN5b), the experiments in docs/VIOLIN_PLAN.md "The user's verdict on
-session 20, and timing next".
+because of the timing". **Session 21: VN5b, timing rules** (docs/VIOLIN_PLAN.md "Timing rules"): Elman decomposed and fitted
+(a slurred run's landing, rall., louder-is-faster hold out; the arch and the KTH micro-rules don't), the CNSM soloist's repeated
+takes (intention r 0.97 between halves, ~8 % random per note, 1/f in the onsets, his slurred runs land, unslurred groups don't),
+the Air in four versions for the user's A/B (`reports/violin/air/air_{arch,rules,rules_var,rules_white}.wav`) and the
+Méditation on the rules (`reports/violin/rubato/takes/meditation_trules.wav`). **The user's verdict:** the Méditation on the rules
+"sounded quite good"; the Air with white jitter "definitely sounded more natural"; the random parts are hard to tell apart until
+more examples are heard, so the options stay (docs/VIOLIN_PLAN.md "The user's verdict on session 21"). Whether the rules become
+the default is the user's call (ask). Open items: the Air has
+few slurred runs, so beyond the final ritardando only the random part moves it (a beat- or phrase-level rule a second piece's
+recording could fit: the soloist's three other excerpts need scores typed from public-domain scans, Mozart K. 219 bars
+40-45 the shortest); bar 20's double ending (rall. + final ritardando); the phrase level beyond the rall.
 
 Options still open (not blocking; ask when they matter): the vibrato style's default depth (0.69 of Elman), Elman's widening
 with the dynamic in the default, the soloist's phrase-end bloom, his Bach factor 0.76 for Baroque pieces, the passagework cut
@@ -348,14 +378,8 @@ with the dynamic in the default, the soloist's phrase-end bloom, his Bach factor
 Parked (the user's, session 18): spiccato's landing two-slip phase. Reopen only with a new lead.
 
 1. **VN5, the rest, in the plan's order** (docs/VIOLIN_PLAN.md "Milestones"):
-   - **VN5b timing rules** (next; docs/VIOLIN_PLAN.md "The user's verdict on session 20, and timing next"): (1) Elman's
-     timing decomposed into phrase level and note level, the KTH-kind rules (final ritardando, duration contrast, melodic
-     charge, punctuation, faster uphill, leap / shift lengthening) fitted on bars 3-14 and checked on the held-out 15-21; (2)
-     the CNSM soloist's ~9 takes per excerpt aligned to public-domain scores (identify the excerpts first): intention against
-     take-to-take variation, the variation's size and correlation (white or 1/f, Hennig et al. 2011); (3) if Elman's style and
-     the general rule stay tangled, other pre-1926 Méditation recordings; (4) the Air in four versions for the user's A/B (arch;
-     rules; rules + the measured variation; rules + white jitter of the same size), the bow plan re-timed with the notes.
-     Replace the phrase arch only where a fitted rule does better held out.
+   - **VN5b timing rules:** built (session 21); open: the user's A/B on the Air's four versions and the default it decides,
+     and the items above.
    - **VN5c fingering and slides:** first the finger table (one finger high in first position: B4 on the A string with the 2nd,
      D5 with the 4th; the bar-5 quintuplet's back-and-forth fourth finger), then the player's own string choice (Elman stops
      his E5s slurred from the A string, the rule covers the long and slurred ones; bars 7 and 9's short E5s are left), then
@@ -367,7 +391,8 @@ Parked (the user's, session 18): spiccato's landing two-slip phase. Reopen only 
    session 17); the last note's lift at a take's end; one mid-stroke burst in Winter's tremolo (21.28 s). The double stops',
    spiccato study's and pizz takes are session 17's instrument: re-render before judging them.
 4. **Radiation and room:** docs/VIOLIN_PLAN.md "The listener" (L1-L3); build only on the user's go.
-5. **Live play** (last; its own plan first, `docs/VIOLIN_LIVE_PLAN.md`): the per-sample loop to circuitsim as a keyed medium.
+5. **Live play: parked (the user, 2026-12-02).** No Rust port until the user chooses (the orchestral work may go to another
+   repository first); finish the functional, offline violin first.
 
 ## At the end of every session
 

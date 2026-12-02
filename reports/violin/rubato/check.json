@@ -1,0 +1,38 @@
+{
+ "meditation_trules.wav": {
+  "bars 3-14": {
+   "take_vs_elman_rms": 0.2793191753195644,
+   "take_vs_elman_r": 0.5560036121762848,
+   "flat_vs_elman_rms": 0.33556005807487527,
+   "aligned_vs_scheduled_rms": 0.04555067120385282,
+   "take_rms": 0.20167180422134587,
+   "elman_rms": 0.33556005807487527
+  },
+  "bars 15-21": {
+   "take_vs_elman_rms": 0.37874956876387245,
+   "take_vs_elman_r": 0.5835110104390423,
+   "flat_vs_elman_rms": 0.42914309323672917,
+   "aligned_vs_scheduled_rms": 0.040753034848452094,
+   "take_rms": 0.3987083012562599,
+   "elman_rms": 0.42914309323672917
+  }
+ },
+ "meditation_rules.wav": {
+  "bars 3-14": {
+   "take_vs_elman_rms": 0.3336077418253895,
+   "take_vs_elman_r": 0.1319405440082566,
+   "flat_vs_elman_rms": 0.33556005807487527,
+   "aligned_vs_scheduled_rms": 0.04728879013930472,
+   "take_rms": 0.06984266518534038,
+   "elman_rms": 0.33556005807487527
+  },
+  "bars 15-21": {
+   "take_vs_elman_rms": 0.432006774652918,
+   "take_vs_elman_r": 0.018308059153280324,
+   "flat_vs_elman_rms": 0.42914309323672917,
+   "aligned_vs_scheduled_rms": 0.027983248360151564,
+   "take_rms": 0.05813388743698138,
+   "elman_rms": 0.42914309323672917
+  }
+ }
+}

@@ -216,6 +216,30 @@ VIBRATO_DEPTH = 1.0  # a recording's vibrato's swing x this (``--vibrato-depth``
 VIBRATO_RULES = "elman_1919"
 RULES_DEPTH: float | None = None
 SWELL_MIN_S = 0.9
+# the passage's tonic per bar for the timing rules' melodic charge (provisional: read from the
+# violin's arpeggios; the piano's harmony isn't transcribed): D major to bar 14, B (V of E minor)
+# in bar 15, E minor in 16, D in 17, E minor in 18-19, D from 20
+KEYS = {0: 2, 15: 11, 16: 4, 17: 2, 18: 4, 20: 2}
+
+
+def rules_timing(pc, bars, style: str, amount=None, noise="style", seed=1, keys=None) -> dict:
+    """VN5b: ``pc.timing`` from the timing rules (``varimu.violin.timing_rules``) in ``style``
+    (``config/violin/timing_rules.json``) at ``amount`` (None: the style's), with its random part
+    (``noise``: "style", "white" or "none"); returns what went into it (for the take's JSON)."""
+    from varimu.violin import timing_rules as tr
+
+    st = tr.load_style(style, amount)
+    pc.timing, info = tr.timing(pc, bars, st, keys=keys, seed=seed, noise=noise)
+    return {
+        "style": style,
+        "amount": st.amount,
+        "noise": noise,
+        "noise_rms": st.noise_rms,
+        "noise_beta": st.noise_beta,
+        "seed": seed,
+        "deviation": info["deviation"],
+        "random": info["random"],
+    }
 
 
 def piece(timing: str | None = None, vibrato: str | None = None):
@@ -614,6 +638,13 @@ def main() -> None:
     ap.add_argument("--flat", action="store_true", help="each note at one dynamic (as before)")
     ap.add_argument("--timing", default=None, help="a recording's timing (elman_1919)")
     ap.add_argument(
+        "--timing-rules",
+        default=None,
+        help="VN5b: the timing rules in this style (elman_1919, kth_defaults) in place of the arch",
+    )
+    ap.add_argument("--rubato-amount", type=float, default=None, help="the rules' amount")
+    ap.add_argument("--timing-noise", default="style", help="style | white | none")
+    ap.add_argument(
         "--vibrato",
         default="rules",
         help="rules (VN5a's, the default), sine (the CNSM player's constant sine, as before "
@@ -648,8 +679,20 @@ def main() -> None:
         import dataclasses
 
         vn.FINGER = dataclasses.replace(vn.FINGER, k_n_m=args.finger_k)
+    pc = piece(args.timing, args.vibrato if per_note else None)
+    trules = None
+    if args.timing_rules:
+        trules = rules_timing(
+            pc,
+            tuple(args.bars),
+            args.timing_rules,
+            args.rubato_amount,
+            args.timing_noise,
+            args.seed,
+            KEYS,
+        )
     play(
-        piece(args.timing, args.vibrato if per_note else None),
+        pc,
         tuple(args.bars),
         args.name,
         Path(args.out),
@@ -661,6 +704,7 @@ def main() -> None:
             "source": "cantorion.org/music/723 (public domain), transcribed",
             "set": args.set,
             "timing": args.timing,
+            "timing_rules": trules,
             "vibrato": args.vibrato,
             "vibrato_depth": args.vibrato_depth,
         },

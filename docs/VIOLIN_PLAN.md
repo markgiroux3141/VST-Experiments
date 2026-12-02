@@ -84,6 +84,9 @@ Monophonic, last-note priority, as the woodwinds' `perform`:
     sounds more natural);
   - **VN5b timing rules:** rubato from the score's structure (phrase ends slowing, peak notes lengthened, melodic charge:
     the KTH rule system's kind, Friberg, Bresin & Sundberg), replacing the phrase arch, checked against Elman's bars;
+    **built 2026-12-02 (session 21, "Timing rules"):** a slurred run's landing, the score's rall., louder is faster, F&S's
+    final ritardando and a measured random part, fitted on Elman's bars 3-14 and the CNSM soloist's repeated takes; held
+    out better than the arch; the Air in four versions for the user's A/B; the default takes keep the arch until then;
   - **VN5c fingering and expressive slides:** the player's own fingering choice with expressive shifts where a violinist
     would slide (Elman's five slides as the check), the score's fingerings read where given;
   - **VN5d bowing:** up / down bow planning (a downbeat on a down-bow), the bow's distribution over a phrase;
@@ -91,6 +94,8 @@ Monophonic, last-note priority, as the woodwinds' `perform`:
     reference) plays with rules alone, with no per-note data, and the user hears it as played, not copied.
 - **VN6 live play:** a keyboard plays the violin in real time (the per-sample loop to circuitsim as a keyed medium, MIDI CC
   for bow force, speed and position), its own plan first (`docs/VIOLIN_LIVE_PLAN.md`).
+  **Parked (the user, 2026-12-02):** no Rust port until the user chooses; the orchestral work may be ported to another
+  repository first. The violin's functional (offline) part is finished first.
 
 ## Sources (VN0, read 2026-11-30)
 
@@ -2393,6 +2398,169 @@ violin, a shift takes time (Elman's slides 70-90 ms, "Elman's slides"): time bor
 The result, as with vibrato: general rules plus a style setting (a rubato amount), Elman's habits kept apart from the rule.
 
 
+## Timing rules (VN5b, 2026-12-02, twenty-first session)
+
+The user's ask after session 20 ("The user's verdict on session 20, and timing next"): rubato rules that transfer to a new
+piece. `varimu/violin/timing_rules.py` (features, fit, a piece's timing, the random part), `scripts/violin_rubato.py
+decompose | fit | check TAKE.wav ...` and `scripts/violin_rubato_cnsm.py align | analyse` -> `reports/violin/rubato/`, the
+styles in `config/violin/timing_rules.json`; tests `tests/test_violin_timing_rules.py` (7).
+
+**The sources, read from their pages** (PDFs in the ignored `cache/violin/sources/kth/`, pages rendered and read):
+- Friberg 1991, "Generative rules for music performance", Computer Music Journal 15(2) (web:
+  https://www.continuum-hypothesis.com/music/Friberg-GenerativeRulesMusic-1991.pdf), pp. 57-62 at k = 1: Durational Contrast
+  DDC 1 (DR 30 / 200 / 400 / 600 ms -> 0 / -16.5 / -10.5 / 0 ms); Leap Tone Duration GMI 1B (singular leaps: the first tone
+  +4.2 sqrt(N) ms, its target -4.2 sqrt(N) ascending, -2.4 sqrt(N) descending); Faster Uphill GMI 1C (-2 ms); Melodic Charge
+  DPC 2A (+(2/3) C_mel %, C_mel per scale degree re the chord's root); Phrase GMA 1 (+40 ms on a phrase's last tone, +80 on
+  the piece's); the 1991 Final Ritard GMA 3;
+- Friberg & Sundberg 1999, JASA 105(3) (web: https://continuum-hypothesis.com/music/Does_music_performance_allude_to_locomotion_A_mode.pdf):
+  v(x) = [1 + (v_end^q - 1) x]^(1/q), q ~ 3 (the runners' and the mean ritardando's), IOIs by their Eq. 4, the
+  ritardando from the first onset 1.3 s before the last, the penultimate IOI normalized to 1 / v_end; their musicians set
+  v_end 0.3 / 0.4 / 0.4 (Table III);
+- Bresin & Friberg 2000, Computer Music Journal 24(4) (web: https://continuum-hypothesis.com/music/FULLTEXT01.pdf), Table 2:
+  the Phrase Arch rule applied on the phrase and the sub-phrase level, its parameters (`:turn`, `:last`, ...). The 2006
+  overview (Advances in Cognitive Psychology 2) wasn't reachable as a PDF; the Punctuation rule's paper (Friberg et al. 1998,
+  JNMR 27) not read: its grouping is replaced by the score's slurs (provisional).
+
+**Elman's timing decomposed** (`decompose`; bars 3-21, his log IOI ratio per note re his median tempo, 70.4 bpm): 0.378
+log rms in all; **31 % phrase level** (a mean per phrase: his phrases run 60-95 bpm, the climb to the climax, bars 13-15,
+the fastest; a quadratic arch within each phrase), **69 % note level** (0.314 log rms, lag-1 -0.19). The note level's
+strongest correlate: a slur group's last note (r 0.39).
+
+**The fit** (`fit`: bars 3-14, 57 IOIs; bars 15-21, 31, held out; least squares with a free tempo; "per phrase": each
+phrase's own tempo free too):
+
+| bars 15-21 held out | log rms | per phrase | r |
+|---|---|---|---|
+| no rule (the score's tempo) | 0.423 | 0.382 | |
+| today's arch (0.15) and rall. (0.8) | 0.422 | 0.377 | 0.07 |
+| the KTH rules at k = 1 + today's | 0.413 | 0.370 | 0.22 |
+| the KTH rules, arch, rall. fitted | 0.400 | 0.362 | 0.35 |
+| forward selection over all 19 features (leave-one-phrase-out) | 0.393 | 0.303 | 0.39 |
+| **adopted: a run's body and last note, rall., louder is faster** | **0.311** | **0.280** | **0.68** |
+| the adopted + the arch | 0.313 | 0.273 | 0.67 |
+
+- **Runs land** (`run_body`, `run_end`: three or more equal notes under a beat in one slur, the tuplets and slurred
+  sixteenths: the smallest sub-phrase): Elman holds a run's last note x 1.71 (weight +0.53, 90 % bootstrap CI +0.19 to
+  +0.91; raw means +0.53 in bars 3-14, +0.43 held out: bar 9's D5, 13's A5, 16's G4 and E4, 17's A3) and rushes its body a
+  little (-0.09, CI -0.23 to +0.09);
+- the score's rall. (+1.00 at the bar's end: x 0.37 tempo, CI 0 to 1.33); louder is faster (+0.78, CI 0.02 to 1.46,
+  marginal: it carries his fast climax, a phrase-level effect);
+- **the phrase arch isn't in him:** fitted, its weight's CI spans 0 (-0.18 to +0.31) and it changes nothing held out; so for
+  his style the arch is replaced (held out 0.311 against the arch's 0.422);
+- **the KTH micro-rules aren't his:** fitted, leap, uphill and melodic charge come out with the opposite signs to their
+  sources (he lengthens leap targets and rising notes), and they don't hold out; at their k = 1 defaults they move bars
+  15-21 by 0.01. Forward selection over all features overfits (0.27 in training, 0.39 held out).
+- The fit was first run with a Faster Uphill that marked every note before a rise (a bug: "the previous tone lower and the
+  next higher" was missing); that version selected "uphill" at weight -15 and held out 0.34; with the rule as written it
+  holds out nothing.
+
+**The second player: the CNSM soloist's repeated takes** (`violin_rubato_cnsm.py`). His five excerpts identified by pitch
+sequence against the scores (an agent, from Mutopia's MIDI, the NMA's pages and Commons' incipits): Mozart K. 219 i bars
+40-45 (the Adagio entry), Glazunov Op. 82 bars 1-7, Sibelius Op. 47 bars 4-18, **Bach BWV 1004 Allemanda, the upbeat to bar
+4's first note**, **Tchaikovsky Op. 35 i bars 23-29** (the entrance and the theme's first bar). Machine-readable public-domain
+scores exist for the last two only (Mutopia: the Bach-Gesellschaft's Allemanda, CC BY-SA 3.0; Eulenburg 1920's Op. 35, public
+domain); the other three were skipped (Sibelius isn't public domain in the EU until 2028). 9 takes each (3 violins x 3, phase
+1). The Tchaikovsky's takes run on past bar 27 and stop at different notes: the excerpt ends at the shortest take's last note
+(bar 29's E4); its turns and graces left out, bar 28's rest counted in the F#4 before it.
+- **The tuning:** `align.tuning_cents` (the circular mean) read the Bach takes +25 to +40 c and five Tchaikovsky takes a
+  semitone off (+145 c); the note tracker's median pitch (session 20's) reads -8 to +18 c: the alignment uses the tracker's.
+- **The alignment, checked against an independent estimator** (the note tracker's onsets of the same pitch within 50 ms):
+  `align.align` gave 65-88 % (Bach) and 56-79 % (Tchaikovsky), and six of the nine Bach takes squeezed bar 2's low sixteenths
+  to the 35 ms minimum beside a B-flat held x 15 (the take-to-take "random part" read 0.40 log rms). **Built:**
+  `align.align_durations`, a semi-Markov Viterbi with each note's length under a soft log-normal prior about its value at the
+  take's mean tempo (`DUR_SD` 0.6, `DUR_W` 4, provisional: it breaks ties only; `align.align` unchanged bit for bit): 79-88 %
+  and 63-79 %; the squeezes gone. Test `test_the_duration_prior_aligns_the_soloists_bach_as_the_tracker_reads_it` (Klimke
+  take 2: 73 -> 87 %).
+- **What he repeats:** his intention (the 9 takes' mean log IOIs) is the same in either half of his takes (split-half r
+  0.97 / 0.97); his tempo varies 3.8 / 3.7 % take to take (Bach 49.5-55.5, Tchaikovsky 80.8-90.1 bpm); his intention
+  0.37 / 0.58 log rms (the Tchaikovsky's entrance is quasi-cadenza, ritenuto and a fermata in the score).
+- **What varies:** over all IOIs 0.20 / 0.20 log rms (a share still the aligner's); on the IOIs whose both onsets the two
+  estimators place within 50 ms in all nine takes (11 of 51, 5 of 42) **0.093 / 0.103**; the aligner's floor on a known
+  timing is ~0.05 (`check` on session 20's takes of Elman's own timing: 0.048-0.067), so **~0.08 net, ~8 % per note**. The
+  violin explains a third of it (between violins 0.10 / 0.09, within a violin 0.17 / 0.18). Its correlation: near white
+  in the IOIs (lag-1 -0.17 / -0.04 on the trusted, spectral exponent 0.28 / -0.20 on all), **1/f^1.1 / 1/f^1.6 in the onsets**
+  (each take's onsets about its own straight line): Hennig et al. 2011's long-range correlated kind lives in the onsets.
+  Built as `timing_rules.onset_variation` (the first difference of 1/f^beta onset deviations, beta 1.3, scaled to 0.08 log
+  rms) and `variation` (white, for the A/B), both styles' `noise_*` (Elman's one take can't give his: the soloist's, an
+  assumption).
+- **His rules:** a slurred run's last note +0.13 / +0.10 over its body's -0.12 / -0.20 (raw means); pooled, the run's body
+  -0.25 (x 0.78), its end +0.03 (`cnsm_soloist`: 0.460 log rms against 0.477 without: most of his intention is the excerpts'
+  own, the cadenza's fermata and ritenuti). **His unslurred groups of four sixteenths don't land** (their last note -0.01 /
+  -0.02 against the body). Elman's fitted weights predict his intention at r 0.17 / 0.13.
+
+**General and style** (one player each can't separate a man from a rule; two say this much):
+- general (both players): **a slurred run's last note is long against its body** (Elman +0.62 log, the soloist +0.28);
+  unslurred groups don't land (the soloist; Elman's runs are all slurred, so he can't say); the final ritardando
+  (Friberg & Sundberg, not fitted here: Elman's last bars carry the score's rall.); a random part of ~8 % per note, 1/f in
+  the onsets (the soloist; Elman can't say);
+- style: how the run's contrast is made (Elman holds the end x 1.7, the soloist rushes the body x 0.78), Elman's strong
+  rall. and fast climaxes, the soloist's whole-excerpt freedom (fermatas, ritenuti);
+- not either's: the phrase arch (Elman's CI spans 0; the soloist's excerpts are a phrase or two), the KTH micro-rules
+  (reversed in Elman, mixed in the soloist);
+- **experiment 3** (other pre-1926 Méditation recordings) not run: the one question it would settle (is the run's landing
+  Elman's?) the soloist answered.
+
+**Built:** `timing_rules.timing(piece, bars, style, ...)` -> `score.Piece.timing` (the schedule's timed path, so the bow's
+strokes follow the moved notes: `test_a_rules_timing_keeps_the_tempo_and_moves_the_bow_with_its_notes`; the mean tempo
+kept); styles `elman_1919` (the adopted weights, F&S's final ritardando at weight 1, v_end 0.4), `cnsm_soloist`,
+`kth_defaults` (the KTH rules at k = 1, the old arch and rall., F&S); `violin_meditation.py --timing-rules STYLE
+[--rubato-amount A] [--timing-noise style | white | none]` and the same in `violin_air.py` (the rules' final ritardando in
+place of the Air's provisional last-bar rall.); the take's JSON keeps each note's deviation and random part. The amount
+scales the rules, not the random part. The default takes are unchanged (the arch) until the user's A/B.
+
+**Checked against Elman** (`check`: the take aligned by the aligner Elman was aligned by, log IOIs with a free tempo; the
+measure's floor 0.05-0.07, session 20's takes on his own timing read 0.048-0.067, r 0.98-0.99):
+
+| | bars 3-14: rms / r | bars 15-21 held out: rms / r | the take's own schedule read back |
+|---|---|---|---|
+| no rule | 0.336 | 0.429 | |
+| session 20's take, the arch (`meditation_rules`) | 0.334 / 0.13 | 0.432 / 0.02 | 0.047 / 0.028 |
+| **the rules, Elman's style** (`meditation_trules`) | **0.279 / 0.56** | **0.379 / 0.58** | 0.046 / 0.041 |
+
+97 % Helmholtz, 89 % settled within 90 ms (session 20's 100 / 89 %). Held out the take is further from him than the fit
+predicted (0.379 against 0.311): bar 20 has both the score's rall. (his fitted weight) and F&S's final ritardando, a double
+ending the fit never saw; one take, no random part.
+
+**The Bach Air in four versions** (`violin_air.py`, seed 1, Elman's style, the rules' vibrato as session 20; `violin_rubato.py
+air` reads each take's notes back by `align_durations`; the arch take's schedule reads 0.042 log rms, lag-1 0.97: a smooth
+curve):
+
+| take | the schedule's log rms / lag-1 | read back | Helmholtz / settled | ticks (+6 dB) |
+|---|---|---|---|---|
+| `air_arch`: today's arch and the last bar's rall. | 0.042 / 0.97 | 0.052 | 96 / 92 % | 3 |
+| `air_rules`: the rules (bar 9's slurred run lands, F&S's final ritardando, no arch) | 0.093 / 0.37 | 0.076 | 97 / 94 % | 4 |
+| `air_rules_var`: + the measured random part (0.08, 1/f^1.3 in the onsets) | 0.110 / 0.08 | 0.068 | 96 / 92 % | 3 |
+| `air_rules_white`: + white jitter of the same size | 0.133 / 0.32 | 0.076 | 94 / 93 % | 6 |
+
+The rules touch few of the Air's notes: its sixteenths are separate bows or two-note slurs, and the landing is a slurred run's
+(the soloist's unslurred groups don't land); 6 of its 141 notes move by more than 2 % (bar 9's run, the last bar's three before its last note).
+What makes the versions differ is the random part. The lag-1s include the final ritardando's smooth curve.
+
+## Takes (2026-12-02, twenty-first session)
+
+At the fixed playback level, the session-20 instrument (only the timing is new); session 20's Air moved to
+`reports/violin/air/s20/`:
+- `reports/violin/air/air_arch.wav`: today's phrase arch (the reference: every sixteenth equal within its phrase);
+- `air_rules.wav`: the rules alone (the arch gone; listen to the end's ritardando and bar 9's slurred run of three
+  thirty-seconds landing on its D5);
+- `air_rules_var.wav`: the rules + the soloist's measured variation (~8 % per note, 1/f in the onsets: notes that drift
+  early or late together for a few notes);
+- `air_rules_white.wav`: the rules + white jitter of the same size (each note's error its own);
+- `reports/violin/rubato/takes/meditation_trules.wav`: the Méditation, bars 3-21, Elman's fitted rules, no random part:
+  against `reports/violin/repertoire/meditation_rules.wav` (session 20: the arch) and Elman himself
+  (`reports/violin/elman/elman_1919_bars3-15_a440.wav`); listen to the runs (bars 5, 9, 13, 16-17) rushing to a held last note.
+The A/B's question: which of the four Air takes sounds played, and whether the measured variation beats white jitter.
+
+## The user's verdict on session 21 (2026-12-02)
+
+The Méditation on Elman's timing rules (`meditation_trules.wav`) "sounded quite good". The Air: the version with white jitter
+"definitely sounded more natural" (`air_rules_white.wav`); telling the random parts apart "will be hard until I've heard more
+examples": noted, and the options stay available (`--timing-noise style | white | none`, `--timing-rules elman_1919 |
+cnsm_soloist | kth_defaults`, `--rubato-amount`). Measured, the white take's schedule moves more than the measured-variation
+take's (0.133 against 0.110 log rms: the same 0.08 random part, white adding to the final ritardando's curve where the onsets'
+1/f partly cancels it), so "more natural" may be the size as much as the correlation: a later A/B at equal schedule rms, and
+on more pieces, would separate them. Nothing in the defaults changed.
+
 ## Gaps (2026-11-30)
 
 **Playing techniques not modelled:**
@@ -2452,8 +2620,10 @@ The result, as with vibrato: general rules plus a style setting (a rubato amount
   a violinist's 1st and 3rd), the source of bar 5's back-and-forth fourth finger: VN5c.
 - From MIDI only velocity; no controls for bow force, speed or position, vibrato depth / rate per
   note, or aftertouch; slurs only from a score script (MIDI has none).
-- Rubato and phrasing: the phrase arch and the score's rall. only; nothing below the phrase (the Air "too robotic", the
-  user, session 20): VN5b, "The user's verdict on session 20, and timing next".
+- Rubato and phrasing: since session 21 timing rules (VN5b, "Timing rules": a slurred run's landing, rall., louder is
+  faster, the final ritardando, a measured random part), an option until the user's A/B; open: the rules move few notes of
+  a piece without slurred runs (the Air), bar 20's double ending (rall. + final), the phrase level beyond the rall. (Elman's
+  fast climax is only "louder is faster"), breaths at group ends (neither player's groups show one).
 - Up / down bow planning (a downbeat on a down-bow) and the bow's distribution beyond a cap.
 
 **Speed:** ~5x slower than real time in Python: offline only; playing it live needs the
@@ -2585,3 +2755,14 @@ Checked: on his timing as close to Elman note by note as his per-note copy; held
 Méditation transcribed (checked on Elman: bar 17 opens on D5), Elman aligned through bar 21; the Bach Air (Mutopia 242) played
 with the rules alone. Tests 124 (`test_violin_vibrato_rules.py`). Takes: "Takes (2026-12-02, twentieth session)". Not reached:
 VN5b-d.
+
+Session 21 (2026-12-02): VN5b, timing rules ("Timing rules"). Elman's timing decomposed (69 % note level); the KTH rules read
+from Friberg 1991's pages and Friberg & Sundberg 1999's model: at their defaults they don't move Elman's held-out bars, and
+fitted they reverse sign; what holds out is a slurred run's landing (his last note x 1.71), the score's rall. and louder is
+faster (held out 0.311 log rms against the arch's 0.422). The CNSM soloist's five excerpts identified (Mozart K. 219, Glazunov,
+Sibelius, Bach BWV 1004's Allemanda, Tchaikovsky Op. 35); the last two aligned take by take from Mutopia's scores with a new
+duration-aware aligner (`align.align_durations`, checked against the note tracker): he repeats his timing (split-half r 0.97),
+his random part is ~8 % per note, near white in the IOIs and 1/f in the onsets; his slurred runs land too (by rushing their
+body), his unslurred groups don't. The Méditation on Elman's rules: held out 0.379 / r 0.58 against the arch take's 0.432 /
+0.02. The Air in four versions (arch, rules, rules + measured variation, rules + white jitter). Tests 131
+(`test_violin_timing_rules.py`). Takes: "Takes (2026-12-02, twenty-first session)". Not reached: VN5c-d.

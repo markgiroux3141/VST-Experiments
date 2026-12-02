@@ -1,0 +1,30 @@
+{
+ "air_arch.wav": {
+  "aligned_vs_scheduled_rms": 0.05238074298613767,
+  "scheduled_rms": 0.04171055014181669,
+  "aligned_rms": 0.07110923134920048,
+  "scheduled_lag1": 0.9694589901332237,
+  "length_s": 104.83982277681724
+ },
+ "air_rules.wav": {
+  "aligned_vs_scheduled_rms": 0.07592799980017444,
+  "scheduled_rms": 0.09326667649377583,
+  "aligned_rms": 0.07805409057786895,
+  "scheduled_lag1": 0.3691384807973697,
+  "length_s": 105.01228052462301
+ },
+ "air_rules_var.wav": {
+  "aligned_vs_scheduled_rms": 0.0680701357556512,
+  "scheduled_rms": 0.1104549650976604,
+  "aligned_rms": 0.10696601632391207,
+  "scheduled_lag1": 0.07930513260959336,
+  "length_s": 105.24883736412674
+ },
+ "air_rules_white.wav": {
+  "aligned_vs_scheduled_rms": 0.0761685822269811,
+  "scheduled_rms": 0.13284519925662588,
+  "aligned_rms": 0.11915788261513088,
+  "scheduled_lag1": 0.3244783104540818,
+  "length_s": 105.20372067698942
+ }
+}
