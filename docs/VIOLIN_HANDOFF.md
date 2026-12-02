@@ -314,6 +314,11 @@ per note from his 1919 recording (options), his slides measured (docs/VIOLIN_PLA
 intensity option ("Bar 4's D6", "Elman's vibrato, as a hand").
 
 Ask the user first (options left open):
+- **The user's verdict so far** (2026-12-02): depth 0.6 "definitely sounds more natural", "sounding pretty good now". And the
+  goal: **general principles that play an entirely new piece**, not a copy of one recording. So the next vibrato work is rules
+  (where a violinist vibrates and how much: note length, register, open strings, dynamics, the phrase, fast passagework not at
+  all), fitted on Elman and the CNSM player and tested on a piece neither recorded; then the same for timing (rules after the
+  KTH rule system's kind, checked against Elman's bars). Ask whether this comes before the fingerings and slides.
 - the listening of the second round's takes (docs/VIOLIN_PLAN.md "Takes (2026-12-02, nineteenth session, second round)": Elman's
   timing with the D6 back; the hand-shaped vibrato at his depth and at 0.6) against session 19's in `s19/`; then which become the
   Méditation's default (Elman's timing? the hand's vibrato, and at what depth?), and whether the score-tempo takes' own vibrato
@@ -324,8 +329,10 @@ Parked (the user's, session 18): spiccato's landing two-slip phase (docs/VIOLIN_
 the friction": every mechanism tried, five sessions). Reopen only with a new lead (the thermal law's form at a landing, or a
 recording / motion capture that resolves a landing).
 
-1. **Expression** (done: Elman's timing and per-note vibrato, the vibrato as his hand): **the score's fingerings with expressive
-   slides** next (Elman's
+1. **Expression: VN5, the player's musicianship** (docs/VIOLIN_PLAN.md "Milestones": rules that play a new piece, not
+   copies; VN5a vibrato rules, VN5b timing rules, VN5c fingering and slides, VN5d bowing; ask the user the order: VN5a first or
+   VN5c). Done: Elman's timing and per-note vibrato, the vibrato as his hand. **The score's fingerings with expressive
+   slides** (VN5c: Elman's
    five slides need both notes on one string and a shift that ends at the onset, audible: "Elman's slides"; the player's bar-5
    quintuplet shifts its fourth finger a semitone back and forth); then longer slurs as an interpretation; up / down bow
    planning and bow distribution beyond `BOW_PLAN`'s cap; MIDI CC for bow force, speed and position.

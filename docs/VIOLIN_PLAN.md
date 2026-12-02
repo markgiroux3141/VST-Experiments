@@ -74,6 +74,23 @@ Monophonic, last-note priority, as the woodwinds' `perform`:
 - **VN3 the hands:** the experiment of the woodwinds (one note reached from different notes,
   the same transition in several takes, a phrase against crossfaded samples).
 - **VN4 tone** against the Iowa MIS violin.
+- **VN5 the player's musicianship** (added 2026-12-02, the user's goal: "could you apply this vibrato technique to an entirely
+  new piece ... this is obviously the goal"): general performance rules learned from recordings, not copies of them, playing
+  a score nobody recorded. A recording is a reference to fit rules on; per-note copies (Elman's timing and vibrato, session 19)
+  stay as references and checks. In order:
+  - **VN5a vibrato rules:** where a violinist vibrates and how much, from each note's features (length, register, the string,
+    open or stopped, dynamic, place in the phrase; fast passagework hardly or not at all), fitted on Elman's notes and the
+    CNSM player's, the hand's shape (session 19's second round) under them, the depth a style setting (the user: 0.6 of Elman's
+    sounds more natural);
+  - **VN5b timing rules:** rubato from the score's structure (phrase ends slowing, peak notes lengthened, melodic charge:
+    the KTH rule system's kind, Friberg, Bresin & Sundberg), replacing the phrase arch, checked against Elman's bars;
+  - **VN5c fingering and expressive slides:** the player's own fingering choice with expressive shifts where a violinist
+    would slide (Elman's five slides as the check), the score's fingerings read where given;
+  - **VN5d bowing:** up / down bow planning (a downbeat on a down-bow), the bow's distribution over a phrase;
+  - **done when** a piece neither reference recorded (the Méditation's bars 15-21 against Elman, then the Bach Air with no
+    reference) plays with rules alone, with no per-note data, and the user hears it as played, not copied.
+- **VN6 live play:** a keyboard plays the violin in real time (the per-sample loop to circuitsim as a keyed medium, MIDI CC
+  for bow force, speed and position), its own plan first (`docs/VIOLIN_LIVE_PLAN.md`).
 
 ## Sources (VN0, read 2026-11-30)
 
@@ -2239,7 +2256,9 @@ the backlog's) is in every take.
 - The bow's position along the stick (frog to tip: hair stiffness, bow weight) is fixed at the
   middle; no noise of the bow landing, the finger's squeak on shifts, or string types / age.
 
-**The player and expression:**
+**The player and expression** (VN5 and VN6 in "Milestones"):
+- The vibrato's hand is general since session 19's second round, but where and how much it vibrates comes from Elman's notes
+  or one default for every note: no rules for a new piece yet (VN5a).
 - From MIDI only velocity; no controls for bow force, speed or position, vibrato depth / rate per
   note, or aftertouch; slurs only from a score script (MIDI has none).
 - Rubato and phrasing: tempo fixed but for the score's rall.; no shaping of a phrase's end.
