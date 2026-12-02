@@ -836,6 +836,72 @@ fn phono_drive<'py>(
         .into_any())
 }
 
+/// The flute's time loop (`flute.rs`'s `run`; `varimu/woodwind/jet.py`'s `simulate` builds
+/// `model`, a `flute::FluteModel` as JSON, and the inputs). `per_sample` holds the
+/// per-sample inputs stacked in the order pm, wj, hj, y0, rw, face, turb, nz, nzt, nf (10 x n,
+/// row-major); `drive` empty or n; `hole_row` the lift state per sample, `hole_table` the
+/// states' l_out, g_rad, k_hole, r_gap stacked (4 x rows x nh). Returns (emb, holes, foot, win,
+/// v, eta, uj, front), holes n x nh row-major. Releases the GIL.
+#[pyfunction]
+fn flute_run<'py>(
+    py: Python<'py>,
+    model: &str,
+    per_sample: PyReadonlyArray1<'py, f64>,
+    drive: PyReadonlyArray1<'py, f64>,
+    hole_row: PyReadonlyArray1<'py, u32>,
+    hole_table: PyReadonlyArray1<'py, f64>,
+) -> PyResult<Bound<'py, PyAny>> {
+    let m: crate::flute::FluteModel =
+        serde_json::from_str(model).map_err(|e| invalid(format!("flute_run: {e}")))?;
+    m.check().map_err(invalid)?;
+    let ps = per_sample.as_slice().map_err(invalid)?;
+    let dr = drive.as_slice().map_err(invalid)?;
+    let hr = hole_row.as_slice().map_err(invalid)?;
+    let ht = hole_table.as_slice().map_err(invalid)?;
+    let n = hr.len();
+    if ps.len() != 10 * n || !(dr.is_empty() || dr.len() == n) || ht.len() % (4 * m.nh.max(1)) != 0
+    {
+        return Err(invalid("flute_run: inputs don't match"));
+    }
+    let rows = ht.len() / (4 * m.nh.max(1));
+    if hr.iter().any(|&r| r as usize >= rows) {
+        return Err(invalid("flute_run: a hole row past the table"));
+    }
+    let col = |k: usize| &ps[k * n..(k + 1) * n];
+    let t = rows * m.nh;
+    let inp = crate::flute::FluteInputs {
+        pm: col(0),
+        wj: col(1),
+        hj: col(2),
+        y0: col(3),
+        rw: col(4),
+        face: col(5),
+        turb: col(6),
+        nz: col(7),
+        nzt: col(8),
+        nf: col(9),
+        drive: dr,
+        hole_row: hr,
+        l_out: &ht[..t],
+        g_rad: &ht[t..2 * t],
+        k_hole: &ht[2 * t..3 * t],
+        r_gap: &ht[3 * t..4 * t],
+    };
+    let o = py.detach(|| crate::flute::run(&m, &inp));
+    Ok((
+        o.emb.into_pyarray(py),
+        o.holes.into_pyarray(py),
+        o.foot.into_pyarray(py),
+        o.win.into_pyarray(py),
+        o.v.into_pyarray(py),
+        o.eta.into_pyarray(py),
+        o.uj.into_pyarray(py),
+        o.front.into_pyarray(py),
+    )
+        .into_pyobject(py)?
+        .into_any())
+}
+
 #[pymodule]
 fn circuitsim(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add("__version__", crate::VERSION)?;
@@ -856,6 +922,7 @@ fn circuitsim(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(tape_stream_run, m)?)?;
     m.add_function(wrap_pyfunction!(phono_play, m)?)?;
     m.add_function(wrap_pyfunction!(phono_drive, m)?)?;
+    m.add_function(wrap_pyfunction!(flute_run, m)?)?;
     m.add_class::<PyStream>()?;
     Ok(())
 }

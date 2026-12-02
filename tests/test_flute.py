@@ -120,3 +120,63 @@ def test_c4_speaks_without_jitter_with_the_edge_s_averaging():
         jet.TAU_JITTER, jet.EDGE_AVERAGE = saved
     f = fl.sounding_hz(x[int(0.3 * FS_SIM) :], FS_SIM)
     assert abs(1200 * math.log2(f / hz(60))) < 30.0
+
+
+def test_the_jet_front_s_arrival_kicks_the_tube():
+    """FLUTE_PLAN.md "The jet front's arrival": with FRONT the window sees nothing of the jet
+    until its head passes the edge, then the flux's step rings the tube: G4's fundamental 5
+    periods into the note stands far higher over the breath's noise than without it."""
+    from scipy import signal
+
+    midi = 67
+    ctl = fl.held_note(midi, 0.06, fl.median_embouchure(midi), 0.012)
+    saved = jet.FRONT
+    try:
+        jet.FRONT = False
+        off = jet.simulate(fl.pearl_pf661(), ctl)
+        jet.FRONT = True
+        on = jet.simulate(fl.pearl_pf661(), ctl)
+    finally:
+        jet.FRONT = saved
+    assert not off["front"].any()
+    arrive = int(np.flatnonzero(on["front"] > 0)[0])
+    assert np.all(np.abs(on["v_ac"][:arrive]) < 1e-9)  # nothing before the head arrives
+    assert on["front"][-1] == 1.0
+    f0 = hz(midi)
+    sos = signal.butter(2, (0.85 * f0, 1.15 * f0), "bandpass", fs=FS_SIM, output="sos")
+    k = int(5 / f0 * FS_SIM)
+    e_off, e_on = (np.abs(signal.sosfilt(sos, r["radiated"]))[k : k + int(FS_SIM / f0)].max()
+                   for r in (off, on))  # fmt: skip
+    assert 20 * math.log10(e_on / e_off) > 10.0
+
+
+def test_a_sealing_tongue_stops_the_jet_and_restarts_its_front():
+    """FLUTE_PLAN.md "The jet front's arrival": with CHANNEL_STOP a full stop of the breath
+    stops the lips' flow, so the jet's head leaves the lips again when the tongue opens (without
+    it the jet coasts at ~1 / t and never re-arrives), and the restart doesn't click."""
+    midi = 67
+    ctl = fl.held_note(midi, 0.12, fl.median_embouchure(midi), 0.012)
+    n = len(ctl.mouth_pa)
+    a, b = int(0.05 * FS_SIM), int(0.06 * FS_SIM)
+    ctl.mouth_pa[a:b] = 0.0  # a 10 ms tongue stop
+    saved = (jet.FRONT, jet.CHANNEL_STOP)
+    try:
+        jet.FRONT = True
+        jet.CHANNEL_STOP = False
+        coast = jet.simulate(fl.pearl_pf661(), ctl)
+        jet.CHANNEL_STOP = True
+        stop = jet.simulate(fl.pearl_pf661(), ctl)
+    finally:
+        jet.FRONT, jet.CHANNEL_STOP = saved
+    assert coast["uj"][b - 1] > 0.1  # coasting on the channel's inertia
+    assert np.all(coast["front"][a:b] == 1.0)  # its head never left the edge
+    assert np.all(stop["uj"][a:b] == 0.0)
+    assert np.all(stop["front"][a:b] == 0.0)
+    assert stop["front"][b + int(0.01 * FS_SIM)] == 1.0  # the new head has arrived
+
+    # The coasting jet's restart clicks (faster air overtakes the slow air at the edge: the
+    # delayed deflection sweeps its history in a few samples); the new head's kick is gentler.
+    def jump(r):
+        return np.abs(np.diff(r["radiated"][b : min(n, b + int(0.01 * FS_SIM))])).max()
+
+    assert jump(stop) < 0.4 * jump(coast)

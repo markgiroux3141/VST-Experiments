@@ -13,14 +13,15 @@ eighths ~0.366 s (quarter ~82), breaths at the end of bar 4, after bar 8's C5 an
 12's tied A4.
 
 The player (a first sketch of FL2; provisional: model knowledge where not cited):
-- each note's embouchure is its FL1 search cell (``embouchure/search_v3.json``; before it,
-  ``search_v2`` with D6 from ``search_d6``): the pressure, jet length, lip opening, aim and
+- each note's embouchure is its FL1 search cell (``embouchure/search_v4a.json``, the p take
+  ``search_v4a_pp``; earlier v3 / v2): the pressure, jet length, lip opening, aim and
   lip coverage glide to the next note's over EMB_GLIDE_S, centred a little ahead of the note
   (players anticipate);
 - the fingers: each hole's pad moves over FINGER_S (Almeida, Chow, Smith & Wolfe, JASA 126,
   2009, Table I: presses ~10 ms, releases ~16 ms);
-- the tongue (a soft "d"): the breath interrupted to TONGUE_FLOOR for TONGUE_HOLD_S, then
-  rising over TONGUE_RISE_S (Ernoult's thesis 2016: players' rise 8-15 ms 10-90 %);
+- the tongue (a "d" that seals: jet.CHANNEL_STOP): the breath to TONGUE_FLOOR for
+  TONGUE_HOLD_S, then rising over TONGUE_RISE_S (Ernoult's thesis 2016: players' rise 8-15 ms
+  10-90 %);
 - a breath: the pressure off, TONGUE_RISE_S back up from silence;
 - vibrato (``--vibrato``): the breath pulsed ~5 Hz, +-10 % (Fletcher, JASA 57, 1975, s. V),
   on notes of 0.4 s or more, easing in after the attack (``vibrato.envelope``).
@@ -91,7 +92,7 @@ RIT = 1.18
 FINGER_S = 0.012
 EMB_GLIDE_S = 0.03
 EMB_LEAD_S = 0.008
-TONGUE_FLOOR = 0.15
+TONGUE_FLOOR = 0.0  # a sealing tongue (jet.CHANNEL_STOP restarts the jet's front; was 0.15)
 TONGUE_HOLD_S = 0.010
 TONGUE_RISE_S = 0.012
 TONGUE_CLOSE_S = 0.004  # the tongue's closing, a raised cosine (a step clicked)
@@ -175,7 +176,11 @@ def notes(bars: int) -> list[list[Note]]:
 
 # The searches the notes' embouchures come from (embouchure/<name>.json), the first holding a
 # note wins; ``--emb`` sets it (e.g. the soft search for a p take).
-EMB_SOURCES: tuple[str, ...] = ("search_v3_mf", "search_v3", "search_v2", "search_d6")
+# Since 2026-12-02 the user's choice, B: search v4a (the jet's front, alpha_i h 0.4); the p take
+# plays ``--emb search_v4a_pp --tag _p``.
+# Since the tone round (2026-12-02): search v7x (the jet's defaults moved with it: B_OVER_H 1.3, the
+# flux noise; v4a's cells were searched at 0.75).
+EMB_SOURCES: tuple[str, ...] = ("search_v8",)
 
 
 def embouchures(sources: tuple[str, ...] | None = None) -> dict[int, dict]:
@@ -194,7 +199,19 @@ def embouchures(sources: tuple[str, ...] | None = None) -> dict[int, dict]:
     return out
 
 
-def controls(phrase: list[Note], embs: dict[int, dict], vib: bool, seed: int) -> jet.JetControls:
+def source_global(sources: tuple[str, ...] | None = None) -> dict:
+    """The jet constants the first existing search ran with (its JSON's "global"): the
+    passage plays its notes as they were searched (a constant it lacks keeps jet's default)."""
+    for name in sources or EMB_SOURCES:
+        path = fe.OUT / f"{name}.json"
+        if path.exists():
+            return json.loads(path.read_text(encoding="utf-8")).get("global", fe.GLOBAL)
+    return fe.GLOBAL
+
+
+def controls(
+    phrase: list[Note], embs: dict[int, dict], vib: bool, seed: int, turb: float
+) -> jet.JetControls:
     flute = fl.pearl_pf661()
     tail_s = 0.25
     n = int(round((phrase[-1].start_s + phrase[-1].dur_s + tail_s) * FS_SIM))
@@ -262,23 +279,36 @@ def controls(phrase: list[Note], embs: dict[int, dict], vib: bool, seed: int) ->
         window_r_m=emb[:, 4],
         hole_lift_m=lifts,
         face=emb[:, 5],
-        turbulence=np.full(n, float(fe.GLOBAL["turb"])),
+        turbulence=np.full(n, turb),
     )
 
 
-def _render(args: tuple[int, list[Note], bool, tuple[str, ...]]) -> tuple[int, np.ndarray]:
-    k, phrase, vib, sources = args
+def _render(
+    args: tuple[int, list[Note], bool, tuple[str, ...], float, dict],
+) -> tuple[int, np.ndarray]:
+    global TONGUE_FLOOR
+    k, phrase, vib, sources, floor, over = args
+    TONGUE_FLOOR = floor
+    g = {**source_global(sources), **over}
     for c in fe.CONSTS:
-        if c in fe.GLOBAL:
-            setattr(jet, c, fe.GLOBAL[c])
-    ctl = controls(phrase, embouchures(sources), vib, seed=k + 1)
+        if c in g:
+            setattr(jet, c, g[c])
+    ctl = controls(phrase, embouchures(sources), vib, seed=k + 1, turb=float(g["turb"]))
     return k, jet.simulate(fl.pearl_pf661(), ctl, seed=k + 1)["radiated"]
 
 
-def render(bars: int, vib: bool, sources: tuple[str, ...] = EMB_SOURCES) -> np.ndarray:
+def render(
+    bars: int,
+    vib: bool,
+    sources: tuple[str, ...] = EMB_SOURCES,
+    floor: float | None = None,
+    over: dict | None = None,
+) -> np.ndarray:
+    """The passage; `over` sets jet constants over the source search's globals."""
     phrases = notes(bars)
     with ProcessPoolExecutor(min(len(phrases), fe.WORKERS)) as ex:
-        args = [(k, p, vib, sources) for k, p in enumerate(phrases)]
+        f = TONGUE_FLOOR if floor is None else floor
+        args = [(k, p, vib, sources, f, over or {}) for k, p in enumerate(phrases)]
         out = dict(ex.map(_render, args))
     gap = np.zeros(int((BREATH_S - 0.25) * FS_SIM))  # each phrase carries a 0.25 s tail
     parts = []
@@ -298,6 +328,8 @@ def main() -> None:
     ap.add_argument("--bars", type=int, default=16)
     ap.add_argument("--emb", nargs="*", default=None, help="the searches to take embouchures from")
     ap.add_argument("--tag", default="", help="a suffix for the take's file names (e.g. _p)")
+    ap.add_argument("--tongue-floor", type=float, default=None, help="the breath under the tongue")
+    ap.add_argument("--set", nargs="*", default=[], help="jet constants K=V over the search's")
     a = ap.parse_args()
     phrases = notes(a.bars)
     sources = tuple(a.emb) if a.emb else EMB_SOURCES
@@ -305,7 +337,7 @@ def main() -> None:
     missing = sorted({n.midi for p in phrases for n in p} - set(embs))
     print(f"{len(phrases)} phrases, {sum(len(p) for p in phrases)} notes; "
           f"no searched embouchure (nearest used): {[fl.name_of(m) for m in missing]}")  # fmt: skip
-    x = render(a.bars, a.vibrato, sources)
+    x = render(a.bars, a.vibrato, sources, a.tongue_floor, fe.parse_set(a.set))
     y = signal.resample_poly(x, common.FS, int(FS_SIM))
     take = f"bars1-{a.bars}" + a.tag + ("_vibrato" if a.vibrato else "")
     common.finish("sarabande", take, y, root=OUT)

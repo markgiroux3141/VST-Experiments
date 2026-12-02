@@ -33,6 +33,9 @@ eqs 1.1-1.23; Ernoult's thesis 2016, eq. 2.33; de la Cuadra's thesis 2005):
 - The edge's interaction length (EDGE_AVERAGE), the jet's delay carried from its launch
   (CONVECTION) and the pads' viscous gap (PAD_GAP_VISCOUS): FL1 (docs/FLUTE_PLAN.md).
 - Fletcher's dead interval: the jet's first DEAD_M by the lips is shielded from the field.
+- The jet's front (FRONT): nothing reaches the edge until the starting jet's head does, then
+  the flux into the tube there (Verge's Q_in, its mean included) arrives as the head passes: a
+  kick that rings the tube (Fabre et al. 1992; Ernoult's thesis 2016 s. 7.3.1).
 
 The source is explicit (tau is ~40-100 samples at 96 kHz): its d/dt is centred on the
 window's half step from the jet's position one sample apart, both read off the window's
@@ -45,6 +48,7 @@ import math
 from dataclasses import dataclass
 
 import numpy as np
+from scipy import signal
 
 from .air import (  # noqa: F401  (re-exported)
     AIR_VISCOSITY,
@@ -69,13 +73,26 @@ P_ATM = 101325.0
 # (0.4: Auvray, Terrien, Coltman 1968 p. 31; 0.3: de la Cuadra ch. 4); ALPHA_I_H 0.2-0.6
 # (0.3: Auvray citing de la Cuadra and Blanc; 0.4: Terrien eq. 1.4).
 GAMMA = 0.4  # the jet's perturbations convect at GAMMA Uj
-ALPHA_I_H = 0.3  # their spatial growth rate alpha_i = ALPHA_I_H / h
+# 0.4 since 2026-12-02 (the user chose search v4a's flute by ear: faster speech in a passage;
+# FL1 had 0.3).
+ALPHA_I_H = 0.4  # their spatial growth rate alpha_i = ALPHA_I_H / h
 # The jet's half-width at the edge over the lips' opening: Bickley's 0.4 (b = 2 h / 5, the
 # momentum of a Poiseuille exit) or a sharper lip-jet profile's ~0.75 (de la Cuadra saw
 # top-hat-like lip jets; the same momentum argument): 0.75 beat 0.4 in FL1's search
-# (FLUTE_PLAN.md "FL1"). design: chosen by the search (provisional between the two).
-B_OVER_H = 0.75
+# (FLUTE_PLAN.md "FL1"). design: chosen by the search (provisional between the two). 1.3 since
+# 2026-12-02 (``flute_h2_study.py --grid profile``, ``search_v7x``): with the aim to ~1 h it gives
+# the notes their octave harmonic and speaks 2-3x faster than 1.0; wider (1.6-2.0) purifies the
+# tone and loses it again.
+B_OVER_H = 1.3
 ALPHA_VC = 0.6  # the vena contracta of the flow separating at the edge
+# The window's flow separates differently by direction (opt-in, 1 = symmetric, as before): for
+# the flow of one sign (ue < 0) the vena contracta is ALPHA_VC x ALPHA_VC_RATIO. Air leaving the
+# embouchure past the lip plate and the face and air entering past the sharp edge don't separate
+# alike; a direction-dependent loss makes even harmonics, which every other nonlinearity here
+# (the centred tanh, the symmetric loss) can't (the second octave's h2 7-18 dB under the
+# reference with h3-h6 on it). provisional: model knowledge (the ratio fitted,
+# ``scripts/flute_jet_shape.py --grid asym``).
+ALPHA_VC_RATIO = 1.0
 # The drive's sign in the window's equation, with eta = +gain x v_ac (v_ac outward). The loop
 # 1 = -JET_SIGN K j w exp(-j w tau) Y meets its phase at tau ~ T / 4 (St ~ GAMMA / 4, the
 # normal regime) only for -1; +1 oscillates at tau ~ 3 T / 4 (docs/FLUTE_PLAN.md, "The jet").
@@ -128,6 +145,70 @@ PAD_GAP_VISCOUS = True
 # on white noise. provisional: model knowledge (FL0 drafted 5 kHz; FL1's 2.5 kHz puts the
 # second octave's noise floor near Iowa's at 0.003-0.005 b).
 TURB_HZ = 2500.0
+# The jet's own turbulence as sound (2026-12-02): the flux the turbulent jet carries into the
+# tube fluctuates (Re = Uj h / nu ~ 2000: a transitional jet; the edge's broadband aeroacoustic
+# noise). ``TURB_HZ``'s turbulence moves the jet's position, which steers the oscillation (more
+# than 0.003 b knocks notes off their register: FL1 item 6); this one adds to the flux at the
+# edge, JET_NOISE x b Uj x coloured noise (white through a one-pole low-pass at JET_NOISE_HZ:
+# the source's d/dt is then flat above it), gated with the jet's head like the flux itself.
+# Without it the model's noise between the harmonics sat 18-22 dB under the reference flutes'
+# at 1.5-4 kHz (the user: "nasal", "almost synth"). 0 = off (before 2026-12-02); the level and
+# corner are fitted to the reference median's noise floors (design: fitted, the replica can't
+# reach them; ``scripts/flute_breath_noise.py``).
+JET_NOISE = 0.06
+JET_NOISE_HZ = 700.0
+JET_NOISE_POLES = 2  # the low-pass's order (one-pole sections at JET_NOISE_HZ)
+# The flux noise made where the jet crosses the edge (False = stationary, before 2026-12-02):
+# weighted by sech^2((eta - y0) / b), the share of the jet's profile at the edge, so it pulses
+# once a period with the tone (Chafe, ICASSP 1990, "Pulsed noise in self-sustained
+# oscillations of musical instruments"; a stationary noise beside a periodic tone is a
+# synthesizer's breath patch). On since 2026-12-02 (flute_jet_shape.py, flute_breath_noise.py
+# --grid pulsed: the same level 0.06 then fits within 1.8 dB rms, the deflection saturated).
+JET_NOISE_PULSED = True
+# The jet's deflection saturates (0 = linear, before 2026-12-02): eta -> s tanh(eta / s), s =
+# ETA_SAT x b. The linear deflection swings 2-3.5 b past the edge on the searched cells, so the
+# flux b Uj tanh((eta - y0) / b) clips for most of a period, a square wave whose transitions'
+# steepness makes a flat h4-h6 plateau over a weak h2 (the user's "nasal", "almost synth"); a
+# real jet's lateral excursion saturates as it rolls into vortices (provisional: model
+# knowledge; the scale is fitted, ``scripts/flute_jet_shape.py``).
+ETA_SAT = 1.5  # since 2026-12-02: the low register's h2-h6 2.6 -> 1.4 dB rms re the reference
+# Fitted 2026-12-02 (``flute_breath_noise.py --grid two_pole``, ten notes C4-D6 on search_v7x):
+# the noise between the harmonics within 0.4-1.0 dB of the reference median in every band (was
+# 8-21 dB under), all notes speaking, h2-h4 re h1 moved <= 0.1 dB. One pole overshot 4-16 kHz
+# by 14-19 dB at any level (the radiated pressure is the flux's d/dt).
+# The jet's front (the attack; FLUTE_PLAN.md "The jet front's arrival"). A starting jet's head
+# advances slower than the fluid behind it, which piles into the head, so nothing of the jet
+# reaches the edge until the head does; then the flux there jumps from 0 to the jet's (Fabre et
+# al. 1992 phase 2; Ernoult's thesis 2016 s. 7.3.1, Fig. 7.9: "avant impact Uj = 0", the
+# discontinuity at the arrival initiates the oscillation). Off (FL1), the jet's flux is at the
+# edge from the first sample and its d/dt there (Ernoult's eq. 7.10, p_Uj) acts before the jet
+# could: a note grows from the breath's noise. On, the flux into the tube at the edge is Verge's
+# Q_in / H = b Uj (1 - tanh((eta - y0) / b)) (eta outward, y0 into the tube) times the head's
+# passage (0 before the arrival, 1 after), so its mean b Uj counts too (FRONT_MEAN). On by
+# default since 2026-12-02 (the user chose the front's takes, B).
+FRONT = True
+# The head's speed over the jet's (Uj at the lips): a starting jet's head moves at about half
+# the jet's speed; Ernoult's bounds (thesis eqs 4.2-4.3) put the arrival between int Uj dt = W
+# and sqrt(4 h / (3 pi) int Uj dt) = W. provisional: model knowledge (the half).
+FRONT_SPEED = 0.5
+# The head's passage over the edge, as front travel in lip openings h (the head's vortex pair is
+# a few jet widths across, and it spreads as it travels). provisional: model knowledge; 8 since
+# 2026-12-02: at 2 the flux into the tube stepped in ~0.3 ms and every tongued note clicked
+# (+25-30 dB re the note's 2-16 kHz over 1 ms); 8 leaves speech after a tongue unchanged
+# (FLUTE_PLAN.md FL1 item 14), 16 and more changed some held notes.
+FRONT_HEAD_H = 8.0
+# Verge's mean flux into the tube (the "1" of 1 - tanh) counted from the arrival; off, only the
+# fluctuating part is gated (the step is then b Uj tanh(-y0 / b), the other sign).
+FRONT_MEAN = True
+# A closed channel stops the jet (on since 2026-12-02 with FRONT; False = the old coasting
+# jet): where the mouth pressure is 0 (a tongue on the teeth ridge, or no breath) the lips' flow
+# is 0, so the jet's head starts again from the lips when it reopens. Without it the jet coasts
+# on the channel's inertia (Uj ~ 1 / t: 0.5 m/s 10 ms after a full stop) and never re-arrives.
+# provisional: model knowledge (a 'd' tongue seals the airway; Ernoult 2016 ch. 3's attacks
+# start from Uj = 0). As the tongue closes, Uj is held under the pressure's Bernoulli speed
+# sqrt(2 pm / rho) (an instant stop from the coasting jet clicked), and a restarted jet's edge
+# reads only its own air (with FRONT: the launch time never reaches back past the restart).
+CHANNEL_STOP = True
 LIP_CHANNEL_M = 3e-3  # lc, the lips' channel length for Uj's inertia (provisional)
 # Where 'radiated' is heard: LISTEN_R_M from the flute's middle, LISTEN_DEG from its axis toward
 # the head (a microphone in front of the player). FL0 listened abeam the middle (90 deg), where
@@ -571,6 +652,75 @@ def _lagrange4(hist: np.ndarray, pos: float) -> float:
     )
 
 
+ENGINE = "rust"
+
+
+def _run_rust(v: dict) -> tuple:
+    """``simulate``'s time loop in circuitsim (its locals as built for the Python loop)."""
+    import json as _json
+
+    from varimu.sim import fast
+
+    fast.check_build()
+    import circuitsim
+
+    g, fl, ctl = v["g"], v["fl"], v["ctl"]
+    nn, nh = g.nn, v["nh"]
+    kp = v["kp"]
+    hole_j = [int(np.flatnonzero(g.w_hole[:, h])[0]) for h in range(nh)]
+    w_inj, we_inj = v["w_inj"], v["we_inj"]
+    je = int(np.flatnonzero(g.w_emb)[0])
+    e = fl.emb
+    a_b = float(fl.bore.radius(np.array([e.x_m]))[0])
+    t_m = matching_length(a_b, e.r_in_m)
+    t_i = inner_length(a_b, e.r_in_m) + e.r_in_m * 0.5 * (e.r_in_m / a_b) ** 2
+    model = {
+        "fs": float(v["fs"]), "dt": float(v["dt"]), "nn": nn, "nh": nh,
+        "nk": len(LOSS_CORNERS_HZ), "kp": kp.tolist(), "c0": v["c0"].tolist(),
+        "c1": v["c1"].tolist(), "c2": v["c2"].ravel().tolist(), "km": v["km"].ravel().tolist(),
+        "hole_j": hole_j,
+        "hole_w0": [float(g.w_hole[j, h]) for h, j in enumerate(hole_j)],
+        "hole_w1": [float(g.w_hole[j + 1, h]) for h, j in enumerate(hole_j)],
+        "hole_inj0": [float(w_inj[j, h]) for h, j in enumerate(hole_j)],
+        "hole_inj1": [float(w_inj[j + 1, h]) for h, j in enumerate(hole_j)],
+        "l_in": v["l_in"].tolist(), "r_visc": np.atleast_1d(v["r_visc"]).tolist(),
+        "rk_h": v["rk_h"].ravel().tolist(),
+        "emb_j": je, "emb_w0": float(g.w_emb[je]), "emb_w1": float(g.w_emb[je + 1]),
+        "emb_inj0": float(we_inj[je]), "emb_inj1": float(we_inj[je + 1]),
+        "kpn": float(v["kpn"]), "beta": float(v["beta"]), "den_n": float(v["den_n"]),
+        "r_foot": float(v["r_foot"]), "rho_j": float(v["rho_j"]), "emb_c": float(g.emb_c),
+        "re_k": v["re_k"].tolist(), "km_e": v["km_e"].tolist(), "k_xi": float(v["k_xi"]),
+        "riser_len": e.length_m + t_m, "riser_r_in": e.r_in_m, "riser_r_out": e.r_out_m,
+        "riser_inner": t_i / (math.pi * e.r_in_m**2), "alpha_vc": ALPHA_VC,
+        "alpha_vc_ratio": float(ALPHA_VC_RATIO),
+        "lip_channel_m": LIP_CHANNEL_M, "gamma": GAMMA, "alpha_i_h": ALPHA_I_H,
+        "dead_m": DEAD_M, "b_over_h": B_OVER_H, "jet_spread": JET_SPREAD,
+        "edge_average": float(EDGE_AVERAGE), "front": bool(FRONT), "front_speed": FRONT_SPEED,
+        "front_head_h": FRONT_HEAD_H, "front_mean": bool(FRONT_MEAN),
+        "channel_stop": bool(CHANNEL_STOP), "launch": bool(v["launch"]),
+        "fletcher": bool(v["fletcher"]), "delta_d_scale": DELTA_D_SCALE, "jet_sign": JET_SIGN,
+        "jet_noise": float(JET_NOISE), "jet_noise_pulsed": bool(JET_NOISE_PULSED),
+        "eta_sat": float(ETA_SAT),
+    }  # fmt: skip
+    n = v["n"]
+    cols = [ctl.mouth_pa, ctl.jet_w_m, ctl.lip_h_m, ctl.y0_m, v["r_w"], v["face"], v["turb"],
+            v["nz"], v["nzt"], v["nf"]]  # fmt: skip
+    per = np.ascontiguousarray(
+        np.concatenate([np.broadcast_to(np.asarray(c, float), (n,)) for c in cols])
+    )
+    drive = v["drive_pa"]
+    drive = np.zeros(0) if drive is None else np.ascontiguousarray(np.asarray(drive, float)[:n])
+    table = np.ascontiguousarray(np.concatenate([
+        np.broadcast_to(np.asarray(x, float), v["lift"].shape).ravel()
+        for x in (v["l_out"], v["g_rad"], v["k_hole"], v["r_gap"])
+    ]))  # fmt: skip
+    rows = np.ascontiguousarray(v["ridx"].astype(np.uint32))
+    emb, holes, foot, win, vv, eta, uj, front = circuitsim.flute_run(
+        _json.dumps(model), per, drive, rows, table
+    )
+    return emb, holes.reshape(n, nh), foot, win, vv, eta, uj, front
+
+
 def simulate(
     fl: Flute,
     ctl: JetControls,
@@ -579,14 +729,25 @@ def simulate(
     fs: float = FS_SIM,
     drive_pa: np.ndarray | None = None,
     observers: list[tuple[float, float]] | None = None,
+    engine: str | None = None,
 ) -> dict[str, np.ndarray]:
     """Runs the flute over the controls (``drive_pa``: a pressure source at the window in
     the jet's place, for checking the tube's admittance; the jet is then off). Returns
     'radiated' (Pa at the listening point: LISTEN_R_M, LISTEN_DEG; ``observers``: also
     'observed', one row per (x from the cork, y off the axis) point), 'window' (the bore's
     pressure under the embouchure, Pa), 'v_ac' (the window's acoustic velocity, m/s), 'eta'
-    (the jet's deflection at the edge, m), 'uj' (m/s) and 'u_window' (the window's flow, m^3/s)."""
+    (the jet's deflection at the edge, m), 'uj' (m/s), 'u_window' (the window's flow, m^3/s) and
+    'front' (the jet's head's passage over the edge, 0-1; zeros with FRONT off).
+
+    ``engine``: "rust" (the default, ``ENGINE``: circuitsim's ``flute_run``,
+    crates/circuitsim/src/flute.rs, ~50x faster) or "python" (this loop, the reference;
+    ``tests/test_flute_rust.py`` keeps them together). Everything but the time loop is built
+    here for both."""
     from varimu.invented.common import rng
+
+    engine = engine or ENGINE
+    if engine not in ("rust", "python"):
+        raise ValueError(f"engine {engine!r}: 'rust' or 'python'")
 
     g = grid(fl, air, fs)
     dt = g.dt
@@ -602,7 +763,10 @@ def simulate(
     we_inj = kp * g.w_emb
     # The holes: inner mass fixed; outer mass from the pad's height (Dalmont), the jet's loss
     # through the curtain 2 pi b h (at most the hole).
-    lift = np.asarray(ctl.hole_lift_m)
+    lift_all = np.asarray(ctl.hole_lift_m, dtype=float)
+    new_row = np.concatenate([[True], np.any(lift_all[1:] != lift_all[:-1], axis=1)])
+    ridx = np.cumsum(new_row) - 1  # each sample's lift state
+    lift = lift_all[new_row]
     ah = np.maximum(hole_area(lift, b), 1e-14)
     lo_len = np.stack([hole_outer_length(fl, k, lift[:, k]) for k in range(nh)], axis=1)
     l_in = g.hole_l_in
@@ -656,6 +820,13 @@ def simulate(
         acc = a_lp * acc + (1 - a_lp) * noise[i]
         nz[i] = acc
     nz /= max(float(np.std(nz)), 1e-30)
+    nf = np.zeros(n)  # the flux's turbulence (JET_NOISE), unit rms
+    if JET_NOISE > 0:
+        nf = rng(seed, "flute jet flux noise").standard_normal(n)
+        a_f = math.exp(-2 * math.pi * JET_NOISE_HZ * dt)
+        for _ in range(JET_NOISE_POLES):
+            nf = signal.lfilter([1 - a_f], [1, -a_f], nf)
+        nf /= max(float(np.std(nf)), 1e-30)
     nzt = np.zeros(n)
     if TAU_JITTER > 0:
         nt = rng(seed, "flute jet convection").standard_normal(n)
@@ -686,19 +857,33 @@ def simulate(
     g_prev = 0.0
     launch = CONVECTION == "launch"
     x_conv = np.zeros(n + 1)  # the convection's distance travelled, int GAMMA Uj dt, at t_i
+    x_front = 0.0  # the jet's head, from the lips (FRONT)
+    i_born = 0.0  # the sample the jet (re)started at: its first air (FRONT)
+    stopped = True
+    out_front = np.zeros(n)  # the head's passage over the edge, 0-1
     out_win = np.zeros(n)
     out_v = np.zeros(n)
     out_eta = np.zeros(n)
     out_uj = np.zeros(n)
     out_emb = np.zeros(n)
     pm_arr = ctl.mouth_pa
-    for i in range(n):
+    if engine == "rust":
+        res = _run_rust(locals())
+        out_emb, u_hist, foot_hist, out_win, out_v, out_eta, out_uj, out_front = res
+        n_loop = 0
+    else:
+        n_loop = n
+    for i in range(n_loop):
         # The jet's speed (the lips' channel's inertia, implicit).
         pm = max(float(pm_arr[i]), 0.0)
         lc = LIP_CHANNEL_M
         # rho lc (Uj' - Uj) / dt + rho Uj'^2 / 2 = pm
         aq = 0.5 * dt / lc
         uj = (-1 + math.sqrt(1 + 4 * aq * (uj + dt * pm / (rho_j * lc)))) / (2 * aq)
+        if CHANNEL_STOP:
+            # The closing tongue throttles the channel: the jet no faster than the pressure
+            # behind it drives it (0 when sealed; an instant stop from a coasting jet clicked).
+            uj = min(uj, math.sqrt(2 * pm / rho_j))
         # The jet's position at t_{i+1} (its d/dt is centred on the window's half step).
         wj = float(ctl.jet_w_m[i])
         hj = float(ctl.lip_h_m[i])
@@ -707,6 +892,8 @@ def simulate(
         dp_src = 0.0
         g_now = 0.0
         x_conv[i + 1] = x_conv[i] + GAMMA * uj * dt
+        if uj > 0.05 and stopped:
+            i_born, stopped = float(i), False
         if launch:
             # The launch time s with x_conv(t_{i+1}) - x_conv(s) = wa, in samples back.
             target = x_conv[i + 1] - wa
@@ -716,6 +903,11 @@ def simulate(
             else:
                 frac = (target - x_conv[k]) / max(x_conv[k + 1] - x_conv[k], 1e-30)
                 tau_launch = ((i + 1) - (k + frac)) * dt
+            if FRONT and i_born > 0 and ((i + 1) - i_born) * dt < tau_launch:
+                # A restarted jet: the air at the edge is its own, the head's first air at the
+                # latest (the stopped jet's air is gone; reading it jumped the launch time across
+                # the stop and clicked).
+                tau_launch = ((i + 1) - i_born) * dt
         if uj > 0.05:
             tau = (tau_launch if launch else wa / (GAMMA * uj)) * (1 + nzt[i])
             pos = (i + 2) - tau * fs - 0.5  # t_{i+1} - tau on the half-step history
@@ -738,10 +930,28 @@ def simulate(
                     v_del = _lagrange4(v_hist, pos) if pos >= 1 else 0.0
                 eta = gain * v_del
             eta += bj * turb[i] * nz[i]
-            g_now = bj * uj * math.tanh((eta - float(ctl.y0_m[i])) / bj)
+            if ETA_SAT > 0:
+                s_sat = ETA_SAT * bj
+                eta = s_sat * math.tanh(eta / s_sat)
+            arg = (eta - float(ctl.y0_m[i])) / bj
+            g_now = bj * uj * math.tanh(arg)
+            if JET_NOISE_PULSED:
+                g_now += JET_NOISE * bj * uj * nf[i] / math.cosh(arg) ** 2
+            else:
+                g_now += JET_NOISE * bj * uj * nf[i]
+            if FRONT:
+                # The head's passage over the edge, smoothstep over FRONT_HEAD_H h of travel.
+                x_front += FRONT_SPEED * uj * dt
+                r = min(max((x_front - wj) / (FRONT_HEAD_H * hj), 0.0), 1.0)
+                r = r * r * (3 - 2 * r)
+                out_front[i] = r
+                g_now = r * (g_now - bj * uj) if FRONT_MEAN else r * g_now
             delta_d = DELTA_D_SCALE * 4 / math.pi * math.sqrt(2 * hj * wj)
             dp_src = JET_SIGN * rho_j * delta_d / wj * (g_now - g_prev) / dt
             out_eta[i] = eta
+        else:
+            x_front = 0.0  # the jet has stopped: a new one starts from the lips
+            stopped = True
         g_prev = g_now
         if drive_pa is not None:
             dp_src = float(drive_pa[i])
@@ -753,10 +963,11 @@ def simulate(
         q -= c1 * (p[1:] - p[:-1])
         q -= (c2 * dq).sum(axis=0)
         ph = w_t @ p
-        lo = l_out[i]
-        gr = g_rad[i]
+        ri = ridx[i]
+        lo = l_out[ri]
+        gr = g_rad[ri]
         u = (l_in * u / dt + ph + gr * phi_o / lo + (rk_h * mh).sum(axis=0)) / (
-            l_in / dt + k_hole[i] * np.abs(u) + gr + r_visc + r_gap[i]
+            l_in / dt + k_hole[ri] * np.abs(u) + gr + r_visc + r_gap[ri]
         )
         mh += km * (u - mh)
         phi_o += dt * gr * (u - phi_o / lo)
@@ -767,7 +978,8 @@ def simulate(
         l_e = riser_mass(fl, g, rw)
         l_wr = window_mass(g, rw, float(face[i]))
         gw = 1.0 / (sw / (rho_j * g.emb_c) + dt / l_wr)
-        k_los = rho_j / (2 * (ALPHA_VC * sw) ** 2)
+        a_vc = ALPHA_VC * ALPHA_VC_RATIO if ue < 0 else ALPHA_VC
+        k_los = rho_j / (2 * (a_vc * sw) ** 2)
         pe = float(g.w_emb @ p)
         rk = re_k * (rho_j * g.emb_c / sw)
         ue = (l_e * ue / dt + pe - dp_src + gw * phi_w / l_wr + float(rk @ me)) / (
@@ -811,4 +1023,5 @@ def simulate(
         "eta": out_eta,
         "uj": out_uj,
         "u_window": out_emb,
+        "front": out_front,
     }

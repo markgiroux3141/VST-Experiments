@@ -1030,7 +1030,10 @@ mod tests {
         let n = 200_000;
         let (half, tol) = (48_000.0, 0.02); // fs / 2; ~3 sigma of a 200k-sample variance
         let close = |got: f64, want: f64, what: &str| {
-            assert!((got / want - 1.0).abs() < tol, "{what}: {got:e} vs {want:e}");
+            assert!(
+                (got / want - 1.0).abs() < tol,
+                "{what}: {got:e} vs {want:e}"
+            );
         };
         let b = transistor_columns(false, 0.0, n);
         close(var(&b[0]), 2.0 * Q_E * 1e-3 * half, "BJT collector 2 q Ic");

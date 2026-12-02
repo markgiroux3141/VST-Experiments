@@ -19,6 +19,7 @@ pub mod devices;
 pub mod dk;
 pub mod events;
 pub mod fastmath;
+pub mod flute;
 pub mod harp;
 pub mod invented;
 pub mod ir;

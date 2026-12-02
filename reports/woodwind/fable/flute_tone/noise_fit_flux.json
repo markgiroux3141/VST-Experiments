@@ -1,0 +1,4417 @@
+{
+"emb": "search_ern_pp_level",
+"rows": [
+{
+"midi": 62,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.01,
+"JET_NOISE_HZ": 400.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-42.83,
+-41.35,
+-40.94,
+-42.85,
+-39.46
+],
+"shimmer_h1_db": 0.005036041117161824,
+"jitter_c": 0.1461315033104739,
+"cents": -1.7910279188942275,
+"t1": 0.8562900519830285,
+"speak_ms": 64.22916666666667
+},
+{
+"midi": 62,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.01,
+"JET_NOISE_HZ": 700.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-38.92,
+-35.89,
+-34.87,
+-38.35,
+-37.17
+],
+"shimmer_h1_db": 0.00410244306803225,
+"jitter_c": 0.1930685697054032,
+"cents": -1.7889759263625602,
+"t1": 0.856137520664831,
+"speak_ms": 65.02083333333333
+},
+{
+"midi": 62,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.01,
+"JET_NOISE_HZ": 1500.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-36.82,
+-30.58,
+-26.98,
+-29.75,
+-29.99
+],
+"shimmer_h1_db": 0.0028240791141750333,
+"jitter_c": 0.2857036698189484,
+"cents": -1.8111903174881165,
+"t1": 0.8533821842155387,
+"speak_ms": 65.8125
+},
+{
+"midi": 62,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.01,
+"JET_NOISE_HZ": 3000.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-37.95,
+-29.34,
+-22.15,
+-22.46,
+-21.91
+],
+"shimmer_h1_db": 0.0020064493809455654,
+"jitter_c": 0.6731383891146621,
+"cents": -1.83154164788224,
+"t1": 0.8490073164366129,
+"speak_ms": 66.02083333333333
+},
+{
+"midi": 62,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.02,
+"JET_NOISE_HZ": 400.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-36.84,
+-35.72,
+-35.69,
+-39.25,
+-37.73
+],
+"shimmer_h1_db": 0.010175981436197523,
+"jitter_c": 0.29464714300548456,
+"cents": -1.7412782758136631,
+"t1": 0.8562605531855504,
+"speak_ms": 62.89583333333333
+},
+{
+"midi": 62,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.02,
+"JET_NOISE_HZ": 700.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-32.91,
+-29.94,
+-29.16,
+-33.01,
+-33.2
+],
+"shimmer_h1_db": 0.008419523855539216,
+"jitter_c": 0.41908657059924637,
+"cents": -1.7314256974730802,
+"t1": 0.8548995326177776,
+"speak_ms": 64.35416666666667
+},
+{
+"midi": 62,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.02,
+"JET_NOISE_HZ": 1500.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-30.82,
+-24.63,
+-20.9,
+-23.88,
+-24.35
+],
+"shimmer_h1_db": 0.005721822410592356,
+"jitter_c": 0.7553424910538645,
+"cents": -1.76643407233102,
+"t1": 0.845184776422425,
+"speak_ms": 66.0
+},
+{
+"midi": 62,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.02,
+"JET_NOISE_HZ": 3000.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-32.01,
+-23.51,
+-16.21,
+-16.57,
+-16.05
+],
+"shimmer_h1_db": 0.004026413160656898,
+"jitter_c": 1.7647353507927854,
+"cents": -1.8101867451848486,
+"t1": 0.8282200382234872,
+"speak_ms": 66.53125
+},
+{
+"midi": 62,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.04,
+"JET_NOISE_HZ": 400.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-30.84,
+-29.79,
+-29.98,
+-34.08,
+-34.14
+],
+"shimmer_h1_db": 0.02081697957690473,
+"jitter_c": 0.5963869256269065,
+"cents": -1.644140653002762,
+"t1": 0.8542020626150818,
+"speak_ms": 60.354166666666664
+},
+{
+"midi": 62,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.04,
+"JET_NOISE_HZ": 700.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-26.92,
+-24.09,
+-23.11,
+-27.21,
+-27.93
+],
+"shimmer_h1_db": 0.017792706912523465,
+"jitter_c": 0.9950376953741353,
+"cents": -1.6150332946625883,
+"t1": 0.8470902032315294,
+"speak_ms": 62.916666666666664
+},
+{
+"midi": 62,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.04,
+"JET_NOISE_HZ": 1500.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-24.94,
+-19.1,
+-14.96,
+-18.03,
+-18.59
+],
+"shimmer_h1_db": 0.011967558501961283,
+"jitter_c": 1.78117956823766,
+"cents": -1.6558287223391563,
+"t1": 0.8122909513490957,
+"speak_ms": 66.27083333333333
+},
+{
+"midi": 62,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.04,
+"JET_NOISE_HZ": 3000.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": null,
+"shimmer_h1_db": null,
+"jitter_c": null,
+"cents": -1.72843411858414,
+"t1": null,
+"speak_ms": 67.72916666666666
+},
+{
+"midi": 62,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.08,
+"JET_NOISE_HZ": 400.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-24.87,
+-23.83,
+-24.03,
+-28.35,
+-29.06
+],
+"shimmer_h1_db": 0.042878902679812016,
+"jitter_c": 1.2806146327031296,
+"cents": -1.4579675895589315,
+"t1": 0.8425628810076616,
+"speak_ms": 55.4375
+},
+{
+"midi": 62,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.08,
+"JET_NOISE_HZ": 700.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-21.08,
+-18.42,
+-17.02,
+-21.39,
+-22.28
+],
+"shimmer_h1_db": 0.038594931161265694,
+"jitter_c": 2.0167538011638753,
+"cents": -1.4064069579508105,
+"t1": 0.8105880352413566,
+"speak_ms": 59.88541666666667
+},
+{
+"midi": 62,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.08,
+"JET_NOISE_HZ": 1500.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": null,
+"shimmer_h1_db": null,
+"jitter_c": null,
+"cents": -1.457751296466773,
+"t1": null,
+"speak_ms": 66.52083333333333
+},
+{
+"midi": 62,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.08,
+"JET_NOISE_HZ": 3000.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": null,
+"shimmer_h1_db": null,
+"jitter_c": null,
+"cents": -1.5383955360499935,
+"t1": null,
+"speak_ms": 70.59375
+},
+{
+"midi": 62,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.01,
+"JET_NOISE_HZ": 400.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-42.75,
+-40.85,
+-38.91,
+-38.55,
+-34.01
+],
+"shimmer_h1_db": 0.005110436969393924,
+"jitter_c": 0.14532923283283603,
+"cents": -1.7943237890855628,
+"t1": 0.8562022057566725,
+"speak_ms": 64.20833333333334
+},
+{
+"midi": 62,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.01,
+"JET_NOISE_HZ": 700.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-38.88,
+-35.71,
+-34.26,
+-36.33,
+-33.21
+],
+"shimmer_h1_db": 0.004164019515941116,
+"jitter_c": 0.1988649060914462,
+"cents": -1.7923085819563216,
+"t1": 0.8560555086411644,
+"speak_ms": 65.0
+},
+{
+"midi": 62,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.01,
+"JET_NOISE_HZ": 1500.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-36.8,
+-30.53,
+-26.83,
+-29.42,
+-28.89
+],
+"shimmer_h1_db": 0.002866278172954083,
+"jitter_c": 0.29370187027858763,
+"cents": -1.8145460134520313,
+"t1": 0.8533011632740308,
+"speak_ms": 65.79166666666667
+},
+{
+"midi": 62,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.01,
+"JET_NOISE_HZ": 3000.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-37.93,
+-29.33,
+-22.08,
+-22.39,
+-21.71
+],
+"shimmer_h1_db": 0.0020482771029427744,
+"jitter_c": 0.6812784452559604,
+"cents": -1.8348772698415114,
+"t1": 0.8489223757729585,
+"speak_ms": 66.0
+},
+{
+"midi": 62,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.02,
+"JET_NOISE_HZ": 400.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-36.81,
+-35.55,
+-34.99,
+-36.88,
+-33.43
+],
+"shimmer_h1_db": 0.010246076691057501,
+"jitter_c": 0.2904473607496182,
+"cents": -1.7445736016072575,
+"t1": 0.8561844462870609,
+"speak_ms": 62.864583333333336
+},
+{
+"midi": 62,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.02,
+"JET_NOISE_HZ": 700.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-32.9,
+-29.87,
+-28.99,
+-32.36,
+-31.15
+],
+"shimmer_h1_db": 0.00847511761187465,
+"jitter_c": 0.4210569729483621,
+"cents": -1.7346854861149574,
+"t1": 0.8548443184870165,
+"speak_ms": 64.33333333333334
+},
+{
+"midi": 62,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.02,
+"JET_NOISE_HZ": 1500.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-30.82,
+-24.62,
+-20.85,
+-23.78,
+-24.01
+],
+"shimmer_h1_db": 0.005756937033112913,
+"jitter_c": 0.7699362538327346,
+"cents": -1.7697438142382218,
+"t1": 0.8451407321475465,
+"speak_ms": 65.97916666666667
+},
+{
+"midi": 62,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.02,
+"JET_NOISE_HZ": 3000.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-32.01,
+-23.56,
+-16.19,
+-16.54,
+-16.0
+],
+"shimmer_h1_db": 0.0040586597396213495,
+"jitter_c": 1.7901013844502771,
+"cents": -1.8135623442640585,
+"t1": 0.8281759190919731,
+"speak_ms": 66.5
+},
+{
+"midi": 62,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.04,
+"JET_NOISE_HZ": 400.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-30.83,
+-29.73,
+-29.8,
+-33.24,
+-31.71
+],
+"shimmer_h1_db": 0.02088220520560084,
+"jitter_c": 0.5902594755620626,
+"cents": -1.6472709436633504,
+"t1": 0.8541498293109712,
+"speak_ms": 60.333333333333336
+},
+{
+"midi": 62,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.04,
+"JET_NOISE_HZ": 700.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-26.92,
+-24.06,
+-23.06,
+-27.01,
+-27.21
+],
+"shimmer_h1_db": 0.01783937305542391,
+"jitter_c": 0.993458873056431,
+"cents": -1.6177369281319733,
+"t1": 0.8470735995243411,
+"speak_ms": 62.89583333333333
+},
+{
+"midi": 62,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.04,
+"JET_NOISE_HZ": 1500.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-24.94,
+-19.09,
+-14.95,
+-18.01,
+-18.49
+],
+"shimmer_h1_db": 0.011998302228274665,
+"jitter_c": 1.789728657930879,
+"cents": -1.6584479768787845,
+"t1": 0.8122273968766842,
+"speak_ms": 66.25
+},
+{
+"midi": 62,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.04,
+"JET_NOISE_HZ": 3000.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": null,
+"shimmer_h1_db": null,
+"jitter_c": null,
+"cents": -1.73146843648709,
+"t1": null,
+"speak_ms": 67.70833333333333
+},
+{
+"midi": 62,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.08,
+"JET_NOISE_HZ": 400.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-24.86,
+-23.83,
+-23.94,
+-28.08,
+-28.14
+],
+"shimmer_h1_db": 0.04294058776631228,
+"jitter_c": 1.269751958420227,
+"cents": -1.460560380174451,
+"t1": 0.8425485899555915,
+"speak_ms": 55.41666666666667
+},
+{
+"midi": 62,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.08,
+"JET_NOISE_HZ": 700.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-21.08,
+-18.39,
+-17.01,
+-21.35,
+-22.06
+],
+"shimmer_h1_db": 0.0386268137815181,
+"jitter_c": 1.9968305829357853,
+"cents": -1.407731934127594,
+"t1": 0.8106504613880833,
+"speak_ms": 59.875
+},
+{
+"midi": 62,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.08,
+"JET_NOISE_HZ": 1500.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": null,
+"shimmer_h1_db": null,
+"jitter_c": null,
+"cents": -1.4585536767089835,
+"t1": null,
+"speak_ms": 66.5
+},
+{
+"midi": 62,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.08,
+"JET_NOISE_HZ": 3000.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": null,
+"shimmer_h1_db": null,
+"jitter_c": null,
+"cents": -1.5395641251620824,
+"t1": null,
+"speak_ms": 70.57291666666667
+},
+{
+"midi": 65,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.01,
+"JET_NOISE_HZ": 400.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-49.52,
+-43.82,
+-46.07,
+-49.2,
+-45.74
+],
+"shimmer_h1_db": 0.004558174104966171,
+"jitter_c": 0.0839237917695821,
+"cents": -1.7956567586679968,
+"t1": 0.9136635864122071,
+"speak_ms": 70.91666666666667
+},
+{
+"midi": 65,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.01,
+"JET_NOISE_HZ": 700.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-46.56,
+-38.29,
+-40.09,
+-44.59,
+-43.55
+],
+"shimmer_h1_db": 0.004991768804214567,
+"jitter_c": 0.10692992820458858,
+"cents": -1.8024653876435184,
+"t1": 0.9141104248013286,
+"speak_ms": 70.83333333333333
+},
+{
+"midi": 65,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.01,
+"JET_NOISE_HZ": 1500.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-45.13,
+-33.19,
+-32.08,
+-36.03,
+-36.47
+],
+"shimmer_h1_db": 0.004044912565858134,
+"jitter_c": 0.1806564896697171,
+"cents": -1.8045958531444346,
+"t1": 0.913516844871335,
+"speak_ms": 70.25
+},
+{
+"midi": 65,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.01,
+"JET_NOISE_HZ": 3000.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-46.4,
+-32.12,
+-27.37,
+-28.84,
+-28.36
+],
+"shimmer_h1_db": 0.0029582095722052067,
+"jitter_c": 0.392820006913581,
+"cents": -1.7989155579865501,
+"t1": 0.9120425951634928,
+"speak_ms": 69.9375
+},
+{
+"midi": 65,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.02,
+"JET_NOISE_HZ": 400.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-44.13,
+-37.91,
+-40.87,
+-45.47,
+-44.11
+],
+"shimmer_h1_db": 0.009012085697547507,
+"jitter_c": 0.1639824510661226,
+"cents": -1.798283443910808,
+"t1": 0.9133922031878635,
+"speak_ms": 72.35416666666666
+},
+{
+"midi": 65,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.02,
+"JET_NOISE_HZ": 700.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-40.8,
+-32.36,
+-34.32,
+-39.26,
+-39.66
+],
+"shimmer_h1_db": 0.009927466499185621,
+"jitter_c": 0.20748588662366232,
+"cents": -1.8141121046438553,
+"t1": 0.9140326529193606,
+"speak_ms": 72.17708333333334
+},
+{
+"midi": 65,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.02,
+"JET_NOISE_HZ": 1500.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-39.3,
+-27.5,
+-25.98,
+-30.1,
+-30.81
+],
+"shimmer_h1_db": 0.007999108218181394,
+"jitter_c": 0.5224267557416009,
+"cents": -1.8144977146173493,
+"t1": 0.911456391716413,
+"speak_ms": 70.95833333333333
+},
+{
+"midi": 65,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.02,
+"JET_NOISE_HZ": 3000.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-40.7,
+-26.52,
+-21.35,
+-22.85,
+-22.43
+],
+"shimmer_h1_db": 0.005816222561716484,
+"jitter_c": 1.4370623140616667,
+"cents": -1.802864109245263,
+"t1": 0.9062101721972871,
+"speak_ms": 70.34375
+},
+{
+"midi": 65,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.04,
+"JET_NOISE_HZ": 400.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-38.14,
+-31.94,
+-35.08,
+-40.3,
+-40.6
+],
+"shimmer_h1_db": 0.017616710647661835,
+"jitter_c": 0.32600623985580723,
+"cents": -1.8003646164056772,
+"t1": 0.9120351035632279,
+"speak_ms": 75.59375
+},
+{
+"midi": 65,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.04,
+"JET_NOISE_HZ": 700.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-34.8,
+-26.79,
+-28.22,
+-33.41,
+-34.4
+],
+"shimmer_h1_db": 0.01973061305825897,
+"jitter_c": 0.45903777915537114,
+"cents": -1.8412358515314358,
+"t1": 0.9120530229245861,
+"speak_ms": 75.22916666666667
+},
+{
+"midi": 65,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.04,
+"JET_NOISE_HZ": 1500.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-33.24,
+-21.82,
+-20.06,
+-24.12,
+-24.94
+],
+"shimmer_h1_db": 0.015722638548472084,
+"jitter_c": 1.644344910227305,
+"cents": -1.8247146377093582,
+"t1": 0.9010901015618674,
+"speak_ms": 72.42708333333334
+},
+{
+"midi": 65,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.04,
+"JET_NOISE_HZ": 3000.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-34.76,
+-20.81,
+-15.42,
+-16.94,
+-16.52
+],
+"shimmer_h1_db": 0.010350547154828069,
+"jitter_c": 5.819762062582894,
+"cents": -1.8064049716158481,
+"t1": 0.8824040085763458,
+"speak_ms": 71.27083333333334
+},
+{
+"midi": 65,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.08,
+"JET_NOISE_HZ": 400.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-32.16,
+-26.16,
+-29.15,
+-34.54,
+-35.53
+],
+"shimmer_h1_db": 0.0327384210196483,
+"jitter_c": 0.6819738073434158,
+"cents": -1.7838128864859746,
+"t1": 0.9047591831530598,
+"speak_ms": 85.0625
+},
+{
+"midi": 65,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.08,
+"JET_NOISE_HZ": 700.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-28.33,
+-20.9,
+-22.24,
+-27.47,
+-28.64
+],
+"shimmer_h1_db": 0.03925467860889118,
+"jitter_c": 1.271594043189332,
+"cents": -1.85675174985377,
+"t1": 0.8978541921954949,
+"speak_ms": 85.46875
+},
+{
+"midi": 65,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.08,
+"JET_NOISE_HZ": 1500.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-26.56,
+-16.16,
+-14.13,
+-18.26,
+-19.11
+],
+"shimmer_h1_db": 0.03032115845987646,
+"jitter_c": 4.616246658151486,
+"cents": -1.7607091325967723,
+"t1": 0.8575935100181654,
+"speak_ms": 75.42708333333334
+},
+{
+"midi": 65,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.08,
+"JET_NOISE_HZ": 3000.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": null,
+"shimmer_h1_db": null,
+"jitter_c": null,
+"cents": -1.75986762694104,
+"t1": null,
+"speak_ms": 73.55208333333334
+},
+{
+"midi": 65,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.01,
+"JET_NOISE_HZ": 400.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-49.49,
+-43.45,
+-44.02,
+-45.08,
+-40.26
+],
+"shimmer_h1_db": 0.004569275462594178,
+"jitter_c": 0.08375305287786095,
+"cents": -1.794914987321517,
+"t1": 0.9136302969996901,
+"speak_ms": 70.92708333333333
+},
+{
+"midi": 65,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.01,
+"JET_NOISE_HZ": 700.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-46.55,
+-38.15,
+-39.53,
+-42.67,
+-39.51
+],
+"shimmer_h1_db": 0.005020265850115484,
+"jitter_c": 0.10822031691860058,
+"cents": -1.8018384259540141,
+"t1": 0.9140760593455857,
+"speak_ms": 70.84375
+},
+{
+"midi": 65,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.01,
+"JET_NOISE_HZ": 1500.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-45.12,
+-33.13,
+-31.97,
+-35.73,
+-35.31
+],
+"shimmer_h1_db": 0.004089402682614562,
+"jitter_c": 0.18466939174402885,
+"cents": -1.8040842186087667,
+"t1": 0.9134825904131147,
+"speak_ms": 70.26041666666667
+},
+{
+"midi": 65,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.01,
+"JET_NOISE_HZ": 3000.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-46.38,
+-32.09,
+-27.29,
+-28.77,
+-28.15
+],
+"shimmer_h1_db": 0.0030091272925605707,
+"jitter_c": 0.40073408643024455,
+"cents": -1.7983985299560146,
+"t1": 0.9120108796655747,
+"speak_ms": 69.94791666666667
+},
+{
+"midi": 65,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.02,
+"JET_NOISE_HZ": 400.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-44.13,
+-37.8,
+-40.18,
+-43.23,
+-39.73
+],
+"shimmer_h1_db": 0.009017639572406685,
+"jitter_c": 0.16236184853138014,
+"cents": -1.7974436821964712,
+"t1": 0.9133587071444826,
+"speak_ms": 72.36458333333333
+},
+{
+"midi": 65,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.02,
+"JET_NOISE_HZ": 700.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-40.8,
+-32.32,
+-34.11,
+-38.62,
+-37.53
+],
+"shimmer_h1_db": 0.00995588683281124,
+"jitter_c": 0.20778223680795832,
+"cents": -1.8135361468006703,
+"t1": 0.9140003012381458,
+"speak_ms": 72.1875
+},
+{
+"midi": 65,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.02,
+"JET_NOISE_HZ": 1500.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-39.3,
+-27.49,
+-26.04,
+-30.02,
+-30.46
+],
+"shimmer_h1_db": 0.008044837290168402,
+"jitter_c": 0.5222839860074756,
+"cents": -1.8141706610339947,
+"t1": 0.9114150838246602,
+"speak_ms": 70.96875
+},
+{
+"midi": 65,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.02,
+"JET_NOISE_HZ": 3000.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-40.69,
+-26.51,
+-21.34,
+-22.85,
+-22.37
+],
+"shimmer_h1_db": 0.005868032973776249,
+"jitter_c": 1.4397345496041805,
+"cents": -1.8024864373345189,
+"t1": 0.9061842453266349,
+"speak_ms": 70.35416666666666
+},
+{
+"midi": 65,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.04,
+"JET_NOISE_HZ": 400.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-38.14,
+-31.91,
+-34.83,
+-39.5,
+-38.09
+],
+"shimmer_h1_db": 0.01761012447501782,
+"jitter_c": 0.3237213631985612,
+"cents": -1.7992974887207362,
+"t1": 0.9119984557841974,
+"speak_ms": 75.60416666666667
+},
+{
+"midi": 65,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.04,
+"JET_NOISE_HZ": 700.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-34.8,
+-26.77,
+-28.2,
+-33.27,
+-33.65
+],
+"shimmer_h1_db": 0.01976268293241544,
+"jitter_c": 0.4599607456518171,
+"cents": -1.8409052868486513,
+"t1": 0.9120285040822589,
+"speak_ms": 75.22916666666667
+},
+{
+"midi": 65,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.04,
+"JET_NOISE_HZ": 1500.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-33.13,
+-21.81,
+-20.03,
+-24.11,
+-24.84
+],
+"shimmer_h1_db": 0.015771816374875264,
+"jitter_c": 1.6474663305474675,
+"cents": -1.8248777285637854,
+"t1": 0.9010749418176441,
+"speak_ms": 72.4375
+},
+{
+"midi": 65,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.04,
+"JET_NOISE_HZ": 3000.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-34.76,
+-20.83,
+-15.44,
+-16.94,
+-16.5
+],
+"shimmer_h1_db": 0.010385178539585727,
+"jitter_c": 5.824327701775716,
+"cents": -1.806380197031629,
+"t1": 0.8823142750486899,
+"speak_ms": 71.28125
+},
+{
+"midi": 65,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.08,
+"JET_NOISE_HZ": 400.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-32.16,
+-26.16,
+-29.1,
+-34.32,
+-34.59
+],
+"shimmer_h1_db": 0.032681641755464806,
+"jitter_c": 0.6808990733168496,
+"cents": -1.7824047843991941,
+"t1": 0.9046774222155624,
+"speak_ms": 85.04166666666667
+},
+{
+"midi": 65,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.08,
+"JET_NOISE_HZ": 700.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-28.33,
+-20.89,
+-22.24,
+-27.43,
+-28.42
+],
+"shimmer_h1_db": 0.03929125946289082,
+"jitter_c": 1.2677186528467375,
+"cents": -1.8577316066229619,
+"t1": 0.8978767244970223,
+"speak_ms": 85.48958333333333
+},
+{
+"midi": 65,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.08,
+"JET_NOISE_HZ": 1500.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-26.56,
+-16.16,
+-14.13,
+-18.26,
+-19.08
+],
+"shimmer_h1_db": 0.03035312248679931,
+"jitter_c": 4.629267569511861,
+"cents": -1.7614732098828,
+"t1": 0.8576025829669396,
+"speak_ms": 75.44791666666667
+},
+{
+"midi": 65,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.08,
+"JET_NOISE_HZ": 3000.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": null,
+"shimmer_h1_db": null,
+"jitter_c": null,
+"cents": -1.7605869598194255,
+"t1": null,
+"speak_ms": 73.57291666666667
+},
+{
+"midi": 69,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.01,
+"JET_NOISE_HZ": 400.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-51.48,
+-50.11,
+-54.17,
+-57.95,
+-55.6
+],
+"shimmer_h1_db": 0.0025080780525757723,
+"jitter_c": 0.03810722697049681,
+"cents": -0.3777295799185283,
+"t1": 0.89246578875987,
+"speak_ms": 59.88541666666667
+},
+{
+"midi": 69,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.01,
+"JET_NOISE_HZ": 700.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-50.51,
+-45.78,
+-48.32,
+-53.44,
+-53.49
+],
+"shimmer_h1_db": 0.002461162666723721,
+"jitter_c": 0.04788735529977173,
+"cents": -0.37694422969056535,
+"t1": 0.8926921956468528,
+"speak_ms": 60.1875
+},
+{
+"midi": 69,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.01,
+"JET_NOISE_HZ": 1500.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-49.58,
+-40.93,
+-40.87,
+-45.03,
+-46.46
+],
+"shimmer_h1_db": 0.0018565529682938954,
+"jitter_c": 0.05910925533024971,
+"cents": -0.3743701457280588,
+"t1": 0.8930768764928259,
+"speak_ms": 60.791666666666664
+},
+{
+"midi": 69,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.01,
+"JET_NOISE_HZ": 3000.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-50.33,
+-39.6,
+-36.52,
+-37.85,
+-38.32
+],
+"shimmer_h1_db": 0.0013103091658670702,
+"jitter_c": 0.060648446007953556,
+"cents": -0.3745585767669285,
+"t1": 0.893080745999799,
+"speak_ms": 61.010416666666664
+},
+{
+"midi": 69,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.02,
+"JET_NOISE_HZ": 400.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-47.54,
+-44.14,
+-48.69,
+-54.32,
+-54.02
+],
+"shimmer_h1_db": 0.005037674261101209,
+"jitter_c": 0.07595024330609232,
+"cents": -0.38622972711950043,
+"t1": 0.8918644171268604,
+"speak_ms": 59.09375
+},
+{
+"midi": 69,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.02,
+"JET_NOISE_HZ": 700.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-46.03,
+-39.74,
+-42.47,
+-48.17,
+-49.68
+],
+"shimmer_h1_db": 0.004999863782876283,
+"jitter_c": 0.09382639972418329,
+"cents": -0.38433886952365215,
+"t1": 0.8921858631782471,
+"speak_ms": 59.63541666666667
+},
+{
+"midi": 69,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.02,
+"JET_NOISE_HZ": 1500.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-44.74,
+-34.89,
+-34.92,
+-39.1,
+-40.8
+],
+"shimmer_h1_db": 0.003807852226245217,
+"jitter_c": 0.13063968665149234,
+"cents": -0.37779816301664065,
+"t1": 0.8928293804543438,
+"speak_ms": 60.822916666666664
+},
+{
+"midi": 69,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.02,
+"JET_NOISE_HZ": 3000.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-45.79,
+-33.58,
+-30.62,
+-31.85,
+-32.36
+],
+"shimmer_h1_db": 0.0027002832177470773,
+"jitter_c": 0.17488917174900442,
+"cents": -0.3782914840847374,
+"t1": 0.8927346042284378,
+"speak_ms": 61.302083333333336
+},
+{
+"midi": 69,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.04,
+"JET_NOISE_HZ": 400.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-42.23,
+-38.08,
+-42.81,
+-49.25,
+-50.6
+],
+"shimmer_h1_db": 0.010100991218785013,
+"jitter_c": 0.15137935372523065,
+"cents": -0.40396764901424903,
+"t1": 0.890492669616203,
+"speak_ms": 57.5625
+},
+{
+"midi": 69,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.04,
+"JET_NOISE_HZ": 700.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-40.43,
+-33.6,
+-36.54,
+-42.4,
+-44.43
+],
+"shimmer_h1_db": 0.010186813812200409,
+"jitter_c": 0.18760030337935119,
+"cents": -0.39970957578696015,
+"t1": 0.8906472159403,
+"speak_ms": 58.44791666666667
+},
+{
+"midi": 69,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.04,
+"JET_NOISE_HZ": 1500.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-38.96,
+-28.8,
+-29.09,
+-33.09,
+-34.89
+],
+"shimmer_h1_db": 0.007876452088297532,
+"jitter_c": 0.3198073047155501,
+"cents": -0.38220185937168244,
+"t1": 0.8911724912578125,
+"speak_ms": 60.71875
+},
+{
+"midi": 69,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.04,
+"JET_NOISE_HZ": 3000.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-40.17,
+-27.49,
+-24.84,
+-25.82,
+-26.37
+],
+"shimmer_h1_db": 0.0056497800388165395,
+"jitter_c": 0.6052469514519967,
+"cents": -0.3802267346677907,
+"t1": 0.8905648017024059,
+"speak_ms": 61.84375
+},
+{
+"midi": 69,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.08,
+"JET_NOISE_HZ": 400.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-36.41,
+-31.92,
+-36.83,
+-43.53,
+-45.55
+],
+"shimmer_h1_db": 0.020215258307608074,
+"jitter_c": 0.2967392377415317,
+"cents": -0.4431351010446587,
+"t1": 0.8871840840274557,
+"speak_ms": 54.760416666666664
+},
+{
+"midi": 69,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.08,
+"JET_NOISE_HZ": 700.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-34.43,
+-27.41,
+-30.7,
+-36.42,
+-38.62
+],
+"shimmer_h1_db": 0.020705712099217215,
+"jitter_c": 0.42194003174682215,
+"cents": -0.43629215356716955,
+"t1": 0.8859523434753366,
+"speak_ms": 55.91666666666667
+},
+{
+"midi": 69,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.08,
+"JET_NOISE_HZ": 1500.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-32.85,
+-22.77,
+-23.45,
+-27.06,
+-28.91
+],
+"shimmer_h1_db": 0.016421673162401368,
+"jitter_c": 0.8379916665740896,
+"cents": -0.40188191548242985,
+"t1": 0.883465824438021,
+"speak_ms": 59.875
+},
+{
+"midi": 69,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.08,
+"JET_NOISE_HZ": 3000.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-34.06,
+-21.65,
+-19.1,
+-19.81,
+-20.4
+],
+"shimmer_h1_db": 0.011678148883626019,
+"jitter_c": 1.5326743479617901,
+"cents": -0.37308380243465744,
+"t1": 0.8789823239638476,
+"speak_ms": 62.635416666666664
+},
+{
+"midi": 69,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.01,
+"JET_NOISE_HZ": 400.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-51.45,
+-49.83,
+-52.58,
+-53.76,
+-50.13
+],
+"shimmer_h1_db": 0.0024927798652126095,
+"jitter_c": 0.03828685050206233,
+"cents": -0.3777733177954039,
+"t1": 0.892438544482603,
+"speak_ms": 59.86458333333333
+},
+{
+"midi": 69,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.01,
+"JET_NOISE_HZ": 700.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-50.49,
+-45.65,
+-47.83,
+-51.56,
+-49.4
+],
+"shimmer_h1_db": 0.0024477588588440505,
+"jitter_c": 0.04885799464773057,
+"cents": -0.37696760859652256,
+"t1": 0.8926649734948935,
+"speak_ms": 60.166666666666664
+},
+{
+"midi": 69,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.01,
+"JET_NOISE_HZ": 1500.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-49.56,
+-40.87,
+-40.78,
+-44.76,
+-45.28
+],
+"shimmer_h1_db": 0.0018451411432525865,
+"jitter_c": 0.06042122978424808,
+"cents": -0.37439363474592013,
+"t1": 0.8930497213710168,
+"speak_ms": 60.760416666666664
+},
+{
+"midi": 69,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.01,
+"JET_NOISE_HZ": 3000.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-50.32,
+-39.56,
+-36.49,
+-37.82,
+-38.12
+],
+"shimmer_h1_db": 0.00129958290920181,
+"jitter_c": 0.06362806591328546,
+"cents": -0.37459337978894575,
+"t1": 0.8930531900674582,
+"speak_ms": 60.979166666666664
+},
+{
+"midi": 69,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.02,
+"JET_NOISE_HZ": 400.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-47.53,
+-44.06,
+-48.17,
+-52.05,
+-49.61
+],
+"shimmer_h1_db": 0.005021309363093044,
+"jitter_c": 0.07601489444622796,
+"cents": -0.38626492728524026,
+"t1": 0.8918371435649899,
+"speak_ms": 59.07291666666667
+},
+{
+"midi": 69,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.02,
+"JET_NOISE_HZ": 700.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-46.02,
+-39.7,
+-42.33,
+-47.6,
+-47.5
+],
+"shimmer_h1_db": 0.004986490694991005,
+"jitter_c": 0.09479951194370206,
+"cents": -0.3843368063187323,
+"t1": 0.8921594998847432,
+"speak_ms": 59.61458333333333
+},
+{
+"midi": 69,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.02,
+"JET_NOISE_HZ": 1500.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-44.74,
+-34.87,
+-34.89,
+-39.03,
+-40.45
+],
+"shimmer_h1_db": 0.0037969473007530103,
+"jitter_c": 0.1324310166797214,
+"cents": -0.37779478866246574,
+"t1": 0.8928041652905402,
+"speak_ms": 60.802083333333336
+},
+{
+"midi": 69,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.02,
+"JET_NOISE_HZ": 3000.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-45.79,
+-33.57,
+-30.62,
+-31.85,
+-32.3
+],
+"shimmer_h1_db": 0.002687858254849004,
+"jitter_c": 0.17743203032125202,
+"cents": -0.37831341350296205,
+"t1": 0.892709325336048,
+"speak_ms": 61.28125
+},
+{
+"midi": 69,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.04,
+"JET_NOISE_HZ": 400.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-42.22,
+-38.05,
+-42.67,
+-48.49,
+-48.03
+],
+"shimmer_h1_db": 0.010084622812795594,
+"jitter_c": 0.1510882308880149,
+"cents": -0.403991537635012,
+"t1": 0.8904655141400892,
+"speak_ms": 57.55208333333333
+},
+{
+"midi": 69,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.04,
+"JET_NOISE_HZ": 700.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-40.42,
+-33.58,
+-36.5,
+-42.24,
+-43.65
+],
+"shimmer_h1_db": 0.010175662306296745,
+"jitter_c": 0.18857312121113198,
+"cents": -0.399669586683573,
+"t1": 0.8906232502093331,
+"speak_ms": 58.42708333333333
+},
+{
+"midi": 69,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.04,
+"JET_NOISE_HZ": 1500.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-38.96,
+-28.8,
+-29.08,
+-33.08,
+-34.79
+],
+"shimmer_h1_db": 0.007870325942193127,
+"jitter_c": 0.3212467053110756,
+"cents": -0.382144791759604,
+"t1": 0.8911547628422151,
+"speak_ms": 60.708333333333336
+},
+{
+"midi": 69,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.04,
+"JET_NOISE_HZ": 3000.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-40.17,
+-27.48,
+-24.83,
+-25.83,
+-26.35
+],
+"shimmer_h1_db": 0.0056401190821543405,
+"jitter_c": 0.6089941231458739,
+"cents": -0.3802315933816512,
+"t1": 0.8905440255277193,
+"speak_ms": 61.822916666666664
+},
+{
+"midi": 69,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.08,
+"JET_NOISE_HZ": 400.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-36.4,
+-31.91,
+-36.79,
+-43.33,
+-44.59
+],
+"shimmer_h1_db": 0.02019990647194515,
+"jitter_c": 0.29697990225452675,
+"cents": -0.4431464914483784,
+"t1": 0.8871568900533988,
+"speak_ms": 54.739583333333336
+},
+{
+"midi": 69,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.08,
+"JET_NOISE_HZ": 700.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-34.43,
+-27.4,
+-30.68,
+-36.41,
+-38.42
+],
+"shimmer_h1_db": 0.02069926548817019,
+"jitter_c": 0.41972179515313424,
+"cents": -0.43621682492311376,
+"t1": 0.8859324951090326,
+"speak_ms": 55.91666666666667
+},
+{
+"midi": 69,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.08,
+"JET_NOISE_HZ": 1500.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-32.85,
+-22.77,
+-23.44,
+-27.06,
+-28.9
+],
+"shimmer_h1_db": 0.016423640665065437,
+"jitter_c": 0.8363173446581598,
+"cents": -0.40172652539511017,
+"t1": 0.8834553524709917,
+"speak_ms": 59.875
+},
+{
+"midi": 69,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.08,
+"JET_NOISE_HZ": 3000.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-34.06,
+-21.64,
+-19.1,
+-19.81,
+-20.41
+],
+"shimmer_h1_db": 0.011680868160463912,
+"jitter_c": 1.5311006608773572,
+"cents": -0.37298030009919236,
+"t1": 0.8789825210315036,
+"speak_ms": 62.625
+},
+{
+"midi": 74,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.01,
+"JET_NOISE_HZ": 400.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-49.16,
+-51.56,
+-54.44,
+-58.9,
+-56.63
+],
+"shimmer_h1_db": 0.003878135240148483,
+"jitter_c": 0.03124287373612313,
+"cents": -6.764476269536747,
+"t1": 0.994844643841369,
+"speak_ms": 190.78125
+},
+{
+"midi": 74,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.01,
+"JET_NOISE_HZ": 700.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-45.81,
+-46.91,
+-48.46,
+-54.36,
+-54.47
+],
+"shimmer_h1_db": 0.004769357310562465,
+"jitter_c": 0.041623293538744194,
+"cents": -6.785174248526574,
+"t1": 0.9948212644219971,
+"speak_ms": 184.34375
+},
+{
+"midi": 74,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.01,
+"JET_NOISE_HZ": 1500.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-43.85,
+-42.12,
+-41.05,
+-45.81,
+-47.39
+],
+"shimmer_h1_db": 0.004876394540417108,
+"jitter_c": 0.04356288886298289,
+"cents": -6.795281161804383,
+"t1": 0.9947572146504182,
+"speak_ms": 182.66666666666669
+},
+{
+"midi": 74,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.01,
+"JET_NOISE_HZ": 3000.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-45.0,
+-41.14,
+-37.0,
+-38.65,
+-39.29
+],
+"shimmer_h1_db": 0.003986922876720335,
+"jitter_c": 0.03563235909542963,
+"cents": -6.786545291554892,
+"t1": 0.9946673610110077,
+"speak_ms": 186.09375
+},
+{
+"midi": 74,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.02,
+"JET_NOISE_HZ": 400.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-43.14,
+-45.62,
+-48.98,
+-55.16,
+-54.97
+],
+"shimmer_h1_db": 0.007870720937694472,
+"jitter_c": 0.05852369412496078,
+"cents": -6.779567273756034,
+"t1": 0.9948084782683609,
+"speak_ms": 184.6875
+},
+{
+"midi": 74,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.02,
+"JET_NOISE_HZ": 700.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-39.81,
+-40.9,
+-42.53,
+-49.05,
+-50.55
+],
+"shimmer_h1_db": 0.009706621596066294,
+"jitter_c": 0.08108828520617105,
+"cents": -6.817083176373256,
+"t1": 0.9947506018868064,
+"speak_ms": 173.66666666666666
+},
+{
+"midi": 74,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.02,
+"JET_NOISE_HZ": 1500.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-37.82,
+-36.09,
+-35.03,
+-39.9,
+-41.71
+],
+"shimmer_h1_db": 0.009760970761458874,
+"jitter_c": 0.091249598669338,
+"cents": -6.8338303798594255,
+"t1": 0.9945721343487841,
+"speak_ms": 171.0
+},
+{
+"midi": 74,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.02,
+"JET_NOISE_HZ": 3000.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-38.95,
+-35.12,
+-30.97,
+-32.63,
+-33.31
+],
+"shimmer_h1_db": 0.007894907239062601,
+"jitter_c": 0.07901002262879424,
+"cents": -6.818344923852544,
+"t1": 0.9942215042068732,
+"speak_ms": 176.90625
+},
+{
+"midi": 74,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.04,
+"JET_NOISE_HZ": 400.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-37.08,
+-39.63,
+-43.14,
+-50.09,
+-51.45
+],
+"shimmer_h1_db": 0.01621403709968286,
+"jitter_c": 0.11479318250282573,
+"cents": -6.817636472692734,
+"t1": 0.9947211789691882,
+"speak_ms": 172.16666666666666
+},
+{
+"midi": 74,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.04,
+"JET_NOISE_HZ": 700.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-33.78,
+-34.86,
+-36.51,
+-43.19,
+-45.24
+],
+"shimmer_h1_db": 0.019941601035864377,
+"jitter_c": 0.16612442685793777,
+"cents": -6.881855451033547,
+"t1": 0.994557180647783,
+"speak_ms": 156.26041666666669
+},
+{
+"midi": 74,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.04,
+"JET_NOISE_HZ": 1500.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-31.77,
+-30.04,
+-28.98,
+-33.86,
+-35.74
+],
+"shimmer_h1_db": 0.019657576467109816,
+"jitter_c": 0.19164518435917974,
+"cents": -6.9081412065364125,
+"t1": 0.9939642334384625,
+"speak_ms": 154.45833333333334
+},
+{
+"midi": 74,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.04,
+"JET_NOISE_HZ": 3000.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-32.88,
+-29.08,
+-24.94,
+-26.59,
+-27.27
+],
+"shimmer_h1_db": 0.015648788505134723,
+"jitter_c": 0.21838095562635915,
+"cents": -6.881116193838104,
+"t1": 0.9925724652890349,
+"speak_ms": 161.64583333333331
+},
+{
+"midi": 74,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.08,
+"JET_NOISE_HZ": 400.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-30.97,
+-33.63,
+-37.13,
+-44.26,
+-46.29
+],
+"shimmer_h1_db": 0.03382957903523527,
+"jitter_c": 0.23995162248988894,
+"cents": -6.900034237066334,
+"t1": 0.9945287150552613,
+"speak_ms": 151.65625
+},
+{
+"midi": 74,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.08,
+"JET_NOISE_HZ": 700.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-27.7,
+-28.79,
+-30.44,
+-37.15,
+-39.37
+],
+"shimmer_h1_db": 0.041371386431824246,
+"jitter_c": 0.34789702098297476,
+"cents": -7.006866818334159,
+"t1": 0.9940050297510914,
+"speak_ms": 140.29166666666669
+},
+{
+"midi": 74,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.08,
+"JET_NOISE_HZ": 1500.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-25.7,
+-23.97,
+-22.89,
+-27.79,
+-29.66
+],
+"shimmer_h1_db": 0.040112733416778575,
+"jitter_c": 0.4287639421597367,
+"cents": -7.044117002172697,
+"t1": 0.9917713406366763,
+"speak_ms": 139.59375
+},
+{
+"midi": 74,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.08,
+"JET_NOISE_HZ": 3000.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-26.81,
+-23.05,
+-18.87,
+-20.54,
+-21.2
+],
+"shimmer_h1_db": 0.03140263516736784,
+"jitter_c": 0.7475614417694407,
+"cents": -6.997833415470731,
+"t1": 0.9861581591927203,
+"speak_ms": 146.08333333333334
+},
+{
+"midi": 74,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.01,
+"JET_NOISE_HZ": 400.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-49.16,
+-51.25,
+-52.83,
+-54.81,
+-51.13
+],
+"shimmer_h1_db": 0.003896120357391335,
+"jitter_c": 0.03128940730794418,
+"cents": -6.763757102370131,
+"t1": 0.9948457451952902,
+"speak_ms": 190.48958333333331
+},
+{
+"midi": 74,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.01,
+"JET_NOISE_HZ": 700.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-45.8,
+-46.79,
+-48.0,
+-52.42,
+-50.39
+],
+"shimmer_h1_db": 0.0047756867875617314,
+"jitter_c": 0.041708083803503035,
+"cents": -6.784467501703524,
+"t1": 0.9948224379090156,
+"speak_ms": 184.07291666666666
+},
+{
+"midi": 74,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.01,
+"JET_NOISE_HZ": 1500.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-43.83,
+-42.08,
+-40.98,
+-45.51,
+-46.23
+],
+"shimmer_h1_db": 0.004877745212071176,
+"jitter_c": 0.04336926046914903,
+"cents": -6.794592018820391,
+"t1": 0.9947578648462798,
+"speak_ms": 182.38541666666666
+},
+{
+"midi": 74,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.01,
+"JET_NOISE_HZ": 3000.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-44.97,
+-41.13,
+-36.98,
+-38.59,
+-39.07
+],
+"shimmer_h1_db": 0.003988485736348337,
+"jitter_c": 0.035111576163060064,
+"cents": -6.785870359911181,
+"t1": 0.994667238861557,
+"speak_ms": 185.80208333333334
+},
+{
+"midi": 74,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.02,
+"JET_NOISE_HZ": 400.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-43.15,
+-45.52,
+-48.43,
+-52.94,
+-50.58
+],
+"shimmer_h1_db": 0.007880939565383946,
+"jitter_c": 0.05827237839359224,
+"cents": -6.778870852233591,
+"t1": 0.9948094525585424,
+"speak_ms": 184.4375
+},
+{
+"midi": 74,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.02,
+"JET_NOISE_HZ": 700.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-39.81,
+-40.86,
+-42.4,
+-48.38,
+-48.43
+],
+"shimmer_h1_db": 0.009706536836996318,
+"jitter_c": 0.08112616291390361,
+"cents": -6.816410904410773,
+"t1": 0.994751827403699,
+"speak_ms": 173.4375
+},
+{
+"midi": 74,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.02,
+"JET_NOISE_HZ": 1500.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-37.82,
+-36.08,
+-35.02,
+-39.8,
+-41.36
+],
+"shimmer_h1_db": 0.009757993029180595,
+"jitter_c": 0.09055152592788963,
+"cents": -6.833160192266206,
+"t1": 0.994572786911431,
+"speak_ms": 170.77083333333334
+},
+{
+"midi": 74,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.02,
+"JET_NOISE_HZ": 3000.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-38.95,
+-35.12,
+-30.97,
+-32.61,
+-33.26
+],
+"shimmer_h1_db": 0.007892980122634882,
+"jitter_c": 0.07726948116233615,
+"cents": -6.817686257660285,
+"t1": 0.9942206172847423,
+"speak_ms": 176.63541666666666
+},
+{
+"midi": 74,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.04,
+"JET_NOISE_HZ": 400.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-37.08,
+-39.6,
+-42.96,
+-49.23,
+-48.93
+],
+"shimmer_h1_db": 0.016214895451380537,
+"jitter_c": 0.11470481912878522,
+"cents": -6.817043089114188,
+"t1": 0.9947209870086214,
+"speak_ms": 172.0
+},
+{
+"midi": 74,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.04,
+"JET_NOISE_HZ": 700.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-33.78,
+-34.85,
+-36.48,
+-43.01,
+-44.49
+],
+"shimmer_h1_db": 0.019936659103707104,
+"jitter_c": 0.16529680613416792,
+"cents": -6.8812859468077185,
+"t1": 0.9945584538700571,
+"speak_ms": 156.14583333333334
+},
+{
+"midi": 74,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.04,
+"JET_NOISE_HZ": 1500.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-31.77,
+-30.04,
+-28.98,
+-33.84,
+-35.66
+],
+"shimmer_h1_db": 0.019651274853445148,
+"jitter_c": 0.19115943590460227,
+"cents": -6.907517965682965,
+"t1": 0.9939649297201512,
+"speak_ms": 154.33333333333331
+},
+{
+"midi": 74,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.04,
+"JET_NOISE_HZ": 3000.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-32.88,
+-29.08,
+-24.94,
+-26.58,
+-27.26
+],
+"shimmer_h1_db": 0.015644156237373388,
+"jitter_c": 0.21784338632213204,
+"cents": -6.880483480670594,
+"t1": 0.992569144263807,
+"speak_ms": 161.44791666666666
+},
+{
+"midi": 74,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.08,
+"JET_NOISE_HZ": 400.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-30.98,
+-33.62,
+-37.09,
+-44.02,
+-45.35
+],
+"shimmer_h1_db": 0.0338249268263886,
+"jitter_c": 0.23903438253963533,
+"cents": -6.899669033224296,
+"t1": 0.9945265817929891,
+"speak_ms": 151.57291666666666
+},
+{
+"midi": 74,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.08,
+"JET_NOISE_HZ": 700.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-27.7,
+-28.78,
+-30.42,
+-37.1,
+-39.13
+],
+"shimmer_h1_db": 0.04136667049189842,
+"jitter_c": 0.34565997406715554,
+"cents": -7.006500836813684,
+"t1": 0.9940056154566725,
+"speak_ms": 140.20833333333331
+},
+{
+"midi": 74,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.08,
+"JET_NOISE_HZ": 1500.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-25.7,
+-23.96,
+-22.89,
+-27.78,
+-29.65
+],
+"shimmer_h1_db": 0.04010503428947075,
+"jitter_c": 0.42675042617330283,
+"cents": -7.043616462311943,
+"t1": 0.9917725454349492,
+"speak_ms": 139.52083333333334
+},
+{
+"midi": 74,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.08,
+"JET_NOISE_HZ": 3000.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-26.81,
+-23.05,
+-18.88,
+-20.53,
+-21.2
+],
+"shimmer_h1_db": 0.03139436318878356,
+"jitter_c": 0.7483846364660763,
+"cents": -6.997268856376256,
+"t1": 0.9861514092810555,
+"speak_ms": 145.98958333333334
+},
+{
+"midi": 81,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.01,
+"JET_NOISE_HZ": 400.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-52.58,
+-42.92,
+-58.31,
+-61.45,
+-59.54
+],
+"shimmer_h1_db": 0.011224495140671078,
+"jitter_c": 0.040574762762445975,
+"cents": 1.4202853274559715,
+"t1": 0.9972490890643511,
+"speak_ms": 75.97916666666667
+},
+{
+"midi": 81,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.01,
+"JET_NOISE_HZ": 700.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-50.73,
+-38.39,
+-52.88,
+-56.86,
+-57.35
+],
+"shimmer_h1_db": 0.012780146603086205,
+"jitter_c": 0.06984238296406006,
+"cents": 1.4183566628388173,
+"t1": 0.9972449259232221,
+"speak_ms": 78.19791666666667
+},
+{
+"midi": 81,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.01,
+"JET_NOISE_HZ": 1500.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-50.14,
+-34.13,
+-45.99,
+-48.31,
+-50.35
+],
+"shimmer_h1_db": 0.009678566341126257,
+"jitter_c": 0.10876946732041284,
+"cents": 1.4167053742869948,
+"t1": 0.997218049257826,
+"speak_ms": 79.36458333333333
+},
+{
+"midi": 81,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.01,
+"JET_NOISE_HZ": 3000.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-51.65,
+-33.97,
+-41.93,
+-41.12,
+-42.26
+],
+"shimmer_h1_db": 0.006438316659963057,
+"jitter_c": 0.12309086192920403,
+"cents": 1.4196215574329933,
+"t1": 0.9971749673535031,
+"speak_ms": 77.0
+},
+{
+"midi": 81,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.02,
+"JET_NOISE_HZ": 400.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-46.92,
+-36.91,
+-52.74,
+-57.74,
+-57.88
+],
+"shimmer_h1_db": 0.022457878697926696,
+"jitter_c": 0.08146828758039307,
+"cents": 1.4119153829690645,
+"t1": 0.9972529404071896,
+"speak_ms": 77.35416666666667
+},
+{
+"midi": 81,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.02,
+"JET_NOISE_HZ": 700.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-44.94,
+-32.35,
+-47.05,
+-51.52,
+-53.44
+],
+"shimmer_h1_db": 0.025303932865936643,
+"jitter_c": 0.14089047468248006,
+"cents": 1.4070884258585759,
+"t1": 0.9972405506054577,
+"speak_ms": 82.95833333333333
+},
+{
+"midi": 81,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.02,
+"JET_NOISE_HZ": 1500.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-44.4,
+-28.08,
+-40.0,
+-42.37,
+-44.72
+],
+"shimmer_h1_db": 0.017454982919828662,
+"jitter_c": 0.2239391178962965,
+"cents": 1.4051430078679823,
+"t1": 0.9971611063890549,
+"speak_ms": 85.64583333333334
+},
+{
+"midi": 81,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.02,
+"JET_NOISE_HZ": 3000.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-46.06,
+-27.97,
+-35.9,
+-35.14,
+-36.36
+],
+"shimmer_h1_db": 0.012574268976918887,
+"jitter_c": 0.2648127770453453,
+"cents": 1.4124440511011362,
+"t1": 0.9970216105269103,
+"speak_ms": 79.60416666666667
+},
+{
+"midi": 81,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.04,
+"JET_NOISE_HZ": 400.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-40.96,
+-30.86,
+-46.87,
+-52.59,
+-54.33
+],
+"shimmer_h1_db": 0.0450750409155358,
+"jitter_c": 0.16104570139185556,
+"cents": 1.391677763638494,
+"t1": 0.9972595651961691,
+"speak_ms": 80.25
+},
+{
+"midi": 81,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.04,
+"JET_NOISE_HZ": 700.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-38.96,
+-26.3,
+-41.08,
+-45.66,
+-48.27
+],
+"shimmer_h1_db": 0.050447315283361126,
+"jitter_c": 0.2857587707995063,
+"cents": 1.3793879536109475,
+"t1": 0.9972234253948368,
+"speak_ms": 97.35416666666667
+},
+{
+"midi": 81,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.04,
+"JET_NOISE_HZ": 1500.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-38.75,
+-22.08,
+-33.98,
+-36.41,
+-38.74
+],
+"shimmer_h1_db": 0.0282083427155387,
+"jitter_c": 0.57411800715234,
+"cents": 1.3959401076682578,
+"t1": 0.9969615099697517,
+"speak_ms": 117.70833333333333
+},
+{
+"midi": 81,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.04,
+"JET_NOISE_HZ": 3000.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-40.33,
+-21.98,
+-29.86,
+-29.11,
+-30.32
+],
+"shimmer_h1_db": 0.026381933566156115,
+"jitter_c": 0.6253225937261403,
+"cents": 1.4047735536750239,
+"t1": 0.9964854058718869,
+"speak_ms": 84.625
+},
+{
+"midi": 81,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.08,
+"JET_NOISE_HZ": 400.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-34.91,
+-24.8,
+-40.87,
+-46.74,
+-49.39
+],
+"shimmer_h1_db": 0.09079937727640144,
+"jitter_c": 0.3261409399922842,
+"cents": 1.3415428081155039,
+"t1": 0.9972776152295528,
+"speak_ms": 90.52083333333333
+},
+{
+"midi": 81,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.08,
+"JET_NOISE_HZ": 700.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-19.88,
+-31.38,
+-35.35,
+-40.66,
+-43.42
+],
+"shimmer_h1_db": 0.07233401902251879,
+"jitter_c": 0.6810196684881761,
+"cents": 4.779307899424726,
+"t1": 0.9987759813008994,
+"speak_ms": 35.770833333333336
+},
+{
+"midi": 81,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.08,
+"JET_NOISE_HZ": 1500.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-33.06,
+-16.0,
+-27.88,
+-30.34,
+-32.61
+],
+"shimmer_h1_db": 0.06896246961442935,
+"jitter_c": 1.71791460038353,
+"cents": 1.4081128372072158,
+"t1": 0.996555250188965,
+"speak_ms": 137.80208333333331
+},
+{
+"midi": 81,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.08,
+"JET_NOISE_HZ": 3000.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-34.44,
+-15.82,
+-23.76,
+-23.02,
+-24.19
+],
+"shimmer_h1_db": 0.0597792859486334,
+"jitter_c": 1.738593529140754,
+"cents": 1.3968816580787273,
+"t1": 0.9944887474056257,
+"speak_ms": 92.28125
+},
+{
+"midi": 81,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.01,
+"JET_NOISE_HZ": 400.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-52.55,
+-42.78,
+-56.91,
+-57.13,
+-54.17
+],
+"shimmer_h1_db": 0.011275185773194201,
+"jitter_c": 0.039477048556650206,
+"cents": 1.4207975712731165,
+"t1": 0.9972474413606821,
+"speak_ms": 76.10416666666667
+},
+{
+"midi": 81,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.01,
+"JET_NOISE_HZ": 700.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-50.68,
+-38.31,
+-52.43,
+-54.92,
+-53.43
+],
+"shimmer_h1_db": 0.012834115202133426,
+"jitter_c": 0.07058893667204508,
+"cents": 1.4187771417280122,
+"t1": 0.9972430717226624,
+"speak_ms": 78.34375
+},
+{
+"midi": 81,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.01,
+"JET_NOISE_HZ": 1500.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-50.09,
+-34.09,
+-45.92,
+-48.01,
+-49.27
+],
+"shimmer_h1_db": 0.009739817991614042,
+"jitter_c": 0.10919594239466902,
+"cents": 1.4172067885646253,
+"t1": 0.9972156656318913,
+"speak_ms": 79.53125
+},
+{
+"midi": 81,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.01,
+"JET_NOISE_HZ": 3000.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-51.6,
+-33.96,
+-41.93,
+-41.07,
+-42.07
+],
+"shimmer_h1_db": 0.0065318416611520776,
+"jitter_c": 0.12416347726372674,
+"cents": 1.4201186854948802,
+"t1": 0.997172554356161,
+"speak_ms": 77.125
+},
+{
+"midi": 81,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.02,
+"JET_NOISE_HZ": 400.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-46.9,
+-36.87,
+-52.29,
+-55.42,
+-53.63
+],
+"shimmer_h1_db": 0.02249730718102341,
+"jitter_c": 0.07963378370630851,
+"cents": 1.4123370181195114,
+"t1": 0.9972511467879281,
+"speak_ms": 77.5
+},
+{
+"midi": 81,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.02,
+"JET_NOISE_HZ": 700.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-44.92,
+-32.31,
+-46.93,
+-50.88,
+-51.46
+],
+"shimmer_h1_db": 0.02532377577657244,
+"jitter_c": 0.14145172358814403,
+"cents": 1.4075264635967997,
+"t1": 0.9972383804136112,
+"speak_ms": 83.14583333333333
+},
+{
+"midi": 81,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.02,
+"JET_NOISE_HZ": 1500.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-44.38,
+-28.07,
+-39.99,
+-42.31,
+-44.38
+],
+"shimmer_h1_db": 0.01745716656868612,
+"jitter_c": 0.22502626957612606,
+"cents": 1.4058106699640778,
+"t1": 0.9971580673073952,
+"speak_ms": 85.80208333333333
+},
+{
+"midi": 81,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.02,
+"JET_NOISE_HZ": 3000.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-46.04,
+-27.97,
+-35.91,
+-35.13,
+-36.31
+],
+"shimmer_h1_db": 0.012651328822322516,
+"jitter_c": 0.2669160912079682,
+"cents": 1.413165854793373,
+"t1": 0.997018974034139,
+"speak_ms": 79.72916666666667
+},
+{
+"midi": 81,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.04,
+"JET_NOISE_HZ": 400.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-40.95,
+-30.84,
+-46.75,
+-51.77,
+-51.96
+],
+"shimmer_h1_db": 0.04511015117646624,
+"jitter_c": 0.1589528661401047,
+"cents": 1.3920356531980047,
+"t1": 0.9972575941483642,
+"speak_ms": 80.48958333333334
+},
+{
+"midi": 81,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.04,
+"JET_NOISE_HZ": 700.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-38.95,
+-26.28,
+-41.05,
+-45.51,
+-47.56
+],
+"shimmer_h1_db": 0.05042371888965553,
+"jitter_c": 0.28621380648702704,
+"cents": 1.3798253963895522,
+"t1": 0.9972209474269391,
+"speak_ms": 97.6875
+},
+{
+"midi": 81,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.04,
+"JET_NOISE_HZ": 1500.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-38.75,
+-22.08,
+-33.97,
+-36.4,
+-38.66
+],
+"shimmer_h1_db": 0.028309924723048663,
+"jitter_c": 0.5780071489391134,
+"cents": 1.397500274476848,
+"t1": 0.996958879240118,
+"speak_ms": 117.79166666666667
+},
+{
+"midi": 81,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.04,
+"JET_NOISE_HZ": 3000.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-40.33,
+-21.99,
+-29.86,
+-29.11,
+-30.3
+],
+"shimmer_h1_db": 0.026520043658495862,
+"jitter_c": 0.6283176977386148,
+"cents": 1.4059648395786641,
+"t1": 0.9964821632106384,
+"speak_ms": 84.69791666666667
+},
+{
+"midi": 81,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.08,
+"JET_NOISE_HZ": 400.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-34.91,
+-24.8,
+-40.83,
+-46.53,
+-48.5
+],
+"shimmer_h1_db": 0.0908353984544913,
+"jitter_c": 0.32418629178760056,
+"cents": 1.341836336227567,
+"t1": 0.9972760724720683,
+"speak_ms": 90.8125
+},
+{
+"midi": 81,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.08,
+"JET_NOISE_HZ": 700.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-19.89,
+-31.38,
+-35.35,
+-40.64,
+-43.23
+],
+"shimmer_h1_db": 0.07224812379858729,
+"jitter_c": 0.6821817970076454,
+"cents": 4.759859311813337,
+"t1": 0.9987760775276924,
+"speak_ms": 35.73958333333333
+},
+{
+"midi": 81,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.08,
+"JET_NOISE_HZ": 1500.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-33.06,
+-16.01,
+-27.88,
+-30.34,
+-32.58
+],
+"shimmer_h1_db": 0.06913200986116444,
+"jitter_c": 1.719805325261293,
+"cents": 1.4093730632881456,
+"t1": 0.9965552455245705,
+"speak_ms": 137.38541666666669
+},
+{
+"midi": 81,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.08,
+"JET_NOISE_HZ": 3000.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-34.44,
+-15.82,
+-23.76,
+-23.02,
+-24.2
+],
+"shimmer_h1_db": 0.059987151829409946,
+"jitter_c": 1.741102173084497,
+"cents": 1.3983429406129166,
+"t1": 0.9944862994804795,
+"speak_ms": 92.20833333333334
+},
+{
+"midi": 84,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.01,
+"JET_NOISE_HZ": 400.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-50.03,
+-44.03,
+-58.44,
+-60.5,
+-57.52
+],
+"shimmer_h1_db": 0.007036460908335655,
+"jitter_c": 0.031430214111471746,
+"cents": 0.9964055829392778,
+"t1": 0.9997548048763918,
+"speak_ms": 78.375
+},
+{
+"midi": 84,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.01,
+"JET_NOISE_HZ": 700.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-47.53,
+-39.67,
+-52.82,
+-56.01,
+-55.17
+],
+"shimmer_h1_db": 0.007659412711139575,
+"jitter_c": 0.05772388900897459,
+"cents": 1.0005433295656359,
+"t1": 0.9997529225021108,
+"speak_ms": 80.33333333333334
+},
+{
+"midi": 84,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.01,
+"JET_NOISE_HZ": 1500.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-47.4,
+-34.88,
+-45.26,
+-47.57,
+-47.99
+],
+"shimmer_h1_db": 0.011684586966934488,
+"jitter_c": 0.08227271440329671,
+"cents": 0.9797080548509705,
+"t1": 0.9997421235426004,
+"speak_ms": 83.0625
+},
+{
+"midi": 84,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.01,
+"JET_NOISE_HZ": 3000.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-49.15,
+-33.72,
+-40.81,
+-40.38,
+-39.91
+],
+"shimmer_h1_db": 0.012967416157997416,
+"jitter_c": 0.0678633734776116,
+"cents": 0.9640927670299466,
+"t1": 0.9997147316753087,
+"speak_ms": 81.09375
+},
+{
+"midi": 84,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.02,
+"JET_NOISE_HZ": 400.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-44.27,
+-38.29,
+-52.94,
+-56.86,
+-55.74
+],
+"shimmer_h1_db": 0.014527415749139249,
+"jitter_c": 0.06234497363449119,
+"cents": 1.0026657500271727,
+"t1": 0.9997541262736317,
+"speak_ms": 78.9375
+},
+{
+"midi": 84,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.02,
+"JET_NOISE_HZ": 700.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-41.65,
+-33.69,
+-46.92,
+-50.76,
+-51.16
+],
+"shimmer_h1_db": 0.015965362117905422,
+"jitter_c": 0.11517072735462663,
+"cents": 1.0133452939575442,
+"t1": 0.9997499372845783,
+"speak_ms": 84.39583333333334
+},
+{
+"midi": 84,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.02,
+"JET_NOISE_HZ": 1500.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-41.54,
+-28.84,
+-39.27,
+-41.7,
+-42.28
+],
+"shimmer_h1_db": 0.025016520424099006,
+"jitter_c": 0.1618977051224695,
+"cents": 0.9560326057105768,
+"t1": 0.9997174384794881,
+"speak_ms": 92.54166666666666
+},
+{
+"midi": 84,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.02,
+"JET_NOISE_HZ": 3000.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-43.29,
+-27.61,
+-34.79,
+-34.39,
+-33.93
+],
+"shimmer_h1_db": 0.02602030249623694,
+"jitter_c": 0.13974285561657301,
+"cents": 0.9282056062428341,
+"t1": 0.9996134273879619,
+"speak_ms": 83.75
+},
+{
+"midi": 84,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.04,
+"JET_NOISE_HZ": 400.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-38.3,
+-32.32,
+-47.04,
+-51.77,
+-52.1
+],
+"shimmer_h1_db": 0.030933536749165394,
+"jitter_c": 0.1230202118586478,
+"cents": 1.012883334807565,
+"t1": 0.9997537542427797,
+"speak_ms": 80.1875
+},
+{
+"midi": 84,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.04,
+"JET_NOISE_HZ": 700.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-35.66,
+-27.51,
+-40.84,
+-44.93,
+-45.82
+],
+"shimmer_h1_db": 0.038990794461301374,
+"jitter_c": 0.22336791622924462,
+"cents": 1.0462790299437494,
+"t1": 0.9997492199674424,
+"speak_ms": 95.21875
+},
+{
+"midi": 84,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.04,
+"JET_NOISE_HZ": 1500.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-35.38,
+-22.53,
+-33.27,
+-35.7,
+-36.33
+],
+"shimmer_h1_db": 0.04831859439795204,
+"jitter_c": 0.3598320674891931,
+"cents": 0.8415970923996889,
+"t1": 0.9996165137568478,
+"speak_ms": 109.23958333333333
+},
+{
+"midi": 84,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.04,
+"JET_NOISE_HZ": 3000.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-37.16,
+-21.43,
+-28.82,
+-28.35,
+-27.91
+],
+"shimmer_h1_db": 0.045732842768983754,
+"jitter_c": 0.3604441182213743,
+"cents": 0.8513500392743814,
+"t1": 0.999128977702302,
+"speak_ms": 84.91666666666667
+},
+{
+"midi": 84,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.08,
+"JET_NOISE_HZ": 400.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-32.23,
+-26.34,
+-40.98,
+-46.0,
+-46.9
+],
+"shimmer_h1_db": 0.06936258844131044,
+"jitter_c": 0.24700167939110595,
+"cents": 1.017968400148454,
+"t1": 0.9997582874104843,
+"speak_ms": 85.39583333333334
+},
+{
+"midi": 84,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.08,
+"JET_NOISE_HZ": 700.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-29.79,
+-21.81,
+-34.88,
+-38.91,
+-39.9
+],
+"shimmer_h1_db": 0.09899164597820138,
+"jitter_c": 0.4000070783205421,
+"cents": 1.028925990087165,
+"t1": 0.9996853253277982,
+"speak_ms": 91.70833333333334
+},
+{
+"midi": 84,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.08,
+"JET_NOISE_HZ": 1500.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-29.47,
+-16.62,
+-27.28,
+-29.6,
+-30.24
+],
+"shimmer_h1_db": 0.11830411819260503,
+"jitter_c": 0.9840821065808661,
+"cents": 0.8312512321233521,
+"t1": 0.9990488872169291,
+"speak_ms": 68.4375
+},
+{
+"midi": 84,
+"turb": 0.0005,
+"set": {
+"turb": 0.0005,
+"JET_NOISE": 0.08,
+"JET_NOISE_HZ": 3000.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-31.13,
+-15.42,
+-22.76,
+-22.23,
+-21.8
+],
+"shimmer_h1_db": 0.10430611859072422,
+"jitter_c": 1.178931596594516,
+"cents": 0.7768535691020256,
+"t1": 0.9967719978149485,
+"speak_ms": 63.34375000000001
+},
+{
+"midi": 84,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.01,
+"JET_NOISE_HZ": 400.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-49.98,
+-43.54,
+-56.84,
+-56.24,
+-52.2
+],
+"shimmer_h1_db": 0.007052002687724681,
+"jitter_c": 0.03375073494246949,
+"cents": 0.996656675720704,
+"t1": 0.9997542519394841,
+"speak_ms": 78.82291666666667
+},
+{
+"midi": 84,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.01,
+"JET_NOISE_HZ": 700.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-47.49,
+-39.44,
+-52.31,
+-54.08,
+-51.37
+],
+"shimmer_h1_db": 0.007820175501740025,
+"jitter_c": 0.05867402123476642,
+"cents": 1.0009295862599286,
+"t1": 0.9997523738981003,
+"speak_ms": 80.84375
+},
+{
+"midi": 84,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.01,
+"JET_NOISE_HZ": 1500.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-47.38,
+-34.86,
+-45.16,
+-47.26,
+-46.93
+],
+"shimmer_h1_db": 0.011894235963818405,
+"jitter_c": 0.08277607557545613,
+"cents": 0.9803860601788776,
+"t1": 0.999741370682191,
+"speak_ms": 83.66666666666667
+},
+{
+"midi": 84,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.01,
+"JET_NOISE_HZ": 3000.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-49.14,
+-33.75,
+-40.78,
+-40.33,
+-39.72
+],
+"shimmer_h1_db": 0.013107299605496834,
+"jitter_c": 0.06548171466267595,
+"cents": 0.9646962230809634,
+"t1": 0.9997140580427897,
+"speak_ms": 81.60416666666667
+},
+{
+"midi": 84,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.02,
+"JET_NOISE_HZ": 400.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-44.25,
+-38.08,
+-52.4,
+-54.59,
+-51.6
+],
+"shimmer_h1_db": 0.014559305003036547,
+"jitter_c": 0.06302161399607376,
+"cents": 1.0028943352022737,
+"t1": 0.9997536174490134,
+"speak_ms": 79.39583333333333
+},
+{
+"midi": 84,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.02,
+"JET_NOISE_HZ": 700.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-41.64,
+-33.59,
+-46.77,
+-50.12,
+-49.23
+],
+"shimmer_h1_db": 0.016166884593003066,
+"jitter_c": 0.11530609256574458,
+"cents": 1.0139229991648446,
+"t1": 0.999749545105699,
+"speak_ms": 85.125
+},
+{
+"midi": 84,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.02,
+"JET_NOISE_HZ": 1500.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-41.53,
+-28.84,
+-39.24,
+-41.62,
+-41.98
+],
+"shimmer_h1_db": 0.025225295454659902,
+"jitter_c": 0.1620056144625472,
+"cents": 0.9569754995509325,
+"t1": 0.9997164583225084,
+"speak_ms": 93.59375
+},
+{
+"midi": 84,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.02,
+"JET_NOISE_HZ": 3000.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-43.3,
+-27.63,
+-34.79,
+-34.38,
+-33.88
+],
+"shimmer_h1_db": 0.026079021147337966,
+"jitter_c": 0.13853620055776014,
+"cents": 0.9289659511154774,
+"t1": 0.999612989499631,
+"speak_ms": 84.27083333333334
+},
+{
+"midi": 84,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.04,
+"JET_NOISE_HZ": 400.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-38.29,
+-32.23,
+-46.88,
+-50.97,
+-49.8
+],
+"shimmer_h1_db": 0.031087849483648608,
+"jitter_c": 0.12286130107776796,
+"cents": 1.013010126307334,
+"t1": 0.999753410168097,
+"speak_ms": 80.71875
+},
+{
+"midi": 84,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.04,
+"JET_NOISE_HZ": 700.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-35.66,
+-27.47,
+-40.8,
+-44.76,
+-45.14
+],
+"shimmer_h1_db": 0.03965345518998859,
+"jitter_c": 0.2235358100443047,
+"cents": 1.0468066011571664,
+"t1": 0.9997495713857294,
+"speak_ms": 95.47916666666667
+},
+{
+"midi": 84,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.04,
+"JET_NOISE_HZ": 1500.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-35.39,
+-22.55,
+-33.25,
+-35.68,
+-36.26
+],
+"shimmer_h1_db": 0.048217858513635525,
+"jitter_c": 0.3650663307770273,
+"cents": 0.8468719124444521,
+"t1": 0.9996101995427025,
+"speak_ms": 109.27083333333333
+},
+{
+"midi": 84,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.04,
+"JET_NOISE_HZ": 3000.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-37.17,
+-21.45,
+-28.82,
+-28.35,
+-27.89
+],
+"shimmer_h1_db": 0.04529784471634864,
+"jitter_c": 0.36394706468426763,
+"cents": 0.8534600311506448,
+"t1": 0.9991274295066126,
+"speak_ms": 85.23958333333333
+},
+{
+"midi": 84,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.08,
+"JET_NOISE_HZ": 400.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-32.23,
+-26.32,
+-40.94,
+-45.77,
+-46.04
+],
+"shimmer_h1_db": 0.06979688165926433,
+"jitter_c": 0.24415780977997212,
+"cents": 1.0173400550298974,
+"t1": 0.9997581228353276,
+"speak_ms": 85.98958333333333
+},
+{
+"midi": 84,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.08,
+"JET_NOISE_HZ": 700.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-29.79,
+-21.82,
+-34.86,
+-38.88,
+-39.71
+],
+"shimmer_h1_db": 0.0990236138018174,
+"jitter_c": 0.40262236650658006,
+"cents": 1.0246918682863628,
+"t1": 0.9996843727231588,
+"speak_ms": 91.40625
+},
+{
+"midi": 84,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.08,
+"JET_NOISE_HZ": 1500.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-29.47,
+-16.62,
+-27.28,
+-29.6,
+-30.22
+],
+"shimmer_h1_db": 0.11849558593796627,
+"jitter_c": 0.98660025120066,
+"cents": 0.8346451229199816,
+"t1": 0.9990496163558507,
+"speak_ms": 68.08333333333333
+},
+{
+"midi": 84,
+"turb": 0.001,
+"set": {
+"turb": 0.001,
+"JET_NOISE": 0.08,
+"JET_NOISE_HZ": 3000.0,
+"JET_NOISE_POLES": 2,
+"JET_NOISE_PULSED": true
+},
+"noise_db": [
+-31.14,
+-15.43,
+-22.76,
+-22.23,
+-21.8
+],
+"shimmer_h1_db": 0.10428399143117327,
+"jitter_c": 1.1772059676157862,
+"cents": 0.7815098390477498,
+"t1": 0.9967718763673996,
+"speak_ms": 63.32291666666667
+}
+],
+"reference": {
+"62": [
+-45.92,
+-41.305,
+-37.730000000000004,
+-47.455,
+-46.239999999999995
+],
+"65": [
+-46.355000000000004,
+-39.525000000000006,
+-39.66,
+-44.78,
+-44.06
+],
+"69": [
+-47.22,
+-41.28,
+-38.31,
+-45.32,
+-46.879999999999995
+],
+"74": [
+-45.675,
+-44.56,
+-42.535,
+-50.185,
+-51.415
+],
+"81": [
+-47.83,
+-42.8,
+-41.364999999999995,
+-45.620000000000005,
+-45.489999999999995
+],
+"84": [
+-46.795,
+-38.620000000000005,
+-39.095,
+-45.87,
+-42.92
+]
+}
+}

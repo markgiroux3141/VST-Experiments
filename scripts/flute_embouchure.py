@@ -120,6 +120,17 @@ CONSTS = (
     "DELTA_D_SCALE",
     "EDGE_AVERAGE",
     "TURB_HZ",
+    "FRONT",
+    "FRONT_SPEED",
+    "FRONT_HEAD_H",
+    "FRONT_MEAN",
+    "CHANNEL_STOP",
+    "JET_NOISE",
+    "JET_NOISE_HZ",
+    "JET_NOISE_POLES",
+    "JET_NOISE_PULSED",
+    "ETA_SAT",
+    "ALPHA_VC_RATIO",
 )
 
 
@@ -304,11 +315,22 @@ def target_tones(target: str) -> dict[int, dict]:
     return consensus(target.split("-", 1)[1])
 
 
+# The harmonics' weights in the tone distance (h1-h8). All 1 until 2026-12-02; then the resolved
+# harmonics h1-h5 full and h6-h8 a quarter (``--harm-weights resolved``): the ear hears an
+# instrument's colour in the harmonics it resolves (about the first five or six), and the equal
+# weights let the second octave keep a weak h2 / h3 under a strong h4-h6 plateau (the user's
+# "nasal", "almost synth").
+HARM_WEIGHTS = {"equal": (1.0,) * 8, "resolved": (1.0, 1.0, 1.0, 1.0, 1.0, 0.25, 0.25, 0.25)}
+HARM_WEIGHT = "equal"
+
+
 def distance(r: dict, target: dict) -> dict:
-    """Tone distance to a reference note: h1-h8 rms (dB, floored at -50) and bands rms."""
+    """Tone distance to a reference note: h1-h8 rms (dB, floored at -50; weighted by
+    ``HARM_WEIGHTS[HARM_WEIGHT]``) and bands rms."""
     a = np.maximum(r["h_db"], -50)
     b = np.maximum(target["h_db"], -50)
-    hd = float(np.sqrt(np.mean((a - b) ** 2)))
+    w = np.asarray(HARM_WEIGHTS[HARM_WEIGHT][: len(a)])
+    hd = float(np.sqrt(np.sum(w * (a - b) ** 2) / np.sum(w)))
     bd = float(np.sqrt(np.mean(np.subtract(r["bands_db"], target["bands_db"]) ** 2)))
     nd = float(np.mean(np.subtract(r["noise_db"][2:], target["noise_db"][2:])))
     return {"harm_rms_db": hd, "bands_rms_db": bd, "hiss_db": nd}
@@ -385,6 +407,21 @@ GRIDS = {
         "TAU_JITTER_HZ": (20.0, 60.0, 150.0, 300.0),
         "w": (1.0, 1.25),
     },
+    # The jet front's arrival on (FLUTE_PLAN.md "The jet front's arrival") over the mf search
+    # grid, at the jet's spatial growth 0.3 (Auvray) and 0.4 (Terrien): does a cell speak fast?
+    "front_alpha": {
+        "TAU_JITTER": (0.0,),
+        "EDGE_AVERAGE": (1.0,),
+        "B_OVER_H": (0.75,),
+        "turb": (0.003,),
+        "TURB_HZ": (2500.0,),
+        "FRONT": (True,),
+        "ALPHA_I_H": (0.3, 0.4),
+        "p": (0.8, 1.0, 1.2, 1.5),
+        "w": (0.85, 1.0, 1.2),
+        "wh": (4.0, 6.0, 8.0, 10.0),
+        "yh": (0.1, 0.2, 0.4),
+    },
     # Fletcher's receptivity without jitter: the even harmonics from the aim and the profile.
     "aim": {
         "TAU_JITTER": (0.0,),
@@ -450,13 +487,38 @@ def summarize(rows: list[dict], ref_mf: dict, levers: list[str]) -> None:
 # The jet's global constants for the search (decided by the explorations above; FLUTE_PLAN.md
 # "FL1"): no jitter, the edge's averaging over its interaction length, the wider lip-jet
 # profile, and the breath's turbulence on (the chosen cells must stay in register with it).
+# Since search v4 the jet's front arrives (jet.FRONT; FLUTE_PLAN.md "The jet front's arrival");
+# ``--set K=V`` changes a constant for one search (its JSON's "global" keeps them, and the
+# passage plays a search's notes with its own globals).
 GLOBAL = {
     "TAU_JITTER": 0.0,
     "EDGE_AVERAGE": 1.0,
-    "B_OVER_H": 0.75,
+    "B_OVER_H": 1.3,
     "turb": 0.003,
     "TURB_HZ": 2500.0,
+    "FRONT": True,
+    "ALPHA_I_H": 0.4,
+    "CHANNEL_STOP": True,
 }
+
+
+def parse_set(items: list[str]) -> dict:
+    """K=V pairs: true / false, else a float, else the string."""
+    out = {}
+    for it in items:
+        k, v = it.split("=", 1)
+        low = v.lower()
+        out[k] = True if low == "true" else False if low == "false" else _num(v)
+    return out
+
+
+def _num(v: str):
+    try:
+        return float(v)
+    except ValueError:
+        return v
+
+
 # The player's grid per note, relative to Fletcher's medians (his ranges: p +-50 %, W +-20 %;
 # de la Cuadra's W / h 4-10).
 SEARCH = {
@@ -481,7 +543,19 @@ SEARCH_PP = {
     "wh": (4.0, 6.0, 8.0, 10.0),
     "yh": (0.1, 0.2, 0.4),
 }
-SEARCH_GRIDS = {"mf": SEARCH, "pp": SEARCH_PP}
+# The aim past 0.4 h (2026-12-02, ``flute_h2_study.py``): y0 / h 0.7-1.0 gives the second octave its
+# octave harmonic (D5 h2 -15.7 -> -2..-4 dB re h1, the reference +2.3) at the cost of speech; the
+# search's speech term trades the two.
+SEARCH_AIM = {**SEARCH, "yh": (0.1, 0.2, 0.4, 0.7, 1.0)}
+# The whole tone lever (2026-12-02, after the Rust port): the aim to 1.0 h and the breath to 2.2 x
+# (Fletcher's "just short of overblowing"), with the lip-jet profile B_OVER_H set per search.
+SEARCH_FULL = {
+    "p": (0.8, 1.0, 1.2, 1.5, 1.8, 2.2),
+    "w": (0.85, 1.0, 1.2),
+    "wh": (4.0, 6.0, 8.0, 10.0),
+    "yh": (0.1, 0.2, 0.4, 0.7, 1.0),
+}
+SEARCH_GRIDS = {"mf": SEARCH, "pp": SEARCH_PP, "mf_aim": SEARCH_AIM, "mf_full": SEARCH_FULL}
 TUNE_WINDOW = (0.8, 0.9, 1.0, 1.1)  # the uncovered window's radius, x Dickens's 3.9 mm
 IN_TUNE_C = 30.0  # a cell counts as the note within this before the coverage tunes it
 
@@ -706,7 +780,12 @@ def main() -> None:
     ap.add_argument("--rescore", metavar="SOURCE", help="choose again from SOURCE's cells")
     ap.add_argument("--grid", default="mf", choices=sorted(SEARCH_GRIDS))
     ap.add_argument("--ab", metavar="OUT", help="render the search NAME's notes vs Iowa -> OUT.wav")
+    ap.add_argument("--set", nargs="*", default=[], help="global jet constants, K=V")
+    ap.add_argument("--harm-weights", default="equal", choices=sorted(HARM_WEIGHTS))
     a = ap.parse_args()
+    GLOBAL.update(parse_set(a.set))
+    global HARM_WEIGHT
+    HARM_WEIGHT = a.harm_weights
     if a.explore:
         explore(a.explore, a.notes or list(EXPLORE_NOTES))
     if a.search:

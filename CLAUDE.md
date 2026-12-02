@@ -446,6 +446,65 @@ B_OVER_H 0.75, TURB_HZ 2.5 kHz, both fixes). The D5 level step was the listening
 flute's balanced sources cancel): 'radiated' is now 1 m at 45 deg toward the head (`jet.LISTEN_*`; level curve vs Iowa
 2.3 dB rms, was 5.0; `simulate(observers=)` for other points). The straining: C6 / D6 took ~92 ms to speak; search v3
 (`search_v3`) adds speech (periods to 70 %, free to Grobben's 25) and steadiness to the cost.
+**The jet front (third session, 2026-12-02; FLUTE_PLAN.md FL1 item 13):** `jet.FRONT` (the starting
+jet's head at 0.5 Uj, nothing at the edge until it arrives, then the flux with its mean: the arrival
+kicks the tube) and `jet.CHANNEL_STOP` (zero mouth pressure is zero flow, so a sealing tongue restarts
+the head; without it the jet coasts at ~1 / t and its restart clicked), both opt-in in `jet.py`, FRONT
+on in `flute_embouchure.GLOBAL`; `scripts/flute_attack.py` (single notes from silence ->
+`reports/woodwind/flute/attack/`), `scripts/flute_passage_check.py` (a take per note: pitch, level,
+speech / wobble per register, h1-h6 vs Goff and the consensus, 6-16 kHz bursts); `flute_embouchure.py
+--set K=V`, `flute_sarabande.py --tongue-floor F --set K=V`. Searches `search_v4[_pp]` (the front) and
+`search_v4a[_pp]` (with ALPHA_I_H 0.4, de la Cuadra's measured range). With a sealing tongue (`_h8`
+takes): v4 clean but its soft top still slow (58-65 ms, C6-D6 wobble 24 %); v4a fast everywhere (soft
+29-46 ms) but an octave below under 8 soft notes from D5. The first sealing-tongue takes clicked at
+every tongued note (the user): fixed by `jet.FRONT_HEAD_H` 8 (was 2: the head's flux stepped in ~0.3 ms),
+the closing tongue throttling Uj and a restarted jet reading only its own air (FLUTE_PLAN.md FL1 item 14).
+**The user chose B (2026-12-02): `jet.FRONT`, `CHANNEL_STOP` on and `ALPHA_I_H` 0.4 are `jet.py`'s
+defaults**, the Sarabande on `search_v4a` / `search_v4a_pp` with a sealing tongue (`TONGUE_FLOOR` 0; the
+defaults reproduce B bit for bit; A's and the old takes deleted). Still owed: a search that starts notes
+over the one before (B's octave below). **FL2, the measured player** (same day; FLUTE_PLAN.md "FL2", the
+user: "a bit artificial ... how uniform the notes are", the rules must work for any piece we compose):
+general rules, measured amounts. `varimu/performance/` (outside the render cache key):
+- `score.py`, a LilyPond subset reader (Mutopia's BWV 1013 as its MIDI, note for note);
+- `align.py`, recordings aligned to scores note by note (vectorized YIN, a minimum-length path,
+  the repeats as played; 7-9 ms onset error dry, checked on a known render);
+- `analysis.py`, what a player varies: breaths, tempo arch, final ritard, note timing, level
+  arch, vibrato;
+- `rules.py`, the interpretation: breath planning on boundaries, phrase-end slowing, Friberg &
+  Sundberg's final ritard, tempo drift, onset noise, level arch, trills, vibrato;
+  `STYLES` slow / fast measured on Scott Goff's BWV 1013, `style_for(tempo)` for any piece;
+- `varimu/woodwind/flute_player.py`, the controls: breath and lip opening on one curve per
+  line, the dynamic in both; fingers with lateness and jitter; the tongue varied; vibrato
+  calibrated to Goff's depth;
+- `scripts/flute_performance_measure.py` -> `reports/woodwind/flute/performance/`
+  (`summary.json`), `scripts/flute_play.py --piece sarabande|bouree [--bars A B]` ->
+  `reports/woodwind/flute/player/` (README the listening guide; each render measured like
+  Goff's), `tests/test_performance.py`.
+
+The whole Sarabande matches Goff on breaths (10 / 10), timing (14 / 15 %), final ritard (28 / 22 %)
+and vibrato (6.3 / 8 c). Bar 14's loud D6 is gone (+0.9 dB re its neighbours).
+Open:
+- the level range, half Goff's (the jet saturates; FL3);
+- the Bourrée (held out) shows character matters: Goff presses into a dance's phrase ends;
+- the user: "sounds amazing" (the variation), the high notes "almost oboe like". Fixed: the octave
+  below made by soft phrase ends, by register floors (`scripts/flute_register_floor.py`,
+  `flute_player.note_scales`; the Sarabande 301 of 301 in tune). Open: the second octave's weak h2
+  (`scripts/flute_h2_study.py`: the aim ~1 h with `B_OVER_H` 1.0 is the lever, a full re-search),
+  after a Rust port of `jet.simulate`.
+- **The jet's loop in Rust** (same day): `crates/circuitsim/src/flute.rs` (`flute_run`),
+  `jet.simulate(..., engine="rust")` the default, `"python"` the reference (`tests/test_flute_rust.py`,
+  within 1e-9); ~27x, a search of 9720 cells ~4 min.
+- **The tone round** (FLUTE_PLAN.md "The tone round"): the defaults now `B_OVER_H` 1.3, the jet's flux
+  noise `JET_NOISE` (pulsed, fitted to the reference's noise floor: it was 6-22 dB too clean), the
+  deflection's saturation `ETA_SAT` 1.5, the cells `search_v8` (resolved harmonic weights), the breath
+  line from the cells. Scripts `flute_breath_noise.py`, `flute_jet_shape.py`. Open: the second octave's h2
+  (~9 dB short, h4-h6 3-5 dB over; next candidate a frequency-dependent jet growth); note endings
+  (a taper) for later.
+- The user: the tone round made the tone **worse** "in a lot of places" (the playing "quite good").
+  Tone profiles `flute_play.py --tone now|b` (b = before the tone round: B_OVER_H 0.75, no flux
+  noise or saturation, cells v5 / v4a, one breath; its floors `register_floor_b.json`;
+  `player/sarabande_b_plate.wav`). Handed to Claude Fable 5.2 for discovery:
+  `docs/fable/HANDOFF_FLUTE_TONE.md` -> `docs/fable/FLUTE_TONE_FABLE.md` (the user brings it back).
 
 **The human voice** ([docs/VOICE_PLAN.md](docs/VOICE_PLAN.md), 2026-11-29/30, the user's ask after
 the woodwinds; **parked by the user 2026-11-30**: "a good experiment", still far from a real voice).

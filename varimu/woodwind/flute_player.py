@@ -1,0 +1,257 @@
+"""The flute's player: an interpretation (``varimu.performance.rules.Played``) turned into the
+jet's controls (docs/FLUTE_PLAN.md "FL2: the measured player").
+
+Per phrase (the notes between two breaths, one simulation each), the player:
+- blows each note from its embouchure cell (a search's ``final``: jet length, lip opening, aim,
+  lip coverage, the face) at a **breath on one curve for the whole line**: the cells' breaths
+  smoothed over neighbouring notes (``Cells.breath``) times Fletcher's median pressure (which
+  rises with the note's frequency), times the
+  interpretation's dynamic, split between the breath and the lip opening (``dynamic_scales``),
+  the breath clipped to the searches' grid 0.8-1.5. The
+  searched cells' own pressures (0.8 / 1.0 / 1.2 / 1.5 x, chosen per note) are not used: they
+  made neighbours jump (bar 14's D6 +8 dB over B5 / A5 at 0.8 x, a weaker regime);
+- moves the embouchure to each note over ``EMB_GLIDE_S``, a little ahead (``EMB_LEAD_S``);
+- moves each finger on its own clock: a lateness per control drawn once (``FINGER_BIAS_S``),
+  jitter per move, the move's own duration spread (``air.FINGER_*``'s values, Almeida et al.
+  2009 on the clarinet; provisional for the flute);
+- tongues each tongued note with a seal held ``TONGUE_HOLD_S`` and a rise ``TONGUE_RISE_S``, each
+  drawn per note within +-``TONGUE_SPREAD`` (Ernoult's thesis 2016: players' rises 8-15 ms);
+- breathes vibrato into the notes the interpretation marks (``Vibrato``: rate and breath depth,
+  the breath share calibrated so the measured pitch depth meets the style's).
+"""
+
+from __future__ import annotations
+
+import json
+from dataclasses import dataclass, replace
+from pathlib import Path
+
+import numpy as np
+
+from varimu.invented.common import rng
+from varimu.performance.rules import Played, Style
+from varimu.woodwind import flute as fl
+from varimu.woodwind import jet
+from varimu.woodwind import vibrato as vb
+from varimu.woodwind.air import FINGER_BIAS_S, FINGER_JITTER_S, FINGER_SPEED_SPREAD, FS_SIM
+
+BASE_P = 1.15  # a line's breath without cells to follow, x Fletcher's median (provisional)
+# The line's breath per note: the cells' searched breaths, the median over BREATH_SPAN semitones
+# either side (2026-12-02: the tone round's cells get their octave harmonic partly from 1.8-2.2 x
+# on the high notes, which one BASE_P for all notes threw away; the median keeps neighbours
+# within ~0.3 x of each other, where the cells alone jumped 0.8 -> 1.5, bar 14's loud D6).
+BREATH_SPAN = 2
+BREATH_FROM_CELLS = True  # False: every note at BASE_P (before 2026-12-02's tone round)
+P_RANGE = (0.8, 2.2)  # the searches' grid
+# A dynamic of D dB is blown as the breath and the lip opening each scaled by
+# 10^(D / 20 / LEVEL_SLOPE / 2): the model's level follows each as ~0.45 of its change in dB
+# (held notes G4-A5 on search_v4a's cells, 2026-12-02: p 0.8 -> 1.5 x +2.0-2.6 dB, h x 1.25
+# +0.7-1.0 dB, both +2.1-2.4 dB; pitch +10-20 c at p x 1.3). Fletcher 1975's players open
+# the lips as they blow louder. The model's range is about half a player's (FL3).
+LEVEL_SLOPE = 0.45
+H_RANGE = (0.7, 1.6)  # the lip opening's scale, re the cell's
+EMB_GLIDE_S = 0.03
+EMB_LEAD_S = 0.008
+FINGER_S = 0.012  # a pad's travel (Almeida, Chow, Smith & Wolfe 2009: 10-16 ms)
+TONGUE_HOLD_S = 0.010
+TONGUE_RISE_S = 0.012
+TONGUE_CLOSE_S = 0.004
+TONGUE_SPREAD = 0.25  # each tongue's hold and rise within +- this share (provisional)
+# The vibrato's breath swing: Fletcher's +-10 % gives the model 2.1 c rms of pitch and 0.2 dB
+# of level in the Sarabande (Goff: 7.2 c, 0.9 dB), so the swing is scaled to the style's pitch
+# depth (design: calibrated to Goff's measured vibrato, the model's p-sensitivity being low).
+VIB_BREATH = 0.10
+VIB_CENTS_AT = 2.1  # the pitch depth (cents rms) VIB_BREATH gives
+VIB_MAX = 0.35
+TAIL_S = 0.25
+
+
+@dataclass
+class Cells:
+    """Embouchure cells per MIDI note (a search's ``final`` dicts)."""
+
+    by_midi: dict[int, dict]
+
+    def breath(self, midi: int) -> float:
+        """The line's breath for a note (x Fletcher's median): the cells' searched breaths, the
+        median over BREATH_SPAN semitones either side (BASE_P where the cells carry none)."""
+        if not BREATH_FROM_CELLS:
+            return BASE_P
+        ps = [c["p"] for m, c in self.by_midi.items() if abs(m - midi) <= BREATH_SPAN and "p" in c]
+        return float(np.median(ps)) if ps else BASE_P
+
+    def of(self, midi: int) -> dict:
+        return self.by_midi[min(self.by_midi, key=lambda m: abs(m - midi))]
+
+
+def cell_embouchure(midi: int, c: dict, p: float) -> fl.Embouchure:
+    """A cell's embouchure at breath ``p`` x Fletcher's median (``flute_embouchure.emb_of``'s
+    reading of a cell)."""
+    med = fl.median_embouchure(midi)
+    w = med.jet_w_m * c.get("w", 1.0)
+    h = w / c.get("wh", fl.W_OVER_H)
+    return fl.Embouchure(
+        med.pressure_pa * p,
+        w,
+        h,
+        c.get("yh", fl.Y0_OVER_H) * h,
+        c.get("window_r", med.window_r_m),
+        med.face * c.get("face", 1.0),
+    )
+
+
+def dynamic_scales(dyn_db: float, base: float = BASE_P) -> tuple[float, float]:
+    """(breath x Fletcher's median, lip opening x the cell's) for a dynamic in dB."""
+    s = 10 ** (dyn_db / 20 / LEVEL_SLOPE / 2)
+    return float(np.clip(base * s, *P_RANGE)), float(np.clip(s, *H_RANGE))
+
+
+# Each second-octave note's register floor (``scripts/flute_register_floor.py``): the least breath
+# (x Fletcher's median) at which it holds its register when started over the note before, per lip
+# opening (x the cell's), vibrato on. Without it soft phrase ends (breath 0.8, lips 0.7) let G#5 /
+# A5 fall to the octave below (the Sarabande at 75.6 s, the user: "like an oboe").
+FLOORS_PATH = (
+    Path(__file__).resolve().parents[2] / "reports/woodwind/flute/player/register_floor.json"
+)
+
+
+def _load_floors(path: Path | None = None) -> dict[int, tuple[list[float], list[float]]]:
+    try:
+        d = json.loads((path or FLOORS_PATH).read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return {}
+    return {int(m): (v["h"], v["p_floor"]) for m, v in d["notes"].items()}
+
+
+FLOORS = _load_floors()
+
+
+def use_floors(path: Path) -> None:
+    """The register floors from another file (a tone profile's: ``flute_play.TONES``)."""
+    global FLOORS
+    FLOORS = _load_floors(path)
+
+
+FLOOR_MARGIN = 1.1  # the breath over a note's measured floor (provisional)
+
+
+def note_scales(midi: int, dyn_db: float, base: float = BASE_P) -> tuple[float, float]:
+    """The breath and lip opening for a note at a dynamic: ``dynamic_scales``, the breath raised
+    to the note's register floor at that lip opening (softness then comes from the lips)."""
+    ps, hs = dynamic_scales(dyn_db, base)
+    if midi in FLOORS:
+        h, pf = (np.asarray(v, float) for v in FLOORS[midi])
+        ok = np.isfinite(pf)
+        if ok.any():
+            # Where no breath holds the note at this lip opening (soft high notes), the lips
+            # open to the narrowest opening that holds: a high note can't be played as softly.
+            # The breath keeps FLOOR_MARGIN over the floor (the floors were measured after four
+            # kinds of note before; a D5 -> C6 leap at the floor itself fell, the Sarabande at
+            # 83.1 s); where that passes the breath's range the lips open further instead.
+            hs = float(max(hs, h[ok].min()))
+            for hh in np.linspace(hs, h[ok].max(), 25):
+                floor = FLOOR_MARGIN * float(np.interp(hh, h[ok], pf[ok]))
+                if floor <= P_RANGE[1]:
+                    break
+            hs = float(hh)
+            ps = float(min(max(ps, floor), P_RANGE[1]))
+    return ps, hs
+
+
+def controls(phrase: list[Played], cells: Cells, style: Style, seed: int, turb: float,
+             vibrato: bool = True, scales: list[tuple[float, float]] | None = None,
+             ) -> jet.JetControls:  # fmt: skip
+    """One phrase's controls, its first onset at t = 0 (``scales``: each note's (breath, lip
+    opening) in place of ``note_scales``, for studies)."""
+    flute = fl.pearl_pf661()
+    g = rng(seed, "flute player")
+    t0 = phrase[0].onset_s
+    end = phrase[-1].onset_s + phrase[-1].dur_s - t0
+    n = int(round((end + TAIL_S) * FS_SIM))
+    t = np.arange(n) / FS_SIM
+    starts = np.array([p.onset_s - t0 for p in phrase])
+    idx = np.clip(np.searchsorted(starts, t, side="right") - 1, 0, len(phrase) - 1)
+    keys = ("pressure_pa", "jet_w_m", "lip_h_m", "y0_m", "window_r_m", "face")
+    embs, fingers = [], []
+    for k, p in enumerate(phrase):
+        ps, hs = scales[k] if scales else note_scales(p.midi, p.dyn_db, cells.breath(p.midi))
+        e = cell_embouchure(p.midi, cells.of(p.midi), ps)
+        e = replace(e, lip_h_m=e.lip_h_m * hs, y0_m=e.y0_m * hs)  # the aim keeps its y0 / h
+        embs.append([getattr(e, k) for k in keys])
+        fingers.append(fl.lifts_of(fl.holes_of(fl.DICKENS_STRINGS[fl.CHART[p.midi][0]]), flute))
+    emb = _glide(np.array(embs)[idx], EMB_GLIDE_S, EMB_LEAD_S)
+    lifts = _fingers(np.array(fingers), starts, n, g)
+    # The breath: on through the phrase, a tongue at each tongued note after the first.
+    breath = np.ones(n)
+    a0 = 0.0
+    rise = TONGUE_RISE_S * (1 + TONGUE_SPREAD * g.uniform(-1, 1))
+    breath = np.where(t < a0 + rise, np.minimum(breath, np.clip(t / rise, 0, 1)), breath)
+    for k, p in enumerate(phrase[1:], start=1):
+        if not p.tongued:
+            continue
+        hold = TONGUE_HOLD_S * (1 + TONGUE_SPREAD * g.uniform(-1, 1))
+        rise = TONGUE_RISE_S * (1 + TONGUE_SPREAD * g.uniform(-1, 1))
+        a = starts[k]
+        d = t - (a - hold - TONGUE_CLOSE_S)
+        close = 0.5 + 0.5 * np.cos(np.pi * np.clip(d / TONGUE_CLOSE_S, 0, 1))
+        r = np.clip((t - a) / rise, 0, 1)
+        dip = np.where(d < TONGUE_CLOSE_S, np.where(d < 0, 1.0, close), r)
+        breath = breath * dip
+    rel = np.clip((end - t) / 0.02, 0, 1)
+    breath = np.where(t > end - 0.02, breath * rel, breath)
+    pressure = emb[:, 0] * breath
+    if vibrato:
+        v = vb.Vibrato(
+            rate_hz=style.vibrato_hz,
+            breath=min(VIB_MAX, VIB_BREATH * style.vibrato_cents / VIB_CENTS_AT),
+            min_note_s=style.vibrato_min_s,
+        )
+        spans = [(p.onset_s - t0, p.onset_s - t0 + p.dur_s) for p in phrase if p.vibrato]
+        if spans:
+            pressure = pressure * (
+                1 + v.breath * vb.envelope(n, spans, v) * vb.oscillator(n, v, seed)
+            )
+    return jet.JetControls(
+        mouth_pa=pressure, jet_w_m=emb[:, 1], lip_h_m=emb[:, 2], y0_m=emb[:, 3],
+        window_r_m=emb[:, 4], hole_lift_m=lifts, face=emb[:, 5], turbulence=np.full(n, turb),
+    )  # fmt: skip
+
+
+def _glide(x: np.ndarray, width_s: float, lead_s: float) -> np.ndarray:
+    """A moving average of the step functions (linear ramps of the glide's width), led."""
+    w = max(int(width_s * FS_SIM), 1)
+    pad = np.concatenate([np.repeat(x[:1], w, axis=0), x, np.repeat(x[-1:], w, axis=0)])
+    # np.convolve(pad, ones(w) / w, "same") by a running sum (linear time, the same window).
+    # "same" mode: output i is the mean of pad[i - w // 2 : i - w // 2 + w] (zeros outside).
+    c = np.concatenate([np.zeros((1, x.shape[1])), np.cumsum(pad, axis=0)])
+    i = np.arange(pad.shape[0])
+    lo = np.clip(i - w // 2, 0, pad.shape[0])
+    hi = np.clip(i - w // 2 + w, 0, pad.shape[0])
+    y = (c[hi] - c[lo]) / w
+    shift = int(lead_s * FS_SIM)
+    return y[w + shift : w + shift + x.shape[0]]
+
+
+def _fingers(
+    per_note: np.ndarray, starts: np.ndarray, n: int, g: np.random.Generator
+) -> np.ndarray:
+    """Each pad's height over time: at each change a linear move of FINGER_S x (1 +- spread),
+    starting at the note's onset plus the pad's own lateness and a jitter (the first note's
+    fingering set before the breath)."""
+    holes = per_note.shape[1]
+    bias = g.uniform(0.0, FINGER_BIAS_S, holes) - 0.5 * FINGER_BIAS_S  # centred on the onset
+    out = np.tile(per_note[0], (n, 1)).astype(float)
+    for h in range(holes):
+        col = out[:, h]
+        for k in range(1, len(starts)):
+            a, b = per_note[k - 1, h], per_note[k, h]
+            if a == b:
+                continue
+            t_on = starts[k] + bias[h] + FINGER_JITTER_S * g.standard_normal()
+            dur = FINGER_S * max(0.3, 1 + FINGER_SPEED_SPREAD * g.standard_normal())
+            i0 = max(int(round(t_on * FS_SIM)), 0)
+            i1 = min(max(int(round((t_on + dur) * FS_SIM)), i0 + 1), n)
+            ramp = np.linspace(a, b, i1 - i0, endpoint=False) if i1 > i0 else np.array([])
+            col[i0:i1] = ramp
+            col[i1:] = b
+    return out
