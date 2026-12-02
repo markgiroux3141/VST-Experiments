@@ -489,6 +489,14 @@ a proxy plays live and the physics renders behind (MIDI takes' pattern). Milesto
 tempo map, the camera measured, ictus offline, the follower, a conducted render, an instrument proxy, the
 native app, an ensemble); its "Open decisions" are the user's.
 
+**The orchestra repo** ([docs/ORCHESTRA_REPO_PLAN.md](docs/ORCHESTRA_REPO_PLAN.md), 2026-12-02,
+the user's idea; nothing built): the orchestral instruments, players and orchestration suite move to
+a repository of their own (with history) and are ported to Rust there; the orchestral mic / preamp
+chains, the room and the trimmed circuitsim / varimu-circuit / roomsim are copied as a snapshot and
+both repos maintained separately (the user's call: gear is built here and imported). Milestones
+OS0-OS9 (OS0 here first: commit the flute, merge the violin, cut the `varimu.invented` import);
+its "Open decisions" are the user's.
+
 Invented instruments and processors (2026-11-06, a brainstorm with the user, parked; nothing
 built): [docs/INVENTED_DEVICES.md](docs/INVENTED_DEVICES.md). It has a method for designing
 devices that never existed from parts we model, ten instruments (the Nickel Organ, a
