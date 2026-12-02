@@ -2204,6 +2204,194 @@ flicker at the vibrato's rate, not the hand's shape; at depth 0.6 3 / 1, timing 
 the backlog's) is in every take.
 
 
+## The user's calls on session 19's options (2026-12-02, twentieth session)
+
+Elman's timing stays an option (`--timing elman_1919`) until VN5b's timing rules; the score-tempo takes' vibrato (the CNSM
+player's constant sine) is replaced by VN5a's rules, below. The default vibrato of every repertoire take
+(`violin_meditation.play`, so the Bach, Vivaldi and articulation takes too) is now the rules'; the radiation fit's notes and
+S08 keep `player.perform`'s own default (they play no score), unchanged.
+
+## Bars 15-21 (2026-12-02, twentieth session)
+
+The Méditation's score went to bar 15's F#6 only. Bars 15-21 transcribed from the scan's page 3 (fetched into the ignored
+`cache/violin/sources/meditation/`): filled noteheads located by blob (an opening that removes stems, beams and lines) and
+mapped to the staff lines measured in their own column (the scan is skewed ~25 px across a system); hollow heads,
+accidentals and one beam-confused group read by eye, by staff-step size. **Checked against Elman** (the unconstrained
+note tracker on his recording, and his alignment): his notes are the reading's throughout, except bar 17's first, read as
+C5 (a natural before it): Elman plays D5, and the sign is a cautionary natural for bar 15's D#s. Bars 15-21: F#6 (tied, 2.5
+beats) D#6, a B major triplet down | A5 G5, E5 B4 G4 (triplets), F#5 E5, B4 G4 E4 | D5 A4, F#4 D4 A3, B3, C#4 D4 | E4 (half)
+F#4 G4 (tenuto) | E4 F#4 B3 E4 (tenuto) | D4 C#4 (p, rall.) | D4 (a tempo); dynamics f to bar 16, p at 17 swelling to bar 18's
+f (expressif), p at 20 (`DYNAMICS`, `PHRASES` (16, 17), (18, 21), `RALL` 20). The default excerpt (`--bars 3 15`) now ends
+with bar 15's whole bar.
+
+**Elman aligned over bars 3-21** (`violin_elman.py`'s `BARS`, `SEARCH_S` (6, 75)): bars 3-14 moved only by the tuning's
+0.15 c (51.36 -> 51.21 c: the speed correction, 2-4.6 ms by bar 14); bar 15's F#6 now ends at the D#6 (1.56 s). The
+descent and the close are slow: bar 17's A3 0.61 s, bars 18-21 E4 1.74 s ... C#4 2.81 s, D4 3.06 s.
+
+## Vibrato rules (VN5a, 2026-12-02, twentieth session)
+
+The user's goal: where a violinist vibrates and how much, as rules a new piece can be played by. `varimu/violin/
+vibrato_rules.py` (measures, forward model, rules), `scripts/violin_vibrato_rules.py measure | survey | fit | check`
+-> `reports/violin/vibrato_rules/`, `config/violin/vibrato_rules.json`; tests `tests/test_violin_vibrato_rules.py` (6).
+
+**Two players.** Elman (bars 3-21 aligned, 1919) and the CNSM dataset's motion-capture repertoire: one player, the
+"Test Violinist", a professional soloist (the paper, arXiv 2605.18305 §2.2 / 2.4.3, read by an agent from its HTML: "11
+professional and semi-professional violinists ... one, a professional soloist and violin professor ... Kinematic data of the
+Test Violinist"), phase 1 only (phase 2 has markers, no audio), five excerpts (folders Mozart, Glazounov, Sibelius, Bach,
+Tchaikovsky; the paper names no works or bars) x three violins x ~3 takes: ~26 minutes, plus open strings, long notes and
+scales. Its second channel is silent; the cameras' 120 Hz harmonic series sits ~48 dB under a mf note (removed by spectral
+subtraction, `denoise`, which changed no reading).
+
+**The measure** (`note_swing` on `pitch_curve`, the same for both players and the model):
+- a note's half swing: a + b t + a sine at the best rate of a 4.5-8.5 Hz grid, least squares in 0.3 s windows along its
+  middle (60 ms after the onset to 30 ms before the end), the windows' median. One sine over a whole note left a residual
+  growing with the swing (median swing 2 c at residual < 5 c, 19 c at 30-60 c): the hand's rate and swing drift. On
+  synthetic curves unbiased from a 0.2 s span (a 30 c hand read 30 within 1.5 c), so notes from ~0.24 s are read
+  (`MIN_SPAN_S` 0.15);
+- the pitch curve: the harmonic sum on a 2 c grid in 46 ms windows, zero-padded x 4 (linear interpolation between bins
+  scalloped G3: a 3 c floor, 26 for 30). Chosen over two others on all three sources: the strongest harmonic alone
+  (`align.pitch_track`, session 19's) and YIN (time domain, the segment upsampled x 4). On synthetic tones and the model's
+  takes all three read the finger (a depth-0.6 take: 18.9 c by two of them, the finger's ~20); on Elman they agree within 6 %
+  (24.0 / 25.1 / 28.4 c); on the soloist they disagree (6.6 / 7.1 / 12.0 c, note by note r 0.3-0.4): his narrow vibrato is at
+  the scale of what the room and the sympathetic strings do to a pitch curve (a sympathetic open D beat on D5 as a ~22 Hz,
+  +-8 c ripple; YIN reads such beats as period jitter, one harmonic alone follows that harmonic's resonances). **The
+  soloist's notes are trusted in aggregate, not one by one.**
+- the old extent (`align.vibrato`, half the median peak-to-trough) reads high with noise (a 30 c sine with 6 c of noise:
+  39 c; the fit 29-30): Elman's "+-34 c" was ~27 c. Measured one way on both, **the depth-0.6 takes read 0.69 of Elman per
+  note** (0.69 / 0.68), depth 1 1.17 (over-intense, as the user heard), the old CNSM sine 0.53: the default depth is 0.69 of
+  Elman's level, the user's intensity whatever the scale is called.
+- floors: the model with no vibrato 0.9 c (`reports/violin/vibrato_rules/takes/floor_novib`), the soloist's open-string takes
+  3.0 c, Elman's arpeggio A4s (bars 3, 5, 11, 13: his only certain open notes) 3.2 c; out in quadrature.
+
+**The note tracker** (`track_notes`, the soloist has no score): `align.similarity` over every semitone frame by frame (2048
+windows), runs of one semitone of at least 60 ms, split at level dips of 9 dB (his vibrato swings the level 5-10 dB; 4 dB cut
+held notes into 0.2 s pieces); the tuning from the notes' median pitch (a circular mean of frames read a take at +20 c as
++36, and the +-45 c search then gave a G#5 to G5); a note whose curve sits over 50 c off its label is tried a semitone over;
+clean = |centre| <= 50 c and the windows' residual <= 15 c. 813 of 1535 read repertoire notes clean (685 stopped notes
+used, 597 in the fit).
+
+**What they do** (net swing medians; `survey`):
+
+| | Elman (69 notes) | the soloist (685) |
+|---|---|---|
+| level | 24.6 c | 6.5 c |
+| short notes 0.2-0.35 s / long 0.8 s+ | 18.6 / 27-29 | 6.9 / 7-13 |
+| 3+ notes a second / under 2 | 20.6 / 26.7 | 6.2 / 9.2 |
+| loud / soft | f 31.8, p 23.1 | his loudest notes in a phrase 4.8, quieter 7-8 |
+| a phrase's last note / the rest | 22.8 / 24.6 | 16.9 / 6.3 |
+| his E5s (an open string's pitch) | 20-24 c: stopped | |
+
+Both vibrate short notes; both vibrate less in passagework, and less on short notes.
+
+**The forward model** (`hand_envelope`, `reading_gain`): what the measure reads of a unit target through the hand's shape
+(none until the hand lands, grown in from the arrival, narrowed at the end) on each note's own length and arrival (Elman's
+arrivals from the player's plan on his timing: `SHIFT_S` where the hand moves, x 0.85 guided; the soloist's at the onset).
+A 0.25 s note reads 0.83 of the target (0.58 after a shift), 0.6 s 0.91, 2 s 1.0. **The rules are fitted through it**, so a
+note's target is the hand's full swing, not its reading.
+
+**The fit** (`fit`; Elman on bars 3-14, bars 15-21 held out; each player's shape tried on the other):
+
+| Elman | level | fit (dB rms) | bars 15-21 held out |
+|---|---|---|---|
+| one level, the hand only | 26.2 c | 2.60 | 2.78 (median +0.74) |
+| + passagework (1 / (1 + (rate / half)^2)) | fitted off | 2.60 | 2.78 |
+| + the dynamic, exp(dyn (v - 0.4)) | 26.9 c, dyn +1.0 | 2.35 | **2.67** (-0.85) |
+| + phrase end | -3 dB | 2.52 | 2.95 (worse) |
+| + both | | 2.23 | 2.73 |
+
+The soloist: one level 9.1 c (5.75 Hz), 6.95 dB rms; his phrase end +4.5 dB 6.89; passagework fitted off; his level per
+excerpt re his whole: Mozart 0.93, Glazunov 1.59, Sibelius 0.93, **Bach 0.76**, Tchaikovsky 1.16. His shape (the phrase end)
+on Elman: 3.08 / 3.27 dB (worse than Elman's own); Elman's on him: 6.95 (as a constant).
+
+**General against style** (one player each can't separate a man from a rule, so each finding says which):
+- general (both players, every note read): **every stopped note vibrates at one level, shaped by the hand**; the passagework
+  narrowing both show in their readings is the hand's growth on short notes (the passagework factor fits off for both
+  through the forward model);
+- general by construction: open strings don't vibrate; a long note at an open string's pitch is stopped so it can
+  (`stopped_open_notes`, `OPEN_STOP_S` 0.8 s; Elman's bar 10 E5 and his bars 20-21 D4s vibrate, his arpeggios' A4s don't;
+  his short E5s, stopped too, are a fingering: VN5c); no vibrato in passagework under 0.2 s at 6+ notes a second
+  (`fast_none_*`, provisional: no note under 0.24 s is readable in either recording);
+- style (one player shows it, the other doesn't or can't): the level (Elman 26.9 c, the soloist 9.1 c), the rate (6.8 /
+  5.75 Hz), Elman's widening with the dynamic (the soloist's dynamics aren't readable: his level re the phrase isn't a
+  dynamic), the soloist's phrase-end bloom (Elman's ends hold steady), the soloist's lighter Bach;
+- the styles (`config/violin/vibrato_rules.json`): `elman_1919` (26.9 c, 6.8 Hz, dyn +1.0) at depth 0.69 (the default),
+  `cnsm_soloist` (8.9 c, 5.75 Hz, phrase end +4.5 dB) at 1.
+
+**Built:** `vibrato_rules.plan(features, style)` -> `player.perform(vibrato_notes=)` (the hand's shape as session 19's second
+round built it); `violin_meditation.play` uses it by default (`VIBRATO_RULES` "elman_1919", `RULES_DEPTH` None; the take's
+JSON `vibrato_rules`), with the long open-pitch notes' string marks; `violin_meditation.py --vibrato rules | sine |
+elman_1919 [--style NAME] [--vibrato-depth F]`. Nothing per note is left in the rules' takes: each note's swing comes from its
+length, dynamic, note rate and place in the phrase by the style's few numbers.
+
+**Checked against Elman** (`check`: each note's swing in the take and in his recording by the one measure, the floors out;
+the ratio's median, the scatter about it in dB rms, the correlation of the notes' swings; bars 3-14 the fit's, 15-21 held
+out), the takes on his timing:
+
+| | bars 3-14: ratio / scatter / r | bars 15-21: ratio / scatter / r |
+|---|---|---|
+| rules, seed 1 / 2 | 0.65 / 2.87 dB / 0.35; 0.67 / 2.57 / 0.37 | 0.72 / 2.64 / 0.47; 0.80 / 3.53 / 0.01 |
+| his per-note vibrato at depth 0.6 (session 19), seed 1 / 2 | 0.70 / 2.79 / 0.26; 0.68 / 2.87 / 0.19 | |
+| the old sine (timing only) | 0.53 / 3.13 / 0.06 | |
+
+With nothing per note, the rules are as close to Elman note by note as the copy of his notes was (scatter 2.6-2.9 dB on both,
+the rules' correlation a little higher), and at the depth chosen. Held out, the level holds on both seeds (0.72 / 0.80, the
+style's 0.69 plus his louder bars there); the note-by-note correlation on one seed only: the hand's own cycle-to-cycle
+irregularity is a large share of a note's reading. Before the slur rule bar 17's D4 played open (1.8 c against his 31.6) and
+bars 15-21 scattered 5.83 dB; the other outlier there is bar 17's D5, which Elman doesn't vibrate (1.0 c: a pale note at the
+subito p after his slide), an expressive choice no rule here makes. The cycle measure (`violin_elman.py cycles --take`, bars
+3-21 now): swing CV 0.24 / 0.22 (Elman 0.22), period sd 0.081 / 0.068 (0.094), grown in from the arrival and narrowed over
+the last 0.1 s, at ~0.6 of his swing by that measure. The first take (before the slur rule) is in
+`reports/violin/vibrato_rules/takes/before_slur_rule/`.
+
+**The Bach Air** (no reference recorded it; `scripts/violin_air.py`): the rules at Elman's style x the soloist's Bach factor
+(depth 0.52), quarter 40, mp throughout (provisional: the edition has neither): 96 % Helmholtz, 92 % settled, 3 bursts at
+the detector's threshold; its notes swing 12 c, long ones and short alike; seven open-pitch notes stopped (its long A4s on
+the D string, E5s on the A).
+
+## Takes (2026-12-02, twentieth session)
+
+At the fixed playback level, the session-19 instrument (only the vibrato and the bar-17 string marks are new):
+- `reports/violin/repertoire/meditation_rules.wav`: the new default, bars 3-21 at the score tempo with the arch, the rules'
+  vibrato (100 % Helmholtz, 89 % settled, 8 bursts: bar 11's first F#5 at 36.55 s the backlog's);
+- `meditation_rules_elman{,_take2}.wav`: bars 3-21 on Elman's timing with the rules alone (94 / 97 % Helmholtz, 90 / 92 %
+  settled); A/B against `meditation_elman_vib60{,_take2}.wav` (bars 3-15, his per-note vibrato at 0.6) and Elman himself,
+  `reports/violin/elman/elman_1919_bars3-15_a440.wav` (bars 15-21: the transfer past 49 s);
+- `reports/violin/air/air.wav`: the Bach Air, rules alone.
+Ticks (`violin_ticks.py`): seed 1 8 bursts, seed 2 23, mostly at +6-7 dB; seed 2's largest cluster is mid-note on bar 17's A3
+(50.1-50.2 s, a G-string note the old excerpt didn't have) and at bar 7's D#5 and bar 15's F#6 onsets; the per-note take had 3.
+
+
+## The user's verdict on session 20, and timing next (2026-12-02)
+
+"The rules sound really good. It definitely works." The Air "obviously sounds too robotic because of the timing": the
+question is now rules for rubato that transfer to a new piece, not notes landing on the grid (VN5b). The Air has the phrase
+arch and a last-bar ritardando; it has nothing below the phrase (every sixteenth equal, no agogic accent, no breath at a
+group's end, no variation from beat to beat).
+
+**What the literature says transfers** (model knowledge; each to be read from its source before use): the final ritardando
+(Friberg & Sundberg 1999, JASA 105: the runners' deceleration curve, v(x) = [1 + (w^q - 1) x]^(1/q)); the KTH rule system
+(Friberg, Bresin & Sundberg 2006, Advances in Cognitive Psychology 2: duration contrast, melodic charge, punctuation, faster
+uphill, leap lengthening, phrase arch, each with defaults set by listening); basis-function models learned from corpora
+(Cancino-Chacón & Widmer: phrase-level tempo predicted moderately, note-level timing much less); the variation's structure
+(Hennig et al. 2011, PLoS ONE 6: listeners prefer long-range correlated, 1/f-like timing deviations to white jitter); on the
+violin, a shift takes time (Elman's slides 70-90 ms, "Elman's slides"): time borrowed at expressive shifts.
+
+**The experiments proposed** (the user's go on 1 and 2 first, 3 if needed):
+1. **Elman's timing decomposed** (data in hand: `config/violin/timing/elman_1919.json`, bars 3-21): his deviations from the
+   score split into the phrase level (arch, final ritardando) and the note level; the rules above as a few weighted features
+   fitted on bars 3-14, checked on the held-out bars 15-21, as VN5a's vibrato was.
+2. **The CNSM soloist's repeated takes:** identify his five excerpts (Mozart, Glazunov, Sibelius, Bach, Tchaikovsky: they
+   sound like standard concerto passages), fetch public-domain scores, align his ~9 takes of each (3 violins x ~3 takes) with
+   `align.py`; what he repeats is intention (rules or style), what varies take to take is the random part, its size and its
+   correlation (white or 1/f) measured, which one recording of Elman can't give. An excerpt whose score can't be found is
+   skipped.
+3. **More players on the Méditation:** US recordings published before 1926 are public domain; any other violinist's
+   Méditation of that time aligned separates Elman's habits from general ones on the same notes (to be searched for).
+4. **A listening A/B on the Air:** today's arch; the fitted rules; the rules with the measured random part; the rules with
+   white jitter of the same size (is it the rules or the variation that sounds human?). The bow plan must follow the moved
+   notes (strokes re-timed with them).
+The result, as with vibrato: general rules plus a style setting (a rubato amount), Elman's habits kept apart from the rule.
+
 
 ## Gaps (2026-11-30)
 
@@ -2257,11 +2445,15 @@ the backlog's) is in every take.
   middle; no noise of the bow landing, the finger's squeak on shifts, or string types / age.
 
 **The player and expression** (VN5 and VN6 in "Milestones"):
-- The vibrato's hand is general since session 19's second round, but where and how much it vibrates comes from Elman's notes
-  or one default for every note: no rules for a new piece yet (VN5a).
+- Vibrato: rules since session 20 (VN5a, "Vibrato rules": one level per style, shaped by the hand, Elman's dynamic, open-pitch
+  notes stopped where a violinist would); open: the phrase-end bloom and the period factor rest on one player each, notes
+  under 0.24 s can't be read (the passagework rule is provisional), the expressive "white" note (Elman's bar 17 D5) has no rule.
+- The player's finger table is one finger high in first position (B4 on the A string with the 2nd finger, D5 with the 4th:
+  a violinist's 1st and 3rd), the source of bar 5's back-and-forth fourth finger: VN5c.
 - From MIDI only velocity; no controls for bow force, speed or position, vibrato depth / rate per
   note, or aftertouch; slurs only from a score script (MIDI has none).
-- Rubato and phrasing: tempo fixed but for the score's rall.; no shaping of a phrase's end.
+- Rubato and phrasing: the phrase arch and the score's rall. only; nothing below the phrase (the Air "too robotic", the
+  user, session 20): VN5b, "The user's verdict on session 20, and timing next".
 - Up / down bow planning (a downbeat on a down-bow) and the bow's distribution beyond a cap.
 
 **Speed:** ~5x slower than real time in Python: offline only; playing it live needs the
@@ -2381,3 +2573,15 @@ D5 under it; an octave test, "Bar 4's D6"); the vibrato "too intense, constant, 
 rebuilt as his hand (none while the hand shifts, grown in from its arrival, narrowed at the end, each cycle's period and swing its
 own; `--vibrato-depth` for its intensity: "Elman's vibrato, as a hand"). Tests 118. Takes: "Takes (2026-12-02, nineteenth session,
 second round)".
+
+Session 20 (2026-12-02): the user's calls first (Elman's timing stays an option until VN5b; the score-tempo vibrato replaced by
+rules). **VN5a, vibrato rules** ("Vibrato rules"): a per-note measure that reads from one cycle (a sine per 0.3 s window on the
+harmonic-sum pitch curve; the old extent read Elman ~25 % high), a second player (the CNSM motion-capture soloist, five excerpts,
+notes found by pitch), a forward model of the hand through which the rules are fitted; Elman is one level shaped by the hand
+(2.6 dB rms per note) and wider at louder dynamics (held-out bars 15-21 2.67 dB), the soloist narrower (9 c), blooming on phrase
+ends and lighter in Bach; passagework narrowing is the hand's growth on short notes. Long or slurred notes at an open string's
+pitch are stopped. The rules are every repertoire take's default vibrato (Elman's style at 0.69, the user's intensity).
+Checked: on his timing as close to Elman note by note as his per-note copy; held out, the level on both seeds. Bars 15-21 of the
+Méditation transcribed (checked on Elman: bar 17 opens on D5), Elman aligned through bar 21; the Bach Air (Mutopia 242) played
+with the rules alone. Tests 124 (`test_violin_vibrato_rules.py`). Takes: "Takes (2026-12-02, twentieth session)". Not reached:
+VN5b-d.
