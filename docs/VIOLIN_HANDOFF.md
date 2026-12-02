@@ -1,7 +1,7 @@
 # Violin: handoff for the next sessions
 
 Written 2026-11-30 at the end of the fifth violin session; "The work" rewritten at the end of the
-nineteenth. Read this whole file, then
+nineteenth (after its second round, the user's listening). Read this whole file, then
 `docs/VIOLIN_PLAN.md` (VN1-VN4, "Repertoire", "Gaps", "Status"), then the repo's `CLAUDE.md`.
 
 ## Where things are
@@ -46,13 +46,21 @@ nineteenth. Read this whole file, then
   notes from keys, cached in `cache/violin/bridge_notes_*.json`) at the CNSM scales' dynamic, f
   (`ANCHOR_VELOCITY` 0.7); `--rounding mean` is the old single rounding, `--out DIR` a study.
 - **Tests:** `tests/test_violin_{engine,body,variation,contact,soft,anchor,pizz,finger,phrasing,articulations,timbre,sympathy,chords,spiccato,stick,hair,expression}.py`,
-  116 pass (~7-12 min while another session's jobs share the CPU).
+  118 pass (~7-12 min while another session's jobs share the CPU).
 - **Session 19:** Elman's 1919 Méditation (`real instrument samples/Elman 1919 Meditation/`, Victor 6100, public domain) aligned
   to the score: `varimu/violin/align.py` (harmonic-comb cosine similarity, a left-to-right Viterbi with entry / exit states, the
   tuning's semitone from the score; `pitch_track` / `vibrato`; `glide_track` / `glide_time`), `scripts/violin_elman.py align
   [--plot] | tempo | vibrato | slides [--take WAV]` -> `config/violin/timing/elman_1919.json`, `config/violin/vibrato/elman_1919.json`,
   `reports/violin/elman/`; `score.Piece.timing` / `Piece.vibrato`, `player.perform(vibrato_notes=)` (`VIBRATO_NOTE_*`),
   `violin_meditation.py --timing elman_1919 [--vibrato elman_1919]`; `play` judges a note only while its string holds the bow.
+  **Its second round** (the user's listening: "the 8th note is missing or very short"; the vibrato "too intense and constant,
+  purely sinusoidal, not a hand rocking", "not during transitions"): bar 4's D6 was the aligner's (the piano's D5 under it filled
+  D5's comb; `align.ODD_GAP` / `ODD_W` / `ODD_MAX_HZ`, the octave test: a candidate whose 3rd harmonic is missing loses), now
+  0.74 s; the per-note vibrato is Elman's hand, measured cycle by cycle (`violin_elman.py cycles [--take WAV ...]`): nothing
+  while the hand shifts, grown in from its arrival, narrowed over the note's last 0.2 s, each cycle's period and swing its own
+  (`player.VIBRATO_ARRIVE` / `GROW_S` / `END` / `END_S` / `PERIOD_SD` / `SWING_SD` / `SWING_RHO`, `_vibrato(hand=True)`; the
+  default vibrato unchanged bit for bit), its intensity `violin_meditation.py --vibrato-depth F`. Session 19's takes are in
+  `reports/violin/repertoire/s19/`.
 - **Session 18:** the bow's place glides to a new stop (`player.BOW_X_GLIDE_S` 0.05, `_bow_length`: it jumped up to 1 cm in one
   sample at every note change, the louré's ticks) and the dynamic holds through a rest (`player.DYN_HOLD`); each string pressed by
   its impedance re the A (`player.STRING_FORCE` "z0", the user's call; the radiation refit with it, `config/violin/radiation/
@@ -277,6 +285,16 @@ nineteenth. Read this whole file, then
   (`violin_elman.py slides --take`), and track a slide by the harmonic sum (its fundamental alone jumps note to note).
 - **A judged window must end where the bow leaves the string:** a short note's crossing away read "raucous" (session 19's A5);
   read the slips per 20 ms before believing a class.
+- **An aligned note far shorter than its beats is suspect:** session 19 called bar 4's D6 a "touch" (84 ms of a beat) and the
+  user heard it missing; the spectrum said a full beat (D5's odd harmonics absent until the real D5). Before reading a short
+  note as the player's choice, read its partials frame by frame (an upper octave over the accompaniment's fundamental fills the
+  lower octave's comb).
+- **A measure's floor:** run it on the model's own constant version first. The cycle measure reads a constant sine's swing CV
+  0.10 and period sd 0.045; Elman's 0.21 / 0.094 are his hand plus that floor. Subtract in quadrature before fitting.
+  A bin at a note's start reads the note change on a take (its onset is the shift's start) and not on Elman (his is the
+  slide's arrival): compare from 0.1 s in to 0.2 s before the end.
+- **A synthetic test that passes either way proves nothing:** the octave test's synthetic line held D6 with the test off too, so
+  its test runs on the recording (skipped without it).
 
 ## The work, in order (each item: measure, then build, then check against a reference)
 
@@ -292,18 +310,22 @@ bariolage (session 17); session 18: the louré's ticks (the bow's place jumping 
 rest: both fixed), spiccato's landing parked (the old corner and the rosin's heat in flight ruled out open loop), the bariolage's
 D-string bass (each string pressed by its impedance, adopted with the radiation refit); **session 19:** Elman's timing and vibrato
 per note from his 1919 recording (options), his slides measured (docs/VIOLIN_PLAN.md, "Elman's timing", "Elman's vibrato",
-"Elman's slides").
+"Elman's slides"); its second round: bar 4's D6 restored (the aligner's octave test), the vibrato as Elman's hand with an
+intensity option ("Bar 4's D6", "Elman's vibrato, as a hand").
 
 Ask the user first (options left open):
-- the listening of session 19's takes (docs/VIOLIN_PLAN.md "Takes (2026-12-02, nineteenth session)": the score tempo, Elman's
-  timing, his timing and vibrato, Elman himself) and whether his timing and / or vibrato become the Méditation's default;
+- the listening of the second round's takes (docs/VIOLIN_PLAN.md "Takes (2026-12-02, nineteenth session, second round)": Elman's
+  timing with the D6 back; the hand-shaped vibrato at his depth and at 0.6) against session 19's in `s19/`; then which become the
+  Méditation's default (Elman's timing? the hand's vibrato, and at what depth?), and whether the score-tempo takes' own vibrato
+  (the CNSM player's, a constant sine growing in over 0.3 s, also running through shifts) gets the hand's shape too;
 - `FINGER_E_FIT` (kept off) and pure tuning (deferred) stand as the user decided in session 19.
 
 Parked (the user's, session 18): spiccato's landing two-slip phase (docs/VIOLIN_PLAN.md "Spiccato's landing, the old corner and
 the friction": every mechanism tried, five sessions). Reopen only with a new lead (the thermal law's form at a landing, or a
 recording / motion capture that resolves a landing).
 
-1. **Expression** (done: Elman's timing and per-note vibrato): **the score's fingerings with expressive slides** next (Elman's
+1. **Expression** (done: Elman's timing and per-note vibrato, the vibrato as his hand): **the score's fingerings with expressive
+   slides** next (Elman's
    five slides need both notes on one string and a shift that ends at the onset, audible: "Elman's slides"; the player's bar-5
    quintuplet shifts its fourth finger a semitone back and forth); then longer slurs as an interpretation; up / down bow
    planning and bow distribution beyond `BOW_PLAN`'s cap; MIDI CC for bow force, speed and position.

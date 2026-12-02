@@ -149,6 +149,7 @@ RUBATO = 0.15
 # Each note's dynamic moves while it sounds (``dynamic_curve``): the score's hairpins through the
 # note, and a swell on long notes (a messa di voce, + SWELL_VEL at its middle; provisional).
 SWELL_VEL = 0.06
+VIBRATO_DEPTH = 1.0  # a recording's vibrato's swing x this (``--vibrato-depth``)
 SWELL_MIN_S = 0.9
 
 
@@ -348,7 +349,10 @@ def play(
     if sch.chords:
         ornaments["chords"] = sch.chords
     if sch.vibrato:
-        ornaments["vibrato_notes"] = sch.vibrato
+        # VIBRATO_DEPTH scales each note's swing (1 = the recording's)
+        ornaments["vibrato_notes"] = [
+            (t0, r, c * VIBRATO_DEPTH, *rest) for t0, r, c, *rest in sch.vibrato
+        ]
     ctl, plan = player.perform(
         events,
         dur,
@@ -523,9 +527,12 @@ def main() -> None:
     ap.add_argument("--flat", action="store_true", help="each note at one dynamic (as before)")
     ap.add_argument("--timing", default=None, help="a recording's timing (elman_1919)")
     ap.add_argument("--vibrato", default=None, help="a recording's vibrato per note (elman_1919)")
+    ap.add_argument(
+        "--vibrato-depth", type=float, default=1.0, help="its swing x this (1 = the recording's)"
+    )
     ap.add_argument("--out", default=str(OUT))
     args = ap.parse_args()
-    globals().update(RUBATO=args.rubato, SWELL_VEL=args.swell)
+    globals().update(RUBATO=args.rubato, SWELL_VEL=args.swell, VIBRATO_DEPTH=args.vibrato_depth)
     for kv in args.set:
         k, v = kv.split("=")
         # a comma list is a tuple (STRING_FORCE=G,D,A,E)
@@ -548,6 +555,7 @@ def main() -> None:
             "set": args.set,
             "timing": args.timing,
             "vibrato": args.vibrato,
+            "vibrato_depth": args.vibrato_depth,
         },
     )
 

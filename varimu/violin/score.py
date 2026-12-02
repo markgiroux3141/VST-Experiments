@@ -115,7 +115,7 @@ class Schedule:
     trills: list  # (t0, t1, auxiliary midi, notes a second or None, "main" | "upper")
     articulations: list = field(default_factory=list)  # (t0, t1, "staccato" | ...)
     chords: list = field(default_factory=list)  # (t0, t1, (midi, ...) low to high)
-    vibrato: list = field(default_factory=list)  # (t0, rate_hz, cents, rise_s) per note
+    vibrato: list = field(default_factory=list)  # (t0, rate_hz, cents, rise_s, t1) per note
 
 
 def velocity(piece: Piece, bar: int, beat: float) -> float:
@@ -164,7 +164,7 @@ def schedule(piece: Piece, bars: tuple[int, int], lead_s: float = 0.4) -> Schedu
             if piece.vibrato:
                 v = piece.vibrato.get((bar, index), piece.vibrato.get("default"))
                 if v is not None:
-                    vib.append((t, *v))
+                    vib.append((t, *v, t + dur))
             if len(ms) > 1:
                 chords.append((t, t + dur, tuple(sorted(ms))))
             beats_of.append(beats)

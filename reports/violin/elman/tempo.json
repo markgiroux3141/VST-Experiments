@@ -19,14 +19,14 @@
    "beat": 3.0,
    "beats": 0.3333333333333333,
    "arch_bpm": 53.7,
-   "elman_bpm": 40.3
+   "elman_bpm": 40.8
   },
   {
    "bar": 3,
    "beat": 3.333,
    "beats": 0.3333333333333333,
    "arch_bpm": 54.1,
-   "elman_bpm": 74.3
+   "elman_bpm": 72.7
   },
   {
    "bar": 3,
@@ -54,14 +54,14 @@
    "beat": 3.0,
    "beats": 1,
    "arch_bpm": 56.7,
-   "elman_bpm": 716.8
+   "elman_bpm": 81.6
   },
   {
    "bar": 5,
    "beat": 0.0,
    "beats": 1.5,
    "arch_bpm": 56.6,
-   "elman_bpm": 43.0
+   "elman_bpm": 62.5
   },
   {
    "bar": 5,
@@ -110,21 +110,21 @@
    "beat": 3.0,
    "beats": 0.5,
    "arch_bpm": 55.4,
-   "elman_bpm": 89.6
+   "elman_bpm": 85.0
   },
   {
    "bar": 5,
    "beat": 3.5,
    "beats": 0.5,
    "arch_bpm": 54.9,
-   "elman_bpm": 41.5
+   "elman_bpm": 42.9
   },
   {
    "bar": 6,
    "beat": 0.0,
    "beats": 3,
    "arch_bpm": 52.9,
-   "elman_bpm": 76.6
+   "elman_bpm": 76.4
   },
   {
    "bar": 6,
@@ -292,14 +292,14 @@
    "beat": 3.0,
    "beats": 0.3333333333333333,
    "arch_bpm": 56.3,
-   "elman_bpm": 38.0
+   "elman_bpm": 38.9
   },
   {
    "bar": 11,
    "beat": 3.333,
    "beats": 0.3333333333333333,
    "arch_bpm": 56.6,
-   "elman_bpm": 79.6
+   "elman_bpm": 76.0
   },
   {
    "bar": 11,
@@ -348,14 +348,14 @@
    "beat": 3.0,
    "beats": 0.25,
    "arch_bpm": 54.8,
-   "elman_bpm": 89.6
+   "elman_bpm": 96.5
   },
   {
    "bar": 13,
    "beat": 3.25,
    "beats": 0.25,
    "arch_bpm": 55.1,
-   "elman_bpm": 119.4
+   "elman_bpm": 109.0
   },
   {
    "bar": 13,
@@ -397,9 +397,9 @@
    "beat": 0.0,
    "beats": 2.5,
    "arch_bpm": 54.3,
-   "elman_bpm": 105.0
+   "elman_bpm": 104.5
   }
  ],
  "arch_s": 56.57533680074578,
- "elman_s": 44.5554
+ "elman_s": 44.5614
 }

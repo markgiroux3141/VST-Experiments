@@ -373,6 +373,132 @@ def cmd_slides(args) -> None:
     (OUT / "slides.json").write_bytes(json.dumps(summary, indent=1).encode("utf-8"))
 
 
+def _cycle_stats(x, fs, spans, tune: float, speed: float) -> dict:
+    """The vibrato cycle by cycle on each note of 0.6 s or more (``spans``: (onset_s, end_s,
+    midi) in the signal's time; ``speed`` turns its times into the performance's): each half
+    cycle's swing (half its extremum-to-extremum) against the time since the note's onset and
+    before its end; per note the swing's coefficient of variation and the half periods' rising /
+    falling ratio; on notes of 1 s or more the full cycles' (maximum to maximum) period sd and the
+    lag-1 correlations of successive swings and periods."""
+    from varimu.violin import align
+
+    rows, per_note, lag_sw, lag_p, period_sd = [], [], [], [], []
+    for a, b, m in spans:
+        if (b - a) * speed < 0.6:
+            continue
+        t, c = align.pitch_track(x, fs, m, tune, a, b)
+        if t.size < 20:
+            continue
+        y, keep = _extrema(t, c)
+        if len(keep) < 5:
+            continue
+        half = []
+        for i, j in zip(keep[:-1], keep[1:], strict=True):
+            mid = 0.5 * (t[i] + t[j])
+            sw = 0.5 * abs(y[j] - y[i])
+            rows.append(((mid - a) * speed, (b - mid) * speed, sw))
+            half.append((sw, (t[j] - t[i]) * speed, y[j] > y[i]))
+        h = np.array(half, float)
+        rise, fall = h[h[:, 2] == 1, 1], h[h[:, 2] == 0, 1]
+        per_note.append(
+            (float(np.std(h[:, 0]) / np.mean(h[:, 0])), float(np.mean(rise) / np.mean(fall)))
+        )
+        if (b - a) * speed < 1.0:
+            continue
+        mx = [i for i in keep if y[i] > 0]
+        if len(mx) < 6:
+            continue
+        per = np.diff(t[mx]) * speed
+        sw = np.array([0.5 * (y[i] - np.min(y[i:j])) for i, j in zip(mx[:-1], mx[1:], strict=True)])
+        ok = (per > 0.1) & (per < 0.25)
+        per, sw = per[ok], sw[ok]
+        if per.size < 5:
+            continue
+        lag_sw.append(float(np.corrcoef(sw[:-1], sw[1:])[0, 1]))
+        lag_p.append(float(np.corrcoef(per[:-1], per[1:])[0, 1]))
+        period_sd.append(float(np.std(per) / np.mean(per)))
+    r = np.array(rows, float)
+
+    def binned(col, edges):
+        out = []
+        for lo, hi in edges:
+            m = (r[:, col] >= lo) & (r[:, col] < hi)
+            out.append(
+                [lo, hi, int(m.sum()), round(float(np.median(r[m, 2])), 1) if m.any() else None]
+            )
+        return out
+
+    return {
+        "notes": len(per_note),
+        "half_cycles": len(r),
+        "swing_from_onset": binned(
+            0, [(0, 0.1), (0.1, 0.2), (0.2, 0.3), (0.3, 0.5), (0.5, 1.2), (1.2, 9)]
+        ),
+        "swing_before_end": binned(1, [(0, 0.1), (0.1, 0.2), (0.2, 0.4), (0.4, 9)]),
+        "swing_cv_median": round(float(np.median([p[0] for p in per_note])), 3),
+        "rise_over_fall_median": round(float(np.median([p[1] for p in per_note])), 3),
+        "period_sd_median": round(float(np.median(period_sd)), 3) if period_sd else None,
+        "swing_lag1_median": round(float(np.median(lag_sw)), 3) if lag_sw else None,
+        "period_lag1_median": round(float(np.median(lag_p)), 3) if lag_p else None,
+    }
+
+
+def _extrema(t, c):
+    """``align.vibrato``'s detrended curve and its alternating extrema at least 50 ms apart."""
+    dt = t[1] - t[0]
+    w = max(int(round(0.04 / dt)), 1)
+    y = c - np.convolve(c, np.ones(4 * w) / (4 * w), "same")
+    s = np.sign(np.diff(y))
+    keep = []
+    for i in np.flatnonzero(s[1:] != s[:-1]) + 1:
+        if keep and (t[i] - t[keep[-1]] < 0.05 or np.sign(y[i]) == np.sign(y[keep[-1]])):
+            if abs(y[i]) > abs(y[keep[-1]]) and np.sign(y[i]) == np.sign(y[keep[-1]]):
+                keep[-1] = i
+            continue
+        keep.append(i)
+    return y, keep
+
+
+def cmd_cycles(args) -> None:
+    """Elman's vibrato cycle by cycle (``_cycle_stats``), and the same measure on model takes
+    (``--take``: violin_meditation.py takes on Elman's timing, each JSON beside it; a take's
+    note onsets are where its shifts start, the recording's where its slides arrive) ->
+    reports/violin/elman/cycles.json (docs/VIOLIN_PLAN.md "Elman's vibrato, as a hand")."""
+    import soundfile as sf
+
+    x, fs = load()
+    d = json.loads(TIMING.read_bytes())
+    tune, speed = d["tuning_cents_re_a440"], d["speed_correction"]
+    spans = [
+        (n["onset_transfer_s"], n["end_transfer_s"], score_midi(n["pitch"])) for n in d["notes"]
+    ]
+    out = {"elman": _cycle_stats(x, fs, spans, tune, speed)}
+    for take in args.take or []:
+        y, fs_t = sf.read(take)
+        y = y if y.ndim == 1 else y.mean(axis=1)
+        nt = json.loads(Path(take).with_suffix(".json").read_bytes())["note_times"]
+        out[Path(take).stem] = _cycle_stats(
+            y, fs_t, [(n["t"], n["end"], n["midi"]) for n in nt], 0.0, 1.0
+        )
+    for name, st in out.items():
+        print(f"== {name}: {st['notes']} notes, {st['half_cycles']} half cycles")
+        print(
+            "  swing from onset  "
+            + "  ".join(f"{lo}-{hi}s {v}" for lo, hi, _n, v in st["swing_from_onset"])
+        )
+        print(
+            "  swing before end  "
+            + "  ".join(f"{lo}-{hi}s {v}" for lo, hi, _n, v in st["swing_before_end"])
+        )
+        print(
+            f"  swing cv {st['swing_cv_median']}  period sd {st['period_sd_median']}  "
+            f"lag-1 swing {st['swing_lag1_median']} period {st['period_lag1_median']}  "
+            f"rise / fall {st['rise_over_fall_median']}"
+        )
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "cycles.json").write_bytes(json.dumps(out, indent=1).encode("utf-8"))
+
+
 def score_midi(name: str) -> int:
     import violin_meditation as vm
 
@@ -389,8 +515,16 @@ def main() -> None:
     sl = sub.add_parser("slides")
     sl.add_argument("--min", type=int, default=3, help="the smallest interval, semitones")
     sl.add_argument("--take", default=None, help="a model take's WAV (its JSON beside it)")
+    cy = sub.add_parser("cycles")
+    cy.add_argument("--take", nargs="*", default=[], help="model takes' WAVs (JSON beside)")
     args = ap.parse_args()
-    cmds = {"align": cmd_align, "tempo": cmd_tempo, "vibrato": cmd_vibrato, "slides": cmd_slides}
+    cmds = {
+        "align": cmd_align,
+        "tempo": cmd_tempo,
+        "vibrato": cmd_vibrato,
+        "slides": cmd_slides,
+        "cycles": cmd_cycles,
+    }
     cmds[args.cmd](args)
 
 

@@ -26,20 +26,28 @@
    "onset_s": 0.03
   },
   {
+   "bar": 4,
+   "index": 2,
+   "pitch": "D6",
+   "rate_hz": 6.515,
+   "extent_cents": 23.017,
+   "onset_s": 0.015
+  },
+  {
    "bar": 5,
    "index": 0,
    "pitch": "D5",
-   "rate_hz": 5.36,
-   "extent_cents": 24.578,
-   "onset_s": 0.021
+   "rate_hz": 6.026,
+   "extent_cents": 30.609,
+   "onset_s": 0.239
   },
   {
    "bar": 5,
    "index": 8,
    "pitch": "A4",
-   "rate_hz": 5.453,
-   "extent_cents": 5.485,
-   "onset_s": 0.009
+   "rate_hz": 5.574,
+   "extent_cents": 5.482,
+   "onset_s": 0.003
   },
   {
    "bar": 6,
@@ -47,7 +55,7 @@
    "pitch": "B4",
    "rate_hz": 6.847,
    "extent_cents": 32.763,
-   "onset_s": 0.221
+   "onset_s": 0.227
   },
   {
    "bar": 7,
@@ -195,8 +203,8 @@
   }
  ],
  "default": [
-  6.6739999999999995,
-  33.997,
-  0.0315
+  6.632,
+  33.884,
+  0.033
  ]
 }

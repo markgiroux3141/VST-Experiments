@@ -39,9 +39,9 @@
    "beats": 0.3333333333333333,
    "pitch": "A4",
    "onset_transfer_s": 10.3445,
-   "end_transfer_s": 10.8263,
+   "end_transfer_s": 10.8205,
    "onset_s": 10.656,
-   "end_s": 11.1523,
+   "end_s": 11.1463,
    "salience_margin": 0.0
   },
   {
@@ -50,9 +50,9 @@
    "beat": 3.3333333333333335,
    "beats": 0.3333333333333333,
    "pitch": "D5",
-   "onset_transfer_s": 10.8263,
+   "onset_transfer_s": 10.8205,
    "end_transfer_s": 11.0875,
-   "onset_s": 11.1523,
+   "onset_s": 11.1463,
    "end_s": 11.4214,
    "salience_margin": 0.0
   },
@@ -78,7 +78,7 @@
    "end_transfer_s": 13.0844,
    "onset_s": 11.7742,
    "end_s": 13.4784,
-   "salience_margin": -0.298
+   "salience_margin": -0.273
   },
   {
    "bar": 4,
@@ -99,10 +99,10 @@
    "beats": 1,
    "pitch": "D6",
    "onset_transfer_s": 13.8217,
-   "end_transfer_s": 13.9029,
+   "end_transfer_s": 14.5357,
    "onset_s": 14.2379,
-   "end_s": 14.3216,
-   "salience_margin": -0.045
+   "end_s": 14.9734,
+   "salience_margin": 0.0
   },
   {
    "bar": 5,
@@ -110,9 +110,9 @@
    "beat": 0.0,
    "beats": 1.5,
    "pitch": "D5",
-   "onset_transfer_s": 13.9029,
+   "onset_transfer_s": 14.5357,
    "end_transfer_s": 15.9347,
-   "onset_s": 14.3216,
+   "onset_s": 14.9734,
    "end_s": 16.4145,
    "salience_margin": 0.0
   },
@@ -138,7 +138,7 @@
    "end_transfer_s": 16.5965,
    "onset_s": 16.9467,
    "end_s": 17.0962,
-   "salience_margin": -1.131
+   "salience_margin": 0.0
   },
   {
    "bar": 5,
@@ -195,9 +195,9 @@
    "beats": 0.5,
    "pitch": "A5",
    "onset_transfer_s": 17.2582,
-   "end_transfer_s": 17.5833,
+   "end_transfer_s": 17.6007,
    "onset_s": 17.7779,
-   "end_s": 18.1128,
+   "end_s": 18.1307,
    "salience_margin": 0.0
   },
   {
@@ -206,10 +206,10 @@
    "beat": 3.500000000000001,
    "beats": 0.5,
    "pitch": "A4",
-   "onset_transfer_s": 17.5833,
-   "end_transfer_s": 18.2857,
-   "onset_s": 18.1128,
-   "end_s": 18.8363,
+   "onset_transfer_s": 17.6007,
+   "end_transfer_s": 18.2799,
+   "onset_s": 18.1307,
+   "end_s": 18.8304,
    "salience_margin": 0.0
   },
   {
@@ -218,11 +218,11 @@
    "beat": 0.0,
    "beats": 3,
    "pitch": "B4",
-   "onset_transfer_s": 18.2857,
+   "onset_transfer_s": 18.2799,
    "end_transfer_s": 20.5671,
-   "onset_s": 18.8363,
+   "onset_s": 18.8304,
    "end_s": 21.1864,
-   "salience_margin": -0.141
+   "salience_margin": 0.0
   },
   {
    "bar": 6,
@@ -282,7 +282,7 @@
    "end_transfer_s": 24.0443,
    "onset_s": 23.2913,
    "end_s": 24.7683,
-   "salience_margin": -0.195
+   "salience_margin": -0.168
   },
   {
    "bar": 7,
@@ -366,7 +366,7 @@
    "end_transfer_s": 27.6376,
    "onset_s": 27.5668,
    "end_s": 28.4698,
-   "salience_margin": -0.369
+   "salience_margin": -0.368
   },
   {
    "bar": 8,
@@ -507,9 +507,9 @@
    "beats": 0.3333333333333333,
    "pitch": "A4",
    "onset_transfer_s": 39.9499,
-   "end_transfer_s": 40.4608,
+   "end_transfer_s": 40.4492,
    "onset_s": 41.1529,
-   "end_s": 41.6791,
+   "end_s": 41.6672,
    "salience_margin": 0.0
   },
   {
@@ -518,9 +518,9 @@
    "beat": 3.3333333333333335,
    "beats": 0.3333333333333333,
    "pitch": "D5",
-   "onset_transfer_s": 40.4608,
+   "onset_transfer_s": 40.4492,
    "end_transfer_s": 40.7046,
-   "onset_s": 41.6791,
+   "onset_s": 41.6672,
    "end_s": 41.9303,
    "salience_margin": 0.0
   },
@@ -546,7 +546,7 @@
    "end_transfer_s": 42.6957,
    "onset_s": 42.2651,
    "end_s": 43.9813,
-   "salience_margin": -0.004
+   "salience_margin": -0.001
   },
   {
    "bar": 12,
@@ -570,7 +570,7 @@
    "end_transfer_s": 44.1934,
    "onset_s": 44.6511,
    "end_s": 45.5241,
-   "salience_margin": -0.507
+   "salience_margin": 0.0
   },
   {
    "bar": 13,
@@ -594,7 +594,7 @@
    "end_transfer_s": 46.051,
    "onset_s": 47.1686,
    "end_s": 47.4377,
-   "salience_margin": -0.268
+   "salience_margin": 0.0
   },
   {
    "bar": 13,
@@ -603,9 +603,9 @@
    "beats": 0.25,
    "pitch": "A4",
    "onset_transfer_s": 46.051,
-   "end_transfer_s": 46.2135,
+   "end_transfer_s": 46.2019,
    "onset_s": 47.4377,
-   "end_s": 47.6051,
+   "end_s": 47.5931,
    "salience_margin": 0.0
   },
   {
@@ -614,9 +614,9 @@
    "beat": 3.25,
    "beats": 0.25,
    "pitch": "D5",
-   "onset_transfer_s": 46.2135,
+   "onset_transfer_s": 46.2019,
    "end_transfer_s": 46.3354,
-   "onset_s": 47.6051,
+   "onset_s": 47.5931,
    "end_s": 47.7307,
    "salience_margin": 0.0
   },
@@ -630,7 +630,7 @@
    "end_transfer_s": 46.4341,
    "onset_s": 47.7307,
    "end_s": 47.8323,
-   "salience_margin": -0.456
+   "salience_margin": -0.044
   },
   {
    "bar": 13,
@@ -666,7 +666,7 @@
    "end_transfer_s": 48.669,
    "onset_s": 49.7339,
    "end_s": 50.1345,
-   "salience_margin": -0.781
+   "salience_margin": -0.228
   },
   {
    "bar": 14,
@@ -678,7 +678,7 @@
    "end_transfer_s": 49.4933,
    "onset_s": 50.1345,
    "end_s": 50.9837,
-   "salience_margin": -0.974
+   "salience_margin": -0.87
   },
   {
    "bar": 15,
@@ -687,9 +687,9 @@
    "beats": 2.5,
    "pitch": "F#6",
    "onset_transfer_s": 49.4933,
-   "end_transfer_s": 50.8807,
+   "end_transfer_s": 50.8865,
    "onset_s": 50.9837,
-   "end_s": 52.4128,
+   "end_s": 52.4188,
    "salience_margin": 0.0
   }
  ]

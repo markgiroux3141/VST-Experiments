@@ -2027,7 +2027,8 @@ On a synthetic line with octaves, vibrato and a held chord under it (`tests/test
 alike (the window's half-crossing: a shift the intervals don't hear) and scatter within 35 ms about it; the tuning within 8 c.
 
 **His timing** (`violin_elman.py tempo` -> `reports/violin/elman/tempo.png`): bars 3-15 in 44.6 s against the score tempo and arch's
-56.6 s (54 bpm). Bar by bar (bpm): 61, 94 (bar 4: the D6 a 0.1 s touch before bar 5's D5, which he holds longer), 53, 74, 67,
+56.6 s (54 bpm). Bar by bar (bpm): 61, 94 (bar 4: the D6 a 0.1 s touch before bar 5's D5, which he holds longer: **wrong, the
+aligner's**, the D6 is a full beat, 0.74 s: "Bar 4's D6" below), 53, 74, 67,
 63, 59, 51 (the rall.), 60, 74, 85, 91 (the climb to the climax hurried), the F#6 1.4 s. The arch moved each phrase by +-15 %; Elman
 moves bars by -10 to +70 %.
 
@@ -2092,6 +2093,100 @@ At the fixed playback level, the session-18 instrument; new names, so the score-
 - `reports/violin/elman/elman_1919_bars3-15_a440.wav`: Elman himself, bars 3-15, the transfer's speed undone (x 1.03: at A440,
   his times as the takes'); `_transfer.wav` as dubbed. A room, a piano and a 1919 horn: compare timing and vibrato, not tone.
 Plots: `reports/violin/elman/align.png` (the alignment over the pitch salience), `tempo.png` (his local tempo against the arch).
+
+## Bar 4's D6 (2026-12-02, nineteenth session, second round; the aligner fixed)
+
+The user, on session 19's Elman takes: "the 8th note is missing or very short". The 8th note of bars 3-15 is bar 4's D6, a
+beat, which the alignment gave 84 ms (salience margin -0.045: not even the best pitch within it), with bar 5's D5 2.09 s for 1.5
+beats. **The recording says a full beat:** read frame by frame in bands (the transfer's time), C#6 ends at ~13.85 s; from there to
+14.65 s D6's fundamental leads (~25 dB) and D5's 3rd harmonic stays at the floor (-5 dB); at 14.70 s D5's 3rd harmonic jumps
++25 dB, the violin's D5 arriving. Under the D6 the piano holds a D5 whose distant fundamental is all the horn kept (~20 dB): D5's
+comb took the piano's fundamental at its first tooth and D6's partials at its 2nd, 4th and 6th, and outscored D6's.
+
+**The octave test** (`align.similarity`; `ODD_GAP` 2 log-magnitude units, ~17 dB; `ODD_W` 0.05; `ODD_MAX_HZ` 2.5 kHz; provisional,
+model knowledge): a bowed note's 3rd harmonic is within ~10-15 dB of its 2nd, so a candidate whose 3rd sits more than `ODD_GAP`
+under its 2nd loses `ODD_W` of similarity per unit past it; only where the 3rd harmonic is well inside the band (nearer its edge
+the horn's roll-off sets it). Re-aligned: D6 0.74 s (bar 4 82 bpm), D5 from 14.97 s, 1.44 s; elsewhere only bars 5, 11 and 13
+moved, by 12-18 ms; the total is still 44.6 s. A synthetic line (the D6 over a bare D5 fundamental at four levels) doesn't
+reproduce the error (its D6 won with the test off too), so the test is the recording's (`test_elmans_bar_4_d6_keeps_its_beat_over_
+the_pianos_d5`, skipped without it): with the test the D6 spans its beat, without it under 0.3 s. `violin_elman.py vibrato` and
+`tempo` re-run on the new timing (medians 6.63 Hz, +-33.9 c). The statement in "Elman's timing" (the D6 a touch) was the
+aligner's.
+
+## Elman's vibrato, as a hand (2026-12-02, nineteenth session, second round)
+
+The user, on the vibrato takes: "a bit weird ... too intense and constant over time, and sounds purely sinusoidal and not like a
+human rocking their hand back and forth"; "probably not during note transitions, but after the note has been established"; the
+intensity "probably a period choice ... perhaps a vibrato intensity option". **Measured cycle by cycle** (`violin_elman.py cycles
+[--take WAV ...]` -> `reports/violin/elman/cycles.json`: `align.pitch_track` on each note of 0.6 s or more, `align.vibrato`'s
+detrended curve, each half cycle's swing against the time since the note's onset and before its end; on notes of 1 s or more the
+full cycles' period sd and the lag-1 correlations):
+
+| half swing (c) | first 0.1 s | 0.1-0.2 | 0.2-0.3 | 0.3-1.2 | last 0.2-0.1 s | last 0.1 s | swing CV | period sd | swing lag-1 |
+|---|---|---|---|---|---|---|---|---|---|
+| Elman (24 notes, 386 half cycles) | 21.7 | 28.6 | 31.4 | 34.1 | 26.9 | 22.3 | 0.21 | 0.094 | 0.33 |
+| session 19's take, seed 1 | 38.6 | 36.2 | 34.4 | 35.0 | 35.3 | 34.3 | 0.10 | 0.045 | -0.02 |
+| session 19's take, seed 2 | 46.3 | 36.9 | 34.2 | 34.4 | 33.8 | 31.8 | 0.11 | 0.043 | 0.34 |
+
+The first and last bins don't compare between him and a take: the takes' onsets are where their shifts start (the bin reads
+the note change: 31 c even on the timing-only take, whose vibrato is +-15.7 c), Elman's where his slides arrive, and his last bins
+hold his slides. Session 19's vibrato did run (at half depth from the onset) through every shift, by its code; this measure can't
+show it. From 0.1 s in to 0.2 s before the end the bins compare: there his swing grows to full by ~0.3 s; session 19's was full
+at once. And it was regular: a constant sine reads swing CV 0.10 and period sd 0.045 by this measure
+(its floor: the recording's noise isn't in the takes, so the floor is the measure's own); Elman's 0.21 / 0.094 are, the floor
+taken out in quadrature, ~18 % of swing and ~8 % of period cycle to cycle, the periods independent (lag-1 0.00), the swings partly
+slow (0.33). His rising and falling halves are equal (0.985): not an asymmetric waveform. The rate hardly moves in a note (6.4-7.0
+Hz across its time bins). He does start at once: ~2/3 of his swing in the first half cycle after the arrival; "after the note has
+been established" is the hand's arrival, not 0.3 s later.
+
+**Built** (`player.perform(vibrato_notes=)` only; the default vibrato, every other take, the radiation fit's notes and S08
+unchanged bit for bit; the per-note entries carry the note's end, `score.Schedule.vibrato`'s fifth field):
+- nothing while the hand shifts: the depth is 0 from the onset until the hand lands as `left_hand` lands it (`SHIFT_S`, x 0.85
+  guided, x 0.3 `ideal`; at the onset for a finger without a shift);
+- from the arrival `1 - (1 - VIBRATO_ARRIVE) exp(-t / VIBRATO_GROW_S)` (0.55, 0.12 s: 0.70, 0.87, 0.94 of full at 0.05 / 0.15 /
+  0.25 s, against his 0.64, 0.84, 0.92);
+- narrowed linearly to `VIBRATO_END` 0.65 over the note's last `VIBRATO_END_S` 0.2 s (notes longer than 0.4 s from the arrival);
+- each cycle's period `1 + VIBRATO_PERIOD_SD` 0.08 x N(0, 1) (independent, clipped 0.7-1.3) and swing an AR(1) per cycle,
+  `VIBRATO_SWING_SD` 0.17, `VIBRATO_SWING_RHO` 0.33 (clipped 0.4-1.6), interpolated through the cycle (`_vibrato(hand=True)`, in
+  place of the 4 % drift); the per-cycle sd's are provisional (Elman's less the floor);
+- the intensity: `violin_meditation.py --vibrato-depth F` scales every note's swing (1 = Elman's, recorded in the take's JSON).
+Tests: `test_a_notes_own_vibrato_reaches_the_finger` (read by `align.vibrato`'s median now), `test_a_hands_vibrato_waits_for_the_
+shift_grows_in_and_narrows_at_the_end` (F#5 -> D6 on the E string, a guided shift to the fourth position: the finger moves as
+without vibrato until the hand lands; the first 0.1 s and the last 0.1 s under 0.85 of the middle; cycles vary).
+
+**The intensity, a period's or Elman's?** His +-34 c is twice our modern reference (the CNSM player's +-15.7 c, 6.05 Hz); one
+1919 violinist can't separate the era from the man (a second recording of the period would). The depth option spans both: 0.46
+is the CNSM player's swing at Elman's rate and shape, 0.6 ~+-20 c.
+
+**Checked against him** (the same measure on the takes' sound; the first bin reads each take's note changes, see above):
+
+| | Helmholtz / settled | 0.1-0.2 s | 0.2-0.3 | 0.3-1.2 | swing CV | period sd | swing lag-1 |
+|---|---|---|---|---|---|---|---|
+| Elman | | 28.6 | 31.4 | 34.1 | 0.21 | 0.094 | 0.33 |
+| depth 1, seed 1 / 2 | 98 / 98 %, 93 / 95 % | 29.8 / 31.0 | 31.7 / 34.4 | 35 / 33 | 0.18 / 0.16 | 0.083 / 0.082 | 0.16 / 0.24 |
+| depth 0.6, seed 1 / 2 | 98 / 95 %, 95 / 93 % | 19.0 / 20.6 | 20.6 / 21.0 | 22 / 22.5 | 0.22 / 0.22 | 0.088 / 0.088 | 0.03 / 0.38 |
+| session 19 (constant), seed 1 / 2 | 95 / 95 %, 91 / 91 % | 36.2 / 36.9 | 34.4 / 34.2 | 35 / 34 | 0.10 / 0.11 | 0.045 / 0.043 | -0.02 / 0.34 |
+
+The irregularity reaches his (the takes' swing CV a little under his, whose recording adds its noise; at depth 0.6 the smaller
+swing reads noisier, as the CNSM vibrato's +-15.7 c reads 0.22); the growth from the arrival is his within 2-3 c. The narrowing
+can't be checked on his recording (his ends hold his slides); on the finger it is 0.65 of full at the note's end.
+
+## Takes (2026-12-02, nineteenth session, second round)
+
+At the fixed playback level; session 19's Elman takes moved to `reports/violin/repertoire/s19/` for A/B:
+- `meditation_elman{,_take2}.wav`: Elman's timing, bar 4's D6 a beat again (seed 1: 96 % Helmholtz, 91 % settled; seed 2
+  98 % / 93 %);
+- `meditation_elman_vib{,_take2}.wav`: his timing and the hand's vibrato at his depth (+-34 c);
+- `meditation_elman_vib60{,_take2}.wav`: the same at depth 0.6 (~+-20 c);
+- against `s19/meditation_elman_vib{,_take2}.wav` (session 19's constant vibrato, during the shifts too) and Elman himself,
+  `reports/violin/elman/elman_1919_bars3-15_a440.wav`.
+
+`violin_ticks.py` (the 3 kHz band's 2 ms bursts over +6 dB): at full depth 32 / 16 (seed 1 / 2), mid-note, +6-7 dB, as session
+19's constant vibrato at the same depth (31 / 15): the +-34 c swing sweeping the harmonics through the body's high resonances, a
+flicker at the vibrato's rate, not the hand's shape; at depth 0.6 3 / 1, timing alone 3. Bar 11's first F#5 (30.82 s, +11-14 dB,
+the backlog's) is in every take.
+
+
 
 ## Gaps (2026-11-30)
 
@@ -2262,3 +2357,8 @@ speed; his timing (44.6 s against the arch's 56.6; bars -10 to +70 %) played thr
 (`perform(vibrato_notes=)`; the takes sound 6.6-6.8 Hz, +-35 c); **his slides** measured (five of 0.2-0.27 s, the model none):
 they need the score's fingerings. Found: bar 5's A5 "raucous" was the judge (fixed); the backlog's burst is bar 11's first F#5.
 Tests 116 (`test_violin_expression.py`). Takes: "Takes (2026-12-02, nineteenth session)".
+Its second round (the user's listening; sessions 2-19 committed, `bca9467`): bar 4's D6 "missing" was the aligner's (the piano's
+D5 under it; an octave test, "Bar 4's D6"); the vibrato "too intense, constant, sinusoidal" measured cycle by cycle on Elman and
+rebuilt as his hand (none while the hand shifts, grown in from its arrival, narrowed at the end, each cycle's period and swing its
+own; `--vibrato-depth` for its intensity: "Elman's vibrato, as a hand"). Tests 118. Takes: "Takes (2026-12-02, nineteenth session,
+second round)".

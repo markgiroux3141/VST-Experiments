@@ -33,6 +33,16 @@ SNAP_S = 0.05  # a repeated note's split: the deepest level dip this near the sc
 VIB_CENTS = 45.0  # a note's salience: its best within this of nominal (Elman's vibrato is wide)
 MIN_FRAMES = 6  # ~35 ms at 44.1 kHz / 256: no note shorter
 GRID = np.arange(52, 97)  # E3..C7, the candidates a frame's best is taken over
+# the octave test (``similarity``): a bowed note's 3rd harmonic is within ~10-15 dB of its 2nd;
+# a candidate whose 3rd sits more than ODD_GAP (log-magnitude units, ~8.7 dB each) under its 2nd
+# is its upper octave sounding (with, under it, the accompaniment's bare fundamental: Elman's bar
+# 4 D6 over the piano's D5 read as D5), and loses ODD_W of similarity per unit past the gap.
+# Only where the 3rd harmonic is well inside the band (ODD_MAX_HZ): nearer the band's edge the
+# horn's roll-off, not the note, sets it. (provisional: model knowledge, violin spectra; checked
+# on the recording's bars 4-5, docs/VIOLIN_PLAN.md "Elman's timing")
+ODD_GAP = 2.0
+ODD_W = 0.05
+ODD_MAX_HZ = 2500.0
 
 
 @dataclass
@@ -114,6 +124,7 @@ def similarity(sp: Spectrogram, midis, tuning: float, frames: np.ndarray) -> dic
     f = sp.freqs[band]
     x = sp.logmag[np.ix_(frames, np.flatnonzero(band))]
     x = np.maximum(x - np.median(x, axis=1, keepdims=True), 0.0)
+    raw = x.copy()  # above the median, unnormalized: the octave test's levels
     x /= np.linalg.norm(x, axis=1, keepdims=True) + 1e-12
     out = {}
     cents = np.arange(-VIB_CENTS, VIB_CENTS + 1e-9, 10.0)
@@ -130,7 +141,18 @@ def similarity(sp: Spectrogram, midis, tuning: float, frames: np.ndarray) -> dic
                 k += 1
             cols.append(t / (np.linalg.norm(t) + 1e-12))
         out[m] = np.max(x @ np.stack(cols, axis=1), axis=1)
+        f0 = 440.0 * 2 ** ((m - 69 + tuning / 100) / 12)
+        if 3 * f0 <= ODD_MAX_HZ and 2 * f0 >= FMIN_HZ:
+            gap = _level(raw, f, 2 * f0, df) - _level(raw, f, 3 * f0, df)
+            out[m] = out[m] - ODD_W * np.maximum(gap - ODD_GAP, 0.0)
     return out
+
+
+def _level(raw: np.ndarray, f: np.ndarray, fk: float, df: float) -> np.ndarray:
+    """Each frame's highest level within +-VIB_CENTS of ``fk`` (its vibrato's reach)."""
+    lo, hi = fk * 2 ** (-VIB_CENTS / 1200), fk * 2 ** (VIB_CENTS / 1200)
+    m = (f >= lo - df) & (f <= hi + df)
+    return raw[:, m].max(axis=1)
 
 
 def align(sp: Spectrogram, midis: list[int], tuning: float, t0_s: float, t1_s: float):

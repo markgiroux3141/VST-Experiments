@@ -1069,29 +1069,52 @@ def perform(
     vel_of: dict[int, float] = {}
     sounding = False
     vib_env = _Track(n, 0.0)  # the vibrato's depth, 0..1, growing into each stopped note
-    # a vibrato per note (``vibrato_notes``: (onset_s, rate_hz, cents, rise_s) from each note's
-    # start, e.g. a recording's: docs/VIOLIN_PLAN.md "Elman's vibrato"): its rate and half swing
-    # from the note's start, its depth from VIBRATO_NOTE_START to full over its rise
+    # a vibrato per note (``vibrato_notes``: (onset_s, rate_hz, cents, rise_s[, end_s]) from
+    # each note's start, e.g. a recording's: docs/VIOLIN_PLAN.md "Elman's vibrato"): its rate and
+    # half swing from the note's start, shaped as the recording's hand (``_hand_vibrato``): none
+    # while the hand shifts, grown in from its arrival, narrowed over the note's last
+    # VIBRATO_END_S; each cycle's period and swing irregular (``_vibrato(hand=True)``)
     vib_rate = vib_cents = None
-    vib_rise: dict[float, float] = {}
+    vib_end: dict[float, float | None] = {}
     if vibrato_notes:
         vib_rate, vib_cents = _Track(n, VIBRATO_HZ), _Track(n, VIBRATO_CENTS)
-        for t0, rate_hz, cents, rise_s in sorted(vibrato_notes):
+        for t0, rate_hz, cents, _rise_s, *end in sorted(vibrato_notes):
             vib_rate.set_from(t0, rate_hz)
             vib_cents.set_from(t0, cents)
-            vib_rise[round(t0, 4)] = rise_s
+            vib_end[round(t0, 4)] = end[0] if end else None
+    last_place: dict = {"p": None}
+
+    def _hand_vibrato(t: float, t_end: float | None, p: Place) -> None:
+        prev = last_place["p"]
+        moved = prev is not None and prev.position != p.position
+        guide = moved and prev.finger > 0 and prev.string == p.string
+        t_arrive = t
+        if moved:  # the hand lands as ``left_hand`` lands it
+            t_arrive = t + (0.3 if ideal else 1.0) * SHIFT_S * (0.85 if guide else 1.0)
+        a = vib_env.a
+        i0 = min(max(int(round(t * FS_SIM)), 0), a.size)
+        ia = min(max(int(round(t_arrive * FS_SIM)), 0), a.size)
+        a[i0:ia] = 0.0
+        tau = np.arange(a.size - ia) / FS_SIM
+        a[ia:] = 1.0 - (1.0 - VIBRATO_ARRIVE) * np.exp(-tau / VIBRATO_GROW_S)
+        if t_end is not None and t_end - t_arrive > 2 * VIBRATO_END_S:
+            j0 = int(round((t_end - VIBRATO_END_S) * FS_SIM))
+            j1 = min(int(round(t_end * FS_SIM)), a.size)
+            if 0 <= j0 < j1:
+                a[j0:j1] *= np.linspace(1.0, VIBRATO_END, j1 - j0)
+                a[j1:] *= VIBRATO_END
 
     def new_note(t: float, p: Place) -> None:
         note_cents["c"] = INTONATION_CENTS * g_int.standard_normal() if natural else 0.0
-        rise = vib_rise.get(round(t, 4))
-        if p.finger and rise is not None:
-            vib_env.set_from(t, VIBRATO_NOTE_START)
-            vib_env.ramp(t, max(rise, VIBRATO_NOTE_MIN_RISE_S), 1.0)
+        key = round(t, 4)
+        if p.finger and key in vib_end:
+            _hand_vibrato(t, vib_end[key], p)
         elif p.finger:
             vib_env.set_from(t, VIBRATO_START)
             vib_env.ramp(t, VIBRATO_ONSET_S, 1.0)
         else:
             vib_env.set_from(t, 0.0)
+        last_place["p"] = p
 
     def trill(
         t0: float, t1: float, aux: int, rate: float | None, p: Place, upper: bool = False
@@ -1512,7 +1535,8 @@ def perform(
     if vibrato:
         rates = None if vib_rate is None else vib_rate.a
         cents = None if vib_cents is None else vib_cents.a
-        fx = fx * (1 + _vibrato(n, seed, rates, cents) * vib_env.a)[:, None]
+        hand = bool(vibrato_notes)
+        fx = fx * (1 + _vibrato(n, seed, rates, cents, hand=hand) * vib_env.a)[:, None]
     noise = signal.sosfilt(
         signal.butter(2, 40 / (FS_SIM / 2), output="sos"),
         rng(seed, "violin bow").standard_normal(n),
@@ -2037,12 +2061,23 @@ VIBRATO_HZ = 6.05
 VIBRATO_CENTS = 15.7
 VIBRATO_START = 0.3
 VIBRATO_ONSET_S = 0.3
-# a per-note vibrato's depth (``perform(vibrato_notes=)``): from VIBRATO_NOTE_START of its swing
-# at the note's start to full over its measured rise (no shorter than VIBRATO_NOTE_MIN_RISE_S: a
-# finger can't swing at once); provisional: model knowledge, a measured rise is the time to the
-# first swing of half the median one (``align.vibrato``'s onset)
-VIBRATO_NOTE_START = 0.5
-VIBRATO_NOTE_MIN_RISE_S = 0.05
+# A per-note vibrato (``perform(vibrato_notes=)``) is shaped as Elman's hand, measured cycle by
+# cycle on his 1919 Meditation (24 notes of 0.6 s or more, 386 half cycles; docs/VIOLIN_PLAN.md
+# "Elman's vibrato, as a hand"): nothing while the hand shifts; from its arrival the depth grows
+# as 1 - (1 - VIBRATO_ARRIVE) exp(-t / VIBRATO_GROW_S) (his swing 22 c in the first 0.1 s, 29 by
+# 0.2, 31 by 0.3, 34 after: 0.64, 0.84, 0.92 of full); it narrows linearly to VIBRATO_END over
+# the note's last VIBRATO_END_S (27 c in the last 0.2 s, 22 in the last 0.1). Each cycle's period
+# varies independently (his successive periods uncorrelated, sd 9-14 % with the measure's own
+# noise in it: VIBRATO_PERIOD_SD below that) and its swing as an AR(1) per cycle (sd 15-21 %,
+# lag-1 correlation 0.33). The per-cycle sd's are upper bounds (the recording's noise is in
+# them): provisional.
+VIBRATO_ARRIVE = 0.55
+VIBRATO_GROW_S = 0.12
+VIBRATO_END = 0.65
+VIBRATO_END_S = 0.2
+VIBRATO_PERIOD_SD = 0.08
+VIBRATO_SWING_SD = 0.17
+VIBRATO_SWING_RHO = 0.33
 # The bow's wander within a stroke, measured on the CNSM motion capture (the Stoppani's
 # player, phase 2, "Open_strings" takes 1-2: 17 strokes of 2.4-3.1 s at 18-29 cm/s, each less
 # its first and last 0.25 s and a quadratic trend): the speed's sd 8.6 % (median; 5.2-13.7),
@@ -2105,11 +2140,34 @@ def _wander(n: int, seed: int, name: str, band_hz=WANDER_BAND_HZ) -> np.ndarray:
 
 
 def _vibrato(
-    n: int, seed: int, rate_hz: np.ndarray | None = None, cents: np.ndarray | None = None
+    n: int,
+    seed: int,
+    rate_hz: np.ndarray | None = None,
+    cents: np.ndarray | None = None,
+    hand: bool = False,
 ) -> np.ndarray:
     """The rolling finger's relative position (all fingers alike): a sine of VIBRATO_HZ (or the
     per-sample ``rate_hz``), its rate drifting a few %, half its swing VIBRATO_CENTS (or the
-    per-sample ``cents``)."""
+    per-sample ``cents``). ``hand``: each cycle's period and swing irregular as a hand's
+    (``VIBRATO_PERIOD_SD``, ``VIBRATO_SWING_*``), in place of the drift."""
+    if hand:
+        g = rng(seed, "violin vibrato cycles")
+        rate = np.broadcast_to(VIBRATO_HZ if rate_hz is None else rate_hz, (n,))
+        nominal = np.cumsum(rate) / FS_SIM  # cycles at the nominal rate
+        k_max = int(nominal[-1]) + 2
+        period = np.clip(1.0 + VIBRATO_PERIOD_SD * g.standard_normal(k_max), 0.7, 1.3)
+        cyc = np.cumsum(rate / period[np.floor(nominal).astype(int)]) / FS_SIM
+        e = g.standard_normal(k_max)
+        ar = np.empty(k_max)
+        ar[0] = e[0]
+        rho = VIBRATO_SWING_RHO
+        for i in range(1, k_max):
+            ar[i] = rho * ar[i - 1] + math.sqrt(1 - rho * rho) * e[i]
+        swing_k = np.clip(1.0 + VIBRATO_SWING_SD * ar, 0.4, 1.6)
+        swing = (VIBRATO_CENTS if cents is None else cents) * np.interp(
+            cyc, np.arange(k_max), swing_k
+        )
+        return (2.0 ** (swing / 1200 * np.sin(2 * math.pi * cyc)) - 1.0) * -1.0
     g = rng(seed, "violin vibrato")
     drift = signal.sosfilt(signal.butter(1, 2 / (FS_SIM / 2), output="sos"), g.standard_normal(n))
     drift *= 0.04 / max(float(np.std(drift)), 1e-30)
