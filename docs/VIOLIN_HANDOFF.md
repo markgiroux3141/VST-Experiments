@@ -318,7 +318,7 @@ Ask the user first (options left open):
   goal: **general principles that play an entirely new piece**, not a copy of one recording. So the next vibrato work is rules
   (where a violinist vibrates and how much: note length, register, open strings, dynamics, the phrase, fast passagework not at
   all), fitted on Elman and the CNSM player and tested on a piece neither recorded; then the same for timing (rules after the
-  KTH rule system's kind, checked against Elman's bars). Ask whether this comes before the fingerings and slides.
+  KTH rule system's kind, checked against Elman's bars). The user's call: VN5a (vibrato rules) first, then the rest of VN5.
 - the listening of the second round's takes (docs/VIOLIN_PLAN.md "Takes (2026-12-02, nineteenth session, second round)": Elman's
   timing with the D6 back; the hand-shaped vibrato at his depth and at 0.6) against session 19's in `s19/`; then which become the
   Méditation's default (Elman's timing? the hand's vibrato, and at what depth?), and whether the score-tempo takes' own vibrato
@@ -330,8 +330,8 @@ the friction": every mechanism tried, five sessions). Reopen only with a new lea
 recording / motion capture that resolves a landing).
 
 1. **Expression: VN5, the player's musicianship** (docs/VIOLIN_PLAN.md "Milestones": rules that play a new piece, not
-   copies; VN5a vibrato rules, VN5b timing rules, VN5c fingering and slides, VN5d bowing; ask the user the order: VN5a first or
-   VN5c). Done: Elman's timing and per-note vibrato, the vibrato as his hand. **The score's fingerings with expressive
+   copies; VN5a vibrato rules, VN5b timing rules, VN5c fingering and slides, VN5d bowing; **the user's order
+   (2026-12-02): VN5a, vibrato rules, first**). Done: Elman's timing and per-note vibrato, the vibrato as his hand. **The score's fingerings with expressive
    slides** (VN5c: Elman's
    five slides need both notes on one string and a shift that ends at the onset, audible: "Elman's slides"; the player's bar-5
    quintuplet shifts its fourth finger a semitone back and forth); then longer slurs as an interpretation; up / down bow
