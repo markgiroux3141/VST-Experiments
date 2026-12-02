@@ -1,0 +1,13 @@
+{
+ "violin": "Stoppani",
+ "air": 1.0,
+ "plate": 1.0,
+ "stat": 6.64583698278664,
+ "knee_hz": 300.0000000000002,
+ "slope": 0.7516726737777218,
+ "bridge": "full",
+ "velocity": 0.7,
+ "rounding": "per-note",
+ "unit": 53,
+ "source": "fitted to the CNSM recordings of the Stoppani (90 scales, 13 players; Zenodo 10.5281/zenodo.18696785) by scripts/violin_radiation_fit.py: the full bow's bridge force (each note's own bridge force, from keys at velocity 0.7, the scales' dynamic) over G3-G6 through the model, stat, knee_hz, slope free, the expected spectrum over units 1-8, bands from 400 Hz; unit 53 the nearest draw of units 1-64"
+}

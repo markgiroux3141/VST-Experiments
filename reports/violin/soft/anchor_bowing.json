@@ -1,0 +1,2159 @@
+{
+ "fig_2_14_v_over_beta_m_s": {
+  "pp": 1.0,
+  "mf": 2.3333333333333335,
+  "f": 4.0
+ },
+ "sessions": {
+  "Phase 1/Klimke": {
+   "Bach": [
+    {
+     "folder": "mocap/Phase 1/Klimke/Bach/1",
+     "seconds": 20.191667,
+     "length_mm": 330.61273704032857,
+     "bowing_share": 0.8201320132013201,
+     "x_mm_median": 35.97931104643259,
+     "v_cm_s_median": 42.32952446319091,
+     "v_over_x_per_s_median": 12.4242897271563,
+     "voiced_share": 0.028524183546920216,
+     "midi_range": [
+      65.0528540883597,
+      74.31940432089657
+     ],
+     "vibrating_mm_median": 247.30385094481426,
+     "beta_median": 0.14686443199038424,
+     "v_over_beta_m_s_median": 3.036061691984531,
+     "v_over_beta_m_s_p25_p75": [
+      2.0179566573492314,
+      3.9129163261925264
+     ]
+    },
+    {
+     "folder": "mocap/Phase 1/Klimke/Bach/2",
+     "seconds": 18.05,
+     "length_mm": 330.61273450128203,
+     "bowing_share": 0.8901707429626211,
+     "x_mm_median": 39.588449336206665,
+     "v_cm_s_median": 46.04042835145874,
+     "v_over_x_per_s_median": 11.826975838133814,
+     "voiced_share": 0.025901942645698426,
+     "midi_range": [
+      65.07214353320026,
+      75.90888943065988
+     ],
+     "vibrating_mm_median": 275.0781731650944,
+     "beta_median": 0.15490991503270085,
+     "v_over_beta_m_s_median": 2.540326706398321,
+     "v_over_beta_m_s_p25_p75": [
+      2.127110344937881,
+      4.021272566873943
+     ]
+    },
+    {
+     "folder": "mocap/Phase 1/Klimke/Bach/3",
+     "seconds": 20.641667,
+     "length_mm": 330.6127360538888,
+     "bowing_share": 0.804681194511703,
+     "x_mm_median": 35.476127716659384,
+     "v_cm_s_median": 41.84092140658161,
+     "v_over_x_per_s_median": 12.441087945989285,
+     "voiced_share": 0.029923170238576626,
+     "midi_range": [
+      65.22590262104686,
+      76.14648575017084
+     ],
+     "vibrating_mm_median": 248.6764543958862,
+     "beta_median": 0.16193358482365808,
+     "v_over_beta_m_s_median": 3.371694184292786,
+     "v_over_beta_m_s_p25_p75": [
+      1.6301732023615023,
+      5.205973250796315
+     ]
+    }
+   ],
+   "Familiarization": [
+    {
+     "folder": "mocap/Phase 1/Klimke/Familiarization/1",
+     "seconds": 41.175,
+     "length_mm": 330.6127396330355,
+     "bowing_share": 0.642047753945771,
+     "x_mm_median": 29.461085578583905,
+     "v_cm_s_median": 44.89425177573308,
+     "v_over_x_per_s_median": 15.619442784313007,
+     "voiced_share": 0.06603200324083451,
+     "midi_range": [
+      65.48213336540246,
+      86.11154483313334
+     ],
+     "vibrating_mm_median": 244.8186924893339,
+     "beta_median": 0.11119949072689266,
+     "v_over_beta_m_s_median": 5.63682408260968,
+     "v_over_beta_m_s_p25_p75": [
+      4.4784249900862205,
+      7.0140787300497465
+     ]
+    },
+    {
+     "folder": "mocap/Phase 1/Klimke/Familiarization/2",
+     "seconds": 62.791667,
+     "length_mm": 330.61273836412863,
+     "bowing_share": 0.5557324840764332,
+     "x_mm_median": 44.63016086661017,
+     "v_cm_s_median": 19.685188905373217,
+     "v_over_x_per_s_median": 3.970204669426465,
+     "voiced_share": 0.01580135440180587,
+     "midi_range": [
+      58.079780921307375,
+      76.1973327934946
+     ],
+     "vibrating_mm_median": 270.51584669701236,
+     "beta_median": 0.16174423213570369,
+     "v_over_beta_m_s_median": 1.0407930024618266,
+     "v_over_beta_m_s_p25_p75": [
+      0.8353360561390893,
+      1.442189773337034
+     ]
+    }
+   ],
+   "Glazounov": [
+    {
+     "folder": "mocap/Phase 1/Klimke/Glazounov/1",
+     "seconds": 22.608333,
+     "length_mm": 330.61273771023826,
+     "bowing_share": 0.6039056742815033,
+     "x_mm_median": 29.335785601286435,
+     "v_cm_s_median": 42.72236709071436,
+     "v_over_x_per_s_median": 14.984479327399885,
+     "voiced_share": 0.08305647840531562,
+     "midi_range": [
+      58.74670473268133,
+      74.33250361934388
+     ],
+     "vibrating_mm_median": 273.29176349535015,
+     "beta_median": 0.08321170254986068,
+     "v_over_beta_m_s_median": 4.721400033587123,
+     "v_over_beta_m_s_p25_p75": [
+      3.292933424483329,
+      8.142828920072498
+     ]
+    },
+    {
+     "folder": "mocap/Phase 1/Klimke/Glazounov/2",
+     "seconds": 23.4,
+     "length_mm": 330.612738212395,
+     "bowing_share": 0.8369526521893912,
+     "x_mm_median": 26.76993379248093,
+     "v_cm_s_median": 39.86184820082423,
+     "v_over_x_per_s_median": 14.492871546007851,
+     "voiced_share": 0.05920114122681883,
+     "midi_range": [
+      58.73806171727239,
+      74.42761903242817
+     ],
+     "vibrating_mm_median": 271.5077699840524,
+     "beta_median": 0.09253728831124663,
+     "v_over_beta_m_s_median": 4.546122710343628,
+     "v_over_beta_m_s_p25_p75": [
+      3.0375894988545356,
+      6.20202480888002
+     ]
+    },
+    {
+     "folder": "mocap/Phase 1/Klimke/Glazounov/3",
+     "seconds": 24.216667,
+     "length_mm": 330.6127380847943,
+     "bowing_share": 0.8414172686618507,
+     "x_mm_median": 25.15997668648538,
+     "v_cm_s_median": 40.17049998702223,
+     "v_over_x_per_s_median": 15.412971876246257,
+     "voiced_share": 0.04720882150241213,
+     "midi_range": [
+      58.67495895909783,
+      74.17192957194726
+     ],
+     "vibrating_mm_median": 274.8939637900396,
+     "beta_median": 0.07886242018618322,
+     "v_over_beta_m_s_median": 5.065012349636814,
+     "v_over_beta_m_s_p25_p75": [
+      3.8081292647808693,
+      6.413498763055992
+     ]
+    }
+   ],
+   "Long_note": [
+    {
+     "folder": "mocap/Phase 1/Klimke/Long_note/1",
+     "seconds": 24.158333,
+     "length_mm": 330.6127330568327,
+     "bowing_share": 0.028965517241379312,
+     "x_mm_median": 8.14636473680487,
+     "v_cm_s_median": 5.50177181538763,
+     "v_over_x_per_s_median": 7.086152010221008,
+     "voiced_share": 0.000690846286701209,
+     "midi_range": [
+      93.74602585303715,
+      93.74602585303715
+     ],
+     "vibrating_mm_median": 118.61667208904557,
+     "beta_median": null,
+     "v_over_beta_m_s_median": null,
+     "v_over_beta_m_s_p25_p75": null
+    },
+    {
+     "folder": "mocap/Phase 1/Klimke/Long_note/2",
+     "seconds": 19.541667,
+     "length_mm": 330.6127319698195,
+     "bowing_share": 0.054987212276214836,
+     "x_mm_median": 11.004850897672402,
+     "v_cm_s_median": 6.552098244748423,
+     "v_over_x_per_s_median": 6.789884794265496,
+     "voiced_share": 0.0,
+     "midi_range": [
+      NaN,
+      NaN
+     ],
+     "vibrating_mm_median": NaN,
+     "beta_median": null,
+     "v_over_beta_m_s_median": null,
+     "v_over_beta_m_s_p25_p75": null
+    },
+    {
+     "folder": "mocap/Phase 1/Klimke/Long_note/3",
+     "seconds": 23.841667,
+     "length_mm": 330.612736447066,
+     "bowing_share": 0.06568832983927324,
+     "x_mm_median": 9.005785667226693,
+     "v_cm_s_median": 6.146552438222733,
+     "v_over_x_per_s_median": 6.846853850184379,
+     "voiced_share": 0.0,
+     "midi_range": [
+      NaN,
+      NaN
+     ],
+     "vibrating_mm_median": NaN,
+     "beta_median": null,
+     "v_over_beta_m_s_median": null,
+     "v_over_beta_m_s_p25_p75": null
+    }
+   ],
+   "Mozart": [
+    {
+     "folder": "mocap/Phase 1/Klimke/Mozart/1",
+     "seconds": 46.558333,
+     "length_mm": 330.6127394242153,
+     "bowing_share": 0.5907301360057265,
+     "x_mm_median": 24.846659009748485,
+     "v_cm_s_median": 20.562400746305286,
+     "v_over_x_per_s_median": 11.014316411981195,
+     "voiced_share": 0.3788285867813004,
+     "midi_range": [
+      76.15674265727388,
+      88.37864650077023
+     ],
+     "vibrating_mm_median": 223.41798862879833,
+     "beta_median": 0.09395891519617908,
+     "v_over_beta_m_s_median": 3.584758072184271,
+     "v_over_beta_m_s_p25_p75": [
+      2.238170297586982,
+      4.7965117725262205
+     ]
+    },
+    {
+     "folder": "mocap/Phase 1/Klimke/Mozart/2",
+     "seconds": 42.658333,
+     "length_mm": 330.6127411626579,
+     "bowing_share": 0.5984375,
+     "x_mm_median": 21.98671864472889,
+     "v_cm_s_median": 23.876748437647592,
+     "v_over_x_per_s_median": 11.826600835759432,
+     "voiced_share": 0.3560117302052786,
+     "midi_range": [
+      76.1610881747682,
+      88.48944517131237
+     ],
+     "vibrating_mm_median": 217.45805856641235,
+     "beta_median": 0.09627170354960005,
+     "v_over_beta_m_s_median": 3.345489110152097,
+     "v_over_beta_m_s_p25_p75": [
+      2.0320523516153166,
+      5.387184488660115
+     ]
+    },
+    {
+     "folder": "mocap/Phase 1/Klimke/Mozart/3",
+     "seconds": 49.841667,
+     "length_mm": 330.6127382868179,
+     "bowing_share": 0.7044466733533935,
+     "x_mm_median": 24.19193110618759,
+     "v_cm_s_median": 21.085425078003002,
+     "v_over_x_per_s_median": 11.94839732669696,
+     "voiced_share": 0.3749372594947298,
+     "midi_range": [
+      76.02313582163907,
+      88.3093909232926
+     ],
+     "vibrating_mm_median": 221.81217251581666,
+     "beta_median": 0.0904888852865013,
+     "v_over_beta_m_s_median": 3.1526560010985447,
+     "v_over_beta_m_s_p25_p75": [
+      2.246633243889469,
+      4.395941493760739
+     ]
+    }
+   ],
+   "Open_string": [
+    {
+     "folder": "mocap/Phase 1/Klimke/Open_string/1",
+     "seconds": 25.458333,
+     "length_mm": 330.61273779919185,
+     "bowing_share": 0.7778141361256544,
+     "x_mm_median": 18.740868825295678,
+     "v_cm_s_median": 23.26954827440161,
+     "v_over_x_per_s_median": 12.647452600156859,
+     "voiced_share": 0.044903310390036054,
+     "midi_range": [
+      76.08378810701105,
+      76.1847993237638
+     ],
+     "vibrating_mm_median": 327.6348026899219,
+     "beta_median": 0.05100154352676921,
+     "v_over_beta_m_s_median": 4.744350318257439,
+     "v_over_beta_m_s_p25_p75": [
+      3.5690564954744826,
+      5.40972999363279
+     ]
+    },
+    {
+     "folder": "mocap/Phase 1/Klimke/Open_string/2",
+     "seconds": 22.941667,
+     "length_mm": 330.61273446125284,
+     "bowing_share": 0.8514887436456063,
+     "x_mm_median": 20.916784791252987,
+     "v_cm_s_median": 22.678969355717552,
+     "v_over_x_per_s_median": 11.307304389131891,
+     "voiced_share": 0.034558021098581304,
+     "midi_range": [
+      76.13689743445443,
+      76.17253638791453
+     ],
+     "vibrating_mm_median": 327.6970017749819,
+     "beta_median": 0.05995377850237363,
+     "v_over_beta_m_s_median": 3.960090451476396,
+     "v_over_beta_m_s_p25_p75": [
+      3.076639750382016,
+      4.932420772193975
+     ]
+    },
+    {
+     "folder": "mocap/Phase 1/Klimke/Open_string/3",
+     "seconds": 27.633333,
+     "length_mm": 330.6127377065677,
+     "bowing_share": 0.8456436539041302,
+     "x_mm_median": 19.221498830229457,
+     "v_cm_s_median": 19.718159915508302,
+     "v_over_x_per_s_median": 10.475545916937113,
+     "voiced_share": 0.04468599033816425,
+     "midi_range": [
+      76.08516373710954,
+      76.17996744621153
+     ],
+     "vibrating_mm_median": 327.7182140778067,
+     "beta_median": 0.06003708705278542,
+     "v_over_beta_m_s_median": 3.5480629436397324,
+     "v_over_beta_m_s_p25_p75": [
+      2.5418482981759496,
+      4.175533244690656
+     ]
+    }
+   ],
+   "Scale": [
+    {
+     "folder": "mocap/Phase 1/Klimke/Scale/1",
+     "seconds": 36.533333,
+     "length_mm": 330.6127385317301,
+     "bowing_share": 0.8205245153933866,
+     "x_mm_median": 27.295719802392107,
+     "v_cm_s_median": 41.53459256386596,
+     "v_over_x_per_s_median": 15.949139356355461,
+     "voiced_share": 0.2988584474885845,
+     "midi_range": [
+      74.27377791954638,
+      94.1647704289469
+     ],
+     "vibrating_mm_median": 183.17747588489135,
+     "beta_median": 0.12049841001093366,
+     "v_over_beta_m_s_median": 4.095684730077198,
+     "v_over_beta_m_s_p25_p75": [
+      3.060160720158814,
+      5.3376855416711315
+     ]
+    },
+    {
+     "folder": "mocap/Phase 1/Klimke/Scale/2",
+     "seconds": 31.975,
+     "length_mm": 330.6127372066263,
+     "bowing_share": 0.9158415841584159,
+     "x_mm_median": 25.384991400454926,
+     "v_cm_s_median": 40.33250792758456,
+     "v_over_x_per_s_median": 16.406923221935347,
+     "voiced_share": 0.37151056613618577,
+     "midi_range": [
+      70.36839067487854,
+      94.26663319618477
+     ],
+     "vibrating_mm_median": 180.36712933742615,
+     "beta_median": 0.12044780013344221,
+     "v_over_beta_m_s_median": 3.6087243093132013,
+     "v_over_beta_m_s_p25_p75": [
+      2.699191050413573,
+      5.182481052353004
+     ]
+    },
+    {
+     "folder": "mocap/Phase 1/Klimke/Scale/3",
+     "seconds": 33.033333,
+     "length_mm": 330.6127389486156,
+     "bowing_share": 0.807061790668348,
+     "x_mm_median": 25.701607976240915,
+     "v_cm_s_median": 38.673718417078696,
+     "v_over_x_per_s_median": 16.23061745332855,
+     "voiced_share": 0.36944444444444446,
+     "midi_range": [
+      74.15324821687673,
+      93.75798341077927
+     ],
+     "vibrating_mm_median": 181.93100460775798,
+     "beta_median": 0.117879217631954,
+     "v_over_beta_m_s_median": 3.7181742322028954,
+     "v_over_beta_m_s_p25_p75": [
+      2.626193670361187,
+      5.274648428766802
+     ]
+    }
+   ],
+   "Sibelius": [
+    {
+     "folder": "mocap/Phase 1/Klimke/Sibelius/1",
+     "seconds": 52.983333,
+     "length_mm": 330.6127407992152,
+     "bowing_share": 0.5255543324422078,
+     "x_mm_median": 20.90548238706478,
+     "v_cm_s_median": 36.67941985488657,
+     "v_over_x_per_s_median": 19.858953637651773,
+     "voiced_share": 0.5426502990242367,
+     "midi_range": [
+      74.1931170269423,
+      88.53376161134109
+     ],
+     "vibrating_mm_median": 240.4041506421807,
+     "beta_median": 0.09039525879660891,
+     "v_over_beta_m_s_median": 4.466409486937165,
+     "v_over_beta_m_s_p25_p75": [
+      2.882426405454192,
+      6.742847876381909
+     ]
+    },
+    {
+     "folder": "mocap/Phase 1/Klimke/Sibelius/2",
+     "seconds": 50.666667,
+     "length_mm": 330.61274008942235,
+     "bowing_share": 0.5344515704653839,
+     "x_mm_median": 22.693414205155904,
+     "v_cm_s_median": 35.33606992151391,
+     "v_over_x_per_s_median": 18.406451969787778,
+     "voiced_share": 0.5661619486504279,
+     "midi_range": [
+      74.11694814710488,
+      88.57316499489133
+     ],
+     "vibrating_mm_median": 237.55087424244005,
+     "beta_median": 0.09730223337807378,
+     "v_over_beta_m_s_median": 4.245968345670592,
+     "v_over_beta_m_s_p25_p75": [
+      2.665851132309864,
+      6.609121412902102
+     ]
+    },
+    {
+     "folder": "mocap/Phase 1/Klimke/Sibelius/3",
+     "seconds": 49.933333,
+     "length_mm": 330.6127396987266,
+     "bowing_share": 0.8666777907558819,
+     "x_mm_median": 24.002603109731645,
+     "v_cm_s_median": 34.70747527443643,
+     "v_over_x_per_s_median": 17.238346015965053,
+     "voiced_share": 0.5688042752171009,
+     "midi_range": [
+      74.17421279475799,
+      88.55014664387843
+     ],
+     "vibrating_mm_median": 241.88986415946607,
+     "beta_median": 0.10745748306158671,
+     "v_over_beta_m_s_median": 4.146263017138327,
+     "v_over_beta_m_s_p25_p75": [
+      2.6688295221013605,
+      5.946799149355925
+     ]
+    }
+   ],
+   "Tchaikovsky": [
+    {
+     "folder": "mocap/Phase 1/Klimke/Tchaikovsky/1",
+     "seconds": 28.516667,
+     "length_mm": 330.6127357751217,
+     "bowing_share": 0.5451358457493427,
+     "x_mm_median": 24.15326581776945,
+     "v_cm_s_median": 31.91503990563732,
+     "v_over_x_per_s_median": 14.571927650753288,
+     "voiced_share": 0.1486249268578116,
+     "midi_range": [
+      65.88328916466591,
+      88.63728790702005
+     ],
+     "vibrating_mm_median": 228.4500584968742,
+     "beta_median": 0.0861619137146113,
+     "v_over_beta_m_s_median": 4.8464926874843375,
+     "v_over_beta_m_s_p25_p75": [
+      3.869442936856445,
+      7.704013717261979
+     ]
+    },
+    {
+     "folder": "mocap/Phase 1/Klimke/Tchaikovsky/2",
+     "seconds": 30.966667,
+     "length_mm": 330.61273784947787,
+     "bowing_share": 0.4675813828356201,
+     "x_mm_median": 26.314279412427936,
+     "v_cm_s_median": 30.413415390194473,
+     "v_over_x_per_s_median": 13.122659790299679,
+     "voiced_share": 0.13820043103448276,
+     "midi_range": [
+      65.58188651000721,
+      88.52887396754167
+     ],
+     "vibrating_mm_median": 232.1957159279252,
+     "beta_median": 0.10938542966082151,
+     "v_over_beta_m_s_median": 3.8971992099985027,
+     "v_over_beta_m_s_p25_p75": [
+      2.477655539624383,
+      4.742583509060742
+     ]
+    },
+    {
+     "folder": "mocap/Phase 1/Klimke/Tchaikovsky/3",
+     "seconds": 32.483333,
+     "length_mm": 330.612735046649,
+     "bowing_share": 0.7712233906129777,
+     "x_mm_median": 28.115006814659527,
+     "v_cm_s_median": 30.438749857354672,
+     "v_over_x_per_s_median": 12.278798314860596,
+     "voiced_share": 0.120698510529019,
+     "midi_range": [
+      65.67964013072597,
+      88.50034584315304
+     ],
+     "vibrating_mm_median": 229.49433093774417,
+     "beta_median": 0.1125044061291488,
+     "v_over_beta_m_s_median": 3.9769832687236346,
+     "v_over_beta_m_s_p25_p75": [
+      3.0173250628886144,
+      4.983234111464461
+     ]
+    }
+   ]
+  },
+  "Phase 1/Levaggi": {
+   "Bach": [
+    {
+     "folder": "mocap/Phase 1/Levaggi/Bach/1",
+     "seconds": 17.65,
+     "length_mm": 330.0603694831489,
+     "bowing_share": 0.8706937234544596,
+     "x_mm_median": 44.71635967928295,
+     "v_cm_s_median": 43.402448503972145,
+     "v_over_x_per_s_median": 10.048445373023307,
+     "voiced_share": 0.02838221381267739,
+     "midi_range": [
+      65.24963199427698,
+      74.38350335726204
+     ],
+     "vibrating_mm_median": 272.8040110725361,
+     "beta_median": 0.1656287522039265,
+     "v_over_beta_m_s_median": 2.750098163269168,
+     "v_over_beta_m_s_p25_p75": [
+      2.093668271485289,
+      3.7159776823675994
+     ]
+    },
+    {
+     "folder": "mocap/Phase 1/Levaggi/Bach/2",
+     "seconds": 20.266667,
+     "length_mm": 330.06037103092535,
+     "bowing_share": 0.7854500616522812,
+     "x_mm_median": 45.74564028873897,
+     "v_cm_s_median": 42.331902707487465,
+     "v_over_x_per_s_median": 10.061892258841054,
+     "voiced_share": 0.011943986820428337,
+     "midi_range": [
+      65.22074762319141,
+      76.23653576892937
+     ],
+     "vibrating_mm_median": 274.0850088427096,
+     "beta_median": 0.1672400265711812,
+     "v_over_beta_m_s_median": 1.7739367118650136,
+     "v_over_beta_m_s_p25_p75": [
+      1.5783191092137903,
+      2.109348179827202
+     ]
+    },
+    {
+     "folder": "mocap/Phase 1/Levaggi/Bach/3",
+     "seconds": 19.883333,
+     "length_mm": 330.0603683603251,
+     "bowing_share": 0.815668202764977,
+     "x_mm_median": 37.00348656160968,
+     "v_cm_s_median": 40.813583838511214,
+     "v_over_x_per_s_median": 11.712995415561696,
+     "voiced_share": 0.020151133501259445,
+     "midi_range": [
+      70.18108829958503,
+      76.22212982142993
+     ],
+     "vibrating_mm_median": 306.88881791563097,
+     "beta_median": 0.10325910217450814,
+     "v_over_beta_m_s_median": 2.9672945216331623,
+     "v_over_beta_m_s_p25_p75": [
+      2.471827269976028,
+      4.373667909093999
+     ]
+    }
+   ],
+   "Familiarization": [
+    {
+     "folder": "mocap/Phase 1/Levaggi/Familiarization/1",
+     "seconds": 69.291667,
+     "length_mm": 330.06036919989134,
+     "bowing_share": 0.7401394901394901,
+     "x_mm_median": 30.122250868014365,
+     "v_cm_s_median": 40.276765772419004,
+     "v_over_x_per_s_median": 14.027235445510398,
+     "voiced_share": 0.09120442786668272,
+     "midi_range": [
+      58.867098062134225,
+      85.60500366759435
+     ],
+     "vibrating_mm_median": 269.89551119999817,
+     "beta_median": 0.09986626725429498,
+     "v_over_beta_m_s_median": 5.5494438812846685,
+     "v_over_beta_m_s_p25_p75": [
+      4.179548475077139,
+      7.4989868754890665
+     ]
+    }
+   ],
+   "Glazounov": [
+    {
+     "folder": "mocap/Phase 1/Levaggi/Glazounov/1",
+     "seconds": 22.475,
+     "length_mm": 330.06037095146877,
+     "bowing_share": 0.8832468495181616,
+     "x_mm_median": 35.35193293962574,
+     "v_cm_s_median": 41.99662844384777,
+     "v_over_x_per_s_median": 12.059454133403928,
+     "voiced_share": 0.08614927590048273,
+     "midi_range": [
+      58.702403721807976,
+      74.38587679137775
+     ],
+     "vibrating_mm_median": 267.28389494088555,
+     "beta_median": 0.12265965947268417,
+     "v_over_beta_m_s_median": 3.4441912963955277,
+     "v_over_beta_m_s_p25_p75": [
+      2.65152187943839,
+      4.3890545717211245
+     ]
+    },
+    {
+     "folder": "mocap/Phase 1/Levaggi/Glazounov/2",
+     "seconds": 21.275,
+     "length_mm": 330.06037102306954,
+     "bowing_share": 0.9130775254502741,
+     "x_mm_median": 36.02339797586042,
+     "v_cm_s_median": 40.0327006167519,
+     "v_over_x_per_s_median": 11.280283899968055,
+     "voiced_share": 0.08748528834837191,
+     "midi_range": [
+      58.63519104845304,
+      74.31832702065593
+     ],
+     "vibrating_mm_median": 270.3271324380029,
+     "beta_median": 0.1265045811078105,
+     "v_over_beta_m_s_median": 3.336397441161795,
+     "v_over_beta_m_s_p25_p75": [
+      2.3213831570439005,
+      4.199566660978541
+     ]
+    },
+    {
+     "folder": "mocap/Phase 1/Levaggi/Glazounov/3",
+     "seconds": 23.666667,
+     "length_mm": 330.0603705699639,
+     "bowing_share": 0.8651883139739528,
+     "x_mm_median": 28.555035991658393,
+     "v_cm_s_median": 40.46828672713413,
+     "v_over_x_per_s_median": 14.137314595198196,
+     "voiced_share": 0.11001410437235543,
+     "midi_range": [
+      58.67640513960517,
+      74.32713900148718
+     ],
+     "vibrating_mm_median": 270.5648630059079,
+     "beta_median": 0.09479571946652998,
+     "v_over_beta_m_s_median": 4.37454003599099,
+     "v_over_beta_m_s_p25_p75": [
+      3.264637430458759,
+      5.865339586484413
+     ]
+    }
+   ],
+   "Long_note": [
+    {
+     "folder": "mocap/Phase 1/Levaggi/Long_note/1",
+     "seconds": 20.816667,
+     "length_mm": 330.06036905638155,
+     "bowing_share": 0.028411364545818326,
+     "x_mm_median": 8.24566217068761,
+     "v_cm_s_median": 6.916828182421002,
+     "v_over_x_per_s_median": 6.939773981432321,
+     "voiced_share": 0.0,
+     "midi_range": [
+      NaN,
+      NaN
+     ],
+     "vibrating_mm_median": NaN,
+     "beta_median": null,
+     "v_over_beta_m_s_median": null,
+     "v_over_beta_m_s_p25_p75": null
+    },
+    {
+     "folder": "mocap/Phase 1/Levaggi/Long_note/2",
+     "seconds": 21.208333,
+     "length_mm": 330.0603678127233,
+     "bowing_share": 0.10487038491751767,
+     "x_mm_median": 13.800173852411465,
+     "v_cm_s_median": 6.198325626380922,
+     "v_over_x_per_s_median": 5.005773854192036,
+     "voiced_share": 0.0,
+     "midi_range": [
+      NaN,
+      NaN
+     ],
+     "vibrating_mm_median": NaN,
+     "beta_median": null,
+     "v_over_beta_m_s_median": null,
+     "v_over_beta_m_s_p25_p75": null
+    },
+    {
+     "folder": "mocap/Phase 1/Levaggi/Long_note/3",
+     "seconds": 16.533333,
+     "length_mm": 330.0603670323599,
+     "bowing_share": 0.16272040302267002,
+     "x_mm_median": 14.822512620758538,
+     "v_cm_s_median": 5.623446039736126,
+     "v_over_x_per_s_median": 3.854352103023299,
+     "voiced_share": 0.0,
+     "midi_range": [
+      NaN,
+      NaN
+     ],
+     "vibrating_mm_median": NaN,
+     "beta_median": null,
+     "v_over_beta_m_s_median": null,
+     "v_over_beta_m_s_p25_p75": null
+    }
+   ],
+   "Mozart": [
+    {
+     "folder": "mocap/Phase 1/Levaggi/Mozart/1",
+     "seconds": 44.225,
+     "length_mm": 330.0603687349811,
+     "bowing_share": 0.6900904295403165,
+     "x_mm_median": 31.964591371579324,
+     "v_cm_s_median": 24.026962213013586,
+     "v_over_x_per_s_median": 8.871332068479953,
+     "voiced_share": 0.3826136149349425,
+     "midi_range": [
+      76.09788980830025,
+      88.38870622275093
+     ],
+     "vibrating_mm_median": 243.95767154801158,
+     "beta_median": 0.138875755517346,
+     "v_over_beta_m_s_median": 2.343622884837352,
+     "v_over_beta_m_s_p25_p75": [
+      1.7541479308273564,
+      2.9684141428630877
+     ]
+    },
+    {
+     "folder": "mocap/Phase 1/Levaggi/Mozart/2",
+     "seconds": 44.441667,
+     "length_mm": 330.0603694248967,
+     "bowing_share": 0.6872890888638921,
+     "x_mm_median": 33.15789425171478,
+     "v_cm_s_median": 23.32498727270435,
+     "v_over_x_per_s_median": 7.773861001553335,
+     "voiced_share": 0.3589791705760931,
+     "midi_range": [
+      76.23083683096023,
+      88.52503323134697
+     ],
+     "vibrating_mm_median": 216.30314095812685,
+     "beta_median": 0.15265806021888495,
+     "v_over_beta_m_s_median": 1.8890205667400488,
+     "v_over_beta_m_s_p25_p75": [
+      1.3393914847740067,
+      2.928532272701023
+     ]
+    },
+    {
+     "folder": "mocap/Phase 1/Levaggi/Mozart/3",
+     "seconds": 51.625,
+     "length_mm": 330.0603689235707,
+     "bowing_share": 0.80229180116204,
+     "x_mm_median": 25.749299423720586,
+     "v_cm_s_median": 21.246768615139803,
+     "v_over_x_per_s_median": 10.236652738367173,
+     "voiced_share": 0.3403327410757551,
+     "midi_range": [
+      75.9815771227068,
+      88.28137727665356
+     ],
+     "vibrating_mm_median": 236.88688083461935,
+     "beta_median": 0.10829444606366807,
+     "v_over_beta_m_s_median": 2.731185967993982,
+     "v_over_beta_m_s_p25_p75": [
+      1.7091829387805404,
+      4.43734015224781
+     ]
+    }
+   ],
+   "Open_string": [
+    {
+     "folder": "mocap/Phase 1/Levaggi/Open_string/1",
+     "seconds": 23.783333,
+     "length_mm": 330.06036847046994,
+     "bowing_share": 0.8528896672504378,
+     "x_mm_median": 18.529994566013098,
+     "v_cm_s_median": 22.481999066699235,
+     "v_over_x_per_s_median": 11.421680200412915,
+     "voiced_share": 0.030526315789473683,
+     "midi_range": [
+      76.08097190887536,
+      76.23555720255827
+     ],
+     "vibrating_mm_median": 326.54273414657524,
+     "beta_median": 0.048784500936023156,
+     "v_over_beta_m_s_median": 5.943063513454143,
+     "v_over_beta_m_s_p25_p75": [
+      4.300029440899125,
+      7.797902650743354
+     ]
+    },
+    {
+     "folder": "mocap/Phase 1/Levaggi/Open_string/2",
+     "seconds": 18.925,
+     "length_mm": 330.060367941746,
+     "bowing_share": 0.6826584507042254,
+     "x_mm_median": 30.653692668112093,
+     "v_cm_s_median": 29.248733644306963,
+     "v_over_x_per_s_median": 9.200575972887629,
+     "voiced_share": 0.04014115571239524,
+     "midi_range": [
+      76.08230091722584,
+      76.19349703472075
+     ],
+     "vibrating_mm_median": 327.54511736244,
+     "beta_median": 0.07921150292512652,
+     "v_over_beta_m_s_median": 3.1086920697956533,
+     "v_over_beta_m_s_p25_p75": [
+      2.5214526635353653,
+      3.5418784504125482
+     ]
+    },
+    {
+     "folder": "mocap/Phase 1/Levaggi/Open_string/3",
+     "seconds": 19.566667,
+     "length_mm": 330.0603672615557,
+     "bowing_share": 0.9250744997871435,
+     "x_mm_median": 20.503087641564782,
+     "v_cm_s_median": 25.02876400645625,
+     "v_over_x_per_s_median": 12.550798369106584,
+     "voiced_share": 0.03839590443686007,
+     "midi_range": [
+      76.11935083948458,
+      76.20500733313503
+     ],
+     "vibrating_mm_median": 327.1975866212024,
+     "beta_median": 0.06607015366365725,
+     "v_over_beta_m_s_median": 3.8424034569607164,
+     "v_over_beta_m_s_p25_p75": [
+      3.2047774453296545,
+      4.464711655735157
+     ]
+    }
+   ],
+   "Scale": [
+    {
+     "folder": "mocap/Phase 1/Levaggi/Scale/1",
+     "seconds": 42.341667,
+     "length_mm": 330.0603675566949,
+     "bowing_share": 0.6812278630460449,
+     "x_mm_median": 26.253492983640587,
+     "v_cm_s_median": 40.47230502174308,
+     "v_over_x_per_s_median": 16.28703066203368,
+     "voiced_share": 0.27811699822729957,
+     "midi_range": [
+      70.19546873991669,
+      94.04784312996938
+     ],
+     "vibrating_mm_median": 182.03722268228273,
+     "beta_median": 0.11595557181032816,
+     "v_over_beta_m_s_median": 3.8664204494452883,
+     "v_over_beta_m_s_p25_p75": [
+      3.103987024456375,
+      4.84618148006332
+     ]
+    },
+    {
+     "folder": "mocap/Phase 1/Levaggi/Scale/2",
+     "seconds": 32.05,
+     "length_mm": 330.0603686826294,
+     "bowing_share": 0.8788666493371459,
+     "x_mm_median": 27.28982259814215,
+     "v_cm_s_median": 42.77536374443493,
+     "v_over_x_per_s_median": 16.59363264018723,
+     "voiced_share": 0.35294117647058826,
+     "midi_range": [
+      74.21648137799404,
+      94.01131837012113
+     ],
+     "vibrating_mm_median": 181.3763682193777,
+     "beta_median": 0.11949690620219118,
+     "v_over_beta_m_s_median": 3.920665430500411,
+     "v_over_beta_m_s_p25_p75": [
+      3.1299261234621545,
+      5.041095506208633
+     ]
+    },
+    {
+     "folder": "mocap/Phase 1/Levaggi/Scale/3",
+     "seconds": 30.816667,
+     "length_mm": 330.06036908120245,
+     "bowing_share": 0.8872668288726683,
+     "x_mm_median": 26.282241485191022,
+     "v_cm_s_median": 42.092340816899174,
+     "v_over_x_per_s_median": 16.531500768915777,
+     "voiced_share": 0.34650785056848943,
+     "midi_range": [
+      74.23740234590277,
+      93.66572068876992
+     ],
+     "vibrating_mm_median": 182.57485551055038,
+     "beta_median": 0.12600623404538785,
+     "v_over_beta_m_s_median": 3.610057307195988,
+     "v_over_beta_m_s_p25_p75": [
+      2.900703580069525,
+      4.548576339694727
+     ]
+    },
+    {
+     "folder": "mocap/Phase 1/Levaggi/Scale/4",
+     "seconds": 31.766667,
+     "length_mm": 330.0603693712669,
+     "bowing_share": 0.8943089430894309,
+     "x_mm_median": 27.888587757146325,
+     "v_cm_s_median": 44.625758037897775,
+     "v_over_x_per_s_median": 16.49896957656831,
+     "voiced_share": 0.3710609243697479,
+     "midi_range": [
+      70.38342441981344,
+      93.39888623577603
+     ],
+     "vibrating_mm_median": 183.24115123487644,
+     "beta_median": 0.13130182130820706,
+     "v_over_beta_m_s_median": 3.7197950176706334,
+     "v_over_beta_m_s_p25_p75": [
+      3.134972966849701,
+      4.5498947555405405
+     ]
+    },
+    {
+     "folder": "mocap/Phase 1/Levaggi/Scale/5",
+     "seconds": 29.825,
+     "length_mm": 330.0603684876445,
+     "bowing_share": 0.9192737430167598,
+     "x_mm_median": 30.625805532040843,
+     "v_cm_s_median": 45.7554529394951,
+     "v_over_x_per_s_median": 15.365227455193557,
+     "voiced_share": 0.3569230769230769,
+     "midi_range": [
+      74.20610184981878,
+      94.36418322452738
+     ],
+     "vibrating_mm_median": 180.2928762530576,
+     "beta_median": 0.14058886851644137,
+     "v_over_beta_m_s_median": 3.423747538631769,
+     "v_over_beta_m_s_p25_p75": [
+      2.734797304215659,
+      4.280293758224991
+     ]
+    }
+   ],
+   "Sibelius": [
+    {
+     "folder": "mocap/Phase 1/Levaggi/Sibelius/1",
+     "seconds": 49.341667,
+     "length_mm": 330.06037070777455,
+     "bowing_share": 0.6551840594393786,
+     "x_mm_median": 31.263469886108222,
+     "v_cm_s_median": 30.976086114988696,
+     "v_over_x_per_s_median": 12.504683066442922,
+     "voiced_share": 0.5656582727733649,
+     "midi_range": [
+      74.21210107933993,
+      88.53122654982789
+     ],
+     "vibrating_mm_median": 230.90325784894793,
+     "beta_median": 0.12921828393772752,
+     "v_over_beta_m_s_median": 3.1671852678313464,
+     "v_over_beta_m_s_p25_p75": [
+      1.7229459382390535,
+      4.966687664183651
+     ]
+    },
+    {
+     "folder": "mocap/Phase 1/Levaggi/Sibelius/2",
+     "seconds": 54.608333,
+     "length_mm": 330.06037004988667,
+     "bowing_share": 0.6530363137015563,
+     "x_mm_median": 28.99567430328489,
+     "v_cm_s_median": 41.220671245457936,
+     "v_over_x_per_s_median": 15.926924285985752,
+     "voiced_share": 0.5055733699801497,
+     "midi_range": [
+      74.1979189465733,
+      88.70243916362514
+     ],
+     "vibrating_mm_median": 232.4785273505893,
+     "beta_median": 0.12822187763037532,
+     "v_over_beta_m_s_median": 3.5578168751289985,
+     "v_over_beta_m_s_p25_p75": [
+      2.4103161380918974,
+      5.617280139555348
+     ]
+    },
+    {
+     "folder": "mocap/Phase 1/Levaggi/Sibelius/3",
+     "seconds": 50.025,
+     "length_mm": 330.0603706834245,
+     "bowing_share": 0.8874083944037309,
+     "x_mm_median": 24.479693660317913,
+     "v_cm_s_median": 31.190571401180716,
+     "v_over_x_per_s_median": 16.96077632311139,
+     "voiced_share": 0.590265044174029,
+     "midi_range": [
+      74.19858783236802,
+      88.63102383823173
+     ],
+     "vibrating_mm_median": 236.20181526518095,
+     "beta_median": 0.1114309050575376,
+     "v_over_beta_m_s_median": 4.02211085300689,
+     "v_over_beta_m_s_p25_p75": [
+      2.567148339636475,
+      5.633776537985083
+     ]
+    },
+    {
+     "folder": "mocap/Phase 1/Levaggi/Sibelius/4",
+     "seconds": 48.383333,
+     "length_mm": 330.0603712587707,
+     "bowing_share": 0.9228517306698811,
+     "x_mm_median": 22.605871931174352,
+     "v_cm_s_median": 30.164594683827424,
+     "v_over_x_per_s_median": 18.251829653403746,
+     "voiced_share": 0.6344364012409514,
+     "midi_range": [
+      74.17244666693136,
+      88.62015678355154
+     ],
+     "vibrating_mm_median": 239.949302524304,
+     "beta_median": 0.09825167587024405,
+     "v_over_beta_m_s_median": 4.121157463187522,
+     "v_over_beta_m_s_p25_p75": [
+      2.5850426972578644,
+      5.851600987296498
+     ]
+    }
+   ],
+   "Tchaikovsky": [
+    {
+     "folder": "mocap/Phase 1/Levaggi/Tchaikovsky/1",
+     "seconds": 26.825,
+     "length_mm": 330.0603703507286,
+     "bowing_share": 0.9145962732919255,
+     "x_mm_median": 26.617923839145824,
+     "v_cm_s_median": 29.881942889453455,
+     "v_over_x_per_s_median": 12.879703225391236,
+     "voiced_share": 0.17076205287713841,
+     "midi_range": [
+      65.73788317663193,
+      88.38605165755732
+     ],
+     "vibrating_mm_median": 228.33388803879672,
+     "beta_median": 0.11664009388701202,
+     "v_over_beta_m_s_median": 3.8662754782681343,
+     "v_over_beta_m_s_p25_p75": [
+      2.7094150051503636,
+      5.418419528415069
+     ]
+    },
+    {
+     "folder": "mocap/Phase 1/Levaggi/Tchaikovsky/2",
+     "seconds": 29.741667,
+     "length_mm": 330.0603704329554,
+     "bowing_share": 0.8355742296918768,
+     "x_mm_median": 28.49828033462976,
+     "v_cm_s_median": 29.998524664494248,
+     "v_over_x_per_s_median": 12.23270330147071,
+     "voiced_share": 0.15960729312762972,
+     "midi_range": [
+      70.22490196084853,
+      88.16389739600527
+     ],
+     "vibrating_mm_median": 230.8124987529847,
+     "beta_median": 0.11066841504609749,
+     "v_over_beta_m_s_median": 4.166802562171342,
+     "v_over_beta_m_s_p25_p75": [
+      2.9264343133198008,
+      5.1398562096178235
+     ]
+    },
+    {
+     "folder": "mocap/Phase 1/Levaggi/Tchaikovsky/3",
+     "seconds": 27.441667,
+     "length_mm": 330.0603713188832,
+     "bowing_share": 0.8724954462659381,
+     "x_mm_median": 27.38472480948499,
+     "v_cm_s_median": 31.223102222662316,
+     "v_over_x_per_s_median": 12.755920492893601,
+     "voiced_share": 0.14350866524779568,
+     "midi_range": [
+      66.08097678926102,
+      88.59268098038329
+     ],
+     "vibrating_mm_median": 227.91732425679123,
+     "beta_median": 0.12243630321711133,
+     "v_over_beta_m_s_median": 3.694011932378886,
+     "v_over_beta_m_s_p25_p75": [
+      2.7892198622574003,
+      5.651306305677984
+     ]
+    }
+   ]
+  },
+  "Phase 1/Test_player_violin": {
+   "Bach": [
+    {
+     "folder": "mocap/Phase 1/Test_player_violin/Bach/1",
+     "seconds": 21.825,
+     "length_mm": 329.23975504379797,
+     "bowing_share": 0.7423664122137404,
+     "x_mm_median": 38.97294360887536,
+     "v_cm_s_median": 39.231208111140354,
+     "v_over_x_per_s_median": 10.587682261018559,
+     "voiced_share": 0.060038240917782024,
+     "midi_range": [
+      65.35464150050441,
+      76.33926395923143
+     ],
+     "vibrating_mm_median": 305.74526100844616,
+     "beta_median": 0.11890556556973143,
+     "v_over_beta_m_s_median": 3.79143960153531,
+     "v_over_beta_m_s_p25_p75": [
+      2.2149573640740794,
+      4.924086859808694
+     ]
+    },
+    {
+     "folder": "mocap/Phase 1/Test_player_violin/Bach/2",
+     "seconds": 20.491667,
+     "length_mm": 329.2397603675422,
+     "bowing_share": 0.782520325203252,
+     "x_mm_median": 39.69900079721515,
+     "v_cm_s_median": 43.388288509329215,
+     "v_over_x_per_s_median": 11.11654055750138,
+     "voiced_share": 0.04276985743380855,
+     "midi_range": [
+      65.32350574413458,
+      74.27196519374866
+     ],
+     "vibrating_mm_median": 304.35210841831656,
+     "beta_median": 0.12503267079625954,
+     "v_over_beta_m_s_median": 3.822376545403075,
+     "v_over_beta_m_s_p25_p75": [
+      2.0336605678105864,
+      7.0004433681873
+     ]
+    },
+    {
+     "folder": "mocap/Phase 1/Test_player_violin/Bach/3",
+     "seconds": 23.416667,
+     "length_mm": 329.23975724053696,
+     "bowing_share": 0.688011383849164,
+     "x_mm_median": 38.14991261317584,
+     "v_cm_s_median": 42.26412102942275,
+     "v_over_x_per_s_median": 12.015217657007462,
+     "voiced_share": 0.045972915181753386,
+     "midi_range": [
+      65.25369491431876,
+      75.92487454771822
+     ],
+     "vibrating_mm_median": 305.3462020874736,
+     "beta_median": 0.11517957624837473,
+     "v_over_beta_m_s_median": 3.7170872279300506,
+     "v_over_beta_m_s_p25_p75": [
+      2.2582274209724456,
+      6.217365180071274
+     ]
+    }
+   ],
+   "Glazounov": [
+    {
+     "folder": "mocap/Phase 1/Test_player_violin/Glazounov/1",
+     "seconds": 22.2,
+     "length_mm": 329.23976257858453,
+     "bowing_share": 0.6386491557223265,
+     "x_mm_median": 33.095452182470325,
+     "v_cm_s_median": 42.764009119404285,
+     "v_over_x_per_s_median": 13.927845248771256,
+     "voiced_share": 0.06954887218045112,
+     "midi_range": [
+      58.714386771628575,
+      74.2975762043909
+     ],
+     "vibrating_mm_median": 268.8746797881047,
+     "beta_median": 0.09318423275815939,
+     "v_over_beta_m_s_median": 4.6151645553025915,
+     "v_over_beta_m_s_p25_p75": [
+      3.9354146821677376,
+      5.7516910487915975
+     ]
+    },
+    {
+     "folder": "mocap/Phase 1/Test_player_violin/Glazounov/2",
+     "seconds": 20.883333,
+     "length_mm": 329.23976436438636,
+     "bowing_share": 0.9357798165137615,
+     "x_mm_median": 33.67848219206748,
+     "v_cm_s_median": 42.05880915577312,
+     "v_over_x_per_s_median": 12.458776479060887,
+     "voiced_share": 0.0859312549960032,
+     "midi_range": [
+      58.69902500278487,
+      74.20294440125274
+     ],
+     "vibrating_mm_median": 266.39280078205593,
+     "beta_median": 0.1112259089159389,
+     "v_over_beta_m_s_median": 4.101648230915142,
+     "v_over_beta_m_s_p25_p75": [
+      2.7710483244695174,
+      5.255082951727767
+     ]
+    },
+    {
+     "folder": "mocap/Phase 1/Test_player_violin/Glazounov/3",
+     "seconds": 23.733333,
+     "length_mm": 329.239764856114,
+     "bowing_share": 0.8859248859248859,
+     "x_mm_median": 26.488309395696632,
+     "v_cm_s_median": 39.555390222903256,
+     "v_over_x_per_s_median": 15.33039780801603,
+     "voiced_share": 0.09458509142053446,
+     "midi_range": [
+      58.66498491855002,
+      74.34009067458132
+     ],
+     "vibrating_mm_median": 268.3669796263342,
+     "beta_median": 0.0875200766231077,
+     "v_over_beta_m_s_median": 4.8379311526404525,
+     "v_over_beta_m_s_p25_p75": [
+      3.3247311078048565,
+      6.71740117791963
+     ]
+    }
+   ],
+   "Long_note": [
+    {
+     "folder": "mocap/Phase 1/Test_player_violin/Long_note/1",
+     "seconds": 26.183333,
+     "length_mm": 329.23975977156874,
+     "bowing_share": 0.035952911231307665,
+     "x_mm_median": 7.244281823738235,
+     "v_cm_s_median": 6.190204157763463,
+     "v_over_x_per_s_median": 8.460777576460359,
+     "voiced_share": 0.0006373486297004461,
+     "midi_range": [
+      93.74602585303715,
+      93.74602585303715
+     ],
+     "vibrating_mm_median": 118.1240790770965,
+     "beta_median": null,
+     "v_over_beta_m_s_median": null,
+     "v_over_beta_m_s_p25_p75": null
+    },
+    {
+     "folder": "mocap/Phase 1/Test_player_violin/Long_note/2",
+     "seconds": 14.55,
+     "length_mm": 329.2397594830679,
+     "bowing_share": 0.455638236977676,
+     "x_mm_median": 9.03438221022034,
+     "v_cm_s_median": 6.067815478065752,
+     "v_over_x_per_s_median": 6.909041497288801,
+     "voiced_share": 0.0,
+     "midi_range": [
+      NaN,
+      NaN
+     ],
+     "vibrating_mm_median": NaN,
+     "beta_median": null,
+     "v_over_beta_m_s_median": null,
+     "v_over_beta_m_s_p25_p75": null
+    },
+    {
+     "folder": "mocap/Phase 1/Test_player_violin/Long_note/3",
+     "seconds": 15.608333,
+     "length_mm": 329.239760469053,
+     "bowing_share": 0.3511205976520811,
+     "x_mm_median": 10.759204905129668,
+     "v_cm_s_median": 5.605006909647274,
+     "v_over_x_per_s_median": 5.307930800373247,
+     "voiced_share": 0.0,
+     "midi_range": [
+      NaN,
+      NaN
+     ],
+     "vibrating_mm_median": NaN,
+     "beta_median": null,
+     "v_over_beta_m_s_median": null,
+     "v_over_beta_m_s_p25_p75": null
+    }
+   ],
+   "Mozart": [
+    {
+     "folder": "mocap/Phase 1/Test_player_violin/Mozart/1",
+     "seconds": 43.533333,
+     "length_mm": 329.23976275452355,
+     "bowing_share": 0.7542583732057416,
+     "x_mm_median": 27.199341745305862,
+     "v_cm_s_median": 25.93261434374142,
+     "v_over_x_per_s_median": 11.796149876670803,
+     "voiced_share": 0.4450191570881226,
+     "midi_range": [
+      76.13446725207697,
+      88.44344996029058
+     ],
+     "vibrating_mm_median": 242.31767498955878,
+     "beta_median": 0.10368887543760638,
+     "v_over_beta_m_s_median": 3.336708406315821,
+     "v_over_beta_m_s_p25_p75": [
+      2.185098504473641,
+      4.545887176732016
+     ]
+    },
+    {
+     "folder": "mocap/Phase 1/Test_player_violin/Mozart/2",
+     "seconds": 42.391667,
+     "length_mm": 329.23976266211076,
+     "bowing_share": 0.7834119496855346,
+     "x_mm_median": 31.027301192349164,
+     "v_cm_s_median": 26.607361996275472,
+     "v_over_x_per_s_median": 10.066463763406865,
+     "voiced_share": 0.4021247294904584,
+     "midi_range": [
+      76.1342167280193,
+      88.41437114604231
+     ],
+     "vibrating_mm_median": 240.8228287225294,
+     "beta_median": 0.1287011481322742,
+     "v_over_beta_m_s_median": 2.7244553700232568,
+     "v_over_beta_m_s_p25_p75": [
+      1.4813921139659385,
+      4.276778744446119
+     ]
+    },
+    {
+     "folder": "mocap/Phase 1/Test_player_violin/Mozart/3",
+     "seconds": 46.8,
+     "length_mm": 329.23976154278245,
+     "bowing_share": 0.7381164322592131,
+     "x_mm_median": 22.244626468906237,
+     "v_cm_s_median": 23.204092166118308,
+     "v_over_x_per_s_median": 13.533934026525161,
+     "voiced_share": 0.421240199572345,
+     "midi_range": [
+      71.14452075828325,
+      88.41508483161417
+     ],
+     "vibrating_mm_median": 242.5767609423723,
+     "beta_median": 0.09029844419365744,
+     "v_over_beta_m_s_median": 3.6479884024515385,
+     "v_over_beta_m_s_p25_p75": [
+      2.327109267165766,
+      5.086295660263077
+     ]
+    }
+   ],
+   "Open_string": [
+    {
+     "folder": "mocap/Phase 1/Test_player_violin/Open_string/1",
+     "seconds": 23.783333,
+     "length_mm": 329.23976023534647,
+     "bowing_share": 0.8609457092819615,
+     "x_mm_median": 15.023351017583817,
+     "v_cm_s_median": 22.83349160435709,
+     "v_over_x_per_s_median": 15.424509475845538,
+     "voiced_share": 0.02245614035087719,
+     "midi_range": [
+      76.0697756631221,
+      88.0424071958409
+     ],
+     "vibrating_mm_median": 324.90470785524144,
+     "beta_median": 0.03769411750983499,
+     "v_over_beta_m_s_median": 5.491997912892944,
+     "v_over_beta_m_s_p25_p75": [
+      3.7052029784602025,
+      8.119541039765966
+     ]
+    },
+    {
+     "folder": "mocap/Phase 1/Test_player_violin/Open_string/2",
+     "seconds": 19.566667,
+     "length_mm": 329.23976017687545,
+     "bowing_share": 0.7011494252873564,
+     "x_mm_median": 24.8330812487849,
+     "v_cm_s_median": 35.54086092305999,
+     "v_over_x_per_s_median": 14.067887791345617,
+     "voiced_share": 0.027303754266211604,
+     "midi_range": [
+      76.13167118745429,
+      76.28707783023223
+     ],
+     "vibrating_mm_median": 324.41982798888523,
+     "beta_median": 0.07023062456313521,
+     "v_over_beta_m_s_median": 5.524881152755566,
+     "v_over_beta_m_s_p25_p75": [
+      4.072118241899975,
+      6.9628882310030065
+     ]
+    },
+    {
+     "folder": "mocap/Phase 1/Test_player_violin/Open_string/3",
+     "seconds": 19.658333,
+     "length_mm": 329.239761664717,
+     "bowing_share": 0.40720338983050847,
+     "x_mm_median": 24.040982109262696,
+     "v_cm_s_median": 31.18895033536188,
+     "v_over_x_per_s_median": 13.632359568249036,
+     "voiced_share": 0.029723991507430998,
+     "midi_range": [
+      76.13034350328202,
+      76.28638574938829
+     ],
+     "vibrating_mm_median": 324.47455496516056,
+     "beta_median": 0.06745757177794325,
+     "v_over_beta_m_s_median": 4.4809779733645065,
+     "v_over_beta_m_s_p25_p75": [
+      2.944834238806576,
+      5.971513546905959
+     ]
+    }
+   ],
+   "Scale": [
+    {
+     "folder": "mocap/Phase 1/Test_player_violin/Scale/1",
+     "seconds": 30.491667,
+     "length_mm": 329.2397601187996,
+     "bowing_share": 0.9237704918032786,
+     "x_mm_median": 24.43790223995111,
+     "v_cm_s_median": 41.54778426138774,
+     "v_over_x_per_s_median": 18.32866284403163,
+     "voiced_share": 0.4021887824897401,
+     "midi_range": [
+      70.08356342896211,
+      93.64262144475414
+     ],
+     "vibrating_mm_median": 202.26137784853847,
+     "beta_median": 0.10011784171864646,
+     "v_over_beta_m_s_median": 4.4527471572899024,
+     "v_over_beta_m_s_p25_p75": [
+      3.5696893468013497,
+      5.856180885344503
+     ]
+    },
+    {
+     "folder": "mocap/Phase 1/Test_player_violin/Scale/2",
+     "seconds": 46.158333,
+     "length_mm": 329.2397600682416,
+     "bowing_share": 0.6624548736462094,
+     "x_mm_median": 26.49698921508146,
+     "v_cm_s_median": 38.65822983934817,
+     "v_over_x_per_s_median": 15.669066348663279,
+     "voiced_share": 0.2849141824751581,
+     "midi_range": [
+      59.306441108429695,
+      93.42927885771735
+     ],
+     "vibrating_mm_median": 184.7701651688661,
+     "beta_median": 0.11919764378842271,
+     "v_over_beta_m_s_median": 3.5712339040504997,
+     "v_over_beta_m_s_p25_p75": [
+      2.7828610099593836,
+      4.822046940224317
+     ]
+    },
+    {
+     "folder": "mocap/Phase 1/Test_player_violin/Scale/3",
+     "seconds": 32.1,
+     "length_mm": 329.23976099471605,
+     "bowing_share": 0.9304438100181677,
+     "x_mm_median": 25.01684325577378,
+     "v_cm_s_median": 41.135959561965606,
+     "v_over_x_per_s_median": 16.726972915612937,
+     "voiced_share": 0.3781185031185031,
+     "midi_range": [
+      74.1754138974442,
+      93.5753741734234
+     ],
+     "vibrating_mm_median": 182.21553160519264,
+     "beta_median": 0.10055824842943385,
+     "v_over_beta_m_s_median": 4.150037013625786,
+     "v_over_beta_m_s_p25_p75": [
+      3.0689308352628544,
+      5.386919396320673
+     ]
+    }
+   ],
+   "Sibelius": [
+    {
+     "folder": "mocap/Phase 1/Test_player_violin/Sibelius/1",
+     "seconds": 53.316667,
+     "length_mm": 329.23976388351525,
+     "bowing_share": 0.776840131270511,
+     "x_mm_median": 23.9868186678465,
+     "v_cm_s_median": 35.831365567026715,
+     "v_over_x_per_s_median": 19.353163024395933,
+     "voiced_share": 0.5650609946825148,
+     "midi_range": [
+      74.19759677598263,
+      88.63939177891282
+     ],
+     "vibrating_mm_median": 240.9292352531436,
+     "beta_median": 0.10746133508102815,
+     "v_over_beta_m_s_median": 4.47654186817739,
+     "v_over_beta_m_s_p25_p75": [
+      2.8155327676802826,
+      6.599169565071258
+     ]
+    },
+    {
+     "folder": "mocap/Phase 1/Test_player_violin/Sibelius/2",
+     "seconds": 48.516667,
+     "length_mm": 329.2397655072116,
+     "bowing_share": 0.8535119354284733,
+     "x_mm_median": 28.241762884531163,
+     "v_cm_s_median": 31.260509441417025,
+     "v_over_x_per_s_median": 14.790021945376077,
+     "voiced_share": 0.6253007906497078,
+     "midi_range": [
+      74.19490449570401,
+      88.49303034675093
+     ],
+     "vibrating_mm_median": 239.75439422322933,
+     "beta_median": 0.11776734691093949,
+     "v_over_beta_m_s_median": 3.992548115730415,
+     "v_over_beta_m_s_p25_p75": [
+      2.2776550608819104,
+      6.032311984017317
+     ]
+    },
+    {
+     "folder": "mocap/Phase 1/Test_player_violin/Sibelius/3",
+     "seconds": 20.375,
+     "length_mm": 329.2397580163274,
+     "bowing_share": 0.9399018806214228,
+     "x_mm_median": 18.60730540121125,
+     "v_cm_s_median": 23.897059318728985,
+     "v_over_x_per_s_median": 16.476896052555418,
+     "voiced_share": 0.6419500204834084,
+     "midi_range": [
+      74.10961280644503,
+      86.71526337644428
+     ],
+     "vibrating_mm_median": 242.3368693615926,
+     "beta_median": 0.07855656940282678,
+     "v_over_beta_m_s_median": 4.082532457763387,
+     "v_over_beta_m_s_p25_p75": [
+      2.5883167524036117,
+      5.8745847187294995
+     ]
+    },
+    {
+     "folder": "mocap/Phase 1/Test_player_violin/Sibelius/4",
+     "seconds": 7.008333,
+     "length_mm": 329.23975981910667,
+     "bowing_share": 0.7434679334916865,
+     "x_mm_median": 17.481936763232145,
+     "v_cm_s_median": 20.537797358397476,
+     "v_over_x_per_s_median": 14.645314164293612,
+     "voiced_share": 0.6762246117084827,
+     "midi_range": [
+      80.01510665925576,
+      86.60219072535548
+     ],
+     "vibrating_mm_median": 242.686967839582,
+     "beta_median": 0.07107952776385135,
+     "v_over_beta_m_s_median": 3.8579484304569887,
+     "v_over_beta_m_s_p25_p75": [
+      2.9327069166896864,
+      4.838155816841996
+     ]
+    },
+    {
+     "folder": "mocap/Phase 1/Test_player_violin/Sibelius/5",
+     "seconds": 50.575,
+     "length_mm": 329.2397638289577,
+     "bowing_share": 0.8334431630971993,
+     "x_mm_median": 21.107497768054742,
+     "v_cm_s_median": 36.250692636353946,
+     "v_over_x_per_s_median": 22.34953666365242,
+     "voiced_share": 0.5723000824402308,
+     "midi_range": [
+      74.22831831283602,
+      88.62396675107411
+     ],
+     "vibrating_mm_median": 235.97884716446617,
+     "beta_median": 0.0886348680881784,
+     "v_over_beta_m_s_median": 5.471126117689859,
+     "v_over_beta_m_s_p25_p75": [
+      3.460012763003015,
+      7.041699028617103
+     ]
+    }
+   ],
+   "Tchaikovsky": [
+    {
+     "folder": "mocap/Phase 1/Test_player_violin/Tchaikovsky/1",
+     "seconds": 26.775,
+     "length_mm": 329.2397659075479,
+     "bowing_share": 0.8568761667703796,
+     "x_mm_median": 28.67274050742143,
+     "v_cm_s_median": 31.380667269478398,
+     "v_over_x_per_s_median": 12.902141838488529,
+     "voiced_share": 0.15082580243066376,
+     "midi_range": [
+      70.30385242433844,
+      88.67998232869715
+     ],
+     "vibrating_mm_median": 229.74467913488633,
+     "beta_median": 0.12204895379455455,
+     "v_over_beta_m_s_median": 4.69677107790579,
+     "v_over_beta_m_s_p25_p75": [
+      3.4107973864587784,
+      6.481428731785609
+     ]
+    },
+    {
+     "folder": "mocap/Phase 1/Test_player_violin/Tchaikovsky/2",
+     "seconds": 26.7,
+     "length_mm": 329.23976862217535,
+     "bowing_share": 0.7613104524180967,
+     "x_mm_median": 34.96339914408226,
+     "v_cm_s_median": 30.859097606430435,
+     "v_over_x_per_s_median": 10.506678124531788,
+     "voiced_share": 0.1721875,
+     "midi_range": [
+      65.91023404908675,
+      88.5828679276287
+     ],
+     "vibrating_mm_median": 229.28637938543778,
+     "beta_median": 0.12985948183686646,
+     "v_over_beta_m_s_median": 3.682573382123836,
+     "v_over_beta_m_s_p25_p75": [
+      2.715920834771564,
+      5.006316361104396
+     ]
+    },
+    {
+     "folder": "mocap/Phase 1/Test_player_violin/Tchaikovsky/3",
+     "seconds": 29.591667,
+     "length_mm": 329.23976305383604,
+     "bowing_share": 0.7508445945945946,
+     "x_mm_median": 32.70089176154727,
+     "v_cm_s_median": 31.406881272873573,
+     "v_over_x_per_s_median": 10.466169870925551,
+     "voiced_share": 0.1629546095291796,
+     "midi_range": [
+      65.60537964524019,
+      88.37633299274187
+     ],
+     "vibrating_mm_median": 239.84976479473733,
+     "beta_median": 0.12701975481397496,
+     "v_over_beta_m_s_median": 3.2459506174486066,
+     "v_over_beta_m_s_p25_p75": [
+      2.1651421675197176,
+      5.252463570722635
+     ]
+    }
+   ]
+  },
+  "Phase 2/Klimke": {
+   "Bach": [
+    {
+     "folder": "mocap/Phase 2/Klimke/Bach/1",
+     "seconds": 17.166667,
+     "length_mm": 330.32588154208486,
+     "bowing_share": 0.6952935468219311,
+     "x_mm_median": 36.46057877914478,
+     "v_cm_s_median": 38.746056731709324,
+     "v_over_x_per_s_median": 11.491703008817097
+    },
+    {
+     "folder": "mocap/Phase 2/Klimke/Bach/2",
+     "seconds": 14.858333,
+     "length_mm": 330.32587326963574,
+     "bowing_share": 0.8183856502242153,
+     "x_mm_median": 34.715769200462674,
+     "v_cm_s_median": 38.997248843548235,
+     "v_over_x_per_s_median": 11.755667727288884
+    }
+   ],
+   "Glazounov": [
+    {
+     "folder": "mocap/Phase 2/Klimke/Glazounov/1",
+     "seconds": 24.0,
+     "length_mm": 330.32587571940127,
+     "bowing_share": 0.6157584172162444,
+     "x_mm_median": 29.0312079152929,
+     "v_cm_s_median": 41.29748974023031,
+     "v_over_x_per_s_median": 14.222944878004606
+    },
+    {
+     "folder": "mocap/Phase 2/Klimke/Glazounov/2",
+     "seconds": 26.266667,
+     "length_mm": 330.3258745102214,
+     "bowing_share": 0.780209324452902,
+     "x_mm_median": 28.456018824313198,
+     "v_cm_s_median": 37.720979453019844,
+     "v_over_x_per_s_median": 13.128884152975044
+    }
+   ],
+   "Long_note": [
+    {
+     "folder": "mocap/Phase 2/Klimke/Long_note/1",
+     "seconds": 23.441667,
+     "length_mm": 330.32586804262024,
+     "bowing_share": 0.07782515991471216,
+     "x_mm_median": 18.30835087441848,
+     "v_cm_s_median": 5.678096478632983,
+     "v_over_x_per_s_median": 3.1476395560396857
+    },
+    {
+     "folder": "mocap/Phase 2/Klimke/Long_note/2",
+     "seconds": 22.558333,
+     "length_mm": 330.3258664364831,
+     "bowing_share": 0.051698670605613,
+     "x_mm_median": 15.733921412730563,
+     "v_cm_s_median": 5.946667497539129,
+     "v_over_x_per_s_median": 3.817316003838465
+    }
+   ],
+   "Mozart": [
+    {
+     "folder": "mocap/Phase 2/Klimke/Mozart/1",
+     "seconds": 12.383333,
+     "length_mm": 330.3258799894873,
+     "bowing_share": 0.691324815063887,
+     "x_mm_median": 32.888508739568636,
+     "v_cm_s_median": 64.26161255731353,
+     "v_over_x_per_s_median": 21.360771774095618
+    },
+    {
+     "folder": "mocap/Phase 2/Klimke/Mozart/2",
+     "seconds": 12.558333,
+     "length_mm": 330.32589198699185,
+     "bowing_share": 0.7068965517241379,
+     "x_mm_median": 34.831503967346364,
+     "v_cm_s_median": 69.7926287116005,
+     "v_over_x_per_s_median": 20.812834164400662
+    }
+   ],
+   "Open_strings": [
+    {
+     "folder": "mocap/Phase 2/Klimke/Open_strings/1",
+     "seconds": 49.333333,
+     "length_mm": 330.3258697603972,
+     "bowing_share": 0.31396723526431347,
+     "x_mm_median": 22.82068202921931,
+     "v_cm_s_median": 20.89089357175656,
+     "v_over_x_per_s_median": 9.274017563648275
+    },
+    {
+     "folder": "mocap/Phase 2/Klimke/Open_strings/2",
+     "seconds": 29.675,
+     "length_mm": 330.32586708510445,
+     "bowing_share": 0.4584503088152723,
+     "x_mm_median": 19.090671295525034,
+     "v_cm_s_median": 23.29175167455732,
+     "v_over_x_per_s_median": 12.229839240896554
+    }
+   ],
+   "Scale": [
+    {
+     "folder": "mocap/Phase 2/Klimke/Scale/1",
+     "seconds": 31.566667,
+     "length_mm": 330.32586712857085,
+     "bowing_share": 0.7611506993929796,
+     "x_mm_median": 15.283187102965627,
+     "v_cm_s_median": 14.327613449058054,
+     "v_over_x_per_s_median": 9.899201998042827
+    },
+    {
+     "folder": "mocap/Phase 2/Klimke/Scale/2",
+     "seconds": 23.958333,
+     "length_mm": 330.3258692386004,
+     "bowing_share": 0.6821974965229486,
+     "x_mm_median": 14.643595581574324,
+     "v_cm_s_median": 18.874245916991534,
+     "v_over_x_per_s_median": 13.579392930445774
+    }
+   ],
+   "Tchaikovsky": [
+    {
+     "folder": "mocap/Phase 2/Klimke/Tchaikovsky/1",
+     "seconds": 33.458333,
+     "length_mm": 330.32587568465294,
+     "bowing_share": 0.8100099601593626,
+     "x_mm_median": 32.41833092665923,
+     "v_cm_s_median": 31.00696190094489,
+     "v_over_x_per_s_median": 10.243186148003401
+    },
+    {
+     "folder": "mocap/Phase 2/Klimke/Tchaikovsky/2",
+     "seconds": 33.141667,
+     "length_mm": 330.32587458724436,
+     "bowing_share": 0.7790346907993967,
+     "x_mm_median": 27.34128142807757,
+     "v_cm_s_median": 30.67010992993305,
+     "v_over_x_per_s_median": 11.46656625417199
+    }
+   ]
+  },
+  "Phase 2/Stoppani": {
+   "Bach": [
+    {
+     "folder": "mocap/Phase 2/Stoppani/Bach/1",
+     "seconds": 17.983333,
+     "length_mm": 328.2857107520847,
+     "bowing_share": 0.6637332098193608,
+     "x_mm_median": 35.355965386776276,
+     "v_cm_s_median": 39.582471146426,
+     "v_over_x_per_s_median": 11.506107282967317
+    },
+    {
+     "folder": "mocap/Phase 2/Stoppani/Bach/2",
+     "seconds": 16.866667,
+     "length_mm": 328.2857199765286,
+     "bowing_share": 0.6390123456790123,
+     "x_mm_median": 36.32754125240724,
+     "v_cm_s_median": 44.124053741003344,
+     "v_over_x_per_s_median": 12.95490467884135
+    }
+   ],
+   "Glazounov": [
+    {
+     "folder": "mocap/Phase 2/Stoppani/Glazounov/1",
+     "seconds": 26.391667,
+     "length_mm": 328.28571774352633,
+     "bowing_share": 0.8358585858585859,
+     "x_mm_median": 28.869780749127443,
+     "v_cm_s_median": 37.57651953689959,
+     "v_over_x_per_s_median": 13.300010903451497
+    },
+    {
+     "folder": "mocap/Phase 2/Stoppani/Glazounov/2",
+     "seconds": 24.45,
+     "length_mm": 328.28572209012856,
+     "bowing_share": 0.8967632027257241,
+     "x_mm_median": 27.24666990117481,
+     "v_cm_s_median": 38.29358340637998,
+     "v_over_x_per_s_median": 14.247086569146173
+    }
+   ],
+   "Long_note": [
+    {
+     "folder": "mocap/Phase 2/Stoppani/Long_note/1",
+     "seconds": 23.941667,
+     "length_mm": 328.2857113354031,
+     "bowing_share": 0.04036186499652053,
+     "x_mm_median": 13.958953742486091,
+     "v_cm_s_median": 5.330572773039824,
+     "v_over_x_per_s_median": 3.8039281508751657
+    },
+    {
+     "folder": "mocap/Phase 2/Stoppani/Long_note/2",
+     "seconds": 27.45,
+     "length_mm": 328.2857225241305,
+     "bowing_share": 0.024886191198786038,
+     "x_mm_median": 24.334139050718548,
+     "v_cm_s_median": 16.124052260877217,
+     "v_over_x_per_s_median": 7.03867177820837
+    }
+   ],
+   "Mozart": [
+    {
+     "folder": "mocap/Phase 2/Stoppani/Mozart/1",
+     "seconds": 14.666667,
+     "length_mm": 328.2857173371493,
+     "bowing_share": 0.6308915388983533,
+     "x_mm_median": 38.424533195712456,
+     "v_cm_s_median": 69.41918738052728,
+     "v_over_x_per_s_median": 19.68958338552409
+    },
+    {
+     "folder": "mocap/Phase 2/Stoppani/Mozart/2",
+     "seconds": 13.608333,
+     "length_mm": 328.2857161420385,
+     "bowing_share": 0.6866585067319462,
+     "x_mm_median": 33.479752782570266,
+     "v_cm_s_median": 69.97330546843668,
+     "v_over_x_per_s_median": 21.67969102840066
+    }
+   ],
+   "Open_strings": [
+    {
+     "folder": "mocap/Phase 2/Stoppani/Open_strings/1",
+     "seconds": 28.675,
+     "length_mm": 328.28571177248114,
+     "bowing_share": 0.5508425334108077,
+     "x_mm_median": 15.844482193590954,
+     "v_cm_s_median": 20.270338631143805,
+     "v_over_x_per_s_median": 13.887897158692757
+    },
+    {
+     "folder": "mocap/Phase 2/Stoppani/Open_strings/2",
+     "seconds": 28.683333,
+     "length_mm": 328.28571943062536,
+     "bowing_share": 0.604414754574499,
+     "x_mm_median": 16.144622579107097,
+     "v_cm_s_median": 22.428525738655846,
+     "v_over_x_per_s_median": 14.133312064957057
+    }
+   ],
+   "Scale": [
+    {
+     "folder": "mocap/Phase 2/Stoppani/Scale/1",
+     "seconds": 27.783333,
+     "length_mm": 328.2857070802183,
+     "bowing_share": 0.47466266866566714,
+     "x_mm_median": 16.432509904645123,
+     "v_cm_s_median": 16.69610159814569,
+     "v_over_x_per_s_median": 10.255964604095086
+    },
+    {
+     "folder": "mocap/Phase 2/Stoppani/Scale/2",
+     "seconds": 26.833333,
+     "length_mm": 328.28571430208757,
+     "bowing_share": 0.44892890406705993,
+     "x_mm_median": 13.848547604748306,
+     "v_cm_s_median": 15.938093646838965,
+     "v_over_x_per_s_median": 11.893461095952059
+    }
+   ],
+   "Tchaikovsky": [
+    {
+     "folder": "mocap/Phase 2/Stoppani/Tchaikovsky/1",
+     "seconds": 35.516667,
+     "length_mm": 328.285716185092,
+     "bowing_share": 0.7590898428336852,
+     "x_mm_median": 29.559710289618543,
+     "v_cm_s_median": 31.31221781180713,
+     "v_over_x_per_s_median": 11.09732270109613
+    },
+    {
+     "folder": "mocap/Phase 2/Stoppani/Tchaikovsky/2",
+     "seconds": 34.175,
+     "length_mm": 328.28572017210763,
+     "bowing_share": 0.8169185763042418,
+     "x_mm_median": 27.87755649798907,
+     "v_cm_s_median": 30.592817864916487,
+     "v_over_x_per_s_median": 12.060926379524961
+    }
+   ]
+  },
+  "Phase 2/Test_player_violin": {
+   "Bach": [
+    {
+     "folder": "mocap/Phase 2/Test_player_violin/Bach/1",
+     "seconds": 16.9,
+     "length_mm": 332.01526354588265,
+     "bowing_share": 0.665352390340069,
+     "x_mm_median": 37.521996191774505,
+     "v_cm_s_median": 41.37472850190259,
+     "v_over_x_per_s_median": 11.783965364191474
+    },
+    {
+     "folder": "mocap/Phase 2/Test_player_violin/Bach/2",
+     "seconds": 15.875,
+     "length_mm": 332.0152710134603,
+     "bowing_share": 0.5613850996852047,
+     "x_mm_median": 40.339426361639894,
+     "v_cm_s_median": 43.07840863647466,
+     "v_over_x_per_s_median": 11.40034110406715
+    }
+   ],
+   "Glazounov": [
+    {
+     "folder": "mocap/Phase 2/Test_player_violin/Glazounov/1",
+     "seconds": 25.2,
+     "length_mm": 332.0152649304785,
+     "bowing_share": 0.8373553719008264,
+     "x_mm_median": 29.993677828837104,
+     "v_cm_s_median": 38.38149332560136,
+     "v_over_x_per_s_median": 13.120383486725377
+    },
+    {
+     "folder": "mocap/Phase 2/Test_player_violin/Glazounov/2",
+     "seconds": 25.933333,
+     "length_mm": 332.0152781827699,
+     "bowing_share": 0.8130420815933184,
+     "x_mm_median": 27.41791452357977,
+     "v_cm_s_median": 39.04982157443381,
+     "v_over_x_per_s_median": 14.14848044064326
+    }
+   ],
+   "Long_note": [
+    {
+     "folder": "mocap/Phase 2/Test_player_violin/Long_note/1",
+     "seconds": 24.1,
+     "length_mm": 332.0152606445223,
+     "bowing_share": 0.043899066712754925,
+     "x_mm_median": 15.157197632496127,
+     "v_cm_s_median": 5.8098399607662605,
+     "v_over_x_per_s_median": 3.6200444765304094
+    },
+    {
+     "folder": "mocap/Phase 2/Test_player_violin/Long_note/2",
+     "seconds": 28.541667,
+     "length_mm": 332.01525569445016,
+     "bowing_share": 0.03677758318739054,
+     "x_mm_median": 13.098460290937686,
+     "v_cm_s_median": 6.3784542455579025,
+     "v_over_x_per_s_median": 5.4514773787672475
+    }
+   ],
+   "Mozart": [
+    {
+     "folder": "mocap/Phase 2/Test_player_violin/Mozart/1",
+     "seconds": 14.35,
+     "length_mm": 332.01526834702526,
+     "bowing_share": 0.6627974463145676,
+     "x_mm_median": 34.2147788112803,
+     "v_cm_s_median": 71.58356438715899,
+     "v_over_x_per_s_median": 22.462382564102906
+    },
+    {
+     "folder": "mocap/Phase 2/Test_player_violin/Mozart/2",
+     "seconds": 13.491667,
+     "length_mm": 332.0152752624854,
+     "bowing_share": 0.6623456790123456,
+     "x_mm_median": 33.9969355704704,
+     "v_cm_s_median": 70.23650668376098,
+     "v_over_x_per_s_median": 21.84373188076186
+    }
+   ],
+   "Open_strings": [
+    {
+     "folder": "mocap/Phase 2/Test_player_violin/Open_strings/1",
+     "seconds": 29.058333,
+     "length_mm": 332.01525826894283,
+     "bowing_share": 0.6026376146788991,
+     "x_mm_median": 16.295840093654316,
+     "v_cm_s_median": 19.639013207873646,
+     "v_over_x_per_s_median": 12.506641987294003
+    },
+    {
+     "folder": "mocap/Phase 2/Test_player_violin/Open_strings/2",
+     "seconds": 29.825,
+     "length_mm": 332.0152571336714,
+     "bowing_share": 0.6335195530726258,
+     "x_mm_median": 17.086904235453783,
+     "v_cm_s_median": 19.686932599277604,
+     "v_over_x_per_s_median": 11.099868265238237
+    }
+   ],
+   "Scale": [
+    {
+     "folder": "mocap/Phase 2/Test_player_violin/Scale/1",
+     "seconds": 29.358333,
+     "length_mm": 332.0152612670704,
+     "bowing_share": 0.5153234960272418,
+     "x_mm_median": 14.371706461986001,
+     "v_cm_s_median": 15.063011114405745,
+     "v_over_x_per_s_median": 10.976624736520307
+    },
+    {
+     "folder": "mocap/Phase 2/Test_player_violin/Scale/2",
+     "seconds": 26.558333,
+     "length_mm": 332.0152575235161,
+     "bowing_share": 0.4071518193224592,
+     "x_mm_median": 15.998884648603628,
+     "v_cm_s_median": 16.051272720908642,
+     "v_over_x_per_s_median": 9.858425381289258
+    }
+   ],
+   "Tchaikovsky": [
+    {
+     "folder": "mocap/Phase 2/Test_player_violin/Tchaikovsky/1",
+     "seconds": 35.033333,
+     "length_mm": 332.0152730278624,
+     "bowing_share": 0.6701545778834721,
+     "x_mm_median": 29.365421288915208,
+     "v_cm_s_median": 32.68781751678297,
+     "v_over_x_per_s_median": 11.572608293100586
+    },
+    {
+     "folder": "mocap/Phase 2/Test_player_violin/Tchaikovsky/2",
+     "seconds": 32.983333,
+     "length_mm": 332.01527599030265,
+     "bowing_share": 0.7850467289719626,
+     "x_mm_median": 25.939498481923955,
+     "v_cm_s_median": 31.53876168402643,
+     "v_over_x_per_s_median": 12.929599939650668
+    }
+   ]
+  }
+ },
+ "scale_v_over_beta_m_s": [
+  4.095684730077198,
+  3.6087243093132013,
+  3.7181742322028954,
+  3.8664204494452883,
+  3.920665430500411,
+  3.610057307195988,
+  3.7197950176706334,
+  3.423747538631769,
+  4.4527471572899024,
+  3.5712339040504997,
+  4.150037013625786
+ ]
+}

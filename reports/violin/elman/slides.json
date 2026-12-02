@@ -1,0 +1,176 @@
+{
+ "min_semitones": 3,
+ "changes": [
+  {
+   "bar": 3,
+   "from": "F#5",
+   "to": "D5",
+   "elman_s": 0.003,
+   "model_s": 0.0027
+  },
+  {
+   "bar": 3,
+   "from": "D5",
+   "to": "A4",
+   "elman_s": 0.0688,
+   "model_s": 0.0027
+  },
+  {
+   "bar": 3,
+   "from": "A4",
+   "to": "D5",
+   "elman_s": 0.003,
+   "model_s": 0.0027
+  },
+  {
+   "bar": 3,
+   "from": "D5",
+   "to": "F#5",
+   "elman_s": 0.003,
+   "model_s": 0.0027
+  },
+  {
+   "bar": 4,
+   "from": "F#5",
+   "to": "B5",
+   "elman_s": 0.003,
+   "model_s": 0.0027
+  },
+  {
+   "bar": 5,
+   "from": "D6",
+   "to": "D5",
+   "elman_s": null,
+   "model_s": 0.0027
+  },
+  {
+   "bar": 5,
+   "from": "F#5",
+   "to": "A5",
+   "elman_s": 0.003,
+   "model_s": 0.0027
+  },
+  {
+   "bar": 5,
+   "from": "A5",
+   "to": "A4",
+   "elman_s": null,
+   "model_s": 0.0027
+  },
+  {
+   "bar": 7,
+   "from": "D5",
+   "to": "F#5",
+   "elman_s": 0.003,
+   "model_s": 0.0027
+  },
+  {
+   "bar": 7,
+   "from": "E5",
+   "to": "G5",
+   "elman_s": 0.0897,
+   "model_s": 0.0027
+  },
+  {
+   "bar": 7,
+   "from": "G5",
+   "to": "D#5",
+   "elman_s": 0.003,
+   "model_s": 0.0027
+  },
+  {
+   "bar": 8,
+   "from": "B5",
+   "to": "B4",
+   "elman_s": null,
+   "model_s": 0.0027
+  },
+  {
+   "bar": 11,
+   "from": "F#5",
+   "to": "D5",
+   "elman_s": 0.003,
+   "model_s": 0.0027
+  },
+  {
+   "bar": 11,
+   "from": "D5",
+   "to": "A4",
+   "elman_s": 0.0807,
+   "model_s": 0.0027
+  },
+  {
+   "bar": 11,
+   "from": "A4",
+   "to": "D5",
+   "elman_s": 0.003,
+   "model_s": 0.0027
+  },
+  {
+   "bar": 11,
+   "from": "D5",
+   "to": "F#5",
+   "elman_s": 0.003,
+   "model_s": 0.0027
+  },
+  {
+   "bar": 12,
+   "from": "F#5",
+   "to": "B5",
+   "elman_s": 0.003,
+   "model_s": 0.0027
+  },
+  {
+   "bar": 13,
+   "from": "D6",
+   "to": "F#5",
+   "elman_s": 0.0747,
+   "model_s": 0.0027
+  },
+  {
+   "bar": 13,
+   "from": "F#5",
+   "to": "D5",
+   "elman_s": 0.003,
+   "model_s": 0.0027
+  },
+  {
+   "bar": 13,
+   "from": "D5",
+   "to": "A4",
+   "elman_s": 0.003,
+   "model_s": 0.0027
+  },
+  {
+   "bar": 13,
+   "from": "A4",
+   "to": "D5",
+   "elman_s": 0.003,
+   "model_s": null
+  },
+  {
+   "bar": 13,
+   "from": "D5",
+   "to": "F#5",
+   "elman_s": 0.003,
+   "model_s": 0.0027
+  },
+  {
+   "bar": 13,
+   "from": "F#5",
+   "to": "A5",
+   "elman_s": 0.003,
+   "model_s": 0.0027
+  },
+  {
+   "bar": 14,
+   "from": "A5",
+   "to": "C6",
+   "elman_s": 0.0777,
+   "model_s": 0.0027
+  }
+ ],
+ "elman_median_s": 0.003,
+ "model_median_s": 0.0027,
+ "take": "reports/violin/repertoire/meditation_elman.wav"
+}

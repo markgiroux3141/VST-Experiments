@@ -1,0 +1,400 @@
+{
+ "reference": [
+  {
+   "midi": 93,
+   "dynamic": "mezzo-forte",
+   "pizz_peak_re_arco_db": 14.854626443746152
+  },
+  {
+   "midi": 58,
+   "dynamic": "mezzo-forte",
+   "pizz_peak_re_arco_db": 1.2769616647523385
+  },
+  {
+   "midi": 70,
+   "dynamic": "forte",
+   "pizz_peak_re_arco_db": 5.470292912959799
+  },
+  {
+   "midi": 82,
+   "dynamic": "mezzo-forte",
+   "pizz_peak_re_arco_db": 12.530119895422338
+  },
+  {
+   "midi": 83,
+   "dynamic": "mezzo-forte",
+   "pizz_peak_re_arco_db": 9.94347080938385
+  },
+  {
+   "midi": 61,
+   "dynamic": "mezzo-forte",
+   "pizz_peak_re_arco_db": 3.2019040068087357
+  },
+  {
+   "midi": 61,
+   "dynamic": "piano",
+   "pizz_peak_re_arco_db": -1.3304782724280386
+  },
+  {
+   "midi": 85,
+   "dynamic": "mezzo-forte",
+   "pizz_peak_re_arco_db": 13.600047622768123
+  },
+  {
+   "midi": 85,
+   "dynamic": "piano",
+   "pizz_peak_re_arco_db": 4.906964547040403
+  },
+  {
+   "midi": 62,
+   "dynamic": "mezzo-forte",
+   "pizz_peak_re_arco_db": 8.714635620474848
+  },
+  {
+   "midi": 62,
+   "dynamic": "piano",
+   "pizz_peak_re_arco_db": 8.614026593050024
+  },
+  {
+   "midi": 86,
+   "dynamic": "mezzo-forte",
+   "pizz_peak_re_arco_db": 19.50080998760797
+  },
+  {
+   "midi": 86,
+   "dynamic": "piano",
+   "pizz_peak_re_arco_db": 12.983146602110669
+  },
+  {
+   "midi": 75,
+   "dynamic": "mezzo-forte",
+   "pizz_peak_re_arco_db": 12.01418869048576
+  },
+  {
+   "midi": 64,
+   "dynamic": "piano",
+   "pizz_peak_re_arco_db": 2.428548570986706
+  },
+  {
+   "midi": 76,
+   "dynamic": "forte",
+   "pizz_peak_re_arco_db": 7.316381158892362
+  },
+  {
+   "midi": 76,
+   "dynamic": "mezzo-forte",
+   "pizz_peak_re_arco_db": 16.156882559133866
+  },
+  {
+   "midi": 65,
+   "dynamic": "forte",
+   "pizz_peak_re_arco_db": 5.297713573525719
+  },
+  {
+   "midi": 66,
+   "dynamic": "forte",
+   "pizz_peak_re_arco_db": 8.305062473463089
+  },
+  {
+   "midi": 66,
+   "dynamic": "mezzo-forte",
+   "pizz_peak_re_arco_db": 11.83808223687598
+  },
+  {
+   "midi": 55,
+   "dynamic": "forte",
+   "pizz_peak_re_arco_db": 5.840571344483838
+  },
+  {
+   "midi": 55,
+   "dynamic": "mezzo-forte",
+   "pizz_peak_re_arco_db": 5.409513476432728
+  },
+  {
+   "midi": 55,
+   "dynamic": "piano",
+   "pizz_peak_re_arco_db": 0.6816024679849662
+  },
+  {
+   "midi": 67,
+   "dynamic": "forte",
+   "pizz_peak_re_arco_db": 13.214680550470689
+  },
+  {
+   "midi": 91,
+   "dynamic": "mezzo-forte",
+   "pizz_peak_re_arco_db": 14.12551619643397
+  },
+  {
+   "midi": 56,
+   "dynamic": "forte",
+   "pizz_peak_re_arco_db": 7.611829147153404
+  },
+  {
+   "midi": 56,
+   "dynamic": "piano",
+   "pizz_peak_re_arco_db": 2.5736205046661027
+  },
+  {
+   "midi": 80,
+   "dynamic": "mezzo-forte",
+   "pizz_peak_re_arco_db": 14.624686932406444
+  },
+  {
+   "midi": 80,
+   "dynamic": "piano",
+   "pizz_peak_re_arco_db": 9.200149363974596
+  }
+ ],
+ "model": [
+  {
+   "midi": 55,
+   "dynamic": "forte",
+   "law_re_arco_db": -2.05,
+   "fixed_4mm_re_arco_db": -2.01
+  },
+  {
+   "midi": 55,
+   "dynamic": "mezzo-forte",
+   "law_re_arco_db": -2.63,
+   "fixed_4mm_re_arco_db": -2.51
+  },
+  {
+   "midi": 55,
+   "dynamic": "piano",
+   "law_re_arco_db": -4.0,
+   "fixed_4mm_re_arco_db": -3.48
+  },
+  {
+   "midi": 56,
+   "dynamic": "forte",
+   "law_re_arco_db": -1.46,
+   "fixed_4mm_re_arco_db": -1.37
+  },
+  {
+   "midi": 56,
+   "dynamic": "piano",
+   "law_re_arco_db": -2.87,
+   "fixed_4mm_re_arco_db": -2.3
+  },
+  {
+   "midi": 58,
+   "dynamic": "mezzo-forte",
+   "law_re_arco_db": -3.92,
+   "fixed_4mm_re_arco_db": -3.82
+  },
+  {
+   "midi": 61,
+   "dynamic": "mezzo-forte",
+   "law_re_arco_db": -1.91,
+   "fixed_4mm_re_arco_db": -1.77
+  },
+  {
+   "midi": 61,
+   "dynamic": "piano",
+   "law_re_arco_db": -3.05,
+   "fixed_4mm_re_arco_db": -2.54
+  },
+  {
+   "midi": 62,
+   "dynamic": "mezzo-forte",
+   "law_re_arco_db": -1.65,
+   "fixed_4mm_re_arco_db": -1.55
+  },
+  {
+   "midi": 62,
+   "dynamic": "piano",
+   "law_re_arco_db": -1.21,
+   "fixed_4mm_re_arco_db": -1.1
+  },
+  {
+   "midi": 64,
+   "dynamic": "piano",
+   "law_re_arco_db": -0.35,
+   "fixed_4mm_re_arco_db": 0.35
+  },
+  {
+   "midi": 65,
+   "dynamic": "forte",
+   "law_re_arco_db": -6.61,
+   "fixed_4mm_re_arco_db": -6.55
+  },
+  {
+   "midi": 66,
+   "dynamic": "forte",
+   "law_re_arco_db": -3.59,
+   "fixed_4mm_re_arco_db": -3.47
+  },
+  {
+   "midi": 66,
+   "dynamic": "mezzo-forte",
+   "law_re_arco_db": -3.26,
+   "fixed_4mm_re_arco_db": -3.06
+  },
+  {
+   "midi": 67,
+   "dynamic": "forte",
+   "law_re_arco_db": -6.33,
+   "fixed_4mm_re_arco_db": -6.28
+  },
+  {
+   "midi": 70,
+   "dynamic": "forte",
+   "law_re_arco_db": -1.38,
+   "fixed_4mm_re_arco_db": -1.48
+  },
+  {
+   "midi": 75,
+   "dynamic": "mezzo-forte",
+   "law_re_arco_db": 1.68,
+   "fixed_4mm_re_arco_db": 1.87
+  },
+  {
+   "midi": 76,
+   "dynamic": "forte",
+   "law_re_arco_db": 1.98,
+   "fixed_4mm_re_arco_db": 2.03
+  },
+  {
+   "midi": 76,
+   "dynamic": "mezzo-forte",
+   "law_re_arco_db": 1.5,
+   "fixed_4mm_re_arco_db": 1.72
+  },
+  {
+   "midi": 80,
+   "dynamic": "mezzo-forte",
+   "law_re_arco_db": -0.18,
+   "fixed_4mm_re_arco_db": 0.03
+  },
+  {
+   "midi": 80,
+   "dynamic": "piano",
+   "law_re_arco_db": -0.96,
+   "fixed_4mm_re_arco_db": -0.39
+  },
+  {
+   "midi": 82,
+   "dynamic": "mezzo-forte",
+   "law_re_arco_db": -2.66,
+   "fixed_4mm_re_arco_db": -2.41
+  },
+  {
+   "midi": 83,
+   "dynamic": "mezzo-forte",
+   "law_re_arco_db": 3.37,
+   "fixed_4mm_re_arco_db": 3.64
+  },
+  {
+   "midi": 85,
+   "dynamic": "mezzo-forte",
+   "law_re_arco_db": -0.29,
+   "fixed_4mm_re_arco_db": -0.05
+  },
+  {
+   "midi": 85,
+   "dynamic": "piano",
+   "law_re_arco_db": -1.11,
+   "fixed_4mm_re_arco_db": -0.5
+  },
+  {
+   "midi": 86,
+   "dynamic": "mezzo-forte",
+   "law_re_arco_db": -3.75,
+   "fixed_4mm_re_arco_db": -3.52
+  },
+  {
+   "midi": 86,
+   "dynamic": "piano",
+   "law_re_arco_db": -4.64,
+   "fixed_4mm_re_arco_db": -4.03
+  }
+ ],
+ "summary": {
+  "piano": {
+   "violinist": [
+    2.0,
+    3.7,
+    8.8,
+    8
+   ],
+   "law": [
+    -3.3,
+    -2.0,
+    -1.1,
+    8
+   ],
+   "fixed_4mm": [
+    -2.8,
+    -1.7,
+    -0.5,
+    8
+   ]
+  },
+  "mezzo-piano": {
+   "violinist": [],
+   "law": [],
+   "fixed_4mm": []
+  },
+  "mezzo-forte": {
+   "violinist": [
+    9.0,
+    12.3,
+    14.5,
+    14
+   ],
+   "law": [
+    -2.8,
+    -1.8,
+    0.2,
+    12
+   ],
+   "fixed_4mm": [
+    -2.6,
+    -1.7,
+    0.5,
+    12
+   ]
+  },
+  "forte": {
+   "violinist": [
+    5.7,
+    7.3,
+    8.0,
+    7
+   ],
+   "law": [
+    -5.0,
+    -2.0,
+    -1.4,
+    7
+   ],
+   "fixed_4mm": [
+    -4.9,
+    -2.0,
+    -1.4,
+    7
+   ]
+  },
+  "all": {
+   "violinist": [
+    5.3,
+    8.6,
+    13.0,
+    29
+   ],
+   "law": [
+    -3.4,
+    -1.9,
+    -0.7,
+    27
+   ],
+   "fixed_4mm": [
+    -3.3,
+    -1.8,
+    -0.2,
+    27
+   ]
+  }
+ }
+}

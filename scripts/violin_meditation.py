@@ -1,0 +1,556 @@
+"""Repertoire: the opening of Massenet's Méditation from Thaïs on the violin, played from its
+score's notation (docs/VIOLIN_PLAN.md, "Repertoire").
+
+The violin's bars 3-15 (the theme, its restatement and the climb to the climax's F#6),
+transcribed from Marsick's arrangement for violin and piano (the Russian edition, pages 1-2;
+public domain: cantorion.org/music/723, "Licence: Public domain"), pitches read off the scan's
+pixels against its staff lines. The notation kept: slurs as the bow's strokes (one stroke per
+slur, a bow change at each, the bow's speed planned so a stroke fits the bow:
+``player.perform(strokes=)``), ties merged, triplets / the quintuplet, tenuto marks (+0.05
+velocity, full length), the dynamics and hairpins as velocity (``DYNAMICS``: p 0.3, pp 0.2,
+più f 0.6, f 0.7, hairpins linear over their notes), Andante at ``TEMPO_BPM``, the rall. of bar
+10 and a tempo at bar 11. Vibrato and the human variation on (``violin.perform``'s defaults).
+
+    OPENBLAS_NUM_THREADS=1 uv run python scripts/violin_meditation.py [--seed 1] [--bars 3 15]
+
+-> reports/violin/repertoire/meditation{,_plate}.wav, .png, .json (each note's motion)
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "reports" / "violin" / "repertoire"
+TEMPO_BPM = 54.0  # Andante (provisional: a performance's tempo, not the score's)
+T3 = 1 / 3  # a triplet eighth, in beats
+Q5 = 1 / 5  # a quintuplet sixteenth
+
+# (bar, [(pitch, beats, stroke, flags)]) - stroke: notes sharing a number share a bow stroke
+# (a slur); flags: "t" tenuto, "z" pizzicato (the notes between the score's "pizz." and "arco"),
+# "+" left-hand pizzicato (``pizz_spans``). Dynamics are (bar, beat, velocity) breakpoints below.
+SCORE = [
+    (
+        3,
+        [
+            ("F#5", 2.5, 1, ""),
+            ("D5", 0.5, 1, ""),
+            ("A4", T3, 2, ""),
+            ("D5", T3, 2, ""),
+            ("F#5", T3, 2, ""),
+        ],
+    ),
+    # B5: its head sits above the first ledger line (read as A5 until session 9)
+    (4, [("B5", 2, 3, ""), ("C#6", 1, 4, ""), ("D6", 1, 4, "")]),
+    (
+        5,
+        [
+            ("D5", 1.5, 5, ""),
+            ("E5", 0.5, 5, ""),
+            ("F#5", Q5, 6, ""),
+            ("G5", Q5, 6, ""),
+            ("F#5", Q5, 6, ""),
+            ("E5", Q5, 6, ""),
+            ("F#5", Q5, 6, ""),
+            ("A5", 0.5, 6, ""),
+            ("A4", 0.5, 6, ""),
+        ],
+    ),
+    (6, [("B4", 3, 7, ""), ("C#5", 0.5, 8, ""), ("D5", 0.5, 8, "")]),
+    (
+        7,
+        [
+            ("F#5", 0.5, 9, ""),
+            ("E5", 0.5, 10, ""),
+            ("G5", 2, 10, "t"),
+            ("D#5", 0.5, 11, "t"),
+            ("E5", 0.5, 11, "t"),
+        ],
+    ),
+    (
+        8,
+        [
+            ("F#5", 0.5, 12, "t"),
+            ("G5", 0.5, 13, "t"),
+            ("A5", 0.5, 14, "t"),
+            ("B5", 0.5, 15, "t"),
+            ("B5", 1, 16, "t"),
+            ("B4", 1, 16, ""),
+        ],
+    ),
+    (
+        9,
+        [
+            ("C#5", 2, 17, ""),
+            ("D5", 1, 18, ""),
+            ("E5", 0.25, 19, ""),
+            ("D5", 0.25, 19, ""),
+            ("C#5", 0.25, 19, ""),
+            ("D5", 0.25, 19, ""),
+        ],
+    ),
+    (10, [("E5", 2, 20, ""), ("F5", 2, 21, "")]),  # F natural; rall.
+    (
+        11,
+        [
+            ("F#5", 2.5, 22, ""),
+            ("D5", 0.5, 22, ""),
+            ("A4", T3, 23, ""),
+            ("D5", T3, 23, ""),
+            ("F#5", T3, 23, ""),
+        ],
+    ),  # a tempo, pp
+    # B5, with a cautionary natural (read as A5 until session 9)
+    (12, [("B5", 2, 24, ""), ("C#6", 1, 25, ""), ("D6", 1, 25, "")]),
+    (
+        13,
+        [
+            ("F#5", 2.5, 26, ""),
+            ("D5", 0.5, 26, ""),
+            ("A4", 0.25, 27, ""),
+            ("D5", 0.25, 27, ""),
+            ("F#5", 0.25, 27, ""),
+            ("A5", 0.25, 27, ""),
+        ],
+    ),
+    (14, [("C6", 2, 28, ""), ("D6", 1, 29, "t"), ("E6", 1, 29, "t")]),  # C natural, più f
+    (15, [("F#6", 2.5, 30, "")]),  # f: the climax's first note, held to the end here
+]
+# velocity breakpoints (bar, beat, velocity), linear between: p, the hairpins, pp, più f, f
+DYNAMICS = [
+    (3, 0, 0.3),
+    (7, 0, 0.3),
+    (8, 4, 0.5),
+    (9, 0, 0.3),
+    (9, 3, 0.32),
+    (10, 2, 0.7),
+    (11, 0, 0.2),
+    (13, 0, 0.25),
+    (13, 4, 0.6),
+    (14, 0, 0.6),
+    (15, 0, 0.72),
+]
+# the excerpt's sections by bar (inclusive): the p theme, its hairpins, the pp restatement, the
+# climb to the climax
+SECTIONS = {"p": (3, 7), "hairpins": (8, 10), "pp": (11, 12), "climax": (13, 15)}
+RALL = {10: 0.8}  # bar -> tempo factor at the bar's end (from 1 at its start)
+# Rubato (docs/VIOLIN_PLAN.md "Legato, the dynamic and rubato"): a tempo arch over each phrase,
+# slower at its ends and moving on in its middle (Todd, JASA 91, 1992, "The dynamics of
+# dynamics"; the KTH rule system's Phrase arch, Friberg 1995): the local tempo 1 + RUBATO (4 x (1
+# - x) - 2 / 3) at the phrase's position x (in beats), the phrase's mean tempo kept. The amount
+# is provisional (model knowledge: phrase-level tempo deviations of ~10-20 % in measured
+# performances); the phrases are the excerpt's sections.
+PHRASES = ((3, 6), (7, 10), (11, 12), (13, 15))
+RUBATO = 0.15
+# Each note's dynamic moves while it sounds (``dynamic_curve``): the score's hairpins through the
+# note, and a swell on long notes (a messa di voce, + SWELL_VEL at its middle; provisional).
+SWELL_VEL = 0.06
+SWELL_MIN_S = 0.9
+
+
+def piece(timing: str | None = None, vibrato: str | None = None):
+    """The excerpt as a ``score.Piece`` (the module's constants as they are now); ``timing``: a
+    recording's own timing by name (``config/violin/timing/<name>.json``, e.g. "elman_1919" from
+    ``scripts/violin_elman.py``) in place of the tempo, rall. and rubato; ``vibrato``: a
+    recording's vibrato per note by name (``config/violin/vibrato/<name>.json``)."""
+    from varimu.violin import score
+
+    pc = score.Piece(
+        SCORE, DYNAMICS, TEMPO_BPM, RALL, PHRASES, RUBATO, SWELL_VEL, SWELL_MIN_S, SECTIONS
+    )
+    if timing:
+        pc.timing = load_timing(timing)
+    if vibrato:
+        pc.vibrato = load_vibrato(vibrato)
+    return pc
+
+
+def load_vibrato(name: str) -> dict:
+    """{(bar, index): (rate_hz, cents, rise_s), "default": (...)} from
+    ``config/violin/vibrato/<name>.json``."""
+    d = json.loads((ROOT / "config" / "violin" / "vibrato" / f"{name}.json").read_bytes())
+    out = {
+        (n["bar"], n["index"]): (n["rate_hz"], n["extent_cents"], n["onset_s"]) for n in d["notes"]
+    }
+    out["default"] = tuple(d["default"])
+    return out
+
+
+def load_timing(name: str) -> dict:
+    """{(bar, index): (onset_s, end_s)} from ``config/violin/timing/<name>.json`` (the
+    recording's seconds, its speed corrected)."""
+    d = json.loads((ROOT / "config" / "violin" / "timing" / f"{name}.json").read_bytes())
+    return {(n["bar"], n["index"]): (n["onset_s"], n["end_s"]) for n in d["notes"]}
+
+
+def midi(name: str) -> int:
+    from varimu.violin import score
+
+    return score.midi(name)
+
+
+def velocity(bar: int, beat: float) -> float:
+    from varimu.violin import score
+
+    return score.velocity(piece(), bar, beat)
+
+
+def tempo_arch(bar: int, beat: float) -> float:
+    """The phrase arch's local tempo factor at (bar, beat) (``RUBATO``)."""
+    from varimu.violin import score
+
+    return score.tempo_arch(piece(), bar, beat)
+
+
+def dynamic_curve(notes, n: int, fs: float) -> np.ndarray:
+    """``score.dynamic_curve`` for this piece."""
+    from varimu.violin import score
+
+    return score.dynamic_curve(piece(), notes, n, fs)
+
+
+def schedule(bars: tuple[int, int], lead_s: float = 0.4):
+    """Notes -> (events, strokes, notes as (t, end, midi, bar, beat, stroke, flags))."""
+    from varimu.violin import score
+
+    sch = score.schedule(piece(), bars, lead_s)
+    return sch.events, sch.strokes, sch.notes
+
+
+def pizz_spans(notes):
+    from varimu.violin import score
+
+    return score.pizz_spans(notes)
+
+
+def _bow_change_dips(p: np.ndarray, strokes, fs: float) -> list[float]:
+    w = int(0.02 * fs)
+    env = np.sqrt(np.convolve(p * p, np.ones(w) / w, "same"))
+    out = []
+    for (a, _b), (c, _d) in zip(strokes[:-1], strokes[1:], strict=True):
+        t = c  # the next stroke's start: the bow change
+        if c - a < 0.4:
+            continue
+        i = int(t * fs)
+        near = env[max(i - int(0.08 * fs), 0) : i + int(0.08 * fs)]
+        q, r = int(0.4 * fs), int(0.15 * fs)
+        around = np.concatenate([env[i - q : i - r], env[i + r : i + q]])
+        if near.size and around.size:
+            out.append(round(float(20 * np.log10(near.min() / np.median(around))), 2))
+    return out
+
+
+def _section_times(notes, sections=None) -> dict:
+    out = {}
+    for name, (b0, b1) in (SECTIONS if sections is None else sections).items():
+        ns = [n for n in notes if b0 <= n[3] <= b1]
+        if ns:
+            out[name] = (ns[0][0], ns[-1][1])
+    return out
+
+
+def _motion(dv, vb, m, a, sch, ctl, fs, vl, dv_all) -> str:
+    """A note's motion: S08's class of its sustain; a tremolo note's by its strokes (Helmholtz
+    when most strokes are), a trilled note's by its trill notes (Helmholtz when 80 % of them have
+    one slip a period: ``violin_articulations``)."""
+    import violin_articulations as va
+
+    from varimu.violin import player
+
+    f0 = 440 * 2 ** ((m - 69) / 12)
+    for t0, t1, kind in sch.articulations:
+        # a harmonic's short segment under the ribbon: the averaged slip can't judge it (the notes
+        # study judges its sound, ``philharmonia.harmonicity``: docs/VIOLIN_PLAN.md "Harmonics")
+        if abs(t0 - a) < 1e-6 and kind in ("harmonic", "artificial"):
+            return "harmonic"
+        # a spiccato note: only its contact bows the string (``player.bounced_bow``); judged over
+        # its force's peak half (from the first to the last sample at half the contact's peak
+        # force or more: the landing's rise and the release's fall out, where the falling force
+        # lets the string slide; session 13 judged the contact's last 60 %, release included)
+        if abs(t0 - a) < 1e-6 and kind in ("spiccato", "ricochet"):
+            i0, i1 = int(t0 * fs), int(t1 * fs)
+            fsum = ctl.bow_force_n[i0:i1].sum(axis=1)
+            if np.count_nonzero(fsum > 0) < int(0.01 * fs):
+                return "off"
+            half = np.flatnonzero(fsum >= 0.5 * fsum.max()) + i0
+            lo, hi = int(half[0]), int(half[-1])
+            if hi - lo < 3 * fs / f0:
+                return "off"
+            vb_c = float(np.median(np.abs(ctl.bow_v_m_s[lo:hi])))
+            return vl.classify(dv_all[lo:hi], f0, vb_c, fs)
+    for t0, t1, _r in sch.tremolo:
+        if abs(t0 - a) < 1e-6:
+            v = ctl.bow_v_m_s
+            c = va.stroke_classes(dv_all, v, f0, int(t0 * fs), int(t1 * fs), fs)
+            return "helmholtz" if c and c.count("helmholtz") > len(c) / 2 else "tremolo"
+    for t0, t1, aux, rate, *how in sch.trills:
+        if abs(t0 - a) < 1e-6:
+            t1 = player.sounding_end(t0, t1, sch.articulations, sch.strokes)
+            ok = va.trill_notes_ok(
+                dv_all,
+                ctl.bow_v_m_s,
+                f0,
+                440 * 2 ** ((aux - 69) / 12),
+                t0,
+                t1,
+                player.TRILL_RATE if rate is None else rate,
+                player.TRILL_END_S,
+                bool(how) and how[0] == "upper",
+                fs,
+            )
+            return "helmholtz" if ok and np.mean(ok) >= 0.8 else "trill-unsettled"
+    return vl.classify(dv, f0, vb, fs)
+
+
+def play(
+    pc,
+    bars: tuple[int, int],
+    name: str,
+    out_dir: Path,
+    seed: int = 1,
+    flat: bool = False,
+    extra: dict | None = None,
+    mute_kg: float = 0.0,
+) -> dict:
+    """A take of ``pc`` (a ``score.Piece``), bars ``bars``, with its analysis: ->
+    ``out_dir/name{,_plate}.wav``, ``.png``, ``.json`` (each note's motion, the transients' shares,
+    the bow-change dips, the sections' levels) and ``name_signals.npz`` (the radiated pressure at
+    the engine's rate, the bow's speed). The score's tremolo and trills go to the player
+    (``player.perform(tremolo=, trills=)``); ``mute_kg``: con sordino (``violin.simulate``)."""
+    import sys
+
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import violin_listen as vl
+    import violin_multislip as vm
+
+    from varimu.invented import common
+    from varimu.violin import engine as en
+    from varimu.violin import playback, player, score
+    from varimu.violin import violin as vn
+
+    sch = score.schedule(pc, bars)
+    events, strokes, notes = sch.events, sch.strokes, sch.notes
+    dur = notes[-1][1] + 0.8
+    pizz, lh_pizz = score.pizz_spans(notes)
+    n_ctl = int(dur * en.FS_SIM) + 2
+    dyn = None if flat else score.dynamic_curve(pc, notes, n_ctl, en.FS_SIM)
+    ornaments = {}
+    if sch.tremolo:
+        ornaments["tremolo"] = sch.tremolo
+    if sch.trills:
+        ornaments["trills"] = sch.trills
+    if sch.articulations:
+        ornaments["articulations"] = sch.articulations
+    if sch.chords:
+        ornaments["chords"] = sch.chords
+    if sch.vibrato:
+        ornaments["vibrato_notes"] = sch.vibrato
+    ctl, plan = player.perform(
+        events,
+        dur,
+        (vn.LENGTH_M,) * 4,
+        seed=seed,
+        natural=True,
+        vibrato=True,
+        strokes=strokes,
+        **({"pizz": pizz, "lh_pizz": lh_pizz} if pizz or lh_pizz else {}),
+        dynamic=dyn,
+        **ornaments,
+    )
+    out = vn.simulate(ctl, mute_kg=mute_kg)
+    fs = en.FS_SIM
+    motions = []
+    placed = {round(t, 6): ps for t, ps in plan.chords}
+    for (a, b, m, bar, beat, st, _f), (_t, _midi, p, _l) in zip(notes, plan.notes, strict=False):
+        # a staccato / martelé note is judged up to its stroke's stop; a portato's dot played as a
+        # louré (``player.PORTATO_MIN_SPEED`` > 0: the bow slows, it doesn't stop) sounds to its
+        # end and is judged as a legato note (session 16 judged it as a staccato, over 48-120 ms
+        # from its start: inside the change's transient, which legato's notes have too)
+        b_full = b
+        b = player.sounding_end(a, b, sch.articulations, sch.strokes)
+        lo, hi = int((a + min(0.12, 0.4 * (b - a))) * fs), int(b * fs)
+        if hi - lo < int(0.05 * fs) and b < b_full - 1e-6:
+            # a short staccato / portato note (fast notes stopped early): its sounding part's last
+            # 70 %, down to 20 ms (seven periods at F4)
+            lo = int((a + 0.3 * (b - a)) * fs)
+        # a crossing that leaves the note's string before its end (Elman's bar 5's A5, 35 ms early):
+        # judged up to where its string's force falls under half its median, late in the window
+        # (session 19: the string stopped slipping there and the note read raucous)
+        fn = ctl.bow_force_n[lo:hi, p.string]
+        if fn.size and np.median(fn) > 0:
+            gone = np.flatnonzero(fn < 0.5 * np.median(fn))
+            late = gone[gone > fn.size // 2]
+            if late.size and late[0] >= int(0.05 * fs):
+                hi = lo + int(late[0])
+        if hi - lo < int(0.05 * fs) and not (b < b_full - 1e-6 and hi - lo >= int(0.02 * fs)):
+            motions.append({"bar": bar, "beat": round(beat, 2), "midi": m, "motion": "short"})
+            continue
+        vb = float(np.median(np.abs(ctl.bow_v_m_s[lo:hi])))
+        dv = out["slip"][lo:hi, p.string] * np.sign(ctl.bow_v_m_s[lo:hi])
+        motions.append(
+            {
+                "bar": bar,
+                "beat": round(beat, 2),
+                "midi": m,
+                "string": "GDAE"[p.string],
+                "finger": p.finger,
+                "stroke": st,
+                "motion": _motion(
+                    dv,
+                    vb,
+                    m,
+                    a,
+                    sch,
+                    ctl,
+                    fs,
+                    vl,
+                    out["slip"][:, p.string] * np.sign(ctl.bow_v_m_s + 1e-12),
+                ),
+                # the pre-Helmholtz transient from the note's start (scripts/violin_multislip.py)
+                "settle_s": vm.settle_time(
+                    out["slip"][int(a * fs) : hi, p.string]
+                    * np.sign(ctl.bow_v_m_s[int(a * fs) : hi] + 1e-12),
+                    440 * 2 ** ((m - 69) / 12),
+                    ctl.bow_v_m_s[int(a * fs) : hi],
+                    fs,
+                ),
+            }
+        )
+        ps = placed.get(round(a, 6))
+        if ps is not None:
+            # a chord's attack: each voice it holds from its own arrival (a rolled chord's upper
+            # pair arrives after ``player.ROLL_S``; its lower pair, left, isn't judged), the worst
+            # the chord's
+            vs = []
+            for q in ps:
+                if len(ps) > 2 and q.string < ps[-2].string:
+                    continue
+                i_on = vm.voice_onset(ctl.bow_force_n[:, q.string], int(a * fs), lo, hi)
+                vs.append(
+                    vm.settle_time(
+                        out["slip"][i_on:hi, q.string] * np.sign(ctl.bow_v_m_s[i_on:hi] + 1e-12),
+                        440 * 2 ** ((player.OPEN_MIDI[q.string] + q.offset - 69) / 12),
+                        ctl.bow_v_m_s[i_on:hi],
+                        fs,
+                    )
+                )
+            motions[-1]["voice_settle_s"] = vs
+            motions[-1]["settle_s"] = float(np.max(vs)) if vs else motions[-1]["settle_s"]
+    out_dir.mkdir(parents=True, exist_ok=True)
+    x = vn.to_wav(out["radiated"], common.FS)
+    # at the fixed playback level (soft passages play back soft: varimu.violin.playback)
+    s = playback.finish(name, "take", x, root=out_dir)
+    d = out_dir / name
+    for suffix in ("", "_plate"):
+        (d / f"take{suffix}.wav").replace(out_dir / f"{name}{suffix}.wav")
+    (d / "take.png").replace(out_dir / f"{name}.png")
+    for leftover in d.glob("*"):
+        leftover.unlink()
+    d.rmdir()
+    timed = [n for n in motions if n["motion"] != "short"]
+    summary = {
+        **s,
+        **(extra or {}),
+        "bars": list(bars),
+        "tempo_bpm": pc.tempo_bpm,
+        "seed": seed,
+        "helmholtz_share": float(np.mean([n["motion"] == "helmholtz" for n in timed])),
+        # Guettler & Askenfelt (in Schoonderwaldt's thesis, 1.4): in professional playing 80-90 %
+        # of attacks within the acceptance limits (here: settled within 90 ms), 20-50 % perfect
+        "settled_90ms_share": float(np.mean([n["settle_s"] <= 0.09 for n in timed])),
+        "settled_10ms_share": float(np.mean([n["settle_s"] <= 0.01 for n in timed])),
+        "finger_k_n_m": vn.FINGER.k_n_m,
+        "rubato": pc.rubato,
+        "swell_vel": None if flat else pc.swell_vel,
+        # legato: the radiated level's dip at each bow change between slurs (the quietest 20 ms
+        # within 80 ms of it, re the median level 150-400 ms either side)
+        "bow_change_dip_db": _bow_change_dips(out["radiated"], strokes, fs),
+        "tremolo": sch.tremolo,
+        "trills": sch.trills,
+        "notes": motions,
+        # each note's time and place, for scripts/violin_soft.py's comparison with Iowa
+        "note_times": [
+            {"t": a, "end": b, "midi": m, "bar": bar, "string": "GDAE"[p.string]}
+            for (a, b, m, bar, _beat, _st, _f), (_t, _m, p, _l) in zip(
+                notes, plan.notes, strict=False
+            )
+        ],
+        "section_spl_db": {
+            sec: playback.spl_db(out["radiated"][int(lo * fs) : int(hi * fs)])
+            for sec, (lo, hi) in _section_times(notes, pc.sections).items()
+        },
+    }
+    (out_dir / f"{name}.json").write_text(
+        json.dumps(summary, indent=1, ensure_ascii=False, default=str) + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
+    np.savez_compressed(
+        out_dir / f"{name}_signals.npz",
+        radiated=out["radiated"].astype(np.float32),
+        bow_v=ctl.bow_v_m_s.astype(np.float32),
+    )
+    print(name, "Helmholtz", round(summary["helmholtz_share"], 2), "of", len(timed), "notes")
+    if summary["bow_change_dip_db"]:
+        dips = np.percentile(summary["bow_change_dip_db"], (25, 50, 75))
+        print("bow-change dip (dB, quartiles)", dips)
+    print(
+        "settled within 90 ms",
+        round(summary["settled_90ms_share"], 2),
+        "within 10 ms",
+        round(summary["settled_10ms_share"], 2),
+    )
+    print(" ".join(f"{n['bar']}:{n['motion'][:1].upper()}" for n in motions))
+    return {**summary, "_out": out, "_ctl": ctl, "_plan": plan, "_schedule": sch}
+
+
+def main() -> None:
+    from varimu.violin import player
+    from varimu.violin import violin as vn
+
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--seed", type=int, default=1)
+    ap.add_argument("--bars", type=int, nargs=2, default=(3, 15))
+    ap.add_argument("--name", default="meditation")
+    ap.add_argument("--finger-k", type=float, default=0.0, help="the stop's stiffness (a study)")
+    ap.add_argument("--set", nargs="*", default=[], help="player constants NAME=VALUE (a study)")
+    ap.add_argument("--rubato", type=float, default=RUBATO, help="the phrase arch's amount")
+    ap.add_argument("--swell", type=float, default=SWELL_VEL, help="the long notes' swell")
+    ap.add_argument("--flat", action="store_true", help="each note at one dynamic (as before)")
+    ap.add_argument("--timing", default=None, help="a recording's timing (elman_1919)")
+    ap.add_argument("--vibrato", default=None, help="a recording's vibrato per note (elman_1919)")
+    ap.add_argument("--out", default=str(OUT))
+    args = ap.parse_args()
+    globals().update(RUBATO=args.rubato, SWELL_VEL=args.swell)
+    for kv in args.set:
+        k, v = kv.split("=")
+        # a comma list is a tuple (STRING_FORCE=G,D,A,E)
+        setattr(player, k, tuple(float(a) for a in v.split(",")) if "," in v else float(v))
+    if args.finger_k:
+        import dataclasses
+
+        vn.FINGER = dataclasses.replace(vn.FINGER, k_n_m=args.finger_k)
+    play(
+        piece(args.timing, args.vibrato),
+        tuple(args.bars),
+        args.name,
+        Path(args.out),
+        seed=args.seed,
+        flat=args.flat,
+        extra={
+            "piece": "Massenet, Méditation (Thaïs), arr. Marsick, violin bars "
+            f"{args.bars[0]}-{args.bars[1]}",
+            "source": "cantorion.org/music/723 (public domain), transcribed",
+            "set": args.set,
+            "timing": args.timing,
+            "vibrato": args.vibrato,
+        },
+    )
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,1680 @@
+{
+ "summary": {
+  "tremolo_vs_normal": {
+   "model_h1_diff_db": 0.21,
+   "real_h1_diff_db": 0.73,
+   "model_floor_diff_db": 16.77,
+   "real_floor_diff_db": 19.88,
+   "model_centroid_ratio": 1.004,
+   "real_centroid_ratio": 0.885,
+   "harm_diff_err_db_median": 4.56
+  },
+  "tremolo_rate_hz": [
+   11.54,
+   12.54,
+   13.51
+  ],
+  "tremolo_swing_db": [
+   10.41,
+   11.04,
+   11.78
+  ],
+  "tremolo_stroke_helmholtz": 0.153
+ },
+ "pairs": [
+  {
+   "note": "G3",
+   "dynamic": "mezzo-forte",
+   "model": {
+    "note": "G3",
+    "dynamic": "mezzo-forte",
+    "harm_diff_db": [
+     -4.93,
+     -0.82,
+     2.79,
+     -1.05,
+     -0.13,
+     2.07,
+     1.02,
+     0.11,
+     4.78,
+     3.25
+    ],
+    "floor_diff_db": 16.43,
+    "centroid_ratio": 1.468,
+    "trem": {
+     "harm_db": [
+      -8.16,
+      -14.32,
+      -3.77,
+      -16.7,
+      -14.06,
+      -15.14,
+      -11.48,
+      -12.37,
+      -8.18,
+      -17.39
+     ],
+     "floor_db": -17.58,
+     "centroid_hz": 874.9
+    },
+    "normal": {
+     "harm_db": [
+      -3.23,
+      -13.5,
+      -6.56,
+      -15.65,
+      -13.93,
+      -17.21,
+      -12.5,
+      -12.48,
+      -12.96,
+      -20.64
+     ],
+     "floor_db": -34.01,
+     "centroid_hz": 595.8
+    }
+   },
+   "real_harm_diff_db": [
+    -0.73,
+    0.13,
+    0.33,
+    0.05,
+    -0.63,
+    3.21,
+    -1.83,
+    -2.44,
+    -6.49,
+    1.73
+   ],
+   "real_floor_diff_db": 30.47,
+   "real_centroid_ratio": 0.936,
+   "harm_diff_err_db": 2.29
+  },
+  {
+   "note": "D4",
+   "dynamic": "pianissimo",
+   "model": {
+    "note": "D4",
+    "dynamic": "pianissimo",
+    "harm_diff_db": [
+     1.92,
+     1.34,
+     -0.93,
+     3.21,
+     0.84,
+     -4.6,
+     0.98,
+     -0.61,
+     1.52,
+     5.51
+    ],
+    "floor_diff_db": 10.36,
+    "centroid_ratio": 0.784,
+    "trem": {
+     "harm_db": [
+      -20.92,
+      -1.43,
+      -13.39,
+      -13.03,
+      -16.26,
+      -9.4,
+      -16.6,
+      -18.56,
+      -27.59,
+      -28.16
+     ],
+     "floor_db": -23.7,
+     "centroid_hz": 847.2
+    },
+    "normal": {
+     "harm_db": [
+      -22.84,
+      -2.77,
+      -12.46,
+      -16.24,
+      -17.1,
+      -4.8,
+      -17.58,
+      -17.95,
+      -29.11,
+      -33.67
+     ],
+     "floor_db": -34.06,
+     "centroid_hz": 1080.2
+    }
+   }
+  },
+  {
+   "note": "D4",
+   "dynamic": "mezzo-forte",
+   "model": {
+    "note": "D4",
+    "dynamic": "mezzo-forte",
+    "harm_diff_db": [
+     2.66,
+     1.02,
+     -1.04,
+     1.74,
+     -2.37,
+     -2.02,
+     0.37,
+     -1.9,
+     0.27,
+     1.69
+    ],
+    "floor_diff_db": 10.65,
+    "centroid_ratio": 0.858,
+    "trem": {
+     "harm_db": [
+      -20.69,
+      -1.93,
+      -13.2,
+      -14.1,
+      -16.77,
+      -6.93,
+      -16.43,
+      -19.83,
+      -25.35,
+      -24.07
+     ],
+     "floor_db": -23.72,
+     "centroid_hz": 945.4
+    },
+    "normal": {
+     "harm_db": [
+      -23.35,
+      -2.95,
+      -12.16,
+      -15.84,
+      -14.4,
+      -4.91,
+      -16.8,
+      -17.93,
+      -25.62,
+      -25.76
+     ],
+     "floor_db": -34.37,
+     "centroid_hz": 1101.3
+    }
+   },
+   "real_harm_diff_db": [
+    -2.13,
+    -0.36,
+    4.84,
+    -3.53,
+    0.28,
+    -6.03,
+    -3.45,
+    1.17,
+    8.43,
+    -3.4
+   ],
+   "real_floor_diff_db": 24.63,
+   "real_centroid_ratio": 1.009,
+   "harm_diff_err_db": 4.1
+  },
+  {
+   "note": "D4",
+   "dynamic": "fortissimo",
+   "model": {
+    "note": "D4",
+    "dynamic": "fortissimo",
+    "harm_diff_db": [
+     2.31,
+     0.62,
+     -2.3,
+     3.09,
+     -2.46,
+     -1.24,
+     0.47,
+     -1.57,
+     2.28,
+     4.15
+    ],
+    "floor_diff_db": 20.87,
+    "centroid_ratio": 0.923,
+    "trem": {
+     "harm_db": [
+      -21.07,
+      -2.16,
+      -13.31,
+      -12.38,
+      -16.55,
+      -7.1,
+      -15.09,
+      -16.87,
+      -23.9,
+      -21.83
+     ],
+     "floor_db": -13.08,
+     "centroid_hz": 986.7
+    },
+    "normal": {
+     "harm_db": [
+      -23.38,
+      -2.78,
+      -11.01,
+      -15.47,
+      -14.09,
+      -5.86,
+      -15.56,
+      -15.3,
+      -26.18,
+      -25.98
+     ],
+     "floor_db": -33.95,
+     "centroid_hz": 1068.6
+    }
+   },
+   "real_harm_diff_db": [
+    -1.3,
+    -1.52,
+    2.79,
+    1.18,
+    9.66,
+    0.24,
+    1.9,
+    4.85,
+    -1.3,
+    -4.22
+   ],
+   "real_floor_diff_db": 12.89,
+   "real_centroid_ratio": 1.252,
+   "harm_diff_err_db": 5.47
+  },
+  {
+   "note": "G4",
+   "dynamic": "pianissimo",
+   "model": {
+    "note": "G4",
+    "dynamic": "pianissimo",
+    "harm_diff_db": [
+     -3.77,
+     0.13,
+     2.17,
+     -0.2,
+     5.4,
+     -0.68,
+     2.93,
+     3.93,
+     3.97,
+     8.49
+    ],
+    "floor_diff_db": 8.27,
+    "centroid_ratio": 1.24,
+    "trem": {
+     "harm_db": [
+      -9.36,
+      -8.72,
+      -6.46,
+      -4.4,
+      -17.24,
+      -16.67,
+      -13.96,
+      -14.15,
+      -17.92,
+      -15.9
+     ],
+     "floor_db": -20.79,
+     "centroid_hz": 1462.0
+    },
+    "normal": {
+     "harm_db": [
+      -5.59,
+      -8.85,
+      -8.63,
+      -4.2,
+      -22.64,
+      -15.99,
+      -16.89,
+      -18.08,
+      -21.89,
+      -24.39
+     ],
+     "floor_db": -29.06,
+     "centroid_hz": 1179.2
+    }
+   },
+   "real_harm_diff_db": [
+    -0.11,
+    5.77,
+    -5.6,
+    8.41,
+    11.13,
+    7.09,
+    1.96,
+    14.52,
+    8.42,
+    5.01
+   ],
+   "real_floor_diff_db": 22.81,
+   "real_centroid_ratio": 1.182,
+   "harm_diff_err_db": 6.95
+  },
+  {
+   "note": "G4",
+   "dynamic": "fortissimo",
+   "model": {
+    "note": "G4",
+    "dynamic": "fortissimo",
+    "harm_diff_db": [
+     -4.6,
+     -0.64,
+     1.34,
+     -0.32,
+     1.33,
+     0.91,
+     1.38,
+     2.27,
+     4.29,
+     2.97
+    ],
+    "floor_diff_db": 17.99,
+    "centroid_ratio": 1.268,
+    "trem": {
+     "harm_db": [
+      -11.37,
+      -10.25,
+      -8.71,
+      -4.82,
+      -11.65,
+      -13.58,
+      -13.09,
+      -12.13,
+      -14.0,
+      -9.74
+     ],
+     "floor_db": -11.63,
+     "centroid_hz": 1898.0
+    },
+    "normal": {
+     "harm_db": [
+      -6.77,
+      -9.61,
+      -10.05,
+      -4.5,
+      -12.98,
+      -14.49,
+      -14.47,
+      -14.4,
+      -18.29,
+      -12.71
+     ],
+     "floor_db": -29.62,
+     "centroid_hz": 1497.4
+    }
+   },
+   "real_harm_diff_db": [
+    0.73,
+    2.87,
+    -5.13,
+    -4.23,
+    0.15,
+    0.41,
+    -4.82,
+    -1.02,
+    -1.36,
+    -7.94
+   ],
+   "real_floor_diff_db": 18.24,
+   "real_centroid_ratio": 0.764,
+   "harm_diff_err_db": 4.31
+  },
+  {
+   "note": "A4",
+   "dynamic": "pianissimo",
+   "model": {
+    "note": "A4",
+    "dynamic": "pianissimo",
+    "harm_diff_db": [
+     -0.18,
+     1.35,
+     0.45,
+     -0.84,
+     3.74,
+     1.77,
+     2.3,
+     5.19,
+     7.59,
+     3.6
+    ],
+    "floor_diff_db": 8.61,
+    "centroid_ratio": 1.087,
+    "trem": {
+     "harm_db": [
+      -3.25,
+      -10.37,
+      -11.58,
+      -5.44,
+      -22.68,
+      -22.92,
+      -17.49,
+      -17.23,
+      -16.55,
+      -19.99
+     ],
+     "floor_db": -23.89,
+     "centroid_hz": 1162.3
+    },
+    "normal": {
+     "harm_db": [
+      -3.07,
+      -11.72,
+      -12.03,
+      -4.6,
+      -26.42,
+      -24.69,
+      -19.79,
+      -22.42,
+      -24.14,
+      -23.59
+     ],
+     "floor_db": -32.5,
+     "centroid_hz": 1069.7
+    }
+   },
+   "real_harm_diff_db": [
+    1.78,
+    -3.05,
+    -7.34,
+    -8.55,
+    5.12,
+    -1.53,
+    3.7,
+    2.29,
+    -4.04,
+    6.17
+   ],
+   "real_floor_diff_db": 15.22,
+   "real_centroid_ratio": 0.77,
+   "harm_diff_err_db": 4.56
+  },
+  {
+   "note": "A4",
+   "dynamic": "fortissimo",
+   "model": {
+    "note": "A4",
+    "dynamic": "fortissimo",
+    "harm_diff_db": [
+     0.95,
+     1.71,
+     0.13,
+     -3.18,
+     1.83,
+     1.71,
+     2.37,
+     6.4,
+     7.88,
+     2.69
+    ],
+    "floor_diff_db": 18.68,
+    "centroid_ratio": 1.078,
+    "trem": {
+     "harm_db": [
+      -3.54,
+      -11.02,
+      -11.82,
+      -6.61,
+      -17.64,
+      -22.68,
+      -16.47,
+      -14.44,
+      -11.98,
+      -13.03
+     ],
+     "floor_db": -12.65,
+     "centroid_hz": 1453.6
+    },
+    "normal": {
+     "harm_db": [
+      -4.49,
+      -12.73,
+      -11.95,
+      -3.43,
+      -19.47,
+      -24.39,
+      -18.84,
+      -20.84,
+      -19.86,
+      -15.72
+     ],
+     "floor_db": -31.33,
+     "centroid_hz": 1348.5
+    }
+   },
+   "real_harm_diff_db": [
+    1.05,
+    -1.92,
+    -4.69,
+    -9.61,
+    -0.4,
+    -6.08,
+    -8.1,
+    -4.32,
+    -7.14,
+    -2.86
+   ],
+   "real_floor_diff_db": 25.2,
+   "real_centroid_ratio": 0.788,
+   "harm_diff_err_db": 6.78
+  },
+  {
+   "note": "D5",
+   "dynamic": "pianissimo",
+   "model": {
+    "note": "D5",
+    "dynamic": "pianissimo",
+    "harm_diff_db": [
+     0.07,
+     2.37,
+     -0.98,
+     -0.25,
+     1.84,
+     0.13,
+     0.76,
+     1.5,
+     -0.41,
+     2.88
+    ],
+    "floor_diff_db": 7.85,
+    "centroid_ratio": 0.97,
+    "trem": {
+     "harm_db": [
+      -2.26,
+      -9.32,
+      -6.27,
+      -15.82,
+      -28.61,
+      -19.28,
+      -24.87,
+      -21.75,
+      -24.97,
+      -35.71
+     ],
+     "floor_db": -26.93,
+     "centroid_hz": 1072.8
+    },
+    "normal": {
+     "harm_db": [
+      -2.33,
+      -11.69,
+      -5.29,
+      -15.57,
+      -30.45,
+      -19.41,
+      -25.63,
+      -23.25,
+      -24.56,
+      -38.59
+     ],
+     "floor_db": -34.78,
+     "centroid_hz": 1105.5
+    }
+   },
+   "real_harm_diff_db": [
+    1.8,
+    -7.8,
+    -2.17,
+    1.4,
+    -3.07,
+    8.51,
+    9.83,
+    1.94,
+    10.44,
+    13.66
+   ],
+   "real_floor_diff_db": 8.96,
+   "real_centroid_ratio": 0.87,
+   "harm_diff_err_db": 5.99
+  },
+  {
+   "note": "D5",
+   "dynamic": "fortissimo",
+   "model": {
+    "note": "D5",
+    "dynamic": "fortissimo",
+    "harm_diff_db": [
+     0.35,
+     2.66,
+     -1.81,
+     -1.16,
+     0.81,
+     0.67,
+     0.65,
+     1.53,
+     -0.19,
+     1.04
+    ],
+    "floor_diff_db": 17.11,
+    "centroid_ratio": 0.948,
+    "trem": {
+     "harm_db": [
+      -2.29,
+      -9.28,
+      -7.0,
+      -16.16,
+      -20.22,
+      -16.21,
+      -22.31,
+      -17.85,
+      -20.24,
+      -25.71
+     ],
+     "floor_db": -15.5,
+     "centroid_hz": 1173.2
+    },
+    "normal": {
+     "harm_db": [
+      -2.64,
+      -11.94,
+      -5.19,
+      -15.0,
+      -21.03,
+      -16.88,
+      -22.96,
+      -19.38,
+      -20.05,
+      -26.75
+     ],
+     "floor_db": -32.61,
+     "centroid_hz": 1237.9
+    }
+   },
+   "real_harm_diff_db": [
+    0.78,
+    -7.73,
+    -2.89,
+    -0.78,
+    2.04,
+    3.76,
+    -3.33,
+    -3.11,
+    -1.14,
+    0.02
+   ],
+   "real_floor_diff_db": 19.28,
+   "real_centroid_ratio": 0.885,
+   "harm_diff_err_db": 4.44
+  },
+  {
+   "note": "E5",
+   "dynamic": "fortissimo",
+   "model": {
+    "note": "E5",
+    "dynamic": "fortissimo",
+    "harm_diff_db": [
+     -0.05,
+     -0.41,
+     -0.16,
+     -1.78,
+     -0.99,
+     2.27,
+     -1.02,
+     -0.35,
+     0.85,
+     -0.37
+    ],
+    "floor_diff_db": 17.79,
+    "centroid_ratio": 1.037,
+    "trem": {
+     "harm_db": [
+      -10.98,
+      -4.95,
+      -8.39,
+      -16.38,
+      -14.56,
+      -6.49,
+      -9.34,
+      -14.66,
+      -19.64,
+      -19.53
+     ],
+     "floor_db": -9.07,
+     "centroid_hz": 2680.9
+    },
+    "normal": {
+     "harm_db": [
+      -10.93,
+      -4.54,
+      -8.23,
+      -14.6,
+      -13.57,
+      -8.76,
+      -8.32,
+      -14.31,
+      -20.49,
+      -19.16
+     ],
+     "floor_db": -26.86,
+     "centroid_hz": 2584.8
+    }
+   },
+   "real_harm_diff_db": [
+    5.01,
+    2.58,
+    -5.52,
+    -2.79,
+    -1.15,
+    -8.72,
+    -5.03,
+    -5.66,
+    -2.94,
+    -7.57
+   ],
+   "real_floor_diff_db": 19.88,
+   "real_centroid_ratio": 0.673,
+   "harm_diff_err_db": 5.35
+  },
+  {
+   "note": "G5",
+   "dynamic": "fortissimo",
+   "model": {
+    "note": "G5",
+    "dynamic": "fortissimo",
+    "harm_diff_db": [
+     0.47,
+     0.25,
+     -0.39,
+     -1.4,
+     -0.41,
+     0.77,
+     1.38,
+     1.03,
+     1.34,
+     1.3
+    ],
+    "floor_diff_db": 18.31,
+    "centroid_ratio": 0.972,
+    "trem": {
+     "harm_db": [
+      -9.45,
+      -2.82,
+      -11.45,
+      -11.36,
+      -7.76,
+      -13.88,
+      -23.73,
+      -27.86,
+      -24.27,
+      -29.69
+     ],
+     "floor_db": -15.43,
+     "centroid_hz": 2223.4
+    },
+    "normal": {
+     "harm_db": [
+      -9.92,
+      -3.07,
+      -11.06,
+      -9.96,
+      -7.35,
+      -14.65,
+      -25.11,
+      -28.89,
+      -25.61,
+      -30.99
+     ],
+     "floor_db": -33.74,
+     "centroid_hz": 2286.3
+    }
+   },
+   "real_harm_diff_db": [
+    -1.01,
+    -4.53,
+    0.06,
+    -2.59,
+    9.2,
+    2.14,
+    1.74,
+    -5.46,
+    -9.25,
+    7.15
+   ],
+   "real_floor_diff_db": 31.69,
+   "real_centroid_ratio": 1.262,
+   "harm_diff_err_db": 4.52
+  }
+ ],
+ "rows": [
+  {
+   "kind": "tremolo",
+   "note": "G3",
+   "dynamic": "mezzo-forte",
+   "string": "G",
+   "finger": 0,
+   "seed": 1,
+   "set": [
+    "TREMOLO_FORCE=2"
+   ],
+   "rate_hz": 13.54,
+   "swing_db": [
+    5.53,
+    6.65,
+    8.1
+   ],
+   "mod_db": 1.99,
+   "seconds": 1.81,
+   "strokes": 25,
+   "stroke_helmholtz_share": 0.0,
+   "stroke_classes": {
+    "multiple": 24,
+    "raucous": 1
+   },
+   "peak_speed_m_s": 0.547,
+   "spectrum": {
+    "harm_db": [
+     -8.16,
+     -14.32,
+     -3.77,
+     -16.7,
+     -14.06,
+     -15.14,
+     -11.48,
+     -12.37,
+     -8.18,
+     -17.39
+    ],
+    "floor_db": -17.58,
+    "centroid_hz": 874.9
+   }
+  },
+  {
+   "kind": "tremolo",
+   "note": "D4",
+   "dynamic": "pianissimo",
+   "string": "D",
+   "finger": 0,
+   "seed": 1,
+   "set": [
+    "TREMOLO_FORCE=2"
+   ],
+   "rate_hz": 13.47,
+   "swing_db": [
+    11.36,
+    12.67,
+    14.45
+   ],
+   "mod_db": 3.85,
+   "seconds": 1.78,
+   "strokes": 25,
+   "stroke_helmholtz_share": 0.16,
+   "stroke_classes": {
+    "multiple": 18,
+    "helmholtz": 4,
+    "raucous": 3
+   },
+   "peak_speed_m_s": 0.352,
+   "spectrum": {
+    "harm_db": [
+     -20.92,
+     -1.43,
+     -13.39,
+     -13.03,
+     -16.26,
+     -9.4,
+     -16.6,
+     -18.56,
+     -27.59,
+     -28.16
+    ],
+    "floor_db": -23.7,
+    "centroid_hz": 847.2
+   }
+  },
+  {
+   "kind": "tremolo",
+   "note": "D4",
+   "dynamic": "mezzo-forte",
+   "string": "D",
+   "finger": 0,
+   "seed": 1,
+   "set": [
+    "TREMOLO_FORCE=2"
+   ],
+   "rate_hz": 13.47,
+   "swing_db": [
+    10.56,
+    11.46,
+    12.44
+   ],
+   "mod_db": 3.53,
+   "seconds": 1.73,
+   "strokes": 25,
+   "stroke_helmholtz_share": 0.24,
+   "stroke_classes": {
+    "multiple": 19,
+    "helmholtz": 6
+   },
+   "peak_speed_m_s": 0.547,
+   "spectrum": {
+    "harm_db": [
+     -20.69,
+     -1.93,
+     -13.2,
+     -14.1,
+     -16.77,
+     -6.93,
+     -16.43,
+     -19.83,
+     -25.35,
+     -24.07
+    ],
+    "floor_db": -23.72,
+    "centroid_hz": 945.4
+   }
+  },
+  {
+   "kind": "tremolo",
+   "note": "D4",
+   "dynamic": "fortissimo",
+   "string": "D",
+   "finger": 0,
+   "seed": 1,
+   "set": [
+    "TREMOLO_FORCE=2"
+   ],
+   "rate_hz": 11.61,
+   "swing_db": [
+    9.35,
+    11.02,
+    12.56
+   ],
+   "mod_db": 2.93,
+   "seconds": 1.76,
+   "strokes": 21,
+   "stroke_helmholtz_share": 0.0,
+   "stroke_classes": {
+    "multiple": 21
+   },
+   "peak_speed_m_s": 0.762,
+   "spectrum": {
+    "harm_db": [
+     -21.07,
+     -2.16,
+     -13.31,
+     -12.38,
+     -16.55,
+     -7.1,
+     -15.09,
+     -16.87,
+     -23.9,
+     -21.83
+    ],
+    "floor_db": -13.08,
+    "centroid_hz": 986.7
+   }
+  },
+  {
+   "kind": "tremolo",
+   "note": "G4",
+   "dynamic": "pianissimo",
+   "string": "D",
+   "finger": 3,
+   "seed": 1,
+   "set": [
+    "TREMOLO_FORCE=2"
+   ],
+   "rate_hz": 13.51,
+   "swing_db": [
+    9.52,
+    10.18,
+    11.57
+   ],
+   "mod_db": 3.35,
+   "seconds": 1.72,
+   "strokes": 25,
+   "stroke_helmholtz_share": 0.16,
+   "stroke_classes": {
+    "raucous": 6,
+    "helmholtz": 4,
+    "multiple": 15
+   },
+   "peak_speed_m_s": 0.352,
+   "spectrum": {
+    "harm_db": [
+     -9.36,
+     -8.72,
+     -6.46,
+     -4.4,
+     -17.24,
+     -16.67,
+     -13.96,
+     -14.15,
+     -17.92,
+     -15.9
+    ],
+    "floor_db": -20.79,
+    "centroid_hz": 1462.0
+   }
+  },
+  {
+   "kind": "tremolo",
+   "note": "G4",
+   "dynamic": "fortissimo",
+   "string": "D",
+   "finger": 3,
+   "seed": 1,
+   "set": [
+    "TREMOLO_FORCE=2"
+   ],
+   "rate_hz": 11.43,
+   "swing_db": [
+    7.71,
+    9.02,
+    10.36
+   ],
+   "mod_db": 2.57,
+   "seconds": 1.92,
+   "strokes": 21,
+   "stroke_helmholtz_share": 0.0,
+   "stroke_classes": {
+    "multiple": 21
+   },
+   "peak_speed_m_s": 0.762,
+   "spectrum": {
+    "harm_db": [
+     -11.37,
+     -10.25,
+     -8.71,
+     -4.82,
+     -11.65,
+     -13.58,
+     -13.09,
+     -12.13,
+     -14.0,
+     -9.74
+    ],
+    "floor_db": -11.63,
+    "centroid_hz": 1898.0
+   }
+  },
+  {
+   "kind": "tremolo",
+   "note": "A4",
+   "dynamic": "pianissimo",
+   "string": "A",
+   "finger": 0,
+   "seed": 1,
+   "set": [
+    "TREMOLO_FORCE=2"
+   ],
+   "rate_hz": 13.52,
+   "swing_db": [
+    13.03,
+    14.64,
+    16.19
+   ],
+   "mod_db": 4.6,
+   "seconds": 1.74,
+   "strokes": 25,
+   "stroke_helmholtz_share": 0.6,
+   "stroke_classes": {
+    "raucous": 3,
+    "helmholtz": 15,
+    "multiple": 7
+   },
+   "peak_speed_m_s": 0.352,
+   "spectrum": {
+    "harm_db": [
+     -3.25,
+     -10.37,
+     -11.58,
+     -5.44,
+     -22.68,
+     -22.92,
+     -17.49,
+     -17.23,
+     -16.55,
+     -19.99
+    ],
+    "floor_db": -23.89,
+    "centroid_hz": 1162.3
+   }
+  },
+  {
+   "kind": "tremolo",
+   "note": "A4",
+   "dynamic": "fortissimo",
+   "string": "A",
+   "finger": 0,
+   "seed": 1,
+   "set": [
+    "TREMOLO_FORCE=2"
+   ],
+   "rate_hz": 11.52,
+   "swing_db": [
+    10.41,
+    11.52,
+    13.57
+   ],
+   "mod_db": 3.27,
+   "seconds": 1.79,
+   "strokes": 21,
+   "stroke_helmholtz_share": 0.0,
+   "stroke_classes": {
+    "multiple": 21
+   },
+   "peak_speed_m_s": 0.762,
+   "spectrum": {
+    "harm_db": [
+     -3.54,
+     -11.02,
+     -11.82,
+     -6.61,
+     -17.64,
+     -22.68,
+     -16.47,
+     -14.44,
+     -11.98,
+     -13.03
+    ],
+    "floor_db": -12.65,
+    "centroid_hz": 1453.6
+   }
+  },
+  {
+   "kind": "tremolo",
+   "note": "D5",
+   "dynamic": "pianissimo",
+   "string": "A",
+   "finger": 3,
+   "seed": 1,
+   "set": [
+    "TREMOLO_FORCE=2"
+   ],
+   "rate_hz": 13.57,
+   "swing_db": [
+    11.58,
+    12.56,
+    14.07
+   ],
+   "mod_db": 3.94,
+   "seconds": 1.71,
+   "strokes": 25,
+   "stroke_helmholtz_share": 0.68,
+   "stroke_classes": {
+    "raucous": 4,
+    "helmholtz": 17,
+    "multiple": 4
+   },
+   "peak_speed_m_s": 0.352,
+   "spectrum": {
+    "harm_db": [
+     -2.26,
+     -9.32,
+     -6.27,
+     -15.82,
+     -28.61,
+     -19.28,
+     -24.87,
+     -21.75,
+     -24.97,
+     -35.71
+    ],
+    "floor_db": -26.93,
+    "centroid_hz": 1072.8
+   }
+  },
+  {
+   "kind": "tremolo",
+   "note": "D5",
+   "dynamic": "fortissimo",
+   "string": "A",
+   "finger": 3,
+   "seed": 1,
+   "set": [
+    "TREMOLO_FORCE=2"
+   ],
+   "rate_hz": 11.59,
+   "swing_db": [
+    9.76,
+    10.68,
+    12.4
+   ],
+   "mod_db": 3.05,
+   "seconds": 1.79,
+   "strokes": 21,
+   "stroke_helmholtz_share": 0.0,
+   "stroke_classes": {
+    "multiple": 21
+   },
+   "peak_speed_m_s": 0.762,
+   "spectrum": {
+    "harm_db": [
+     -2.29,
+     -9.28,
+     -7.0,
+     -16.16,
+     -20.22,
+     -16.21,
+     -22.31,
+     -17.85,
+     -20.24,
+     -25.71
+    ],
+    "floor_db": -15.5,
+    "centroid_hz": 1173.2
+   }
+  },
+  {
+   "kind": "tremolo",
+   "note": "E5",
+   "dynamic": "fortissimo",
+   "string": "E",
+   "finger": 0,
+   "seed": 1,
+   "set": [
+    "TREMOLO_FORCE=2"
+   ],
+   "rate_hz": 11.54,
+   "swing_db": [
+    8.75,
+    10.48,
+    12.66
+   ],
+   "mod_db": 2.54,
+   "seconds": 1.83,
+   "strokes": 21,
+   "stroke_helmholtz_share": 0.0,
+   "stroke_classes": {
+    "multiple": 21
+   },
+   "peak_speed_m_s": 0.762,
+   "spectrum": {
+    "harm_db": [
+     -10.98,
+     -4.95,
+     -8.39,
+     -16.38,
+     -14.56,
+     -6.49,
+     -9.34,
+     -14.66,
+     -19.64,
+     -19.53
+    ],
+    "floor_db": -9.07,
+    "centroid_hz": 2680.9
+   }
+  },
+  {
+   "kind": "tremolo",
+   "note": "G5",
+   "dynamic": "fortissimo",
+   "string": "E",
+   "finger": 2,
+   "seed": 1,
+   "set": [
+    "TREMOLO_FORCE=2"
+   ],
+   "rate_hz": 11.5,
+   "swing_db": [
+    9.53,
+    11.06,
+    13.42
+   ],
+   "mod_db": 3.36,
+   "seconds": 1.72,
+   "strokes": 21,
+   "stroke_helmholtz_share": 0.0,
+   "stroke_classes": {
+    "multiple": 20,
+    "raucous": 1
+   },
+   "peak_speed_m_s": 0.762,
+   "spectrum": {
+    "harm_db": [
+     -9.45,
+     -2.82,
+     -11.45,
+     -11.36,
+     -7.76,
+     -13.88,
+     -23.73,
+     -27.86,
+     -24.27,
+     -29.69
+    ],
+    "floor_db": -15.43,
+    "centroid_hz": 2223.4
+   }
+  },
+  {
+   "kind": "normal",
+   "note": "G3",
+   "dynamic": "mezzo-forte",
+   "string": "G",
+   "finger": 0,
+   "seed": 1,
+   "set": [
+    "TREMOLO_FORCE=2"
+   ],
+   "spectrum": {
+    "harm_db": [
+     -3.23,
+     -13.5,
+     -6.56,
+     -15.65,
+     -13.93,
+     -17.21,
+     -12.5,
+     -12.48,
+     -12.96,
+     -20.64
+    ],
+    "floor_db": -34.01,
+    "centroid_hz": 595.8
+   },
+   "motion": "helmholtz"
+  },
+  {
+   "kind": "normal",
+   "note": "D4",
+   "dynamic": "pianissimo",
+   "string": "D",
+   "finger": 0,
+   "seed": 1,
+   "set": [
+    "TREMOLO_FORCE=2"
+   ],
+   "spectrum": {
+    "harm_db": [
+     -22.84,
+     -2.77,
+     -12.46,
+     -16.24,
+     -17.1,
+     -4.8,
+     -17.58,
+     -17.95,
+     -29.11,
+     -33.67
+    ],
+    "floor_db": -34.06,
+    "centroid_hz": 1080.2
+   },
+   "motion": "helmholtz"
+  },
+  {
+   "kind": "normal",
+   "note": "D4",
+   "dynamic": "mezzo-forte",
+   "string": "D",
+   "finger": 0,
+   "seed": 1,
+   "set": [
+    "TREMOLO_FORCE=2"
+   ],
+   "spectrum": {
+    "harm_db": [
+     -23.35,
+     -2.95,
+     -12.16,
+     -15.84,
+     -14.4,
+     -4.91,
+     -16.8,
+     -17.93,
+     -25.62,
+     -25.76
+    ],
+    "floor_db": -34.37,
+    "centroid_hz": 1101.3
+   },
+   "motion": "helmholtz"
+  },
+  {
+   "kind": "normal",
+   "note": "D4",
+   "dynamic": "fortissimo",
+   "string": "D",
+   "finger": 0,
+   "seed": 1,
+   "set": [
+    "TREMOLO_FORCE=2"
+   ],
+   "spectrum": {
+    "harm_db": [
+     -23.38,
+     -2.78,
+     -11.01,
+     -15.47,
+     -14.09,
+     -5.86,
+     -15.56,
+     -15.3,
+     -26.18,
+     -25.98
+    ],
+    "floor_db": -33.95,
+    "centroid_hz": 1068.6
+   },
+   "motion": "helmholtz"
+  },
+  {
+   "kind": "normal",
+   "note": "G4",
+   "dynamic": "pianissimo",
+   "string": "D",
+   "finger": 3,
+   "seed": 1,
+   "set": [
+    "TREMOLO_FORCE=2"
+   ],
+   "spectrum": {
+    "harm_db": [
+     -5.59,
+     -8.85,
+     -8.63,
+     -4.2,
+     -22.64,
+     -15.99,
+     -16.89,
+     -18.08,
+     -21.89,
+     -24.39
+    ],
+    "floor_db": -29.06,
+    "centroid_hz": 1179.2
+   },
+   "motion": "helmholtz"
+  },
+  {
+   "kind": "normal",
+   "note": "G4",
+   "dynamic": "fortissimo",
+   "string": "D",
+   "finger": 3,
+   "seed": 1,
+   "set": [
+    "TREMOLO_FORCE=2"
+   ],
+   "spectrum": {
+    "harm_db": [
+     -6.77,
+     -9.61,
+     -10.05,
+     -4.5,
+     -12.98,
+     -14.49,
+     -14.47,
+     -14.4,
+     -18.29,
+     -12.71
+    ],
+    "floor_db": -29.62,
+    "centroid_hz": 1497.4
+   },
+   "motion": "helmholtz"
+  },
+  {
+   "kind": "normal",
+   "note": "A4",
+   "dynamic": "pianissimo",
+   "string": "A",
+   "finger": 0,
+   "seed": 1,
+   "set": [
+    "TREMOLO_FORCE=2"
+   ],
+   "spectrum": {
+    "harm_db": [
+     -3.07,
+     -11.72,
+     -12.03,
+     -4.6,
+     -26.42,
+     -24.69,
+     -19.79,
+     -22.42,
+     -24.14,
+     -23.59
+    ],
+    "floor_db": -32.5,
+    "centroid_hz": 1069.7
+   },
+   "motion": "helmholtz"
+  },
+  {
+   "kind": "normal",
+   "note": "A4",
+   "dynamic": "fortissimo",
+   "string": "A",
+   "finger": 0,
+   "seed": 1,
+   "set": [
+    "TREMOLO_FORCE=2"
+   ],
+   "spectrum": {
+    "harm_db": [
+     -4.49,
+     -12.73,
+     -11.95,
+     -3.43,
+     -19.47,
+     -24.39,
+     -18.84,
+     -20.84,
+     -19.86,
+     -15.72
+    ],
+    "floor_db": -31.33,
+    "centroid_hz": 1348.5
+   },
+   "motion": "helmholtz"
+  },
+  {
+   "kind": "normal",
+   "note": "D5",
+   "dynamic": "pianissimo",
+   "string": "A",
+   "finger": 3,
+   "seed": 1,
+   "set": [
+    "TREMOLO_FORCE=2"
+   ],
+   "spectrum": {
+    "harm_db": [
+     -2.33,
+     -11.69,
+     -5.29,
+     -15.57,
+     -30.45,
+     -19.41,
+     -25.63,
+     -23.25,
+     -24.56,
+     -38.59
+    ],
+    "floor_db": -34.78,
+    "centroid_hz": 1105.5
+   },
+   "motion": "helmholtz"
+  },
+  {
+   "kind": "normal",
+   "note": "D5",
+   "dynamic": "fortissimo",
+   "string": "A",
+   "finger": 3,
+   "seed": 1,
+   "set": [
+    "TREMOLO_FORCE=2"
+   ],
+   "spectrum": {
+    "harm_db": [
+     -2.64,
+     -11.94,
+     -5.19,
+     -15.0,
+     -21.03,
+     -16.88,
+     -22.96,
+     -19.38,
+     -20.05,
+     -26.75
+    ],
+    "floor_db": -32.61,
+    "centroid_hz": 1237.9
+   },
+   "motion": "helmholtz"
+  },
+  {
+   "kind": "normal",
+   "note": "E5",
+   "dynamic": "fortissimo",
+   "string": "E",
+   "finger": 0,
+   "seed": 1,
+   "set": [
+    "TREMOLO_FORCE=2"
+   ],
+   "spectrum": {
+    "harm_db": [
+     -10.93,
+     -4.54,
+     -8.23,
+     -14.6,
+     -13.57,
+     -8.76,
+     -8.32,
+     -14.31,
+     -20.49,
+     -19.16
+    ],
+    "floor_db": -26.86,
+    "centroid_hz": 2584.8
+   },
+   "motion": "helmholtz"
+  },
+  {
+   "kind": "normal",
+   "note": "G5",
+   "dynamic": "fortissimo",
+   "string": "E",
+   "finger": 2,
+   "seed": 1,
+   "set": [
+    "TREMOLO_FORCE=2"
+   ],
+   "spectrum": {
+    "harm_db": [
+     -9.92,
+     -3.07,
+     -11.06,
+     -9.96,
+     -7.35,
+     -14.65,
+     -25.11,
+     -28.89,
+     -25.61,
+     -30.99
+    ],
+    "floor_db": -33.74,
+    "centroid_hz": 2286.3
+   },
+   "motion": "helmholtz"
+  }
+ ]
+}

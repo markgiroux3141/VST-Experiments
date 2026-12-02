@@ -75,6 +75,149 @@ def unit_modes(spec: BodySpec, unit: int) -> list[Mode]:
     return modes
 
 
+# where the signature modes are looked for among a measured body's (the strongest, lightest,
+# in each band: CNSM's violins peak at ~270 (A0), ~410, ~530 and ~600 Hz)
+SIGNATURE_BANDS_HZ = {"A0": (220, 330), "CBR": (360, 450), "B1-": (450, 560), "B1+": (560, 700)}
+
+
+@dataclass(frozen=True)
+class Radiation:
+    """A body's radiating areas, scaled from ``with_areas``' provisional ones: A0's (the
+    f-holes' air) by ``air``, the other signature modes' by ``plate``, the rest by ``stat``
+    times ``(1 + (f / knee_hz)^(2 slope))^(-1/2)``: a plate mode's net volume velocity cancels
+    between its cells more as they shrink, so above the knee its monopole area falls as
+    f^-slope (the radiation efficiency of plate modes below coincidence: the uncancelled
+    strips at the edges radiate)."""
+
+    air: float
+    plate: float
+    stat: float
+    knee_hz: float
+    slope: float
+    source: str
+
+    def stat_scale(self, f_hz: float) -> float:
+        return self.stat / math.sqrt(1.0 + (f_hz / self.knee_hz) ** (2 * self.slope))
+
+
+def with_areas(
+    modes: list[Mode], spec: BodySpec, unit: int, law: Radiation | None = None
+) -> list[Mode]:
+    """Radiating areas for modes from a measurement (which has none), provisional.
+
+    A mode of modal mass M with shape value phi_b at the bridge has the mass m = M / phi_b^2
+    there and the area A = int(phi dS) / phi_b = int(phi dS) sqrt(m / M): a mode light at the
+    bridge (strongly driven) moves its plates less per bridge displacement. So each area
+    scales with sqrt(m) from a reference: each signature mode's (``spec``: area at its mass)
+    for the lightest mode in its band, the statistical rms (``spec.area_stat_m2`` at
+    ``spec.mass_stat_kg``) with a seeded sign for the rest, then ``law`` (a body's areas
+    fitted to its recordings) when given. A mode named ``residual`` (the modes above the data
+    as a compliance) doesn't radiate."""
+    g = np.random.default_rng([unit, zlib.crc32(b"violin areas")])
+    area = {
+        i: spec.area_stat_m2 * math.sqrt(m.mass_kg / spec.mass_stat_kg) * g.standard_normal()
+        for i, m in enumerate(modes)
+    }
+    sig = {m.name: m for m in spec.signature}
+    for name, (lo, hi) in SIGNATURE_BANDS_HZ.items():
+        inb = [i for i, m in enumerate(modes) if lo <= m.f_hz < hi]
+        if inb and name in sig:
+            i = min(inb, key=lambda i: modes[i].mass_kg)
+            area[i] = sig[name].area_m2 * math.sqrt(modes[i].mass_kg / sig[name].mass_kg)
+    if law is not None:
+        sig_i = {}
+        for name, (lo, hi) in SIGNATURE_BANDS_HZ.items():
+            inb = [i for i, m in enumerate(modes) if lo <= m.f_hz < hi]
+            if inb and name in sig:
+                sig_i[min(inb, key=lambda i: modes[i].mass_kg)] = name
+        for i, m in enumerate(modes):
+            if i in sig_i:
+                area[i] *= law.air if sig_i[i] == "A0" else law.plate
+            else:
+                area[i] *= law.stat_scale(m.f_hz)
+    for i, m in enumerate(modes):
+        if m.name == "residual":
+            area[i] = 0.0
+    return [Mode(m.name, m.f_hz, m.q, m.mass_kg, area[i]) for i, m in enumerate(modes)]
+
+
+def direct_state_space(modes: list[Mode], distance_m: float = 1.0) -> Body:
+    """Modes driven directly at the bridge's top (a measured admittance, bridge included):
+    state [x_1, v_1, ...], w = sum x_i."""
+    n = len(modes)
+    a = np.zeros((2 * n, 2 * n))
+    b = np.zeros(2 * n)
+    cw = np.zeros(2 * n)
+    cp = np.zeros(2 * n)
+    dp = 0.0
+    for i, m in enumerate(modes):
+        w = 2 * math.pi * m.f_hz
+        a[2 * i, 2 * i + 1] = 1.0
+        a[2 * i + 1, 2 * i] = -w * w
+        a[2 * i + 1, 2 * i + 1] = -w / m.q
+        b[2 * i + 1] = 1 / m.mass_kg
+        cw[2 * i] = 1.0
+        # p = rho A x'' / (4 pi r), x'' = a-row . x + F / m: the force's part is the direct
+        # term (until 2026-11-30 it was dropped, which gave every mode above a frequency a
+        # false -A F / m there and cut each mode's mass line above its resonance)
+        g = RHO_AIR * m.area_m2 / (4 * math.pi * distance_m)
+        cp += g * a[2 * i + 1]
+        dp += g / m.mass_kg
+    return Body(a, b, cw, cp, dp)
+
+
+def with_top_mass(body: Body, mass_kg: float) -> Body:
+    """The body with a mass clipped onto the bridge's top (a mute, docs/VIOLIN_PLAN.md "The
+    mute"): the strings' force F drives the top and the mass, F_body = F - m w'', so the top's
+    admittance becomes Y / (1 + i omega m Y), exactly. w'' = cw A^2 x + (cw A b) F_body (the
+    top's acceleration has a direct part in the force: the modes' 1 / m_i at the drive), so
+    F_body = (F - m cw A^2 x) / (1 + m cw A b): a rank-one change of A, b, cp and dp."""
+    if mass_kg <= 0.0:
+        return body
+    a, b = body.a, body.b
+    g = body.cw @ a @ a  # w'' over the state
+    alpha = float(body.cw @ a @ b)  # w'' per force
+    d = 1.0 + mass_kg * alpha
+    a2 = a - np.outer(b, mass_kg * g / d)
+    cp2 = body.cp - body.dp * mass_kg * g / d
+    return Body(a2, b / d, body.cw.copy(), cp2, body.dp / d)
+
+
+def with_mute(body: Body, mass_kg: float, f_hz: float | None = None, q: float = 2.0) -> Body:
+    """The body with a mute on the bridge's top (docs/VIOLIN_PLAN.md "The mute"). ``f_hz``
+    None: a rigid mass (``with_top_mass``). Else the mute is a mass on a compliant clip (a rubber
+    mute), a spring and damper to the top resonating at ``f_hz`` with ``q``: below it the mass
+    loads the top, above it the mass decouples. Two states more, the mute's displacement u and
+    velocity: m u'' = k (w - u) + c (w' - u'), and the top feels F - k (w - u) - c (w' - u')
+    (w' = cw A x: the top's velocity is a state's, the force reaching it only through the modes'
+    accelerations)."""
+    if mass_kg <= 0.0:
+        return body
+    if f_hz is None:
+        return with_top_mass(body, mass_kg)
+    a, b, cw = body.a, body.b, body.cw
+    n = a.shape[0]
+    wr = 2 * math.pi * f_hz
+    k = mass_kg * wr * wr
+    c = mass_kg * wr / q
+    cwa = cw @ a  # w' over the state
+    if abs(float(cw @ b)) > 1e-12:
+        raise ValueError("with_mute: the top's displacement has a direct part in the force")
+    gx = k * cw + c * cwa  # the clip's force on the top, per body state (u, u' with - signs)
+    a2 = np.zeros((n + 2, n + 2))
+    a2[:n, :n] = a - np.outer(b, gx)
+    a2[:n, n] = b * k
+    a2[:n, n + 1] = b * c
+    a2[n, n + 1] = 1.0
+    a2[n + 1, :n] = gx / mass_kg
+    a2[n + 1, n] = -k / mass_kg
+    a2[n + 1, n + 1] = -c / mass_kg
+    b2 = np.concatenate([b, [0.0, 0.0]])
+    cw2 = np.concatenate([cw, [0.0, 0.0]])
+    cp2 = np.concatenate([body.cp - body.dp * gx, [body.dp * k, body.dp * c]])
+    return Body(a2, b2, cw2, cp2, body.dp)
+
+
 def state_space(spec: BodySpec, modes: list[Mode], distance_m: float = 1.0) -> Body:
     """State [x_1, v_1, ..., x_n, v_n, w_t, v_t]."""
     n = len(modes)
@@ -107,15 +250,18 @@ def state_space(spec: BodySpec, modes: list[Mode], distance_m: float = 1.0) -> B
     return Body(a, b, cw, cp)
 
 
-def _response(body: Body, f_hz: np.ndarray, c: np.ndarray, deriv: bool) -> np.ndarray:
-    """c . (s I - A)^-1 b (times s if ``deriv``) from the eigen-decomposition."""
+def _response(
+    body: Body, f_hz: np.ndarray, c: np.ndarray, deriv: bool, direct: float = 0.0
+) -> np.ndarray:
+    """c . (s I - A)^-1 b (times s if ``deriv``) plus ``direct``, from the
+    eigen-decomposition."""
     ev, vec = np.linalg.eig(body.a)
     left = c @ vec
     right = np.linalg.solve(vec, body.b)
     s = 2j * math.pi * np.asarray(f_hz, dtype=float)
     h = (left * right)[None, :] / (s[:, None] - ev[None, :])
     out = h.sum(axis=1)
-    return s * out if deriv else out
+    return s * out if deriv else out + direct
 
 
 def admittance(body: Body, f_hz: np.ndarray) -> np.ndarray:
@@ -125,4 +271,4 @@ def admittance(body: Body, f_hz: np.ndarray) -> np.ndarray:
 
 def radiativity(body: Body, f_hz: np.ndarray) -> np.ndarray:
     """The pressure 1 m away per unit horizontal force at the bridge's top (Pa/N), complex."""
-    return _response(body, f_hz, body.cp, False)
+    return _response(body, f_hz, body.cp, False, body.dp)

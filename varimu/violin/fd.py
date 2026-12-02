@@ -35,15 +35,27 @@ def grid_spacing(c: float, kappa: float, sigma1: float, k: float) -> float:
     return math.sqrt(0.5 * (a + math.sqrt(a * a + 16.0 * kappa * kappa * k * k)))
 
 
+# The decay's 60 dB in nepers for the scheme's amplitude decay rate sigma0 + sigma1 xi (the
+# PDE's -2 sigma0 u_t + 2 sigma1 u_txx: u ~ exp(-(sigma0 + sigma1 xi) t)): a displacement falls
+# 60 dB (x 1000) in 3 ln 10 / rate. Bilbao 2009's eq. 7.29 writes 6 ln 10, which put every
+# string's T60 at half its source's until 2026-11-30 (docs/VIOLIN_PLAN.md "The strings' losses";
+# checked on the scheme's own eigenvalues, ``test_a_string_decays_at_its_stated_t60``).
+# 6 ln 10 reproduces the earlier sessions' strings.
+DECAY_NEPERS = 3 * math.log(10)
+
+
 def losses(f1_hz: float, t1_s: float, f2_hz: float, t2_s: float, c: float, kappa: float):
-    """sigma0, sigma1 giving T60 t1 at f1 and t2 at f2 (Bilbao 2009, eq. 7.29)."""
+    """sigma0, sigma1 giving T60 t1 at f1 and t2 at f2 (after Bilbao 2009, eq. 7.29, with
+    ``DECAY_NEPERS``)."""
 
     def xi(f: float) -> float:
         w = 2 * math.pi * f
+        if kappa == 0.0:  # no stiffness (a torsional wave): the wavenumber squared
+            return (w / c) ** 2
         return (-(c * c) + math.sqrt(c**4 + 4 * kappa * kappa * w * w)) / (2 * kappa * kappa)
 
     x1, x2 = xi(f1_hz), xi(f2_hz)
-    ln = 6 * math.log(10)
+    ln = DECAY_NEPERS
     sigma0 = ln / (x2 - x1) * (x2 / t1_s - x1 / t2_s)
     sigma1 = ln / (x2 - x1) * (-1 / t1_s + 1 / t2_s)
     return sigma0, sigma1

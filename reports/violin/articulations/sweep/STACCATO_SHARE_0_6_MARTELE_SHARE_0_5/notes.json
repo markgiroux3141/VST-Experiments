@@ -1,0 +1,301 @@
+{
+ "summary": {
+  "staccato": {
+   "ioi_s": [
+    0.276,
+    0.283,
+    0.306
+   ],
+   "attack_s": [
+    0.044,
+    0.048,
+    0.053
+   ],
+   "fall10_s": [
+    0.049,
+    0.063,
+    0.096
+   ],
+   "end_db": [
+    -24.515,
+    -21.116,
+    -18.209
+   ],
+   "real": {
+    "phrases": 28,
+    "ioi_s": [
+     0.247,
+     0.266,
+     0.274
+    ],
+    "attack_s": [
+     0.052,
+     0.061,
+     0.071
+    ],
+    "fall10_s": [
+     0.071,
+     0.078,
+     0.087
+    ],
+    "end_db": [
+     -28.497,
+     -25.493,
+     -21.232
+    ]
+   }
+  },
+  "martele": {
+   "ioi_s": [
+    0.538,
+    0.54,
+    0.542
+   ],
+   "attack_s": [
+    0.049,
+    0.053,
+    0.056
+   ],
+   "fall10_s": [
+    0.119,
+    0.145,
+    0.171
+   ],
+   "end_db": [
+    -33.463,
+    -30.28,
+    -27.871
+   ],
+   "real": {
+    "phrases": 17,
+    "ioi_s": [
+     0.317,
+     0.537,
+     0.625
+    ],
+    "attack_s": [
+     0.064,
+     0.074,
+     0.088
+    ],
+    "fall10_s": [
+     0.1,
+     0.147,
+     0.168
+    ],
+    "end_db": [
+     -25.208,
+     -22.113,
+     -17.985
+    ]
+   }
+  }
+ },
+ "pairs": [],
+ "rows": [
+  {
+   "kind": "staccato",
+   "note": "A3",
+   "dynamic": "forte",
+   "string": "G",
+   "finger": 1,
+   "seed": 1,
+   "set": [
+    "STACCATO_SHARE=0.6",
+    "MARTELE_SHARE=0.5"
+   ],
+   "notes": 3,
+   "ioi_s": 0.312,
+   "attack_s": 0.068,
+   "fall10_s": 0.074,
+   "end_db": -16.396
+  },
+  {
+   "kind": "staccato",
+   "note": "A#3",
+   "dynamic": "forte",
+   "string": "G",
+   "finger": 2,
+   "seed": 1,
+   "set": [
+    "STACCATO_SHARE=0.6",
+    "MARTELE_SHARE=0.5"
+   ],
+   "notes": 5,
+   "ioi_s": 0.27,
+   "attack_s": 0.046,
+   "fall10_s": 0.052,
+   "end_db": -29.526
+  },
+  {
+   "kind": "staccato",
+   "note": "D4",
+   "dynamic": "forte",
+   "string": "D",
+   "finger": 0,
+   "seed": 1,
+   "set": [
+    "STACCATO_SHARE=0.6",
+    "MARTELE_SHARE=0.5"
+   ],
+   "notes": 3,
+   "ioi_s": 0.314,
+   "attack_s": 0.05,
+   "fall10_s": 0.048,
+   "end_db": -17.334
+  },
+  {
+   "kind": "staccato",
+   "note": "A4",
+   "dynamic": "forte",
+   "string": "A",
+   "finger": 0,
+   "seed": 1,
+   "set": [
+    "STACCATO_SHARE=0.6",
+    "MARTELE_SHARE=0.5"
+   ],
+   "notes": 4,
+   "ioi_s": 0.278,
+   "attack_s": 0.054,
+   "fall10_s": 0.044,
+   "end_db": -25.554
+  },
+  {
+   "kind": "staccato",
+   "note": "E5",
+   "dynamic": "forte",
+   "string": "E",
+   "finger": 0,
+   "seed": 1,
+   "set": [
+    "STACCATO_SHARE=0.6",
+    "MARTELE_SHARE=0.5"
+   ],
+   "notes": 5,
+   "ioi_s": 0.288,
+   "attack_s": 0.044,
+   "fall10_s": 0.108,
+   "end_db": -21.399
+  },
+  {
+   "kind": "staccato",
+   "note": "A5",
+   "dynamic": "forte",
+   "string": "E",
+   "finger": 3,
+   "seed": 1,
+   "set": [
+    "STACCATO_SHARE=0.6",
+    "MARTELE_SHARE=0.5"
+   ],
+   "notes": 4,
+   "ioi_s": 0.275,
+   "attack_s": 0.044,
+   "fall10_s": 0.103,
+   "end_db": -20.832
+  },
+  {
+   "kind": "martele",
+   "note": "A3",
+   "dynamic": "forte",
+   "string": "G",
+   "finger": 1,
+   "seed": 1,
+   "set": [
+    "STACCATO_SHARE=0.6",
+    "MARTELE_SHARE=0.5"
+   ],
+   "notes": 4,
+   "ioi_s": 0.537,
+   "attack_s": 0.048,
+   "fall10_s": 0.152,
+   "end_db": -24.755
+  },
+  {
+   "kind": "martele",
+   "note": "A#3",
+   "dynamic": "forte",
+   "string": "G",
+   "finger": 2,
+   "seed": 1,
+   "set": [
+    "STACCATO_SHARE=0.6",
+    "MARTELE_SHARE=0.5"
+   ],
+   "notes": 5,
+   "ioi_s": 0.54,
+   "attack_s": 0.054,
+   "fall10_s": 0.138,
+   "end_db": -40.81
+  },
+  {
+   "kind": "martele",
+   "note": "D4",
+   "dynamic": "forte",
+   "string": "D",
+   "finger": 0,
+   "seed": 1,
+   "set": [
+    "STACCATO_SHARE=0.6",
+    "MARTELE_SHARE=0.5"
+   ],
+   "notes": 4,
+   "ioi_s": 0.537,
+   "attack_s": 0.038,
+   "fall10_s": 0.221,
+   "end_db": -27.504
+  },
+  {
+   "kind": "martele",
+   "note": "A4",
+   "dynamic": "forte",
+   "string": "A",
+   "finger": 0,
+   "seed": 1,
+   "set": [
+    "STACCATO_SHARE=0.6",
+    "MARTELE_SHARE=0.5"
+   ],
+   "notes": 4,
+   "ioi_s": 0.542,
+   "attack_s": 0.057,
+   "fall10_s": 0.048,
+   "end_db": -31.588
+  },
+  {
+   "kind": "martele",
+   "note": "E5",
+   "dynamic": "forte",
+   "string": "E",
+   "finger": 0,
+   "seed": 1,
+   "set": [
+    "STACCATO_SHARE=0.6",
+    "MARTELE_SHARE=0.5"
+   ],
+   "notes": 4,
+   "ioi_s": 0.541,
+   "attack_s": 0.052,
+   "fall10_s": 0.178,
+   "end_db": -34.088
+  },
+  {
+   "kind": "martele",
+   "note": "A5",
+   "dynamic": "forte",
+   "string": "E",
+   "finger": 3,
+   "seed": 1,
+   "set": [
+    "STACCATO_SHARE=0.6",
+    "MARTELE_SHARE=0.5"
+   ],
+   "notes": 4,
+   "ioi_s": 0.549,
+   "attack_s": 0.058,
+   "fall10_s": 0.113,
+   "end_db": -28.973
+  }
+ ]
+}

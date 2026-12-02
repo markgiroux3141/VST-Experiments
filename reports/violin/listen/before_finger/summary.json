@@ -1,0 +1,178 @@
+{
+ "d4_helmholtz": {
+  "take": "d4_helmholtz",
+  "seconds": 3.55,
+  "playback": "0 dBFS = 2.0 Pa peak at 1 m (fixed for every take)",
+  "spl_db_rms": 56.204262723622946,
+  "spl_db_peak": 67.26459627294447,
+  "spl_db_0p4s_max": 56.860349879800495,
+  "spl_db_0p4s_median": 56.643321292119836,
+  "peak_dbfs_dry": -32.73540372705553,
+  "peak_dbfs_plate": -32.39901909256167,
+  "motion": [
+   "helmholtz"
+  ],
+  "helmholtz_share": 1.0,
+  "peak_pa": 0.04628433095519435
+ },
+ "d4_played": {
+  "take": "d4_played",
+  "seconds": 3.8,
+  "playback": "0 dBFS = 2.0 Pa peak at 1 m (fixed for every take)",
+  "spl_db_rms": 63.48063622227478,
+  "spl_db_peak": 74.10238368262856,
+  "spl_db_0p4s_max": 65.18157636385918,
+  "spl_db_0p4s_median": 64.48984174823052,
+  "peak_dbfs_dry": -25.897616317371433,
+  "peak_dbfs_plate": -25.851327506488147,
+  "motion": [
+   "helmholtz"
+  ],
+  "helmholtz_share": 1.0,
+  "peak_pa": 0.1020777675472266
+ },
+ "b4_vibrato": {
+  "take": "b4_vibrato",
+  "seconds": 3.8,
+  "playback": "0 dBFS = 2.0 Pa peak at 1 m (fixed for every take)",
+  "spl_db_rms": 59.04081075586731,
+  "spl_db_peak": 71.84937067072502,
+  "spl_db_0p4s_max": 61.56580908735802,
+  "spl_db_0p4s_median": 60.01107156007915,
+  "peak_dbfs_dry": -28.15062932927497,
+  "peak_dbfs_plate": -27.432411726430537,
+  "motion": [
+   "helmholtz"
+  ],
+  "helmholtz_share": 1.0,
+  "peak_pa": 0.0800007316765243
+ },
+ "phrase": {
+  "take": "phrase",
+  "seconds": 5.45,
+  "playback": "0 dBFS = 2.0 Pa peak at 1 m (fixed for every take)",
+  "spl_db_rms": 60.20576688382099,
+  "spl_db_peak": 74.07709455573222,
+  "spl_db_0p4s_max": 63.9256782895044,
+  "spl_db_0p4s_median": 60.21277789147327,
+  "peak_dbfs_dry": -25.922905444267784,
+  "peak_dbfs_plate": -25.713804210073498,
+  "motion": [
+   "helmholtz",
+   "helmholtz",
+   "helmholtz",
+   "helmholtz",
+   "helmholtz",
+   "helmholtz",
+   "helmholtz",
+   "helmholtz",
+   "helmholtz",
+   "helmholtz"
+  ],
+  "helmholtz_share": 1.0,
+  "peak_pa": 0.10155592852922402
+ },
+ "phrase_plain": {
+  "take": "phrase_plain",
+  "seconds": 5.45,
+  "playback": "0 dBFS = 2.0 Pa peak at 1 m (fixed for every take)",
+  "spl_db_rms": 61.00684977396844,
+  "spl_db_peak": 73.7002578975322,
+  "spl_db_0p4s_max": 64.26435648905345,
+  "spl_db_0p4s_median": 60.988907446357,
+  "peak_dbfs_dry": -26.299742102467793,
+  "peak_dbfs_plate": -26.04384623254105,
+  "motion": [
+   "helmholtz",
+   "helmholtz",
+   "helmholtz",
+   "helmholtz",
+   "helmholtz",
+   "helmholtz",
+   "helmholtz",
+   "helmholtz",
+   "helmholtz",
+   "multiple"
+  ],
+  "helmholtz_share": 0.9,
+  "peak_pa": 0.09671638437415443
+ },
+ "iowa_d4_pp": {
+  "take": "iowa_d4_pp",
+  "seconds": 6.86,
+  "playback": "0 dBFS = 2.0 Pa peak at 1 m (fixed for every take)",
+  "spl_db_rms": 52.875533181877,
+  "spl_db_peak": 62.7511627878161,
+  "spl_db_0p4s_max": 57.127425900594844,
+  "spl_db_0p4s_median": 52.52098006371721,
+  "peak_dbfs_dry": -37.2488372121839,
+  "peak_dbfs_plate": -37.1031657247892,
+  "source": "University of Iowa MIS violin, Violin.arco.pp.sulD.D4Bb4.aiff, note 1",
+  "calibration": "Iowa mf D4's held rms = the model's d4_played held rms (both at 1 m)"
+ },
+ "iowa_d4_mf": {
+  "take": "iowa_d4_mf",
+  "seconds": 5.92,
+  "playback": "0 dBFS = 2.0 Pa peak at 1 m (fixed for every take)",
+  "spl_db_rms": 62.44283425049362,
+  "spl_db_peak": 70.6323776373968,
+  "spl_db_0p4s_max": 64.52657644540771,
+  "spl_db_0p4s_median": 64.1513780338456,
+  "peak_dbfs_dry": -29.3676223626032,
+  "peak_dbfs_plate": -29.431514871242257,
+  "source": "University of Iowa MIS violin, Violin.arco.mf.sulD.D4A4.aiff, note 1",
+  "calibration": "Iowa mf D4's held rms = the model's d4_played held rms (both at 1 m)"
+ },
+ "iowa_d4_ff": {
+  "take": "iowa_d4_ff",
+  "seconds": 7.46,
+  "playback": "0 dBFS = 2.0 Pa peak at 1 m (fixed for every take)",
+  "spl_db_rms": 69.40048302023251,
+  "spl_db_peak": 79.24679472014704,
+  "spl_db_0p4s_max": 73.2552677847838,
+  "spl_db_0p4s_median": 69.23849145613555,
+  "peak_dbfs_dry": -20.75320527985296,
+  "peak_dbfs_plate": -20.1924746927422,
+  "source": "University of Iowa MIS violin, Violin.arco.ff.sulD.D4B4.aiff, note 1",
+  "calibration": "Iowa mf D4's held rms = the model's d4_played held rms (both at 1 m)"
+ },
+ "iowa_b4_pp": {
+  "take": "iowa_b4_pp",
+  "seconds": 6.07,
+  "playback": "0 dBFS = 2.0 Pa peak at 1 m (fixed for every take)",
+  "spl_db_rms": 49.217709653223935,
+  "spl_db_peak": 61.05288223923612,
+  "spl_db_0p4s_max": 52.39765903694783,
+  "spl_db_0p4s_median": 49.80969035565341,
+  "peak_dbfs_dry": -38.94711776076388,
+  "peak_dbfs_plate": -39.96542348895876,
+  "source": "University of Iowa MIS violin, Violin.arco.pp.sulA.A4B4.aiff, note 3",
+  "calibration": "Iowa mf D4's held rms = the model's d4_played held rms (both at 1 m)"
+ },
+ "iowa_b4_mf": {
+  "take": "iowa_b4_mf",
+  "seconds": 6.22,
+  "playback": "0 dBFS = 2.0 Pa peak at 1 m (fixed for every take)",
+  "spl_db_rms": 63.975034817969586,
+  "spl_db_peak": 77.11715804374003,
+  "spl_db_0p4s_max": 67.38905433410432,
+  "spl_db_0p4s_median": 64.31601228647108,
+  "peak_dbfs_dry": -22.882841956259963,
+  "peak_dbfs_plate": -23.395629719518276,
+  "source": "University of Iowa MIS violin, Violin.arco.mf.sulA.A4B4.aiff, note 3",
+  "calibration": "Iowa mf D4's held rms = the model's d4_played held rms (both at 1 m)"
+ },
+ "iowa_b4_ff": {
+  "take": "iowa_b4_ff",
+  "seconds": 5.76,
+  "playback": "0 dBFS = 2.0 Pa peak at 1 m (fixed for every take)",
+  "spl_db_rms": 72.62265402173166,
+  "spl_db_peak": 83.41199014105536,
+  "spl_db_0p4s_max": 74.66785558326201,
+  "spl_db_0p4s_median": 72.66608306022178,
+  "peak_dbfs_dry": -16.588009858944638,
+  "peak_dbfs_plate": -16.43973906261234,
+  "source": "University of Iowa MIS violin, Violin.arco.ff.sulA.A4B4.aiff, note 3",
+  "calibration": "Iowa mf D4's held rms = the model's d4_played held rms (both at 1 m)"
+ }
+}

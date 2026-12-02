@@ -1,0 +1,50 @@
+{
+ "d4_helmholtz": {
+  "take": "d4_helmholtz",
+  "seconds": 3.55,
+  "peak_dbfs_dry": -8.90515466354402,
+  "peak_dbfs_plate": -10.446259527533236,
+  "motion_last_second": {
+   "regime": "helmholtz",
+   "slips_per_period": 1.001,
+   "one_period_intervals": 1.0
+  },
+  "peak_pa": 0.060815189164940706
+ },
+ "d4_from_rest": {
+  "take": "d4_from_rest",
+  "seconds": 3.55,
+  "peak_dbfs_dry": -13.109152742117905,
+  "peak_dbfs_plate": -13.794445624478445,
+  "motion_last_second": {
+   "regime": "multiple",
+   "slips_per_period": 2.006,
+   "one_period_intervals": 0.0
+  },
+  "peak_pa": 0.05640795989413338
+ },
+ "d4_old_body": {
+  "take": "d4_old_body",
+  "seconds": 3.55,
+  "peak_dbfs_dry": -7.613454325169831,
+  "peak_dbfs_plate": -8.701937230897096,
+  "motion_last_second": {
+   "regime": "helmholtz",
+   "slips_per_period": 1.001,
+   "one_period_intervals": 1.0
+  },
+  "peak_pa": 0.051868964715184575
+ },
+ "phrase": {
+  "take": "phrase",
+  "seconds": 5.45,
+  "peak_dbfs_dry": -8.159716620343701,
+  "peak_dbfs_plate": -8.386671235913806,
+  "motion_last_second": "as played",
+  "peak_pa": 0.10622024060899064
+ },
+ "iowa_d4_mf": {
+  "take": "iowa_d4_mf",
+  "source": "University of Iowa MIS violin, Violin.arco.mf.sulD.D4A4.aiff, its D4"
+ }
+}

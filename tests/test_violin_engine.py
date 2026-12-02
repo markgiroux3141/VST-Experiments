@@ -18,8 +18,10 @@ FINGER = en.Finger(2e5, 20.0, 0.008)
 
 
 def _string(f0: float = 440.0) -> fd.Grid:
+    # a test string's T60s 5 s at f0 and 1.5 s at 10 f0: what its stated 10 s / 3 s played as
+    # before fd.DECAY_NEPERS's fix (2026-11-30), so the tests keep the same string
     mu = 0.6e-3
-    return fd.build(L, (2 * L * f0) ** 2 * mu, mu, 2e-6, (f0, 10.0, 10 * f0, 3.0), FS)
+    return fd.build(L, (2 * L * f0) ** 2 * mu, mu, 2e-6, (f0, 5.0, 10 * f0, 1.5), FS)
 
 
 def _body() -> en.Body:

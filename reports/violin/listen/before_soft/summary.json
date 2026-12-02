@@ -1,0 +1,83 @@
+{
+ "d4_helmholtz": {
+  "take": "d4_helmholtz",
+  "seconds": 3.55,
+  "peak_dbfs_dry": -11.03312661171132,
+  "peak_dbfs_plate": -11.218400569163807,
+  "motion": [
+   "helmholtz"
+  ],
+  "helmholtz_share": 1.0,
+  "peak_pa": 0.07684434079792891
+ },
+ "d4_played": {
+  "take": "d4_played",
+  "seconds": 3.8,
+  "peak_dbfs_dry": -9.481905469242722,
+  "peak_dbfs_plate": -9.943327129115962,
+  "motion": [
+   "helmholtz"
+  ],
+  "helmholtz_share": 1.0,
+  "peak_pa": 0.11402941815314604
+ },
+ "b4_vibrato": {
+  "take": "b4_vibrato",
+  "seconds": 3.8,
+  "peak_dbfs_dry": -8.174200507591333,
+  "peak_dbfs_plate": -8.152677177927906,
+  "motion": [
+   "helmholtz"
+  ],
+  "helmholtz_share": 1.0,
+  "peak_pa": 0.131542213501508
+ },
+ "phrase": {
+  "take": "phrase",
+  "seconds": 5.45,
+  "peak_dbfs_dry": -6.858689192149889,
+  "peak_dbfs_plate": -6.793050989998401,
+  "motion": [
+   "helmholtz",
+   "helmholtz",
+   "helmholtz",
+   "multiple",
+   "helmholtz",
+   "helmholtz",
+   "multiple",
+   "helmholtz",
+   "helmholtz",
+   "multiple"
+  ],
+  "helmholtz_share": 0.7,
+  "peak_pa": 0.14650959495361776
+ },
+ "phrase_plain": {
+  "take": "phrase_plain",
+  "seconds": 5.45,
+  "peak_dbfs_dry": -7.23295125279524,
+  "peak_dbfs_plate": -6.911563535399235,
+  "motion": [
+   "multiple",
+   "multiple",
+   "helmholtz",
+   "multiple",
+   "helmholtz",
+   "multiple",
+   "multiple",
+   "multiple",
+   "multiple",
+   "multiple"
+  ],
+  "helmholtz_share": 0.2,
+  "peak_pa": 0.12747201612309736
+ },
+ "iowa_d4_mf": {
+  "take": "iowa_d4_mf",
+  "source": "University of Iowa MIS violin, Violin.arco.mf.sulD.D4A4.aiff, note 1"
+ },
+ "iowa_b4_mf": {
+  "take": "iowa_b4_mf",
+  "source": "University of Iowa MIS violin, Violin.arco.mf.sulA.A4B4.aiff, note 3"
+ }
+}

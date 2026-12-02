@@ -1,0 +1,85 @@
+{
+ "rows": [
+  {
+   "midi": 55,
+   "string": "G",
+   "open": true,
+   "bowed_mf": -0.3,
+   "plucked": -1.1,
+   "pp_minus_plucked": null,
+   "mf_minus_plucked": 0.8,
+   "ff_minus_plucked": null,
+   "ff_minus_pp": null
+  },
+  {
+   "midi": 62,
+   "string": "D",
+   "open": true,
+   "bowed_mf": 0.6,
+   "plucked": -0.3,
+   "pp_minus_plucked": null,
+   "mf_minus_plucked": 0.9,
+   "ff_minus_plucked": null,
+   "ff_minus_pp": null
+  },
+  {
+   "midi": 69,
+   "string": "A",
+   "open": true,
+   "bowed_mf": 0.8,
+   "plucked": -2.5,
+   "pp_minus_plucked": null,
+   "mf_minus_plucked": 3.3,
+   "ff_minus_plucked": null,
+   "ff_minus_pp": null
+  },
+  {
+   "midi": 76,
+   "string": "E",
+   "open": true,
+   "bowed_mf": 4.0,
+   "plucked": -3.1,
+   "pp_minus_plucked": null,
+   "mf_minus_plucked": 7.1,
+   "ff_minus_plucked": null,
+   "ff_minus_pp": null
+  }
+ ],
+ "pp_minus_plucked": {
+  "n": 0
+ },
+ "pp_minus_plucked_open": {
+  "n": 0
+ },
+ "mf_minus_plucked": {
+  "n": 4,
+  "q": [
+   0.9,
+   2.1,
+   4.2
+  ]
+ },
+ "mf_minus_plucked_open": {
+  "n": 4,
+  "q": [
+   0.9,
+   2.1,
+   4.2
+  ]
+ },
+ "ff_minus_plucked": {
+  "n": 0
+ },
+ "ff_minus_plucked_open": {
+  "n": 0
+ },
+ "ff_minus_pp": {
+  "n": 0
+ },
+ "ff_minus_pp_open": {
+  "n": 0
+ },
+ "set": [
+  "BOW=point"
+ ]
+}

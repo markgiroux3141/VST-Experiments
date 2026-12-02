@@ -1,0 +1,146 @@
+[
+ {
+  "kind": "ponticello",
+  "note": "G3",
+  "dynamic": "piano",
+  "gain": 0.3,
+  "stick_rms": 0.0006,
+  "motion": "multiple"
+ },
+ {
+  "kind": "normal",
+  "note": "G3",
+  "dynamic": "piano",
+  "gain": 0.3,
+  "stick_rms": 0.0004,
+  "motion": "helmholtz"
+ },
+ {
+  "kind": "ponticello",
+  "note": "B4",
+  "dynamic": "mezzo-forte",
+  "gain": 0.3,
+  "stick_rms": 0.0008,
+  "motion": "multiple"
+ },
+ {
+  "kind": "normal",
+  "note": "B4",
+  "dynamic": "mezzo-forte",
+  "gain": 0.3,
+  "stick_rms": 0.0006,
+  "motion": "helmholtz"
+ },
+ {
+  "kind": "natural",
+  "note": "E6",
+  "dynamic": "mezzo-forte",
+  "gain": 0.3,
+  "stick_rms": 0.0005,
+  "motion": "helmholtz"
+ },
+ {
+  "kind": "normal",
+  "note": "E6",
+  "dynamic": "mezzo-forte",
+  "gain": 0.3,
+  "stick_rms": 0.0005,
+  "motion": "helmholtz"
+ },
+ {
+  "kind": "ponticello",
+  "note": "G3",
+  "dynamic": "piano",
+  "gain": 1.0,
+  "stick_rms": 0.002,
+  "motion": "multiple"
+ },
+ {
+  "kind": "normal",
+  "note": "G3",
+  "dynamic": "piano",
+  "gain": 1.0,
+  "stick_rms": 0.0014,
+  "motion": "helmholtz"
+ },
+ {
+  "kind": "ponticello",
+  "note": "B4",
+  "dynamic": "mezzo-forte",
+  "gain": 1.0,
+  "stick_rms": 0.0033,
+  "motion": "multiple"
+ },
+ {
+  "kind": "normal",
+  "note": "B4",
+  "dynamic": "mezzo-forte",
+  "gain": 1.0,
+  "stick_rms": 0.0024,
+  "motion": "helmholtz"
+ },
+ {
+  "kind": "natural",
+  "note": "E6",
+  "dynamic": "mezzo-forte",
+  "gain": 1.0,
+  "stick_rms": 0.0018,
+  "motion": "helmholtz"
+ },
+ {
+  "kind": "normal",
+  "note": "E6",
+  "dynamic": "mezzo-forte",
+  "gain": 1.0,
+  "stick_rms": 0.002,
+  "motion": "helmholtz"
+ },
+ {
+  "kind": "ponticello",
+  "note": "G3",
+  "dynamic": "piano",
+  "gain": 3.0,
+  "stick_rms": 0.0072,
+  "motion": "multiple"
+ },
+ {
+  "kind": "normal",
+  "note": "G3",
+  "dynamic": "piano",
+  "gain": 3.0,
+  "stick_rms": 0.0043,
+  "motion": "helmholtz"
+ },
+ {
+  "kind": "ponticello",
+  "note": "B4",
+  "dynamic": "mezzo-forte",
+  "gain": 3.0,
+  "stick_rms": 1.3523,
+  "motion": "multiple"
+ },
+ {
+  "kind": "normal",
+  "note": "B4",
+  "dynamic": "mezzo-forte",
+  "gain": 3.0,
+  "stick_rms": 0.0237,
+  "motion": "helmholtz"
+ },
+ {
+  "kind": "natural",
+  "note": "E6",
+  "dynamic": "mezzo-forte",
+  "gain": 3.0,
+  "stick_rms": 0.0108,
+  "motion": "helmholtz"
+ },
+ {
+  "kind": "normal",
+  "note": "E6",
+  "dynamic": "mezzo-forte",
+  "gain": 3.0,
+  "stick_rms": 0.0132,
+  "motion": "helmholtz"
+ }
+]

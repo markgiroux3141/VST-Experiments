@@ -1,0 +1,331 @@
+# Violin: handoff for the next sessions
+
+Written 2026-11-30 at the end of the fifth violin session; "The work" rewritten at the end of the
+nineteenth. Read this whole file, then
+`docs/VIOLIN_PLAN.md` (VN1-VN4, "Repertoire", "Gaps", "Status"), then the repo's `CLAUDE.md`.
+
+## Where things are
+
+- **Worktree:** `d:\Claude Code Projects\VST-Experiments-violin`, branch `violin`. A separate
+  session works on `main` in `d:\Claude Code Projects\VST Experiments`: don't touch it.
+- **Nothing from sessions 2-5 is committed.** About 796 files in the worktree differ from git
+  only by line endings (an earlier CRLF fix); never commit those. Commit only the violin files
+  (`varimu/violin/`, `scripts/violin_*.py`, `tests/test_violin*.py`, `docs/VIOLIN_PLAN.md`,
+  `docs/VIOLIN_HANDOFF.md`, `config/violin/`), and only after asking the user.
+- **Code:** offline Python, `varimu/violin/` (outside the render cache key):
+  - `fd.py`: Bilbao FD stiff strings (`DECAY_NEPERS` 3 ln 10 since the eighth session: the T60s
+    were half their sources' before);
+  - `engine.py`: per-sample loop with the bow, fingers, implicit bridge, optional torsion, and
+    `BowModel` (ribbon points, compliant hair, thermal friction, per-point rosin noise);
+  - `thermal.py`: Woodhouse 2003's thermal friction (disc kernel on two half-spaces, W03 Fig. 3
+    law, `LAW` "w03");
+  - `body.py` / `body_fit.py` / `cnsm.py`: the Stoppani body fitted to the CNSM admittance, and
+    the radiation law fitted to its recordings through the bow's own corner rounding;
+  - `player.py`: key events to bow and hand controls (positions, shifts, vibrato, the measured
+    bow wander, intonation, bite, rosin noise, `strokes=` = slurs as bow strokes,
+    `force_scale=` an option);
+  - `violin.py`: sourced values; `BOW = "full"`; `perform` defaults natural + vibrato;
+  - `reference.py`: the Iowa MIS violin;
+  - `playback.py`: takes at a fixed level (0 dBFS = 2 Pa at 1 m), never normalized.
+- **Data:** the CNSM zip (admittances, 236 scale recordings, bow motion capture) is at
+  `real instrument samples/violin-zenodo/dataset.zip`. The Iowa MIS violin (arco only, no
+  vibrato) is in `real instrument samples/Iowa MIS violin/`.
+- **Scripts:**
+  - `violin_listen.py` -> `reports/violin/listen/`;
+  - `violin_meditation.py` -> `reports/violin/repertoire/`;
+  - `violin_schelleng.py` (`--protocol s08 --bow full`);
+  - `violin_attacks.py`;
+  - `violin_radiation_fit.py` (`--bridge full`);
+  - `violin_body_fit.py`;
+  - `violin_soft.py` (`palette`, `attacks`, `compare`: soft playing against Schoonderwaldt's
+    thesis and Iowa);
+  - `violin_anchor.py` (`bowing`: the CNSM motion capture's bow speed / distance / v / beta per
+    excerpt; `spectra`: CNSM scales vs Iowa per dynamic; `ladder`: held notes per string and
+    dynamic vs Iowa's, spectra and levels).
+- **Radiation fit:** `violin_radiation_fit.py` fits through each note's own bridge force (35
+  notes from keys, cached in `cache/violin/bridge_notes_*.json`) at the CNSM scales' dynamic, f
+  (`ANCHOR_VELOCITY` 0.7); `--rounding mean` is the old single rounding, `--out DIR` a study.
+- **Tests:** `tests/test_violin_{engine,body,variation,contact,soft,anchor,pizz,finger,phrasing,articulations,timbre,sympathy,chords,spiccato,stick,hair,expression}.py`,
+  116 pass (~7-12 min while another session's jobs share the CPU).
+- **Session 19:** Elman's 1919 Méditation (`real instrument samples/Elman 1919 Meditation/`, Victor 6100, public domain) aligned
+  to the score: `varimu/violin/align.py` (harmonic-comb cosine similarity, a left-to-right Viterbi with entry / exit states, the
+  tuning's semitone from the score; `pitch_track` / `vibrato`; `glide_track` / `glide_time`), `scripts/violin_elman.py align
+  [--plot] | tempo | vibrato | slides [--take WAV]` -> `config/violin/timing/elman_1919.json`, `config/violin/vibrato/elman_1919.json`,
+  `reports/violin/elman/`; `score.Piece.timing` / `Piece.vibrato`, `player.perform(vibrato_notes=)` (`VIBRATO_NOTE_*`),
+  `violin_meditation.py --timing elman_1919 [--vibrato elman_1919]`; `play` judges a note only while its string holds the bow.
+- **Session 18:** the bow's place glides to a new stop (`player.BOW_X_GLIDE_S` 0.05, `_bow_length`: it jumped up to 1 cm in one
+  sample at every note change, the louré's ticks) and the dynamic holds through a rest (`player.DYN_HOLD`); each string pressed by
+  its impedance re the A (`player.STRING_FORCE` "z0", the user's call; the radiation refit with it, `config/violin/radiation/
+  stoppani.json`); study options, off: `LOURE_LAST_SLOWS`, `REST_TURN_ATTACK`, `SPICC_LAND_SCALE` (`Controls.state_scale`: the
+  string's motion scaled at each spiccato landing), `violin.FLIGHT_COOL` (`BowModel.flight_cool`: the contact's heat in flight);
+  `--set` takes `violin.BOW=ribbon` (`violin_articulations._apply`) and comma tuples (`violin_meditation.py`, `violin_bach.py`:
+  `STRING_FORCE=1,1.5,1,1`).
+- **Session 17:** the user's calls adopted in `player.py` (`CROSS_S` 0.22 / `CROSS_LEAD_S` 0.11, `CHORD_BETA_ON` "low",
+  `PIZZ_FORCE` x 3, `PORTATO_MIN_SPEED` 0.8, `SPICC_LAG_DEG` -153); `player.CROSS_FIT` (a crossing within the shorter of the two
+  notes it joins); `player.place`'s open string under a string mark at any position; `player.sounding_end(..., strokes)` (a
+  louré's dotted note sounds, trills and is judged to its end); `player.SPICC_BETA` (a probe, 1 = off);
+  `violin_bach.py bariolage3` (bars 17-28, `string_mark` A-E-A-D); `scripts/violin_take_dips.py TAKE.json [...] [--by-string]`
+  (any take's odd / even dips).
+- **Session 16:** `scripts/violin_bach.py` (Bach's Preludio BWV 1006 from Mutopia's MIDI + slurs; `opening` / `bariolage`,
+  `--stroke spicc|detache`, `--set`, `--out`; needs `uv run --with mido`), the score's `sul:G|D|A|E` string mark, flying staccato
+  (`bounced_bow`'s `keep_dir`), `violin_spiccato.py take --only fly_4 ric_arp_4`; `violin_pitch.py sweep --variant NAME:SET+SET`
+  and `--set thermal.NAME=` (`apply_settings`, also in `violin_schelleng.py --set`), `violin.THERMAL_SPEED_SCALE`; the hair's modes
+  (`player.HAIR_NOISE` open loop, `engine.HairWaves` / `violin.HAIR_WAVES` closed loop, both off); `scripts/violin_pizz_level.py`
+  (pizz vs arco levels), `scripts/violin_portato.py` (`reference | model --speeds`: the dip at note changes); the pluck takes the
+  violin's tensions when none are given (it let go early).
+- **Session 15:** `violin_finger.py stop [--grid]` (a stop's loss per reflection with its afterlength, on a rigid bridge) and
+  `IOWA_E_T60_TAKES_S` (every Iowa take of the stopped E pizz notes); `violin.FINGER_E_FIT` (the E stop fitted to their medians,
+  an option: `FINGER_E` None); `violin_pizz.py notes --set E_K= E_R= E_W= E_PULP_R= E_PULP_OFFSET=`; `violin_spiccato.py`'s
+  odd / even dip per note (`dips_db`, `dip_db_self` / `dip_db_staccato`); `player.STICK_NOISE` / `stick_noise` (open loop) and
+  `engine.Stick` / `violin.STICK_*` (the closed loop), both off; `scripts/violin_stick.py probe`; `violin_articulations.py` notes
+  report `stick_rms`; `violin_pitch.py model --open --kinds --set --name` (the bow's parts per run).
+- **Session 14:** `player.Plan.chords` / `Plan.bounces`; `CHORD_GUIDED` (chord shifts slide), `CHORD_BETA_ON`,
+  `PORTATO_ATTACK`, `PORTATO_MIN_SPEED`, `SPICC_ROLL` (study options, off); ricochet (`score`'s `ric`, `ricochet_train`,
+  `ricochet_throw`, `ricochet_bow`, `RICOCHET_*`); the engine's optional `Controls.bow_contact`; `violin_multislip.voice_onset`
+  and `settle_time`'s 5.2-period span; `violin_meditation.play` judges chords per voice from arrival and short staccato notes;
+  `violin_doublestops.py held --vel | changes`; `violin_vivaldi.py portato[_detache|_staccato]`; `scripts/violin_detache.py
+  reference | model` (`odd_even_profile`: the odd harmonics over the even per 20 ms frame from each onset, a note's dip).
+- **Spiccato** (thirteenth session): the score's `spicc`; the player's bouncing bow (`bounce_contact`, `bounce_pulse`,
+  `landing_speed`, `spiccato_hair_m`, `bounced_bow`; `BOW_J_KG_M2`, `HAIR_*`, `BOUNCE_*`, `SPICC_*`: one caught bounce per
+  note, the force into the engine's `bow_force_n`); `scripts/violin_spiccato.py reference | model [--set ...] | take`
+  (`noise_profile`: noise between harmonics per 10 ms from each onset). The sources' PDFs (Askenfelt & Guettler 1998 x 2,
+  Guettler's CISM lecture, Ablitzer 2012, Gough 2012, Demoucron 2010) are on knutsacoustics.com/files/ and
+  viennatalk.mdw.ac.at.
+- **Pitch, stops, chords** (thirteenth session): `scripts/violin_pitch.py iowa | philharmonia | model` (bowed vs plucked
+  within one violin); one stop per string (`engine.simulate(finger=)` a tuple, `violin.fingers()`, `FINGER_E` None, the
+  tried `FINGER_E_TRIED`, `stop_correction_m`); `player.CHORD_KEEP`, `CHORD_STRETCH` (held notes keep their finger).
+- **Chords** (twelfth session): the score's `"Bb5/Db6"` (`Schedule.chords`), `player.perform(chords=)`,
+  `player.chord_places`, `JUST_CENTS`, `CHORD_FORCE`, `ROLL_S`, the player's `chord_hand` and a fifth contact slot (only
+  with chords); `scripts/violin_doublestops.py` (`held`; `take winter|cadence`), `violin_vivaldi.py tremolo_double`; the
+  Winter edition's MIDI and LilyPond in the ignored `cache/violin/sources/winter/`.
+- **Sympathy, pizz, noise** (twelfth session): `scripts/violin_afterring.py coupling [--lifted] [--vibrato] [--cents ...]`
+  (probes on the bridge and both strings; F&S's measure); the pull-off (`player.LH_PULL_OFF`, `LH_PULL_MIN_SEMITONES`),
+  `violin_pizz.py pulloff` and `notes --midis ...`; `philharmonia.interharmonic` (noise per octave between harmonics,
+  the recording's background), `scripts/violin_bownoise.py measure | dirs --dirs ...`; the engine's off-by-default
+  `BowModel.rosin_slip_*` (`violin.ROSIN_SLIP_V_M_S`).
+- **Timbre** (eleventh session): the score's `harm`, `aharm`, `pont`, `tasto`, `flaut` (`score.MARK_KINDS`, through
+  `player.perform(articulations=)`); the player's harmonics (`natural_harmonic`, `artificial_harmonic`, `HARMONIC_*`), the
+  bow's fixed place (`PONT_*`, `TASTO_X_M`, `FLAUT_*`), `BOW_MIN_X_M`; the mute `body.with_mute` and
+  `violin.simulate(mute_kg=violin.MUTE_KG)`; measures `philharmonia.thirds`, `harmonicity`, `stroke_envelope`;
+  `violin_articulations.py colour` (the violinist's techniques against his ordinary notes) and `notes --kinds natural
+  artificial ponticello tasto mute [--notes ...] [--set violin.NAME=V]`; `scripts/violin_afterring.py [--lifted]`
+  (Fletcher & Sanders' after-ring); `scripts/violin_timbre.py` (the takes).
+- **Articulations** (tenth session): `varimu/violin/score.py` (the score format: `Piece`, `schedule`, marks `t z + trem
+  trem:N tr tr:PITCH[:N] ftrem:PITCH . mart >`, `Piece.trill_start`), `player.perform(tremolo=, trills=,
+  articulations=)`, `varimu/violin/philharmonia.py` (the Philharmonia violinist's samples in the untracked `real
+  instrument samples/Philharmonia strings/violin/`, and the measures `tremolo`, `trill`, `spectrum`, `articulated`),
+  `scripts/violin_articulations.py` (`mocap`, `reference`, `notes [--kinds ...] [--set ...]`),
+  `scripts/violin_vivaldi.py` (Winter I takes, the Mutopia edition), `violin_meditation.play(piece, bars, name, dir)`
+  (any piece as a take with its analysis).
+- **Phrasing** (ninth session): `player.perform(dynamic=)` (a velocity per sample: notes swell and follow hairpins),
+  `violin_meditation.dynamic_curve` / `tempo_arch` (`--rubato`, `--swell`, `--flat`, `--set NAME=VALUE`),
+  `bow_change_dip_db` in its JSON; `violin_multislip.py bowchange` (players' vs the model's bow changes); the careful
+  left hand (`player.LIFT_TOUCH_*`).
+- **The finger** (ninth session): `scripts/violin_finger.py` (`reflection`: the stop's reflection measured in the
+  engine; `q`: S08 Table VI's open / stopped D, plucked); `violin.FINGER.k_n_m` 1.1e5 fitted to it;
+  `violin_schelleng.py --stop 1.032 [--finger-k]` runs S08's protocol on a stopped D; `violin_meditation.py`
+  writes each note's pre-Helmholtz transient (`settle_s`) and the shares settled within 90 / 10 ms (real players:
+  80-90 % / 20-50 %), and its SCORE takes "z" (pizz.) and "+" (left-hand pizz) flags.
+- **Pizzicato** (eighth session): `engine.Pluck` / `Controls.pluck_*`, `player.perform(pizz=,
+  lh_pizz=)`, `reference.pizz_notes` / `pluck_measure` (the Iowa pizz set in `real instrument
+  samples/Iowa MIS violin pizz/`), `scripts/violin_pizz.py` (`iowa`, `notes`, `listen`);
+  `scripts/violin_multislip.py` (`trace`, `crossing`, `mocap`) for item 1.
+
+## Rules learned here (follow them)
+
+- **Values:** every value is sourced (datasheet, paper, `web:`, or `provisional: model
+  knowledge (...)`). Before adopting a mechanism, check it against a real reference (S08's
+  Schelleng limits, the Iowa notes, the CNSM recordings); self-agreement isn't validation.
+- **The user's preferences:**
+  - Play from a score's notation (slurs, dynamics, articulations), not a bare MIDI.
+  - Copyrighted MIDI or arrangements aren't used: public-domain scores only (Cantorion, IMSLP,
+    Mutopia's LilyPond sources with their licence noted).
+  - Targeted tests per feature; no full pytest.
+- **Running:**
+  - Run with `OPENBLAS_NUM_THREADS=1` (or 2-4 for fits) and `uv run python ...`.
+  - A 1 s note takes ~5 s to simulate; parallelize with `ProcessPoolExecutor` under an
+    `if __name__ == "__main__"` guard (Windows spawns).
+  - Workers read settings from the environment (`VIOLIN_BOW`, `VIOLIN_ROSIN` in
+    `violin_schelleng._play`).
+  - Before calling something "quick", estimate its runtime from these rates.
+- **File handling on Windows:**
+  - Write files as UTF-8 bytes. `Path.write_text` without an encoding wrote cp1252 and broke a
+    module that contained "é".
+  - Patch files with the Write tool or a Python script, not shell heredocs.
+  - Put scratch files in the session's scratchpad.
+  - Git Bash's `tail -N a b` with two files errors (exit 1) even when the job succeeded.
+- **PDFs:** WebFetch returns a PDF's raw bytes; extract the text locally with
+  `uv run --no-project --with pymupdf python -I`.
+- **Reading pitches from a scanned score:** crop at 500 dpi, find the five staff lines from row
+  darkness, and map notehead centres to pitch. Hollow heads need a pixel-column view. Page 2 of
+  the Méditation scan is rotated, so find the lines locally around each note. Above the staff, check
+  whether a ledger line runs through a head's centre (on the line) or touches its edge (the space beside it):
+  bar 4's B5 was read as A5 that way (the user heard it).
+- **A change to the bow's contact changes the corner:** refit the radiation
+  (`violin_radiation_fit.py --bridge full`) and recheck S08's limits after it. So does a change
+  to the player's map at f (the anchor's velocity): the fit plays every scale note at it.
+- **Compare held notes by energy:** a single note's line spectrum leaves third-octave bands empty;
+  reference band levels to the summed power of 400-1250 Hz (`violin_anchor.thirds_re_energy`), not
+  a mean of band dB (`violin_soft.thirds_db`, fine for passages).
+- **The CNSM motion capture** (`cnsm.bowing`): marker offsets bias the bow-bridge distance per
+  session; compare excerpts within a session; beta needs the vibrating length (Phase 1's audio
+  gives the pitch).
+- **Schoonderwaldt's KTH thesis** (2009, kth.diva-portal.org diva2:133385) is open and has the
+  players' bowing per dynamic, the centroid maps and measured attacks; read its figures by
+  rendering the pages (pymupdf).
+- **The motion classifier** is S08's (`violin_listen.classify`): a slip is dv < -2 v_b, and
+  Helmholtz motion is one slip a period. Report the Helmholtz share per note and per take.
+
+- **Pool workers keep module state:** a study that sets module constants per job must reset
+  every studied constant from its default in each job (`violin_multislip.crossing_run`), or the
+  next job inherits them (an eighth-session run was void for this).
+- **A lumped damper on a string reflects:** R = -r / (r + 2 Z0); a few Z0 near a termination is a
+  second partial end, not an absorber (the pulp damper, the damping touch). Absorbing needs r ~ Z0
+  or a gradual contact.
+- **Heredocs collapse doubled backslashes** (CLAUDE.md): a patch that inserts a `"\n"` string
+  literal from a shell heredoc arrives as a real newline; write patch scripts with the Write tool.
+
+- **The Méditation's transients have a real reference:** Guettler & Askenfelt's 80-90 % of a professional's
+  attacks within the acceptance limits (`settled_90ms_share`). Hand-picked failing cases (the crossing study) can't
+  be compared with it; judge changes on the whole piece's share.
+- **A stopped string's loss is the stop's compliance:** one Kelvin-Voigt end absorbs 4 Z0 r / (r^2 + (k / omega)^2);
+  measure any new contact with `violin_finger.py reflection` before playing it (the pulp's damper ate 50-75 % of the
+  corner).
+- **Reference recordings have rooms:** the Philharmonia samples' tails (after a staccato or martelé stop, a
+  pizzicato's decay) hold the room's level; the model is anechoic. Compare rates, shapes and spectra, not tails.
+- **Judge an ornamented note on its own terms:** the whole-note classifier counts slips against the main note's
+  period, which a trill alternates away from and a staccato stops; `violin_meditation._motion` judges tremolo notes per
+  stroke, trilled notes per trill note, staccato / martelé up to the stroke's stop.
+- **Mutopia's MIDI has the absolute pitches:** read relative LilyPond (chained octaves, voices) from the edition's own
+  MIDI rather than by hand (`mido`; tremolo comes out as held notes, trills unexpanded).
+- **A harmonic can't be judged by the averaged slip:** on a short segment the ribbon's points stick at different
+  phases and the average never reaches zero, while the sound is periodic; judge such notes by their sound
+  (`philharmonia.harmonicity`), as the reference's are.
+- **One figure can hide a shape:** staccato's fall10 disagreed by 15 ms while the envelopes had the same slope and a
+  shifted shoulder; compare whole envelopes (`philharmonia.stroke_envelope`) before fitting one number.
+- **Background jobs:** a `cmd &` inside a Bash call dies with the call; use the tool's background mode.
+- **Octave coincidences ring on:** a stopped note whose partials meet an open string's keeps an after-ring
+  (Fletcher & Sanders 1967); leave such notes out of decay and damping comparisons, or count them apart.
+- **Read a reference's figure, not a paraphrase of it:** sessions 9-11 compared the after-ring at 0.5 s after the stop
+  with F&S's "17 dB at 1/2 s", which is 1/2 s after their chart's fiducial time (~0.25 s after the stop). Render the
+  figure's page (pymupdf, 400 dpi crop) and read its axes before fitting to a number quoted from its text.
+- **Sympathy follows intonation:** an open string's sympathetic response is ~4 c wide (Q 480); the player's
+  `INTONATION_CENTS` 10.6 moves an after-ring by +-15 dB. Measure sympathy with the stop placed in tune
+  (`violin_afterring.py coupling`) and sweep the cents, never on one seed's random placement.
+- **A reference's floor may be its room:** check a recording's background (the quietest 0.1 s,
+  `philharmonia.interharmonic`'s `background_db`) before fitting noise to it: Iowa's between-harmonic floor is its
+  background (VN4's hiss was fitted to it); the Philharmonia files are gated, their floor an upper bound.
+- **A new option must move something:** a slip-law run came out identical to the no-hiss run because the thermal branch
+  never stored the slip it read; compare a new option's output with the old before reading its results.
+- **`a && b && cmd &` backgrounds the whole list** (and dies with the call): use the tool's background mode, alone.
+  Two jobs as `a & b; wait` in one background call ran only the first: one job per call.
+- **Measure noise where it happens:** a whole-phrase noise figure mixed spiccato's landing with staccato's resting-bow tail;
+  a per-frame profile from each onset (`violin_spiccato.noise_profile`) showed the real difference is the first 30 ms, and
+  compare such frames at equal level, not equal time (the violinist's rises are 20-30 ms slower).
+- **A soft stop transmits, it doesn't absorb:** the reflection formula assumes nothing behind the stop; the afterlength
+  (undamped) sends a soft stop's transmitted wave back. Damp the afterlength before softening a stop.
+- **One seed's ornament measure can miss a cycle:** `philharmonia.trill` over 0.5 s reads 2.5 a second low for one missed
+  crossing pair; judge rates on several seeds.
+
+- **Judge a stroke's start by its sound when the slip disagrees:** the slip classifier calls two slips a period "multiple",
+  the ear hears an even-harmonic, octave-up moment; `violin_detache.odd_even_profile`'s dip measures it on recordings and
+  takes alike (the violinist's staccato 4.8 dB, spiccato 12.8, détaché 4.0). The noise between harmonics misses it.
+- **A window over few periods counts by phase:** a 20 ms span of G3 holds 3.92 periods, so a regular slip train reads 3 or 4;
+  give windows at least ~5 periods.
+- **A crashed run leaves old files behind:** read a script's log before trusting the outputs beside it (session 13's spiccato
+  takes were an earlier run's: its last run died in the analysis).
+- **One take per note isn't a reference:** Iowa's stopped E pizz decays scatter x 2-5 between its takes of the same note
+  (session 13 fitted a step between F#5 and G#5 that was one take's); fit the medians over every take, leave coincidence notes out.
+- **The radiation law is global:** a change on one string (the E's stop) refits every string's radiation; compare the held-out
+  Iowa before and after, and refit today's code without the change too (session 14 changed code without a refit), so the
+  difference is the change's alone.
+- **An open-loop bound first:** before building a coupling, drive its mechanism open-loop at any depth (the stick's modes as
+  noise): if no depth reaches the reference, don't build; if one does, the closed loop must show it gets there (it didn't).
+- **Don't edit a module while queued runs will import it:** each `uv run` spawns fresh workers that read the file then; switch
+  a constant for a study only between runs (sed it back in the same background call).
+- **A fallback can cost timing, not level:** the takes' fixed 4 mm pull left every plucked level as it was (the string lets go
+  at a force) and moved every pluck 19-47 ms early; measure what a fallback changes before calling it harmless.
+- **No reference? Bracket it:** a louré has no recording, but the same violinist's legato and tenuto bound its separation, and the
+  model's legato / tenuto landing on his validated the measure first.
+- **Check a measured figure against the conditions it will be used in:** the motion capture's crossing time was the same at any
+  tempo (83 ms 20-80 % even for crossings < 0.2 s apart), so it holds for a bariolage too.
+- **An empty measure reads as a failure:** Winter's trills read 0 % because the judge's window held less than one trill note and
+  returned an empty list; when a share collapses, print what the judge was given before changing the instrument.
+- **Check a premise's sign before a probe:** Schelleng's minimum force grows toward the bridge (1 / beta^2); session 17's first
+  distance probe went the wrong way on a reversed premise.
+- **One seed isn't a verdict:** the measured crossing gained 4 points on the Méditation's seed 2 and lost 10 on seed 1; judge
+  a change on two seeds.
+- **A measured time doesn't outlast its notes:** a crossing measured on scales (0.22 s) can't hold between sixteenths at 8 a
+  second; check that a measured gesture fits the notes it is applied to (the force on each note's own string).
+- **Check what a caller leaves out:** `violin_meditation.play` passes no string tensions; a mechanism that needs them must not
+  fall back to a placeholder silently (the bounce rode on a 1 N string). It passed no `force_scale` either: every take pressed
+  the G as the E until session 18.
+- **A control that steps while the bow is stuck plucks the string:** the bow's place (beta times a speaking length that steps at
+  each onset) and a dynamic falling to 0 between notes both did; legato masks it, a stopped bow (a louré's dot, a rest) doesn't.
+  When a tick is heard, read the controls sample by sample at it (`player.perform` alone takes seconds) before changing physics.
+- **A detector of ticks** (`scripts/violin_ticks.py TAKE [...] [--db 6]`): the 3 kHz high-passed sound's 2 ms energy over its ±50 ms median (+6 dB and up), with each burst's
+  time from the nearest onset and the bow's speed there; spiccato and tremolo takes burst at every stroke by nature.
+- **Per-string forces:** a string's Schelleng limits scale with its wave impedance; compare a string's notes' Helmholtz share
+  against another's at the same force, speed and beta before blaming the passage.
+
+- **A 78's transfer is off speed:** its pitch offset (Elman's +51 c) is its speed error, so its times need the same correction;
+  a tuning from a circular mean is known only modulo a semitone (it read -49 c for +51): pick the semitone with the score.
+- **Octaves fool a salience:** an acoustic recording keeps little above ~4 kHz, so a high note is nearly its fundamental and a
+  harmonic sum hands it to the octave below; contrasting with neighbours either confuses A4 with A5 or lets a D5 hold up a D6.
+  Match each note's harmonic comb by cosine similarity (`align.similarity`): wrong octaves lose both ways.
+- **A recording's onset is a slide's arrival:** the player's shift starts at its onset; compare slides with one measure on both
+  (`violin_elman.py slides --take`), and track a slide by the harmonic sum (its fundamental alone jumps note to note).
+- **A judged window must end where the bow leaves the string:** a short note's crossing away read "raucous" (session 19's A5);
+  read the slips per 20 ms before believing a class.
+
+## The work, in order (each item: measure, then build, then check against a reference)
+
+Done: gentle playing (sessions 6-7); the strings' losses (session 8); pizzicato by either hand (session 8); the
+finger's termination, the damping touch, the score's pizz. / arco, the careful left hand, the players' bow-change
+re-acceleration, a dynamic within each note, the phrase-arch rubato (session 9); articulations (sessions 10-11); the
+after-ring, the pull-off, the bow's noise measured, double stops and chords (session 12); spiccato, the bowed pitch measured,
+the E stop tried, held notes keeping their finger, the hiss at 0.03 (session 13); double stops' leftovers, off-the-string
+strokes' rest, ricochet (session 14); the afterlength and the E stop, spiccato's landing, the stick's modes, the bowed pitch's
+offset (session 15); the thermal law's hysteresis, the hair's modes, the Preludio in spiccato, flying staccato, a ricochet
+arpeggio (session 16); the user's session-16 calls, the louré judged as legato, the crossing on two seeds, the three-string
+bariolage (session 17); session 18: the louré's ticks (the bow's place jumping at note changes, the dynamic dropping before a
+rest: both fixed), spiccato's landing parked (the old corner and the rosin's heat in flight ruled out open loop), the bariolage's
+D-string bass (each string pressed by its impedance, adopted with the radiation refit); **session 19:** Elman's timing and vibrato
+per note from his 1919 recording (options), his slides measured (docs/VIOLIN_PLAN.md, "Elman's timing", "Elman's vibrato",
+"Elman's slides").
+
+Ask the user first (options left open):
+- the listening of session 19's takes (docs/VIOLIN_PLAN.md "Takes (2026-12-02, nineteenth session)": the score tempo, Elman's
+  timing, his timing and vibrato, Elman himself) and whether his timing and / or vibrato become the Méditation's default;
+- `FINGER_E_FIT` (kept off) and pure tuning (deferred) stand as the user decided in session 19.
+
+Parked (the user's, session 18): spiccato's landing two-slip phase (docs/VIOLIN_PLAN.md "Spiccato's landing, the old corner and
+the friction": every mechanism tried, five sessions). Reopen only with a new lead (the thermal law's form at a landing, or a
+recording / motion capture that resolves a landing).
+
+1. **Expression** (done: Elman's timing and per-note vibrato): **the score's fingerings with expressive slides** next (Elman's
+   five slides need both notes on one string and a shift that ends at the onset, audible: "Elman's slides"; the player's bar-5
+   quintuplet shifts its fourth finger a semitone back and forth); then longer slurs as an interpretation; up / down bow
+   planning and bow distribution beyond `BOW_PLAN`'s cap; MIDI CC for bow force, speed and position.
+2. **Repertoire:** the rest of the Preludio (bars 29-138; its chords in bars 134-135); the Méditation's bars 15-21 (the scan's
+   page 2,
+   `https://cantorion.org/download/723/97f10a31039b5e3061e4bce8667c7c7b/Tha%C3%AFs%20M%C3%A9ditation%20-%20Violin%2C%20Piano%20-%20Martin%20Pierre%20Marsick.pdf`);
+   the Bach Air (Mutopia id 242); more of Winter (bars 12-17's solo 32nds); Paganini's Caprice 24, variation 9 (left-hand pizz).
+   A reference for fast spiccato (8 a second) or flying staccato if one turns up.
+3. **Defects heard** (a backlog, measured before explained): the one burst left in both Méditation seeds at 36.55 s (+13-15 dB
+   in the 3 kHz band, the bow moving, 7 ms after an onset; since session 17 at least; session 19: it is bar 11's first F#5, the
+   F5 -> F#5 change into the pp a tempo, at 30.82 s on Elman's timing); the last note's lift at a take's end
+   (the louré 6-8 dB at -71 to -83 dB, Winter's trills +15-16 dB at -62 dB); one mid-stroke burst in Winter's tremolo (21.28 s,
+   +13 dB). The double stops', spiccato study's and pizz takes are still session 17's instrument: re-render before judging them.
+4. **Radiation and room:** docs/VIOLIN_PLAN.md "The listener" (L1-L3); build only on the user's go.
+5. **Live play** (last; its own plan first, `docs/VIOLIN_LIVE_PLAN.md`): the per-sample loop to circuitsim as a keyed medium.
+
+## At the end of every session
+
+- Update `docs/VIOLIN_PLAN.md`: a section per item, with numbers, what was ruled out, and the
+  Status.
+- Update the memory note `violin-build`.
+- Render listening files and tell the user their paths and what to listen for.
+- Rewrite this file's "The work" list to what remains.
+- Finish by giving the user a paste-ready prompt for the next session in the same form as the
+  one that started this one.
