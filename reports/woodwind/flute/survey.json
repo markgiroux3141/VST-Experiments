@@ -1,0 +1,395 @@
+{
+ "rows": [
+  {
+   "midi": 60,
+   "note": "C4",
+   "fingering": "C4",
+   "sounding_hz": 260.20334707181263,
+   "cents": -9.436804519551618,
+   "rms_pa": 0.018866001379395436,
+   "speaks": true
+  },
+  {
+   "midi": 61,
+   "note": "C#4",
+   "fingering": "C#4",
+   "sounding_hz": 274.80634157142174,
+   "cents": -14.90587221105628,
+   "rms_pa": 0.02050394496233033,
+   "speaks": true
+  },
+  {
+   "midi": 62,
+   "note": "D4",
+   "fingering": "D4",
+   "sounding_hz": 290.5347349455972,
+   "cents": -18.551441694308366,
+   "rms_pa": 0.023004794006093694,
+   "speaks": true
+  },
+  {
+   "midi": 63,
+   "note": "D#4",
+   "fingering": "D#4",
+   "sounding_hz": 309.10265783332886,
+   "cents": -11.300957305473105,
+   "rms_pa": 0.0258864440766848,
+   "speaks": true
+  },
+  {
+   "midi": 64,
+   "note": "E4",
+   "fingering": "E4/5",
+   "sounding_hz": 328.24682461739036,
+   "cents": -7.266962628294666,
+   "rms_pa": 0.028274140288386353,
+   "speaks": true
+  },
+  {
+   "midi": 65,
+   "note": "F4",
+   "fingering": "F4/5",
+   "sounding_hz": 348.43954515020414,
+   "cents": -3.914187165520634,
+   "rms_pa": 0.03125833474976027,
+   "speaks": true
+  },
+  {
+   "midi": 66,
+   "note": "F#4",
+   "fingering": "F#4/5",
+   "sounding_hz": 369.1666092935012,
+   "cents": -3.877746019793385,
+   "rms_pa": 0.03381096477976117,
+   "speaks": true
+  },
+  {
+   "midi": 67,
+   "note": "G4",
+   "fingering": "G4/5",
+   "sounding_hz": 390.96577541853037,
+   "cents": -4.5534425657373685,
+   "rms_pa": 0.0366005681773844,
+   "speaks": true
+  },
+  {
+   "midi": 68,
+   "note": "G#4",
+   "fingering": "G#4/5",
+   "sounding_hz": 414.8303401057607,
+   "cents": -1.9785308723017707,
+   "rms_pa": 0.04013122854089998,
+   "speaks": true
+  },
+  {
+   "midi": 69,
+   "note": "A4",
+   "fingering": "A4/5",
+   "sounding_hz": 439.45252471113497,
+   "cents": -2.155450025802175,
+   "rms_pa": 0.04482022304074401,
+   "speaks": true
+  },
+  {
+   "midi": 70,
+   "note": "A#4",
+   "fingering": "A#4/5",
+   "sounding_hz": 468.42963274257374,
+   "cents": 8.394583408453013,
+   "rms_pa": 0.04991641828314708,
+   "speaks": true
+  },
+  {
+   "midi": 71,
+   "note": "B4",
+   "fingering": "B4/5",
+   "sounding_hz": 495.98875939901313,
+   "cents": 7.364681694999214,
+   "rms_pa": 0.05337430372224621,
+   "speaks": true
+  },
+  {
+   "midi": 72,
+   "note": "C5",
+   "fingering": "C5/6",
+   "sounding_hz": 527.3628292743705,
+   "cents": 13.550836666868452,
+   "rms_pa": 0.05829589082436495,
+   "speaks": true
+  },
+  {
+   "midi": 73,
+   "note": "C#5",
+   "fingering": "C#5/6",
+   "sounding_hz": 563.2863078549245,
+   "cents": 27.637855738753817,
+   "rms_pa": 0.06303091193432304,
+   "speaks": true
+  },
+  {
+   "midi": 74,
+   "note": "D5",
+   "fingering": "D5",
+   "sounding_hz": 589.4919322496372,
+   "cents": 6.362253945438329,
+   "rms_pa": 0.011888372725340933,
+   "speaks": true
+  },
+  {
+   "midi": 75,
+   "note": "D#5",
+   "fingering": "D#5",
+   "sounding_hz": 622.0566957119173,
+   "cents": -0.5489361342853063,
+   "rms_pa": 0.0044989018207289835,
+   "speaks": true
+  },
+  {
+   "midi": 76,
+   "note": "E5",
+   "fingering": "E4/5",
+   "sounding_hz": 660.7321397382891,
+   "cents": 3.874398955730935,
+   "rms_pa": 0.009792294867612544,
+   "speaks": true
+  },
+  {
+   "midi": 77,
+   "note": "F5",
+   "fingering": "F4/5",
+   "sounding_hz": 701.0784658181876,
+   "cents": 6.486877898399058,
+   "rms_pa": 0.010216698545785547,
+   "speaks": true
+  },
+  {
+   "midi": 78,
+   "note": "F#5",
+   "fingering": "F#4/5",
+   "sounding_hz": 742.9312209067552,
+   "cents": 6.870157633848714,
+   "rms_pa": 0.012922189896671548,
+   "speaks": true
+  },
+  {
+   "midi": 79,
+   "note": "G5",
+   "fingering": "G4/5",
+   "sounding_hz": 786.7380702130372,
+   "cents": 6.055848174686332,
+   "rms_pa": 0.01269754932665253,
+   "speaks": true
+  },
+  {
+   "midi": 80,
+   "note": "G#5",
+   "fingering": "G#4/5",
+   "sounding_hz": 834.5859920575841,
+   "cents": 8.268618912296402,
+   "rms_pa": 0.013875945875927762,
+   "speaks": true
+  },
+  {
+   "midi": 81,
+   "note": "A5",
+   "fingering": "A4/5",
+   "sounding_hz": 883.9219003991741,
+   "cents": 7.698457278557916,
+   "rms_pa": 0.020447588358236502,
+   "speaks": true
+  },
+  {
+   "midi": 82,
+   "note": "A#5",
+   "fingering": "A#4/5",
+   "sounding_hz": 940.865712692594,
+   "cents": 15.78236215944727,
+   "rms_pa": 0.02145795194575125,
+   "speaks": true
+  },
+  {
+   "midi": 83,
+   "note": "B5",
+   "fingering": "B4/5",
+   "sounding_hz": 994.3780790885529,
+   "cents": 11.549162801515818,
+   "rms_pa": 0.010109227342831918,
+   "speaks": true
+  },
+  {
+   "midi": 84,
+   "note": "C6",
+   "fingering": "C5/6",
+   "sounding_hz": 1053.502185143527,
+   "cents": 11.541453230106002,
+   "rms_pa": 0.0028161027899470887,
+   "speaks": true
+  },
+  {
+   "midi": 85,
+   "note": "C#6",
+   "fingering": "C#5/6",
+   "sounding_hz": 1115.5581883507516,
+   "cents": 10.628406483420894,
+   "rms_pa": 0.0008257032356706191,
+   "speaks": false
+  },
+  {
+   "midi": 86,
+   "note": "D6",
+   "fingering": "D6",
+   "sounding_hz": 1178.1385977591435,
+   "cents": 5.1206089760186835,
+   "rms_pa": 3.288691937400003e-07,
+   "speaks": false
+  },
+  {
+   "midi": 87,
+   "note": "D#6",
+   "fingering": "D#6",
+   "sounding_hz": 400.1313602882338,
+   "cents": -1964.4357833245026,
+   "rms_pa": 9.177430642321364e-08,
+   "speaks": false
+  },
+  {
+   "midi": 88,
+   "note": "E6",
+   "fingering": "E6_split",
+   "sounding_hz": 423.916035033741,
+   "cents": -1964.4699819886043,
+   "rms_pa": 1.0949847211494093e-07,
+   "speaks": false
+  },
+  {
+   "midi": 89,
+   "note": "F6",
+   "fingering": "F6",
+   "sounding_hz": 451.68429219084356,
+   "cents": -1954.6265364566575,
+   "rms_pa": 6.566014820190579e-08,
+   "speaks": false
+  },
+  {
+   "midi": 90,
+   "note": "F#6",
+   "fingering": "F#6a",
+   "sounding_hz": 485.0884212121681,
+   "cents": -1931.1069361506843,
+   "rms_pa": 3.575118236702711e-08,
+   "speaks": false
+  },
+  {
+   "midi": 91,
+   "note": "G6",
+   "fingering": "G6",
+   "sounding_hz": 504.7541371906447,
+   "cents": -1962.3072318051604,
+   "rms_pa": 7.7206043092332e-09,
+   "speaks": false
+  },
+  {
+   "midi": 92,
+   "note": "G#6",
+   "fingering": "G#6",
+   "sounding_hz": 550.2001995634362,
+   "cents": -1913.0562329779455,
+   "rms_pa": 5.568439582117968e-09,
+   "speaks": false
+  },
+  {
+   "midi": 93,
+   "note": "A6",
+   "fingering": "A6",
+   "sounding_hz": 531.7236239586654,
+   "cents": -2072.192350056895,
+   "rms_pa": 3.3792210993374264e-09,
+   "speaks": false
+  },
+  {
+   "midi": 94,
+   "note": "A#6",
+   "fingering": "A#6",
+   "sounding_hz": 1409.3300489105848,
+   "cents": -484.6790980462983,
+   "rms_pa": 2.967601614859712e-09,
+   "speaks": false
+  },
+  {
+   "midi": 95,
+   "note": "B6",
+   "fingering": "B6",
+   "sounding_hz": 589.5324018059368,
+   "cents": -2093.518898170221,
+   "rms_pa": 2.934794810112326e-09,
+   "speaks": false
+  },
+  {
+   "midi": 96,
+   "note": "C7",
+   "fingering": "C7",
+   "sounding_hz": 4.540228219594888,
+   "cents": -10618.313874627993,
+   "rms_pa": 2.105667965288707e-09,
+   "speaks": false
+  },
+  {
+   "midi": 97,
+   "note": "C#7",
+   "fingering": "C#7",
+   "sounding_hz": 4.539073098425817,
+   "cents": -10718.75438982612,
+   "rms_pa": 2.2197401651550002e-09,
+   "speaks": false
+  },
+  {
+   "midi": 98,
+   "note": "D7",
+   "fingering": "D7",
+   "sounding_hz": 529.8560318680459,
+   "cents": -2578.283729700277,
+   "rms_pa": 1.958647898140022e-09,
+   "speaks": false
+  },
+  {
+   "midi": 99,
+   "note": "D#7",
+   "fingering": "D#7",
+   "sounding_hz": 4.548090940774948,
+   "cents": -10915.31833413669,
+   "rms_pa": 2.0112874784417616e-09,
+   "speaks": false
+  },
+  {
+   "midi": 100,
+   "note": "E7",
+   "fingering": "E7",
+   "sounding_hz": 4.55339622619951,
+   "cents": -11013.30005039058,
+   "rms_pa": 2.1294624305938744e-09,
+   "speaks": false
+  },
+  {
+   "midi": 101,
+   "note": "F7",
+   "fingering": "F7",
+   "sounding_hz": 601.7556728880692,
+   "cents": -2657.9908236447586,
+   "rms_pa": 2.1323737179113576e-09,
+   "speaks": false
+  },
+  {
+   "midi": 102,
+   "note": "F#7",
+   "fingering": "F#7",
+   "sounding_hz": 4.54025990576072,
+   "cents": -11218.301792420863,
+   "rms_pa": 1.619471083509975e-09,
+   "speaks": false
+  }
+ ],
+ "speaking": 25,
+ "of": 43,
+ "cents_mean": 2.517888694279064,
+ "cents_rms": 10.569391156892085
+}

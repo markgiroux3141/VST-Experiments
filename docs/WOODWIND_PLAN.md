@@ -1374,6 +1374,8 @@ dynamic; they keep theirs (C4 settles in 100-150 ms).
 
 ## Queued (the user's, 2026-11-29)
 
+The flute is its own plan since 2026-12-01: [FLUTE_PLAN.md](FLUTE_PLAN.md) (`jet.py`, `flute.py`).
+
 After the clarinet: brass (built: the trumpet and the tuba, above) and the double reeds (built:
 the oboe, above, parked; a bassoon is the same engine with its bore, its double reed's own
 figures and the boot's doubled holes).

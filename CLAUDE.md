@@ -411,6 +411,42 @@ settling at pp-ff, checked on three seeds), their soft layer searched again on t
 `dynamics.OBOE_HOLD_LIPS` empty. A run through C#4 4 failed notes of 108 (was 18); cost: the mf tone
 1.2 dB brighter above 4 kHz (D4 / F4's lighter lips).
 
+**The flute** ([docs/FLUTE_PLAN.md](docs/FLUTE_PLAN.md), started 2026-12-01, the user's ask: research,
+references, a replica, then relax and sweep where it falls short, then every articulation). Offline Python:
+`varimu/woodwind/jet.py` (the engine beside `air.py`: the played flute's warm air per node, a cork end, Dickens's
+large-hole and pad corrections, the embouchure riser with his empirical losses, Auvray / Terrien / de la Cuadra's
+jet drive, Fletcher's dead interval, a convection jitter), `varimu/woodwind/flute.py` (one measured Pearl PF-661,
+C foot, from Dickens's 2007 thesis; 14 controls with the Boehm linkages inferred and checked against his hole
+strings; Fletcher's median player), `scripts/flute_impedance_check.py` (the tube against UNSW's measured impedance
+of that flute: minima +2 c mean, ~8 c sd with the bench's stub fitted, 3.5 mm), `scripts/flute_study.py
+(--survey | --ab)` -> `reports/woodwind/flute/`, `tests/test_flute.py`; sources in `cache/woodwind/sources/flute/`,
+recordings in `real instrument samples/` (Iowa MIS flute the tone reference; TinySOL, Philharmonia, UNSW,
+good-sounds, Commons). Found: the jet-drive model on a full bore drives the low notes onto aeolian regimes (every
+published parameter set); Fletcher's dead interval and 20 % convection jitter (provisional) fix it: 25 of 43 notes
+in register (C4-C6), pitch rms 10.6 c untuned; the tone +13 / +24 dB too hissy above 4 / 8 kHz (the saturated jet
+and the jitter), the low h2 weak; the third octave silent at the medians. **FL1 (second session, same day; the plan's
+"FL1: what the search showed"):** `scripts/flute_embouchure.py (--explore NAME | --search --name N | --ab OUT)` ->
+`reports/woodwind/flute/embouchure/` (cells measured as Iowa is: register, noise between harmonics, h1-h8, bands). The
+hiss was the jitter alone, and jitter can't select regimes quietly (resonance k at 1.25 periods = harmonic k's phase
+noise); in its place **`jet.EDGE_AVERAGE`** (opt-in, default 0 = FL0: the jet's deflection averaged over Verge's
+interaction length delta_d, a sinc in the jet wave's wavelength; x1 provisional) holds C4-F4 off aeolian regimes with
+no jitter; Fletcher's receptivity also does but plays 33-50 c sharp (not adopted). `jet.TURB_HZ` (the breath
+turbulence's low-pass, default 5 kHz as before). The search (no jitter, averaging 1, B / h 0.75, breath turbulence
+0.003 b at 2.5 kHz on; Fletcher's medians x p 0.8-1.5, W 0.85-1.2, W / h 4-10, y0 / h 0.1-0.4; secure, closest to Iowa,
+then the lip coverage tunes): `search_v2` 26 of 26 C4-C#6 in register, 1.3 c rms, h1-h8 7.6 dB rms, bands 7.1 dB rms;
+A/B `reports/woodwind/flute/fl1_v2_vs_iowa_mf.wav`. Open: the third octave (D6 / E6 speak, G6 up the jet takes a lower
+resonance: Fletcher's 1.8 mm dead interval is half a top-octave jet), freezing the embouchures into a config. A
+passage (the user: single notes are hard to judge): `scripts/flute_sarabande.py [--vibrato]` ->
+`reports/woodwind/flute/sarabande/` (Bach's Sarabande BWV 1013 bars 1-16, Mutopia's public-domain edition as written, a
+first sketch of FL2's player, beside Goff's recording). The user: "it definitely sounds like a flute", the keys
+prominent, the top notes straining. The keys were clicks at note changes, fixed in the main flute (the user: fold them
+in): `jet.PAD_GAP_VISCOUS` (the pad gap's Poiseuille resistance) and `jet.CONVECTION = "launch"` (the jet's delay
+carried from its launch), the tongue closing over 4 ms; **`jet.py`'s defaults are FL1's** (TAU_JITTER 0, EDGE_AVERAGE 1,
+B_OVER_H 0.75, TURB_HZ 2.5 kHz, both fixes). The D5 level step was the listening point (abeam the middle, where the
+flute's balanced sources cancel): 'radiated' is now 1 m at 45 deg toward the head (`jet.LISTEN_*`; level curve vs Iowa
+2.3 dB rms, was 5.0; `simulate(observers=)` for other points). The straining: C6 / D6 took ~92 ms to speak; search v3
+(`search_v3`) adds speech (periods to 70 %, free to Grobben's 25) and steadiness to the cost.
+
 **The human voice** ([docs/VOICE_PLAN.md](docs/VOICE_PLAN.md), 2026-11-29/30, the user's ask after
 the woodwinds; **parked by the user 2026-11-30**: "a good experiment", still far from a real voice).
 Offline Python, `varimu/voice/` (outside the render cache key): a male and a female voice as one

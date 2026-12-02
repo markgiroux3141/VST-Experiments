@@ -134,3 +134,6 @@ data/schematics/wurlitzer_200a/*
 data/hrtf/*/*
 !data/hrtf/*/README.md
 reports/binaural/listen/
+
+# the flute search's per-cell dumps (regenerable: scripts/flute_embouchure.py --search)
+reports/woodwind/flute/embouchure/*_rows.json

@@ -61,7 +61,14 @@ OBOE_OCTAVES = {
 IOWA_TUBA = SAMPLES / "Iowa MIS tuba"
 TUBA_OCTAVES = {"C1B1": range(24, 36), "C2B2": range(36, 48), "C3C4": range(48, 61)}
 
+# The flute (web: https://theremin.music.uiowa.edu/MISflute.html): a concert C flute (model not
+# stated, a B foot: the scales start on B3), played by Sonja Feig (2000), anechoic, a KM 84,
+# 16 bit / 44.1 kHz, chromatic, concert pitch, with and without vibrato.
+IOWA_FLUTE = SAMPLES / "Iowa MIS flute"
+FLUTE_OCTAVES = {"B3B4": range(59, 72), "C5B5": range(72, 84), "C6B6": range(84, 96)}
+
 CLARINET = Set(IOWA, "BbClar", OCTAVES)
+FLUTE = Set(IOWA_FLUTE, "Flute.nonvib", FLUTE_OCTAVES)
 TUBA = Set(IOWA_TUBA, "Tuba", TUBA_OCTAVES, envelope_band_hz=(20.0, 1500.0), align_end=True)
 TRUMPET = Set(IOWA_TRUMPET, "Trumpet.novib", TRUMPET_OCTAVES)
 OBOE = Set(IOWA_OBOE, "Oboe", OBOE_OCTAVES)
