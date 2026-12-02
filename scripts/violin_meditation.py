@@ -118,7 +118,52 @@ SCORE = [
         ],
     ),
     (14, [("C6", 2, 28, ""), ("D6", 1, 29, "t"), ("E6", 1, 29, "t")]),  # C natural, più f
-    (15, [("F#6", 2.5, 30, "")]),  # f: the climax's first note, held to the end here
+    # f: the climax; the F#6 tied to an eighth (2.5 beats), D#6, a B major triplet down. Bars 15-21
+    # transcribed in session 20 (the scan's page 3: filled heads located by blob and mapped to the
+    # staff lines of their own column, the hollow heads, accidentals and ambiguous beams read by
+    # eye; checked against Elman's notes, docs/VIOLIN_PLAN.md "Bars 15-21")
+    (
+        15,
+        [
+            ("F#6", 2.5, 30, ""),
+            ("D#6", 0.5, 30, ""),
+            ("B5", T3, 31, ""),
+            ("F#5", T3, 31, ""),
+            ("D#5", T3, 31, ""),
+        ],
+    ),
+    (
+        16,
+        [
+            ("A5", 2 * T3, 32, ""),
+            ("G5", T3, 33, ""),
+            ("E5", T3, 33, ""),
+            ("B4", T3, 33, ""),
+            ("G4", T3, 33, ""),
+            ("F#5", 2 * T3, 34, ""),
+            ("E5", T3, 35, ""),
+            ("B4", T3, 35, ""),
+            ("G4", T3, 35, ""),
+            ("E4", T3, 35, ""),
+        ],
+    ),
+    (
+        17,
+        [
+            ("D5", 2 * T3, 36, ""),  # a cautionary natural (bar 15's D#s); Elman plays D5
+            ("A4", T3, 37, ""),
+            ("F#4", T3, 37, ""),
+            ("D4", T3, 37, ""),
+            ("A3", T3, 37, ""),
+            ("B3", 1, 38, ""),
+            ("C#4", 0.5, 38, ""),
+            ("D4", 0.5, 38, ""),
+        ],
+    ),  # p, a hairpin to bar 18's f
+    (18, [("E4", 2, 39, ""), ("F#4", 1, 40, "t"), ("G4", 1, 40, "t")]),  # f, expressif
+    (19, [("E4", 1, 41, "t"), ("F#4", 1, 41, "t"), ("B3", 1, 42, "t"), ("E4", 1, 42, "t")]),
+    (20, [("D4", 2, 43, ""), ("C#4", 2, 44, "")]),  # p, rall.
+    (21, [("D4", 4, 45, "")]),  # a tempo
 ]
 # velocity breakpoints (bar, beat, velocity), linear between: p, the hairpins, pp, più f, f
 DYNAMICS = [
@@ -133,23 +178,43 @@ DYNAMICS = [
     (13, 4, 0.6),
     (14, 0, 0.6),
     (15, 0, 0.72),
+    (16, 4, 0.72),
+    (17, 0, 0.3),
+    (18, 0, 0.7),
+    (19, 4, 0.7),
+    (20, 0, 0.3),
 ]
 # the excerpt's sections by bar (inclusive): the p theme, its hairpins, the pp restatement, the
 # climb to the climax
-SECTIONS = {"p": (3, 7), "hairpins": (8, 10), "pp": (11, 12), "climax": (13, 15)}
-RALL = {10: 0.8}  # bar -> tempo factor at the bar's end (from 1 at its start)
+SECTIONS = {
+    "p": (3, 7),
+    "hairpins": (8, 10),
+    "pp": (11, 12),
+    "climax": (13, 15),
+    "descent": (16, 17),
+    "close": (18, 21),
+}
+RALL = {10: 0.8, 20: 0.8}  # bar -> tempo factor at the bar's end (from 1 at its start)
 # Rubato (docs/VIOLIN_PLAN.md "Legato, the dynamic and rubato"): a tempo arch over each phrase,
 # slower at its ends and moving on in its middle (Todd, JASA 91, 1992, "The dynamics of
 # dynamics"; the KTH rule system's Phrase arch, Friberg 1995): the local tempo 1 + RUBATO (4 x (1
 # - x) - 2 / 3) at the phrase's position x (in beats), the phrase's mean tempo kept. The amount
 # is provisional (model knowledge: phrase-level tempo deviations of ~10-20 % in measured
 # performances); the phrases are the excerpt's sections.
-PHRASES = ((3, 6), (7, 10), (11, 12), (13, 15))
+PHRASES = ((3, 6), (7, 10), (11, 12), (13, 15), (16, 17), (18, 21))
 RUBATO = 0.15
 # Each note's dynamic moves while it sounds (``dynamic_curve``): the score's hairpins through the
 # note, and a swell on long notes (a messa di voce, + SWELL_VEL at its middle; provisional).
 SWELL_VEL = 0.06
 VIBRATO_DEPTH = 1.0  # a recording's vibrato's swing x this (``--vibrato-depth``)
+# Without a recording's per-note vibrato, every take's vibrato is the rules' (VN5a, the user's call
+# 2026-12-02, replacing the CNSM player's constant sine: docs/VIOLIN_PLAN.md "Vibrato rules"): each
+# note's swing from its features by ``varimu.violin.vibrato_rules`` in this style (a fitted
+# player's, ``config/violin/vibrato_rules.json``), at RULES_DEPTH of that player's level (None:
+# the style's default, Elman's 0.69); its long notes at an open string's pitch stopped. "" plays
+# the old sine (``player``'s VIBRATO_HZ / VIBRATO_CENTS, grown in over 0.3 s, through shifts).
+VIBRATO_RULES = "elman_1919"
+RULES_DEPTH: float | None = None
 SWELL_MIN_S = 0.9
 
 
@@ -348,11 +413,32 @@ def play(
         ornaments["articulations"] = sch.articulations
     if sch.chords:
         ornaments["chords"] = sch.chords
+    rules = None
     if sch.vibrato:
         # VIBRATO_DEPTH scales each note's swing (1 = the recording's)
         ornaments["vibrato_notes"] = [
             (t0, r, c * VIBRATO_DEPTH, *rest) for t0, r, c, *rest in sch.vibrato
         ]
+    elif VIBRATO_RULES:
+        from varimu.violin import vibrato_rules as vr
+
+        style = vr.style(VIBRATO_RULES, RULES_DEPTH)
+        starts = []
+        for b0, _b1 in pc.phrases:
+            k = next((j for j, nn in enumerate(notes) if nn[3] >= b0), None)
+            if k:
+                starts.append(notes[k][0])
+        feats = vr.schedule_features(sch, starts or None)
+        ornaments["vibrato_notes"] = vr.plan(feats, style)
+        stops = vr.stopped_open_notes(notes, marked=sch.articulations)
+        if stops:
+            ornaments["articulations"] = list(sch.articulations) + stops
+        rules = {
+            "style": VIBRATO_RULES,
+            "depth": style.depth,
+            "level_c": style.level_c,
+            "stopped_open": [(round(a, 3), k) for a, _b, k in stops],
+        }
     ctl, plan = player.perform(
         events,
         dur,
@@ -475,6 +561,7 @@ def play(
         "bow_change_dip_db": _bow_change_dips(out["radiated"], strokes, fs),
         "tremolo": sch.tremolo,
         "trills": sch.trills,
+        "vibrato_rules": rules,
         "notes": motions,
         # each note's time and place, for scripts/violin_soft.py's comparison with Iowa
         "note_times": [
@@ -526,13 +613,33 @@ def main() -> None:
     ap.add_argument("--swell", type=float, default=SWELL_VEL, help="the long notes' swell")
     ap.add_argument("--flat", action="store_true", help="each note at one dynamic (as before)")
     ap.add_argument("--timing", default=None, help="a recording's timing (elman_1919)")
-    ap.add_argument("--vibrato", default=None, help="a recording's vibrato per note (elman_1919)")
     ap.add_argument(
-        "--vibrato-depth", type=float, default=1.0, help="its swing x this (1 = the recording's)"
+        "--vibrato",
+        default="rules",
+        help="rules (VN5a's, the default), sine (the CNSM player's constant sine, as before "
+        "session "
+        "20) or a recording's per note (elman_1919)",
+    )
+    ap.add_argument(
+        "--style", default=VIBRATO_RULES, help="the rules' style (elman_1919, cnsm_soloist)"
+    )
+    ap.add_argument(
+        "--vibrato-depth",
+        type=float,
+        default=None,
+        help="a recording's per-note swing x this (default 1); with the rules, the style's level x "
+        "this (default its own: Elman's 0.69)",
     )
     ap.add_argument("--out", default=str(OUT))
     args = ap.parse_args()
-    globals().update(RUBATO=args.rubato, SWELL_VEL=args.swell, VIBRATO_DEPTH=args.vibrato_depth)
+    per_note = args.vibrato not in ("rules", "sine")
+    globals().update(
+        RUBATO=args.rubato,
+        SWELL_VEL=args.swell,
+        VIBRATO_DEPTH=1.0 if args.vibrato_depth is None or not per_note else args.vibrato_depth,
+        VIBRATO_RULES={"rules": args.style, "sine": ""}.get(args.vibrato, ""),
+        RULES_DEPTH=args.vibrato_depth if args.vibrato == "rules" else None,
+    )
     for kv in args.set:
         k, v = kv.split("=")
         # a comma list is a tuple (STRING_FORCE=G,D,A,E)
@@ -542,7 +649,7 @@ def main() -> None:
 
         vn.FINGER = dataclasses.replace(vn.FINGER, k_n_m=args.finger_k)
     play(
-        piece(args.timing, args.vibrato),
+        piece(args.timing, args.vibrato if per_note else None),
         tuple(args.bars),
         args.name,
         Path(args.out),

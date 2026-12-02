@@ -30,9 +30,11 @@ REC = ROOT / "real instrument samples" / "Elman 1919 Meditation" / "elman_1919_m
 OUT = ROOT / "reports" / "violin" / "elman"
 TIMING = ROOT / "config" / "violin" / "timing" / "elman_1919.json"
 VIB = ROOT / "config" / "violin" / "vibrato" / "elman_1919.json"
-# where bars 3-15 lie in the transfer (seconds, read off its pitch track: the violin enters at
-# ~7.7 s, bar 15's F#6 at ~49.5 s: the exit state takes what follows)
-SEARCH_S = (6.0, 51.0)
+# where bars 3-21 lie in the transfer (seconds, read off its pitch track: the violin enters at
+# ~7.7 s, bar 15's F#6 at ~49.5 s, bar 21's D4 ends at ~73.7 s: the exit state takes what
+# follows; bars 3-15 until session 20, SEARCH_S then (6.0, 51.0))
+SEARCH_S = (6.0, 75.0)
+BARS = (3, 21)
 # the transfer's speed assumes Elman tuned to A440 (provisional: model knowledge, US concert
 # pitch by 1919; Victor's recording speed and the transfer's are not documented)
 A_REF_HZ = 440.0
@@ -65,7 +67,7 @@ def cmd_align(args) -> None:
     x, fs = load()
     sp = align.spectrogram(x, fs)
     f = (sp.t_s >= SEARCH_S[0]) & (sp.t_s <= SEARCH_S[1])
-    notes = score_notes()
+    notes = score_notes(BARS)
     midis = [n[5] for n in notes]
     tune = align.tuning_cents(sp, f, midis)
     print(f"tuning {tune:+.1f} c re A440 -> the transfer runs x {2 ** (tune / 1200):.4f}")
@@ -103,7 +105,7 @@ def cmd_align(args) -> None:
         "speed_correction": round(speed, 5),
         "speed_source": "provisional: model knowledge (Elman at A440; the transfer's pitch "
         "offset taken as its speed error)",
-        "bars": [3, 15],
+        "bars": list(BARS),
         "notes": rows,
     }
     TIMING.write_bytes(json.dumps(meta, indent=1, ensure_ascii=False).encode("utf-8"))

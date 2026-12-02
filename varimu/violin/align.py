@@ -53,17 +53,18 @@ class Spectrogram:
     level_db: np.ndarray
 
 
-def spectrogram(x: np.ndarray, fs: float) -> Spectrogram:
-    win = np.hanning(N_FFT)
-    n = 1 + (len(x) - N_FFT) // HOP
-    idx = np.arange(N_FFT)[None, :] + HOP * np.arange(n)[:, None]
+def spectrogram(x: np.ndarray, fs: float, n_fft: int = N_FFT, hop: int = HOP) -> Spectrogram:
+    """Log-magnitude STFT (``n_fft`` Hann windows every ``hop`` samples) and each frame's level."""
+    win = np.hanning(n_fft)
+    n = 1 + (len(x) - n_fft) // hop
+    idx = np.arange(n_fft)[None, :] + hop * np.arange(n)[:, None]
     frames = x[idx] * win
     mag = np.abs(np.fft.rfft(frames, axis=1))
     ref = np.percentile(mag.max(axis=1), 95)
     logmag = np.log1p(mag / ref * 1000.0)
     level = 10 * np.log10(np.mean(frames**2, axis=1) + 1e-20)
-    t = (np.arange(n) * HOP + N_FFT / 2) / fs
-    return Spectrogram(t, np.fft.rfftfreq(N_FFT, 1 / fs), logmag, level)
+    t = (np.arange(n) * hop + n_fft / 2) / fs
+    return Spectrogram(t, np.fft.rfftfreq(n_fft, 1 / fs), logmag, level)
 
 
 def salience(sp: Spectrogram, midi: float, tuning_cents: float, vib_cents: float = VIB_CENTS):

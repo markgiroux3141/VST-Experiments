@@ -1,0 +1,119 @@
+{
+ "elman": {
+  "constant (hand only)": {
+   "level_c": 26.156560235868366,
+   "rate_hz": 6.795984543989437,
+   "dyn": 0.0,
+   "phrase_end_db": 0.0,
+   "fast_half_hz": 99.0,
+   "depth": 1.0,
+   "name": "constant (hand only)",
+   "fast_none_hz": 6.0,
+   "fast_none_s": 0.2,
+   "fit_db": 2.6020405434636116,
+   "held_out_db": 2.7807098525461162,
+   "held_out_med_db": 0.7395021352961342
+  },
+  "+ passagework": {
+   "level_c": 26.156560235868366,
+   "rate_hz": 6.795984543989437,
+   "dyn": 0.0,
+   "phrase_end_db": 0.0,
+   "fast_half_hz": 99.0,
+   "depth": 1.0,
+   "name": "+ passagework",
+   "fast_none_hz": 6.0,
+   "fast_none_s": 0.2,
+   "fit_db": 2.6020405434636116,
+   "held_out_db": 2.7807098525461162,
+   "held_out_med_db": 0.7395021352961342
+  },
+  "+ dynamic": {
+   "level_c": 26.94765619116943,
+   "rate_hz": 6.795984543989437,
+   "dyn": 1.0,
+   "phrase_end_db": 0.0,
+   "fast_half_hz": 99.0,
+   "depth": 1.0,
+   "name": "+ dynamic",
+   "fast_none_hz": 6.0,
+   "fast_none_s": 0.2,
+   "fit_db": 2.3527699174709538,
+   "held_out_db": 2.671665557737847,
+   "held_out_med_db": -0.8485663009578135
+  },
+  "+ phrase end": {
+   "level_c": 26.76582479153355,
+   "rate_hz": 6.795984543989437,
+   "dyn": 0.0,
+   "phrase_end_db": -3.0,
+   "fast_half_hz": 99.0,
+   "depth": 1.0,
+   "name": "+ phrase end",
+   "fast_none_hz": 6.0,
+   "fast_none_s": 0.2,
+   "fit_db": 2.5237793499045487,
+   "held_out_db": 2.9469372975021653,
+   "held_out_med_db": 1.1700740667770564
+  },
+  "+ dynamic + phrase end": {
+   "level_c": 27.575347738814752,
+   "rate_hz": 6.795984543989437,
+   "dyn": 1.0,
+   "phrase_end_db": -3.0,
+   "fast_half_hz": 99.0,
+   "depth": 1.0,
+   "name": "+ dynamic + phrase end",
+   "fast_none_hz": 6.0,
+   "fast_none_s": 0.2,
+   "fit_db": 2.231632334340949,
+   "held_out_db": 2.734934387969674,
+   "held_out_med_db": -1.0485663009578128
+  }
+ },
+ "cnsm": {
+  "constant (hand only)": {
+   "level_c": 9.072178445417952,
+   "rate_hz": 5.75,
+   "dyn": 0.0,
+   "phrase_end_db": 0.0,
+   "fast_half_hz": 99.0,
+   "depth": 1.0,
+   "name": "constant (hand only)",
+   "fast_none_hz": 6.0,
+   "fast_none_s": 0.2,
+   "fit_db": 6.945243962630991
+  },
+  "+ passagework": {
+   "level_c": 9.072178445417952,
+   "rate_hz": 5.75,
+   "dyn": 0.0,
+   "phrase_end_db": 0.0,
+   "fast_half_hz": 99.0,
+   "depth": 1.0,
+   "name": "+ passagework",
+   "fast_none_hz": 6.0,
+   "fast_none_s": 0.2,
+   "fit_db": 6.945243962630991
+  },
+  "+ phrase end": {
+   "level_c": 8.900617272150003,
+   "rate_hz": 5.75,
+   "dyn": 0.0,
+   "phrase_end_db": 4.5,
+   "fast_half_hz": 99.0,
+   "depth": 1.0,
+   "name": "+ phrase end",
+   "fast_none_hz": 6.0,
+   "fast_none_s": 0.2,
+   "fit_db": 6.885723228828135
+  }
+ },
+ "excerpt_factor": {
+  "Mozart": 0.932,
+  "Glazounov": 1.593,
+  "Sibelius": 0.927,
+  "Bach": 0.759,
+  "Tchaikovsky": 1.155
+ }
+}

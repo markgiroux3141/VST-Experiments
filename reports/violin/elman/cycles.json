@@ -1,440 +1,221 @@
 {
  "elman": {
-  "notes": 24,
-  "half_cycles": 386,
+  "notes": 38,
+  "half_cycles": 595,
   "swing_from_onset": [
    [
     0,
     0.1,
-    16,
-    21.7
+    27,
+    27.8
    ],
    [
     0.1,
     0.2,
-    25,
-    28.6
+    40,
+    32.3
    ],
    [
     0.2,
     0.3,
-    24,
-    31.4
-   ],
-   [
-    0.3,
-    0.5,
-    63,
-    34.1
-   ],
-   [
-    0.5,
-    1.2,
-    160,
-    34.2
-   ],
-   [
-    1.2,
-    9,
-    98,
-    30.7
-   ]
-  ],
-  "swing_before_end": [
-   [
-    0,
-    0.1,
-    17,
-    22.3
-   ],
-   [
-    0.1,
-    0.2,
-    30,
-    26.9
-   ],
-   [
-    0.2,
-    0.4,
-    59,
-    33.1
-   ],
-   [
-    0.4,
-    9,
-    280,
-    33.1
-   ]
-  ],
-  "swing_cv_median": 0.213,
-  "rise_over_fall_median": 0.985,
-  "period_sd_median": 0.094,
-  "swing_lag1_median": 0.33,
-  "period_lag1_median": 0.004
- },
- "meditation_elman_vib": {
-  "notes": 24,
-  "half_cycles": 389,
-  "swing_from_onset": [
-   [
-    0,
-    0.1,
-    19,
-    40.0
-   ],
-   [
-    0.1,
-    0.2,
-    24,
-    29.8
-   ],
-   [
-    0.2,
-    0.3,
-    31,
-    31.7
-   ],
-   [
-    0.3,
-    0.5,
-    63,
+    41,
     36.0
    ],
    [
+    0.3,
+    0.5,
+    95,
+    35.9
+   ],
+   [
     0.5,
     1.2,
-    154,
-    34.6
+    224,
+    36.5
    ],
    [
     1.2,
     9,
-    98,
-    31.4
+    168,
+    32.4
    ]
   ],
   "swing_before_end": [
    [
     0,
     0.1,
-    18,
-    28.7
+    27,
+    32.2
    ],
    [
     0.1,
     0.2,
-    34,
-    32.9
+    51,
+    30.7
    ],
    [
     0.2,
     0.4,
-    60,
-    31.6
-   ],
-   [
-    0.4,
-    9,
-    277,
-    34.3
-   ]
-  ],
-  "swing_cv_median": 0.184,
-  "rise_over_fall_median": 1.087,
-  "period_sd_median": 0.083,
-  "swing_lag1_median": 0.157,
-  "period_lag1_median": -0.125
- },
- "meditation_elman_vib_take2": {
-  "notes": 24,
-  "half_cycles": 377,
-  "swing_from_onset": [
-   [
-    0,
-    0.1,
-    19,
-    46.0
-   ],
-   [
-    0.1,
-    0.2,
-    23,
-    31.0
-   ],
-   [
-    0.2,
-    0.3,
-    30,
+    88,
     34.4
    ],
    [
-    0.3,
-    0.5,
-    57,
-    32.1
-   ],
-   [
-    0.5,
-    1.2,
-    145,
-    33.6
-   ],
-   [
-    1.2,
-    9,
-    103,
-    32.3
-   ]
-  ],
-  "swing_before_end": [
-   [
-    0,
-    0.1,
-    19,
-    27.1
-   ],
-   [
-    0.1,
-    0.2,
-    24,
-    32.4
-   ],
-   [
-    0.2,
-    0.4,
-    61,
-    33.1
-   ],
-   [
     0.4,
     9,
-    273,
-    33.4
+    429,
+    34.7
    ]
   ],
-  "swing_cv_median": 0.16,
-  "rise_over_fall_median": 1.127,
-  "period_sd_median": 0.082,
-  "swing_lag1_median": 0.243,
-  "period_lag1_median": -0.25
+  "swing_cv_median": 0.217,
+  "rise_over_fall_median": 1.013,
+  "period_sd_median": 0.094,
+  "swing_lag1_median": 0.288,
+  "period_lag1_median": -0.266
  },
- "meditation_elman_vib60": {
-  "notes": 24,
-  "half_cycles": 389,
+ "meditation_rules_elman": {
+  "notes": 38,
+  "half_cycles": 616,
   "swing_from_onset": [
    [
     0,
     0.1,
-    21,
-    33.8
+    31,
+    38.1
    ],
    [
     0.1,
     0.2,
-    26,
+    41,
     19.0
    ],
    [
     0.2,
     0.3,
-    29,
+    51,
     20.6
    ],
    [
     0.3,
     0.5,
-    62,
-    23.4
+    99,
+    21.6
    ],
    [
     0.5,
     1.2,
-    151,
-    21.5
+    218,
+    21.6
    ],
    [
     1.2,
     9,
-    100,
-    19.6
+    176,
+    17.7
    ]
   ],
   "swing_before_end": [
    [
     0,
     0.1,
-    20,
-    17.4
+    28,
+    16.1
    ],
    [
     0.1,
     0.2,
-    29,
-    21.4
+    49,
+    21.5
    ],
    [
     0.2,
     0.4,
-    61,
-    22.2
+    102,
+    22.0
    ],
    [
     0.4,
     9,
-    279,
-    21.4
+    437,
+    20.1
    ]
   ],
-  "swing_cv_median": 0.216,
-  "rise_over_fall_median": 0.98,
-  "period_sd_median": 0.088,
-  "swing_lag1_median": 0.034,
-  "period_lag1_median": 0.045
+  "swing_cv_median": 0.238,
+  "rise_over_fall_median": 0.955,
+  "period_sd_median": 0.081,
+  "swing_lag1_median": -0.041,
+  "period_lag1_median": 0.055
  },
- "meditation_elman_vib60_take2": {
-  "notes": 24,
-  "half_cycles": 375,
+ "meditation_rules_elman_take2": {
+  "notes": 38,
+  "half_cycles": 621,
   "swing_from_onset": [
    [
     0,
     0.1,
-    21,
+    31,
     36.6
    ],
    [
     0.1,
     0.2,
-    30,
-    20.6
+    39,
+    22.7
    ],
    [
     0.2,
     0.3,
-    27,
-    21.0
+    48,
+    21.5
    ],
    [
     0.3,
     0.5,
-    57,
-    23.0
+    96,
+    22.2
    ],
    [
     0.5,
     1.2,
-    143,
-    22.1
-   ],
-   [
-    1.2,
-    9,
-    97,
-    20.6
-   ]
-  ],
-  "swing_before_end": [
-   [
-    0,
-    0.1,
-    18,
-    18.8
-   ],
-   [
-    0.1,
-    0.2,
-    25,
-    20.0
-   ],
-   [
-    0.2,
-    0.4,
-    57,
-    23.2
-   ],
-   [
-    0.4,
-    9,
-    275,
+    231,
     21.8
-   ]
-  ],
-  "swing_cv_median": 0.219,
-  "rise_over_fall_median": 1.153,
-  "period_sd_median": 0.088,
-  "swing_lag1_median": 0.377,
-  "period_lag1_median": 0.051
- },
- "meditation_elman": {
-  "notes": 24,
-  "half_cycles": 370,
-  "swing_from_onset": [
-   [
-    0,
-    0.1,
-    19,
-    30.6
-   ],
-   [
-    0.1,
-    0.2,
-    21,
-    12.1
-   ],
-   [
-    0.2,
-    0.3,
-    35,
-    14.4
-   ],
-   [
-    0.3,
-    0.5,
-    51,
-    16.3
-   ],
-   [
-    0.5,
-    1.2,
-    145,
-    15.4
    ],
    [
     1.2,
     9,
-    99,
-    16.1
+    176,
+    20.7
    ]
   ],
   "swing_before_end": [
    [
     0,
     0.1,
-    19,
-    16.5
+    33,
+    16.8
    ],
    [
     0.1,
     0.2,
-    28,
-    16.5
+    43,
+    21.1
    ],
    [
     0.2,
     0.4,
-    58,
-    15.8
+    99,
+    21.9
    ],
    [
     0.4,
     9,
-    265,
-    15.9
+    446,
+    22.7
    ]
   ],
-  "swing_cv_median": 0.221,
-  "rise_over_fall_median": 0.967,
-  "period_sd_median": 0.045,
-  "swing_lag1_median": -0.237,
-  "period_lag1_median": -0.13
+  "swing_cv_median": 0.224,
+  "rise_over_fall_median": 1.128,
+  "period_sd_median": 0.068,
+  "swing_lag1_median": 0.246,
+  "period_lag1_median": -0.135
  }
 }
