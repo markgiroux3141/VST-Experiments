@@ -23,6 +23,7 @@ Per phrase (the notes between two breaths, one simulation each), the player:
 from __future__ import annotations
 
 import json
+import math
 from dataclasses import dataclass, replace
 from pathlib import Path
 
@@ -82,6 +83,54 @@ class Cells:
 
     def of(self, midi: int) -> dict:
         return self.by_midi[min(self.by_midi, key=lambda m: abs(m - midi))]
+
+
+# A dynamic as a blend of two cell sets (HANDOFF_FLUTE_ADOPT.md step 4; the oboe's pp / mf
+# pattern): each note's soft (pp) and loud (mf) cells, searched with their own level lines and
+# tuned on their own coverage (``scripts/flute_search.py``), mixed by a share. A note's share is
+# the piece's base share plus its dynamic over BLEND_SPAN_DB (the searched cells' mf step,
+# flute_search.LEVEL_MF_DB) stretched by BLEND_GAIN (the interpretation's notes vary 1.4 dB sd on
+# the approved take, Goff's 3.1). Breath, jet length, lip opening (in log), aim and coverage all
+# blend, so the pitch holds as the breath changes (each end tuned at its own breath). This
+# replaces ``dynamic_scales``' equal scaling of breath and lips, the mechanism of the soft notes'
+# over-driven tone (narrow lips: the jet swings past the edge).
+BLEND_SPAN_DB = 6.0
+BLEND_GAIN = 2.0  # design: chosen (toward Goff's spread)
+
+
+@dataclass
+class Blend:
+    """Two cell sets and a piece's base share (0 = the soft set, 1 = the loud)."""
+
+    soft: Cells
+    loud: Cells
+    base: float = 0.35
+
+    def share(self, dyn_db: float) -> float:
+        return float(np.clip(self.base + BLEND_GAIN * dyn_db / BLEND_SPAN_DB, 0.0, 1.0))
+
+    def at(self, midi: int, dyn_db: float) -> tuple[dict, float]:
+        """The blended cell and its breath (x Fletcher's median) for a note at a dynamic."""
+        s = self.share(dyn_db)
+        a, b = self.soft.of(midi), self.loud.of(midi)
+        pa, pb = self.soft.breath(midi), self.loud.breath(midi)
+        ha, hb = a["w"] / a["wh"], b["w"] / b["wh"]
+        w = (1 - s) * a["w"] + s * b["w"]
+        h = math.exp((1 - s) * math.log(ha) + s * math.log(hb))
+        c = {
+            "w": w,
+            "wh": w / h,
+            "yh": (1 - s) * a.get("yh", fl.Y0_OVER_H) + s * b.get("yh", fl.Y0_OVER_H),
+            "window_r": (1 - s) * a.get("window_r", fl.WINDOW_R_M)
+            + s * b.get("window_r", fl.WINDOW_R_M),
+        }
+        return c, (1 - s) * pa + s * pb
+
+    def breath(self, midi: int) -> float:
+        return self.at(midi, 0.0)[1]
+
+    def of(self, midi: int) -> dict:
+        return self.at(midi, 0.0)[0]
 
 
 def cell_embouchure(midi: int, c: dict, p: float) -> fl.Embouchure:
@@ -152,7 +201,7 @@ def note_scales(midi: int, dyn_db: float, base: float = BASE_P) -> tuple[float, 
     return ps, hs
 
 
-def controls(phrase: list[Played], cells: Cells, style: Style, seed: int, turb: float,
+def controls(phrase: list[Played], cells: Cells | Blend, style: Style, seed: int, turb: float,
              vibrato: bool = True, scales: list[tuple[float, float]] | None = None,
              ) -> jet.JetControls:  # fmt: skip
     """One phrase's controls, its first onset at t = 0 (``scales``: each note's (breath, lip
@@ -168,8 +217,14 @@ def controls(phrase: list[Played], cells: Cells, style: Style, seed: int, turb: 
     keys = ("pressure_pa", "jet_w_m", "lip_h_m", "y0_m", "window_r_m", "face")
     embs, fingers = [], []
     for k, p in enumerate(phrase):
-        ps, hs = scales[k] if scales else note_scales(p.midi, p.dyn_db, cells.breath(p.midi))
-        e = cell_embouchure(p.midi, cells.of(p.midi), ps)
+        if scales:
+            (ps, hs), c = scales[k], cells.of(p.midi)
+        elif isinstance(cells, Blend):
+            (c, ps), hs = cells.at(p.midi, p.dyn_db), 1.0
+        else:
+            ps, hs = note_scales(p.midi, p.dyn_db, cells.breath(p.midi))
+            c = cells.of(p.midi)
+        e = cell_embouchure(p.midi, c, ps)
         e = replace(e, lip_h_m=e.lip_h_m * hs, y0_m=e.y0_m * hs)  # the aim keeps its y0 / h
         embs.append([getattr(e, k) for k in keys])
         fingers.append(fl.lifts_of(fl.holes_of(fl.DICKENS_STRINGS[fl.CHART[p.midi][0]]), flute))

@@ -950,7 +950,9 @@ def simulate(
             arg = (eta - float(ctl.y0_m[i])) / bj
             g_now = bj * uj * math.tanh(arg)
             if JET_NOISE_PULSED:
-                g_now += JET_NOISE * bj * uj * nf[i] / math.cosh(arg) ** 2
+                # sech^2, its argument clamped: a throttled jet's tiny b overflowed cosh
+                # (OverflowError; the Rust loop's f64 cosh goes to inf, sech^2 to 0, the same).
+                g_now += JET_NOISE * bj * uj * nf[i] / math.cosh(min(abs(arg), 300.0)) ** 2
             else:
                 g_now += JET_NOISE * bj * uj * nf[i]
             if FRONT:

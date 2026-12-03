@@ -1,10 +1,11 @@
-"""Held notes on the jet with its constants set for one run, and a look inside
-(docs/fable/FLUTE_TONE_FABLE.md "Experiments").
+"""Held notes on the jet with its constants set for one run, and a look inside (the flute's
+checks: ``scripts/flute_levers.py``, ``flute_rise_times.py``; first written for
+docs/fable/FLUTE_TONE_FABLE.md "Experiments").
 
-``jet.py``'s constants are module state; ``consts`` sets them for one call and restores them
-(the handoff's ground rule: the defaults stay). ``held`` returns the simulation and, from its
-own outputs, the jet's state: how far the jet swings past the edge (eta / b), the flux's
-harmonics (the source before the tube), the window's flow and the radiated tone.
+``jet.py``'s constants are module state; ``consts`` sets them for one call and restores them.
+``held`` returns the simulation and, from its own outputs, the jet's state: how far the jet swings
+past the edge (eta / b), the flux's harmonics (the source before the tube), the window's flow and
+the radiated tone. ``main_cells`` are the main flute's (config/woodwind/flute.json).
 """
 
 from __future__ import annotations
@@ -18,16 +19,13 @@ import numpy as np
 from scipy import signal
 
 from varimu.woodwind import flute as fl
+from varimu.woodwind import flute_tone as tone
 from varimu.woodwind import jet
 from varimu.woodwind.air import FS_SIM, hz
-from varimu.woodwind.fable import tone
 
 REPO = Path(__file__).resolve().parents[3]
 EMB = REPO / "reports" / "woodwind" / "flute" / "embouchure"
 CELL_KEYS = ("p", "w", "wh", "yh", "window_r", "face")
-# The two tone states (scripts/flute_play.py's TONES): the jet's constants over the searches'.
-TONE_B = {"B_OVER_H": 0.75, "JET_NOISE": 0.0, "ETA_SAT": 0.0, "JET_NOISE_PULSED": False}
-TONE_NOW = {"B_OVER_H": 1.3, "JET_NOISE": 0.06, "ETA_SAT": 1.5, "JET_NOISE_PULSED": True}
 
 
 @contextlib.contextmanager
@@ -41,6 +39,11 @@ def consts(**kw):
     finally:
         for k, v in old.items():
             setattr(jet, k, v)
+
+
+def main_cells() -> dict[int, dict]:
+    """The main flute's cells (``flute.main_flute``), as ``cells`` reads a search's."""
+    return {m: {k: c[k] for k in CELL_KEYS if k in c} for m, c in fl.main_flute().cells.items()}
 
 
 def cells(names: str) -> dict[int, dict]:

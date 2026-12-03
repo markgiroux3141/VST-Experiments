@@ -32,13 +32,17 @@ os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from varimu.woodwind import flute as fl  # noqa: E402
+from varimu.woodwind import flute_lab as jetx  # noqa: E402
 from varimu.woodwind import flute_player as fp  # noqa: E402
 from varimu.woodwind import reference as ref  # noqa: E402
 from varimu.woodwind.air import FS_SIM  # noqa: E402
-from varimu.woodwind.fable import jetx  # noqa: E402
 
 OUT = Path(__file__).resolve().parents[1] / "reports" / "woodwind" / "fable" / "flute_tone"
-ERN = {**jetx.TONE_B, "ALPHA_I_H": 0.195, "DELTA_D_SCALE": 2.25}
+# The jet before 2026-12-02's adoption ("b": the discovery's starting point, jet.py's defaults then,
+# kept here to reproduce the record) and the measured growth on it.
+TONE_B = {"B_OVER_H": 0.75, "JET_NOISE": 0.0, "ETA_SAT": 0.0, "JET_NOISE_PULSED": False,
+          "ALPHA_I_H": 0.4, "DELTA_D_SCALE": 1.0}  # fmt: skip
+ERN = {**TONE_B, "ALPHA_I_H": 0.195, "DELTA_D_SCALE": 2.25}
 SECONDS = 1.3
 FS = 48_000
 
@@ -90,7 +94,7 @@ def _write(name: str, parts: list[np.ndarray]) -> None:
 def dynamics() -> None:
     cells = jetx.cells("search_v5,search_v4a")
     jobs = []
-    for tone, consts in (("b", jetx.TONE_B), ("ern", ERN)):
+    for tone, consts in (("b", TONE_B), ("ern", ERN)):
         for m in (67, 74, 81):
             for d in (-4.0, 0.0, 4.0):
                 p_abs, hs = fp.dynamic_scales(d, cells[m]["p"])
@@ -153,7 +157,7 @@ def real() -> None:
     soft, mf = _fable_cells("search_ern_pp"), _fable_cells("search_ern_mf")
     jobs = []
     for m in notes:
-        jobs.append({"key": f"b/{m}", "midi": m, "cell": b[m], "consts": jetx.TONE_B})
+        jobs.append({"key": f"b/{m}", "midi": m, "cell": b[m], "consts": TONE_B})
         jobs.append({"key": f"soft/{m}", "midi": m, "cell": soft[m], "consts": ERN})
         jobs.append({"key": f"mf/{m}", "midi": m, "cell": mf[m], "consts": ERN})
     with ProcessPoolExecutor(6) as ex:

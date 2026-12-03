@@ -38,7 +38,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import fable_flute_growth as fg  # noqa: E402
 
-from varimu.woodwind.fable import jetx  # noqa: E402
+from varimu.woodwind import flute_lab as jetx  # noqa: E402
 
 OUT = fg.OUT
 SCALES = (0.5, 0.7, 1.0, 1.4, 2.0, 2.8, 4.0)

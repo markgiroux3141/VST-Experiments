@@ -31,8 +31,9 @@ from scipy import signal
 
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 
+from varimu.woodwind import flute_lab as jetx
+from varimu.woodwind import flute_tone as tone  # noqa: E402
 from varimu.woodwind.air import FS_SIM  # noqa: E402
-from varimu.woodwind.fable import jetx, tone  # noqa: E402
 
 OUT = Path(__file__).resolve().parents[1] / "reports" / "woodwind" / "fable" / "flute_tone"
 REFS = ("iowa_nonvib_pp", "iowa_nonvib_mf", "tinysol_pp", "tinysol_mf")

@@ -1,21 +1,24 @@
 """How fast real flutes speak, measured as the model's speech is
 (docs/fable/FLUTE_TONE_FABLE.md "Experiments": the speech target).
 
-    uv run --extra fast --extra listen python scripts/fable_flute_attacks.py
+    uv run --extra fast --extra listen python scripts/flute_rise_times.py
 
 The searches cost a cell's speech beyond 25 periods (``flute_embouchure.SPEAK_FREE_CYCLES``,
 after Grobben's 20-25 cycles for a staccato), which pushed the jet's growth up (ALPHA_I_H 0.3 ->
 0.4) and the cells to W / h 10. Here the fundamental's rise is read off single recorded notes
 (TinySOL ordinario pp / mf / ff, Philharmonia "normal" notes) the same way: the fundamental's
 envelope (+-15 %, 4 ms smoothing) from 5 % to 70 % of its held level, in ms and in periods. The
-5 % start makes it independent of where a recording's silence ends; the model's notes are read
-the same way (the "b" cells and, if present, the measured-growth cells).
+5 % start makes it independent of where a recording's silence ends; the main flute's held notes
+(config/woodwind/flute.json, from silence) are read the same way, and ``--emb`` adds a search's.
 
-Writes reports/woodwind/fable/flute_tone/attacks.json and prints medians per register.
+Writes reports/woodwind/flute/tone/attacks.json and prints medians per register. The real flutes:
+about 50 periods at pp, 30 at mf, 20 at ff (the search's speech target, HANDOFF_FLUTE_ADOPT.md
+step 3).
 """
 
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import sys
@@ -28,10 +31,12 @@ from scipy import signal
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-import fable_flute_survey as sv  # noqa: E402
+import flute_tone_survey as sv  # noqa: E402
 
+from varimu.woodwind import flute as fl  # noqa: E402
+from varimu.woodwind import flute_lab as jetx
+from varimu.woodwind import flute_tone as tone  # noqa: E402
 from varimu.woodwind.air import FS_SIM, hz  # noqa: E402
-from varimu.woodwind.fable import jetx, tone  # noqa: E402
 
 OUT = sv.OUT
 REGISTERS = (("C4-B4", 60, 71), ("C5-F#5", 72, 78), ("G5-B5", 79, 83), ("C6-E6", 84, 88))
@@ -73,11 +78,14 @@ def _real(item: tuple[str, int, str]) -> tuple[str, int, dict | None]:
 
 def _model(job: tuple[str, int, dict, dict]) -> tuple[str, int, dict | None]:
     name, m, cell, consts = job
-    out = jetx.held(m, cell, seconds=0.9, **consts)
+    out = jetx.held(m, cell, seconds=0.9, turb=fl.main_flute().turb, **consts)
     return name, m, rise(out["radiated"], FS_SIM, m)
 
 
 def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--emb", nargs="*", default=[], help="searches whose cells are read too")
+    a = ap.parse_args()
     items = []
     for dyn in ("pp", "mf", "ff"):
         items += [(f"tinysol_{dyn}", m, p) for m, p in sv.tinysol(dyn)]
@@ -85,24 +93,15 @@ def main() -> None:
         items += [(f"philharmonia_{dyn}", m, p) for m, p in sv.philharmonia(word)]
     items = [it for it in items if 60 <= it[1] <= 88]
     jobs = []
-    for name, emb, consts in (("model_b", "search_v5,search_v4a", jetx.TONE_B),
-                              ("model_now", "search_v8", jetx.TONE_NOW)):  # fmt: skip
-        jobs += [(name, m, c, consts) for m, c in jetx.cells(emb).items()]
-    ern = {**jetx.TONE_B, "ALPHA_I_H": 0.195, "DELTA_D_SCALE": 2.25}
-    for tag in ("pp", "mf", "pp_level"):
-        path = OUT / f"search_ern_{tag}.json"
-        if path.exists():
-            res = json.loads(path.read_text(encoding="utf-8"))
-            for v in res["notes"].values():
-                if v:
-                    f = v["final"]
-                    jobs.append((f"model_ern_{tag}", int(f["midi"]),
-                                 {k: f[k] for k in jetx.CELL_KEYS if k in f}, ern))  # fmt: skip
+    jobs += [("model_main", m, c, {}) for m, c in jetx.main_cells().items()]
+    for emb in a.emb:
+        jobs += [(f"model_{emb}", m, c, {}) for m, c in jetx.cells(emb).items()]
     rows: dict[str, dict[int, dict]] = {}
     with ProcessPoolExecutor(6) as ex:
         for name, m, r in list(ex.map(_real, items, chunksize=4)) + list(ex.map(_model, jobs)):
             if r is not None:
                 rows.setdefault(name, {})[m] = r
+    OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "attacks.json").write_text(json.dumps(rows, indent=0), encoding="utf-8")
     print("the fundamental's 5 % -> 70 % rise: median ms (periods), notes")
     print(f"{'source':18s} " + " ".join(f"{r[0]:>20s}" for r in REGISTERS))

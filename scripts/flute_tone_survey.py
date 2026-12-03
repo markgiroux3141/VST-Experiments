@@ -1,12 +1,12 @@
 """The flute's tone, frame by frame: the model's passages beside real flutes
 (docs/fable/FLUTE_TONE_FABLE.md).
 
-    uv run --extra fast --extra listen python scripts/fable_flute_survey.py [--only NAME ...]
-    uv run --extra fast --extra listen python scripts/fable_flute_survey.py --table
+    uv run --extra fast --extra listen python scripts/flute_tone_survey.py [--only NAME ...]
+    uv run --extra fast --extra listen python scripts/flute_tone_survey.py --table
 
-Every source is measured the same way (``varimu.woodwind.fable.tone``: steady frames pooled per
+Every source is measured the same way (``varimu.woodwind.flute_tone``: steady frames pooled per
 note), so a model passage, Goff's recording of the same piece and anechoic single notes compare
-note by note. Writes reports/woodwind/fable/flute_tone/survey.json; ``--table`` prints the
+note by note. Writes reports/woodwind/flute/tone/survey.json; ``--table`` prints the
 comparison from it.
 """
 
@@ -23,10 +23,11 @@ import numpy as np
 
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 
-from varimu.woodwind.fable import tone  # noqa: E402
+from varimu.woodwind import flute_tone as tone  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[1]
-OUT = REPO / "reports" / "woodwind" / "fable" / "flute_tone"
+OUT = REPO / "reports" / "woodwind" / "flute" / "tone"
+FABLE = REPO / "reports" / "woodwind" / "fable" / "flute_tone"  # the discovery's record
 SAMPLES = REPO / "real instrument samples"
 PLAYER = REPO / "reports" / "woodwind" / "flute" / "player"
 COMMONS = SAMPLES / "Commons flute solo"

@@ -58,10 +58,24 @@ def use_main() -> tuple[fp.Cells, dict]:
     return fp.Cells(dict(main.cells)), {**main.jet, "turb": main.turb}
 
 
-def cells_for(emb: str | None) -> tuple[fp.Cells, dict]:
+# A piece's base dynamic, as the soft / loud blend's share (``flute_player.Blend``; HANDOFF step
+# 4: "a piece has a base dynamic"). design: read from the pieces' character (the Sarabande p to
+# mp, the Bourree a dance, mf).
+PIECE_BASE = {"sarabande": 0.35, "bouree": 0.7}
+
+
+def cells_for(emb: str | None) -> tuple[fp.Cells | fp.Blend, dict]:
     """The main flute (``emb`` None), else a search's cells with its jet constants set over the
-    main flute's."""
+    main flute's; ``blend:SOFT:LOUD:BASE`` blends two searches' cells by dynamic."""
     cells, glob = use_main()
+    if emb and emb.startswith("blend:"):
+        _, soft, loud, base = emb.split(":")
+        a, glob = load_cells(soft)
+        b, _ = load_cells(loud)
+        for c in fe.CONSTS:
+            if c in glob:
+                setattr(jet, c, glob[c])
+        return fp.Blend(a, b, float(base)), glob
     if emb:
         cells, glob = load_cells(emb)
         for c in fe.CONSTS:
@@ -140,6 +154,15 @@ def main() -> None:
     ap.add_argument(
         "--emb", default=None, help="searches, comma-separated (default: the main flute's cells)"
     )
+    ap.add_argument(
+        "--blend",
+        nargs=2,
+        default=None,
+        metavar=("SOFT", "LOUD"),
+        help="two searches blended by the notes' dynamics (flute_player.Blend)",
+    )
+    ap.add_argument("--base", type=float, default=None,
+                    help="the blend's base share (default: PIECE_BASE's)")  # fmt: skip
     ap.add_argument("--tempo", type=float, default=None, help="s per quarter (default Goff's)")
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--tag", default="")
@@ -151,6 +174,9 @@ def main() -> None:
     tempo = a.tempo or analysis.analyse(ref["notes"], bar_q)["s_per_quarter"]
     style = rules.style_for(tempo)
     emb = a.emb
+    if a.blend:
+        base = a.base if a.base is not None else PIECE_BASE.get(a.piece, 0.5)
+        emb = f"blend:{a.blend[0]}:{a.blend[1]}:{base}"
     x, played = play(notes, style, emb, a.seed, not a.no_vibrato)
     # Goff's same notes (his first time through, the bars asked for).
     ref_rows = [

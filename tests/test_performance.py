@@ -207,3 +207,30 @@ def test_the_line_s_breath_follows_the_cells_smoothed():
     assert cells.breath(84) == 1.0  # one note's breath doesn't pull the line
     cells = fp.Cells({m: {"p": 1.0 if m < 84 else 1.8} for m in range(80, 89)})
     assert cells.breath(80) == 1.0 and cells.breath(88) == 1.8
+
+
+def test_a_dynamic_blends_the_soft_and_loud_cells():
+    """HANDOFF_FLUTE_ADOPT.md step 4: a dynamic picks a blend of the two cell sets (each end its
+    own cell and breath), not an equal scaling of breath and lips."""
+    from varimu.woodwind import flute_player as fp
+
+    soft = {
+        m: {"p": 0.8, "w": 1.0, "wh": 8.0, "yh": 0.2, "window_r": 0.0038} for m in range(60, 87)
+    }
+    loud = {
+        m: {"p": 1.6, "w": 1.2, "wh": 4.0, "yh": 0.4, "window_r": 0.0042} for m in range(60, 87)
+    }
+    b = fp.Blend(fp.Cells(soft), fp.Cells(loud), base=0.5)
+    lo, hi = -fp.BLEND_SPAN_DB / fp.BLEND_GAIN / 2, fp.BLEND_SPAN_DB / fp.BLEND_GAIN / 2
+    c, p = b.at(72, lo)
+    assert p == pytest.approx(0.8) and c["wh"] == pytest.approx(8.0) and c["window_r"] == 0.0038
+    c, p = b.at(72, hi)
+    assert p == pytest.approx(1.6) and c["wh"] == pytest.approx(4.0) and c["yh"] == 0.4
+    assert b.share(40.0) == 1.0 and b.share(-40.0) == 0.0
+    c, p = b.at(72, 0.0)  # halfway: the lip opening blends in log
+    h = c["w"] / c["wh"]
+    assert h == pytest.approx(np.sqrt((1.0 / 8.0) * (1.2 / 4.0))) and p == pytest.approx(1.2)
+    st = rules.style_for(0.8)
+    pl = rules.interpret(_notes(2), st, seed=1, breaths=[])
+    ctl = fp.controls(pl, b, st, 1, 0.003)
+    assert np.all(np.isfinite(ctl.mouth_pa)) and ctl.mouth_pa.max() > 0

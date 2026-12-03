@@ -501,10 +501,24 @@ Open:
   (~9 dB short, h4-h6 3-5 dB over; next candidate a frequency-dependent jet growth); note endings
   (a taper) for later.
 - The user: the tone round made the tone **worse** "in a lot of places" (the playing "quite good").
-  Tone profiles `flute_play.py --tone now|b` (b = before the tone round: B_OVER_H 0.75, no flux
-  noise or saturation, cells v5 / v4a, one breath; its floors `register_floor_b.json`;
-  `player/sarabande_b_plate.wav`). Handed to Claude Fable 5.2 for discovery:
-  `docs/fable/HANDOFF_FLUTE_TONE.md` -> `docs/fable/FLUTE_TONE_FABLE.md` (the user brings it back).
+  Handed to Claude Fable 5.2 for discovery (`docs/fable/FLUTE_TONE_FABLE.md`): the soft notes'
+  reedy tone was the jet driven hardest on soft notes (ALPHA_I_H 0.4 against a measured ~0.2).
+- **The main flute since 2026-12-02 is Fable's approved take `sarabande_ern_level2`**
+  (`docs/fable/HANDOFF_FLUTE_ADOPT.md`; FLUTE_PLAN.md "Status (2026-12-02): the measured jet growth
+  adopted"): `jet.py`'s defaults ALPHA_I_H 0.195 / DELTA_D_SCALE 2.25 (Ernoult 2016), B_OVER_H 0.75,
+  ETA_SAT off, flux noise 0.008 at 1.5 kHz; cells, floors and constants frozen in
+  `config/woodwind/flute.json` (`scripts/flute_freeze.py [--check]`, `flute.main_flute()`);
+  `flute_play.py` plays it (bit for bit the take; `--emb` a search, `--blend SOFT LOUD [--base]`
+  two searches by dynamic: `flute_player.Blend`). The tone profiles "now" / "b" are gone. The
+  checks: `varimu/woodwind/flute_tone.py` (the tone measure), `flute_lab.py` (held notes with
+  constants set), `scripts/flute_notes.py` (a take note by note beside Goff, its summary the main
+  check; the key-click bursts folded in from the old passage check), `flute_tone_survey.py`,
+  `flute_levers.py`, `flute_rise_times.py` -> `reports/woodwind/flute/tone/`;
+  `tests/test_flute_tone.py` (A5's loud-brighter-than-soft guard xfails: the player's lips scale).
+  The proper search `scripts/flute_search.py` (step 3: two-note phrases, level line, hiss, speech
+  by dynamic) ran as `search_v9_*`, **not adopted**: quiet high cells are 10-18 dB too dull, so it
+  measured worse (level +10-12 dB per octave). Step 6 (the jet's drive) waits on the user's ear
+  (`reports/woodwind/fable/flute_tone/sarabande_ern_width_plate.wav`).
 
 **The human voice** ([docs/VOICE_PLAN.md](docs/VOICE_PLAN.md), 2026-11-29/30, the user's ask after
 the woodwinds; **parked by the user 2026-11-30**: "a good experiment", still far from a real voice).

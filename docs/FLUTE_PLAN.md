@@ -547,6 +547,56 @@ tone round (its floors `register_floor_b.json`; `player/sarabande_b_plate.wav`),
 defaults. Handed to Claude Fable 5.2 for discovery (`docs/fable/HANDOFF_FLUTE_TONE.md`; its write-up
 `docs/fable/FLUTE_TONE_FABLE.md`).
 
+## Status (2026-12-02): the measured jet growth adopted
+
+**Diagnosis** (Claude Fable 5.2, `docs/fable/FLUTE_TONE_FABLE.md`): the soft notes' reedy, nasal
+tone was the jet driven hardest on the soft notes. Its growth rate (ALPHA_I_H 0.4) was twice the
+measured one (~0.2), and the player made soft notes by narrowing the lips, which pushed the jet
+further past the edge.
+
+**Adopted** (`docs/fable/HANDOFF_FLUTE_ADOPT.md` step 1, the user's approval of
+`sarabande_ern_level2`): `jet.py`'s defaults are ALPHA_I_H 0.195 and DELTA_D_SCALE 2.25 (Ernoult
+2016; de la Cuadra 2005 measured 0.20-0.25), B_OVER_H 0.75, ETA_SAT off, flux noise 0.008 at
+1.5 kHz, turbulence 0.0005 b. Its cells, register floors and constants are frozen in
+`config/woodwind/flute.json` (`scripts/flute_freeze.py`, `flute.main_flute()`). `flute_play.py`
+plays it bit for bit. The "now" / "b" profiles are gone (the user: the new one is "superior in
+every way").
+
+**Step 2:** the measures are the flute's own now: `varimu/woodwind/flute_tone.py`, `flute_lab.py`,
+`scripts/flute_notes.py` (the summary below; `flute_passage_check.py` folded in), `flute_tone_survey.py`,
+`flute_levers.py`, `flute_rise_times.py` -> `reports/woodwind/flute/tone/`. The main Sarabande:
+
+| | above 3 kHz per register | level / octave | brightness / level | level sd | tuning sd | octave below |
+|---|---|---|---|---|---|---|
+| Goff | -54 / -48 / -46 / -36 | -0.7 | -0.01 | 3.2 | 9.8 | (room) |
+| main | -46 / -48 / -50 / -43 | +5.9 | +0.60 | 1.2 | 6.3 | 14 of 301 |
+| v9 blend (not adopted) | -44 / -43 / -43 / -31 | +12.4 | +0.62 | 2.0 | 8.7 | 27 |
+| v9 pp (not adopted) | -46 / -46 / -45 / -31 | +10.7 | +0.66 | 1.3 | 10.9 | 51 |
+
+The lever test (`tests/test_flute_tone.py`): G4 and D5's +4 dB are brighter than their -4 dB. A5's
+is not (soft 6.7 dB brighter: at -4 dB the lips narrow to 0.7 x and the jet swings to 1.12 b),
+an expected failure owed to the player.
+
+**Step 3, built and not adopted:** `scripts/flute_search.py` scores every cell of a wider grid
+(breath 0.6-2.2, W / h 3-10) as the second note of two-note phrases played by the player (after a
+fourth below; D5 and up also after the octave below), on harmonics to 16 kHz, the five noise
+bands, a level line (80 mPa at C5, +4 dB per octave, mf +6 dB), a hiss term, and speech by
+dynamic (free to 50 periods at pp, 30 at mf). Rows: `embouchure/search_v9_rows.json`, choices
+`search_v9_pp` / `_mf`. **The finding:** from F5 up, the quiet thin cells that hold their register
+are 10-18 dB duller above 3 kHz than real pp flutes; only thick, loud cells reach the reference's
+brightness, so the chooser takes them and the line rises 10-12 dB per octave. On the measured
+growth this jet can't make a quiet, bright high note: that is step 6's lever (the jet's drive),
+which waits on the user's ear (`sarabande_ern_width`). Its options then: choose the high register
+on the drive axis, or give the level line more weight there and accept a duller top.
+
+**Step 4, built:** `flute_player.Blend` (a dynamic blends two cell sets: breath, jet length, lip
+opening in log, aim, coverage; each end tuned at its own breath), `flute_play.py --blend SOFT LOUD
+[--base]`, a piece's base dynamic (`PIECE_BASE`: the Sarabande 0.35, the Bourrée 0.7). It waits for
+a soft / loud pair better than the approved cells. The Python loop's `cosh` overflow is fixed.
+
+**Open:** step 5 (the noise per dynamic, the vibrato) after the cells; step 6 after the user hears
+`sarabande_ern_width`; note endings (below).
+
 **Note endings (the user, 2026-12-02, for later):** "the notes stop pretty abruptly". Flutists end
 notes with the breath, not the tongue: at a breath or a phrase end the air tapers over ~50-200 ms
 (a tongue stop is taught against, an effect only); inside a tongued line a note ends at the next
