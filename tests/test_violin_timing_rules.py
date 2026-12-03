@@ -110,7 +110,11 @@ def test_elmans_rules_predict_his_held_out_bars():
 
     from varimu.violin import timing_rules as tr
 
-    notes, d, tempo, = vr.elman()
+    (
+        notes,
+        d,
+        tempo,
+    ) = vr.elman()
     f = tr.features(notes, tempo, __import__("violin_meditation").RALL)
     bars = np.array([n.bar for n in notes])
     test = bars >= 15
@@ -159,7 +163,10 @@ def test_the_duration_prior_aligns_the_soloists_bach_as_the_tracker_reads_it():
     tracked = [
         {"t0": r["t0"], "midi": r["midi"], "tuning": r["tuning_cents"]}
         for r in json.loads(notes_json.read_bytes())
-        if r["player"] == "cnsm" and r["excerpt"] == "Bach" and r["violin"] == "Klimke" and r["take"] == "2"
+        if r["player"] == "cnsm"
+        and r["excerpt"] == "Bach"
+        and r["violin"] == "Klimke"
+        and r["take"] == "2"
     ]
     row = {
         "folder": "Phase 1/Klimke/Bach/2",

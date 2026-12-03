@@ -153,14 +153,14 @@ from varimu.sim import fast
 from varimu.sim.io import TransientSettings, full_scale, load_audio, write_audio
 
 st = TransientSettings.from_sim_settings(engine="circuitsim", quality="production")
-fs = st.sample_rate                                    # 96000
-x = load_audio(path, fs)                               # mono float64 at fs
-c = spec.load_circuit(spec.circuit_path("fender_5e3")) # config/circuits/<name>.yaml
-v_in, v_out = full_scale(st, c)                        # volts peak at 0 dBFS, in and out
-circuit = builder.build(c, {"volume_bright": 0.6})     # overrides: a plain dict
+fs = st.sample_rate  # 96000
+x = load_audio(path, fs)  # mono float64 at fs
+c = spec.load_circuit(spec.circuit_path("fender_5e3"))  # config/circuits/<name>.yaml
+v_in, v_out = full_scale(st, c)  # volts peak at 0 dBFS, in and out
+circuit = builder.build(c, {"volume_bright": 0.6})  # overrides: a plain dict
 r = fast.run_transient(circuit.ir, x * v_in, settings=st)
-y = r.vectors["v(out)"] / v_out                        # back to dBFS scale
-write_audio(out_path, y, fs)                           # mono float32 WAV
+y = r.vectors["v(out)"] / v_out  # back to dBFS scale
+write_audio(out_path, y, fs)  # mono float32 WAV
 ```
 
 - `builder.build(spec, overrides=None, *, triode_formulation=None, cores=None, noise=None,
@@ -287,12 +287,21 @@ A small package the others use. Build it first, with its tests.
 ### `varimu/magic/render.py`
 
 ```python
-def through(circuit: str, x: np.ndarray, *, overrides: Mapping[str, Any] | None = None,
-            quality: str = "production", noise: bool | int | None = None,
-            heaters: bool | str | None = None, cores: str | None = None,
-            origin_s: float = 0.0, controls: Mapping[str, np.ndarray] | None = None,
-            settings: TransientSettings | None = None,
-            probes: Sequence[str] = ("out",), cache: bool = True) -> dict[str, np.ndarray]:
+def through(
+    circuit: str,
+    x: np.ndarray,
+    *,
+    overrides: Mapping[str, Any] | None = None,
+    quality: str = "production",
+    noise: bool | int | None = None,
+    heaters: bool | str | None = None,
+    cores: str | None = None,
+    origin_s: float = 0.0,
+    controls: Mapping[str, np.ndarray] | None = None,
+    settings: TransientSettings | None = None,
+    probes: Sequence[str] = ("out",),
+    cache: bool = True,
+) -> dict[str, np.ndarray]:
     """x (dBFS scale, at the settings' sample rate) through config/circuits/<circuit>.yaml;
     each probe's output on the dBFS scale."""
 ```
@@ -322,15 +331,20 @@ def align(a, b, fs, max_lag_s=0.05) -> tuple[np.ndarray, np.ndarray, float]:
     (fractional: the cross-correlation's peak, refined by a parabola through three points,
     applied as a windowed-sinc fractional delay)."""
 
-def delay_track(a, b, fs, window_s=0.05, hop_s=0.01, max_lag_s=0.002) -> tuple[np.ndarray, np.ndarray]:
+
+def delay_track(
+    a, b, fs, window_s=0.05, hop_s=0.01, max_lag_s=0.002
+) -> tuple[np.ndarray, np.ndarray]:
     """(times, delay of b against a in seconds) from windowed cross-correlations, each
     peak refined by a parabola; windows whose correlation peak is under 0.5 are NaN."""
+
 
 def dewarp(b, fs, times, delay_s) -> np.ndarray:
     """b resampled so that its delay track against a is zero: NaNs filled by linear
     interpolation, the track smoothed (a 3-point median, then a 30 ms Hann), b read at
     t + delay(t) from an 8x upsampled copy (scipy.signal.resample_poly) by linear
     interpolation."""
+
 
 def null_report(a, b, fs) -> dict:
     """How deep two passes null, in stages. All levels in dB re a's rms.

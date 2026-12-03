@@ -212,7 +212,9 @@ def cmd_fit(args) -> None:
     adopted = list(ADOPTED)
     w_ad = tr.fit({k: f[k][train] for k in adopted}, d[train], adopted, args.ridge)
     rows["adopted: run body / end, rall, loud"] = tr.predict(f, w_ad)
-    w_ada = tr.fit({k: f[k][train] for k in adopted + ["arch"]}, d[train], adopted + ["arch"], args.ridge)
+    w_ada = tr.fit(
+        {k: f[k][train] for k in adopted + ["arch"]}, d[train], adopted + ["arch"], args.ridge
+    )
     rows["adopted + arch"] = tr.predict(f, w_ada)
     rng = np.random.default_rng([1, 20261202])
     idx = np.flatnonzero(train)
@@ -222,7 +224,10 @@ def cmd_fit(args) -> None:
             for b in (rng.choice(idx, idx.size) for _ in range(400))
         ]
     )
-    ci = {k: (float(np.percentile(boot[:, j], 5)), float(np.percentile(boot[:, j], 95))) for j, k in enumerate(adopted)}
+    ci = {
+        k: (float(np.percentile(boot[:, j], 5)), float(np.percentile(boot[:, j], 95)))
+        for j, k in enumerate(adopted)
+    }
     phrase_only = [k for k in ("arch", "rall", "final") if k in names]
     w_ph = tr.fit({k: f[k][train] for k in phrase_only}, d[train], phrase_only, args.ridge)
     rows["phrase level only (arch, rall, final) fitted"] = tr.predict(f, w_ph)
@@ -240,7 +245,9 @@ def cmd_fit(args) -> None:
         "weights_adopted_ci90": ci,
         "weights_adopted_with_arch": w_ada,
         "note_level_selected": note_only,
-        "rows": {k: {"train": score_on(train, v), "test": score_on(test, v)} for k, v in rows.items()},
+        "rows": {
+            k: {"train": score_on(train, v), "test": score_on(test, v)} for k, v in rows.items()
+        },
         "per_note": [
             {
                 "bar": n.bar,
@@ -263,7 +270,12 @@ def cmd_fit(args) -> None:
     print("weights (selected):", {k: round(v, 3) for k, v in w_sel.items()})
     print("weights (all):", {k: round(v, 3) for k, v in w_all.items()})
     print("weights (KTH + phrase):", {k: round(v, 3) for k, v in w_kth.items()})
-    print("weights (adopted):", {k: round(v, 3) for k, v in w_ad.items()}, "90 % CI", {k: tuple(round(x, 2) for x in v) for k, v in ci.items()})
+    print(
+        "weights (adopted):",
+        {k: round(v, 3) for k, v in w_ad.items()},
+        "90 % CI",
+        {k: tuple(round(x, 2) for x in v) for k, v in ci.items()},
+    )
     print(f"{'':48s} train rms / per-phrase / r   test rms / per-phrase / r")
     for k, v in rep["rows"].items():
         a, b = v["train"], v["test"]

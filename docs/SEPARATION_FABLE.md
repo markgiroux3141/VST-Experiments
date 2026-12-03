@@ -214,10 +214,15 @@ pans exist in `scripts/lightfoot_mix.py` `MOVES`: loudness re the lead (LU) bass
    from varimu.circuit import spec
    from varimu.sim.io import full_scale
    from varimu.magic import render
+
    c = spec.load_circuit(spec.circuit_path("fairchild_670_keyed"))
    v_in, _ = full_scale(render.settings("production"), c)
-   y = render.through("fairchild_670_keyed", bed96, overrides={"key_mode": 1, "key_depth": 0.45},
-                      controls={"key": lead96 * v_in})["out"]
+   y = render.through(
+       "fairchild_670_keyed",
+       bed96,
+       overrides={"key_mode": 1, "key_depth": 0.45},
+       controls={"key": lead96 * v_in},
+   )["out"]
    ```
    The control array has the same length and rate as `x`.
 
@@ -273,28 +278,36 @@ measures. Build it first, with its tests.
 ### `varimu/separation/bench.py`
 
 ```python
-WORK_FS = 48_000   # the session's rate (the app's prints); the stems are 96 kHz
+WORK_FS = 48_000  # the session's rate (the app's prints); the stems are 96 kHz
+
 
 def load_stems(folder: Path, fs: int = WORK_FS) -> dict[str, np.ndarray]:
     """Every WAV of the folder by its stem name: the mid (L + R) / 2, float64, at fs."""
 
+
 def excerpt(stems, fs, seconds=20.0) -> tuple[int, int]:
     """(start, stop) samples of the window in which every stem sounds the most."""
+
 
 def balance(stems, fs, lu: Mapping[str, float], pans: Mapping[str, float]) -> Balance:
     """Gains that put each stem at lu[name] LU relative to the stem at 0 LU, and its pan."""
 
+
 def rematch(processed, reference, fs) -> np.ndarray:
     """processed scaled to reference's integrated loudness (mono or (n, 2))."""
+
 
 def pan(x, position) -> np.ndarray:
     """(n, 2): constant power, position -1 (left) ... +1 (right)."""
 
+
 def mix(stems, bal: Balance, *, stereo: bool) -> np.ndarray:
     """The balanced sum: (n,) with stereo False (pans ignored), else (n, 2)."""
 
+
 def score(stems, dry, fs, bal, *, target: str, reference=None) -> dict:
     """Every measure for `target` against the rest (see below)."""
+
 
 def collision_map(stems, fs, bal) -> dict:
     """Per pair of stems: (bands, frames) booleans where both are present and within 3 dB."""
@@ -462,10 +475,21 @@ Ackroff 1972 [memory]).
 ### `varimu/separation/oracle.py`
 
 ```python
-def duck(bed: Sequence[np.ndarray], key: np.ndarray, fs: int, *, depth_db: float = 9.0,
-         margin_db: float = 3.0, policy: str = "winnable", attack_ms: float = 5.0,
-         release_ms: float = 120.0, lookahead_ms: float = 10.0, n_fft: int = 2048,
-         hop: int = 256, range_db: float = 40.0) -> tuple[list[np.ndarray], np.ndarray]:
+def duck(
+    bed: Sequence[np.ndarray],
+    key: np.ndarray,
+    fs: int,
+    *,
+    depth_db: float = 9.0,
+    margin_db: float = 3.0,
+    policy: str = "winnable",
+    attack_ms: float = 5.0,
+    release_ms: float = 120.0,
+    lookahead_ms: float = 10.0,
+    n_fft: int = 2048,
+    hop: int = 256,
+    range_db: float = 40.0,
+) -> tuple[list[np.ndarray], np.ndarray]:
     """Each bed stem with the same time-frequency gain applied; the gain (bins, frames) in dB.
     `key` is the target at its mix level."""
 ```
@@ -559,12 +583,16 @@ session plus one listening session.
 def onset_starts(x, fs, *, back_ms=30.0, rel=0.1) -> np.ndarray:
     """Sample indices where each onset physically starts."""
 
-def dip(bed, starts, fs, *, depth_db=6.0, pre_ms=5.0, hold_ms=30.0, release_ms=60.0,
-        band_hz=None) -> np.ndarray:
+
+def dip(
+    bed, starts, fs, *, depth_db=6.0, pre_ms=5.0, hold_ms=30.0, release_ms=60.0, band_hz=None
+) -> np.ndarray:
     """bed with a gain dip at each start; band_hz=(lo, hi) dips only that band."""
+
 
 def delay(x, fs, ms) -> np.ndarray:
     """x later by ms (fractional samples allowed), same length."""
+
 
 def best_lag(target, bed, fs, *, max_ms=45.0, step_ms=1.0, window_s=0.03) -> dict:
     """Onset coincidence of the target with the bed delayed by 0 ... max_ms."""
@@ -643,6 +671,7 @@ modulation on the bed does not, or hurts.
 ```python
 def tremolo(x, fs, *, rate_hz=5.5, depth_db=2.0, phase=0.0) -> np.ndarray:
     """x with a gain that swings sinusoidally by +-depth_db / 2."""
+
 
 def vibrato(x, fs, *, rate_hz=5.5, cents=25.0, phase=0.0) -> np.ndarray:
     """x read at t - d(t): a sinusoidal delay whose peak upward pitch deviation is `cents`."""
@@ -807,6 +836,7 @@ such descriptors.
 def descriptors(x, fs) -> dict[str, float]:
     """The absolute timbre descriptors of one stem."""
 
+
 def displacement(dry, wet, fs) -> dict[str, float]:
     """descriptors(wet) - descriptors(dry), after aligning wet to dry and rematching."""
 ```
@@ -883,8 +913,16 @@ combination can be scored without a new render.
 ### `varimu/separation/assign.py`
 
 ```python
-def search(atlas_audio: Mapping[str, Mapping[str, np.ndarray]], dry, fs, bal, *,
-           roles: Mapping[str, Mapping[str, float]], weights, limits) -> list[Assignment]:
+def search(
+    atlas_audio: Mapping[str, Mapping[str, np.ndarray]],
+    dry,
+    fs,
+    bal,
+    *,
+    roles: Mapping[str, Mapping[str, float]],
+    weights,
+    limits,
+) -> list[Assignment]:
     """The best assignments of one move per stem (the dry stem is always a candidate)."""
 ```
 

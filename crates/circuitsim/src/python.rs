@@ -903,6 +903,92 @@ fn flute_run<'py>(
         .into_any())
 }
 
+fn woodwind_outputs<'py>(
+    py: Python<'py>,
+    o: crate::woodwind::Outputs,
+) -> PyResult<Bound<'py, PyAny>> {
+    Ok((
+        o.holes.into_pyarray(py),
+        o.bell.into_pyarray(py),
+        o.mouthpiece.into_pyarray(py),
+        o.reed.into_pyarray(py),
+        o.extra.into_pyarray(py),
+    )
+        .into_pyobject(py)?
+        .into_any())
+}
+
+/// The single reed's time loop (`woodwind.rs`'s `run_single`; `varimu/woodwind/reed_rust.py`
+/// builds `model`, a `woodwind::SingleReed` as JSON, from `air.simulate`'s grid). `area` is
+/// the holes' open areas, n x nh row-major. Returns (holes n x nh, bell, mouthpiece, reed,
+/// mouth: the tract's mouth pressure, empty without a tract). Releases the GIL.
+#[pyfunction]
+fn single_reed_run<'py>(
+    py: Python<'py>,
+    model: &str,
+    mouth: PyReadonlyArray1<'py, f64>,
+    tongue: PyReadonlyArray1<'py, f64>,
+    area: PyReadonlyArray1<'py, f64>,
+) -> PyResult<Bound<'py, PyAny>> {
+    let r: crate::woodwind::SingleReed =
+        serde_json::from_str(model).map_err(|e| invalid(format!("single_reed_run: {e}")))?;
+    r.tube.check().map_err(invalid)?;
+    if let Some(t) = &r.tract {
+        t.check(r.tube.nk).map_err(invalid)?;
+    }
+    let (mo, tg, ar) = (
+        mouth.as_slice().map_err(invalid)?,
+        tongue.as_slice().map_err(invalid)?,
+        area.as_slice().map_err(invalid)?,
+    );
+    if tg.len() != mo.len() || ar.len() != mo.len() * r.tube.nh {
+        return Err(invalid("single_reed_run: inputs don't match"));
+    }
+    let o = py.detach(|| crate::woodwind::run_single(&r, mo, tg, ar));
+    woodwind_outputs(py, o)
+}
+
+/// The double reed's time loop (`woodwind.rs`'s `run_double`; built by
+/// `varimu/woodwind/reed_rust.py` from `double_reed.simulate`'s grid). Per sample: the mouth
+/// pressure, the tongue, the reed's w_r^2, rest area S0, damping and closure smoothing;
+/// `area` n x nh. Returns (holes, bell, mouthpiece, flow area, flow). Releases the GIL.
+#[pyfunction]
+#[allow(clippy::too_many_arguments)]
+fn double_reed_run<'py>(
+    py: Python<'py>,
+    model: &str,
+    mouth: PyReadonlyArray1<'py, f64>,
+    tongue: PyReadonlyArray1<'py, f64>,
+    area: PyReadonlyArray1<'py, f64>,
+    w2: PyReadonlyArray1<'py, f64>,
+    s0: PyReadonlyArray1<'py, f64>,
+    damping: PyReadonlyArray1<'py, f64>,
+    smooth: PyReadonlyArray1<'py, f64>,
+) -> PyResult<Bound<'py, PyAny>> {
+    let r: crate::woodwind::DoubleReed =
+        serde_json::from_str(model).map_err(|e| invalid(format!("double_reed_run: {e}")))?;
+    r.tube.check().map_err(invalid)?;
+    let inp = crate::woodwind::DoubleInputs {
+        mouth: mouth.as_slice().map_err(invalid)?,
+        tongue: tongue.as_slice().map_err(invalid)?,
+        area: area.as_slice().map_err(invalid)?,
+        w2: w2.as_slice().map_err(invalid)?,
+        s0: s0.as_slice().map_err(invalid)?,
+        damping: damping.as_slice().map_err(invalid)?,
+        smooth: smooth.as_slice().map_err(invalid)?,
+    };
+    let n = inp.mouth.len();
+    if [inp.tongue, inp.w2, inp.s0, inp.damping, inp.smooth]
+        .iter()
+        .any(|a| a.len() != n)
+        || inp.area.len() != n * r.tube.nh
+    {
+        return Err(invalid("double_reed_run: inputs don't match"));
+    }
+    let o = py.detach(|| crate::woodwind::run_double(&r, &inp));
+    woodwind_outputs(py, o)
+}
+
 #[pymodule]
 fn circuitsim(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add("__version__", crate::VERSION)?;
@@ -924,6 +1010,8 @@ fn circuitsim(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(phono_play, m)?)?;
     m.add_function(wrap_pyfunction!(phono_drive, m)?)?;
     m.add_function(wrap_pyfunction!(flute_run, m)?)?;
+    m.add_function(wrap_pyfunction!(single_reed_run, m)?)?;
+    m.add_function(wrap_pyfunction!(double_reed_run, m)?)?;
     m.add_class::<PyStream>()?;
     Ok(())
 }

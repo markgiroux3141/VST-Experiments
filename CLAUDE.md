@@ -410,6 +410,17 @@ for every dynamic (C#4, D4, D#4, E4, F4, F#4, G4 in `config/woodwind/oboe.json`,
 settling at pp-ff, checked on three seeds), their soft layer searched again on the new cells;
 `dynamics.OBOE_HOLD_LIPS` empty. A run through C#4 4 failed notes of 108 (was 18); cost: the mf tone
 1.2 dB brighter above 4 kHz (D4 / F4's lighter lips).
+**Phrases that test the attacks** (2026-12-02, WOODWIND_PLAN.md section of that name; the user's rule:
+listening files are invented phrases that isolate the symptom, not repertoire): the reeds' loops in Rust
+(`crates/circuitsim/src/woodwind.rs`, driven by `varimu/woodwind/reed_rust.py`; `clarinet.simulate` /
+`oboe_design.simulate` take `engine=`, "rust" the default, ~16x, within 1e-9 of `air.simulate` /
+`double_reed.simulate`, which stay untouched as the references: `tests/test_reed_rust.py`);
+`scripts/reed_phrases.py --inst clarinet|oboe` -> `reports/woodwind/phrases/` (each note's settle time
+from its key; README the guide); `scripts/clarinet_margin_study.py` (the breath margin: not the cause).
+Found: the clarinet squeaks a twelfth on slurs down across the break (the register key lagging the
+fingers: a player fix), the oboe's A#3-C4 wobble 65-150 ms after every attack and flip an octave on
+re-attacks. The hard parts are handed to Fable: `docs/fable/HANDOFF_REEDS.md` (results to
+`docs/fable/REEDS_FINDINGS.md`).
 
 **The flute** ([docs/FLUTE_PLAN.md](docs/FLUTE_PLAN.md), started 2026-12-01, the user's ask: research,
 references, a replica, then relax and sweep where it falls short, then every articulation). Offline Python:

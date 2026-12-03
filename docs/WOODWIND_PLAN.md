@@ -1372,6 +1372,60 @@ dynamic; they keep theirs (C4 settles in 100-150 ms).
 - *The cost*: the mf tone is brighter above 4 kHz, bands 10.4 dB rms vs the Iowa mf (this morning
   9.2; ff 5.2, was 3.9): D4's and F4's lighter lips. The darker options cost attacks.
 
+## Phrases that test the attacks (2026-12-02, the user: the oboe's low notes flutter, the clarinet struggles)
+
+The user's rule for listening files from now on: phrases invented to expose the thing under test,
+not whatever a repertoire passage happens to contain. The K. 622 / K. 314 checks only tested each
+note's median pitch over notes longer than 80 ms, so an attack that struggles still counted "in
+tune".
+
+**The reeds in Rust.** `crates/circuitsim/src/woodwind.rs` (`single_reed_run`: `air.simulate`'s
+loop with its vocal tract and every hole variant; `double_reed_run`: `double_reed.simulate`'s),
+driven by `varimu/woodwind/reed_rust.py`, which builds the grid and constants with the references'
+own expressions (reading each module's constants at call time) and radiates as they do.
+`air.py` and `double_reed.py` are untouched (their bytes key the fits' caches);
+`clarinet.simulate(..., engine=)` and `oboe_design.simulate(..., engine=)` pick it, "rust" the
+default (`reed_rust.ENGINE`), "python" the reference. Within 1e-9 of each output's peak
+(`tests/test_reed_rust.py`: the clarinet's phrase, its hole variants, the vocal tract, the main
+oboe's embouchure arrays, the bare double reed); ~16x (a 4.5 s phrase 0.21-0.24x real time, was
+3.4-4.0x; the loop ~1.9 us a sample, the radiation in numpy another ~0.3 s). The clarinet's tuning
+re-ran on it with the same mouthpiece to the last digit (19.934669753416564 mm).
+
+**The clarinet's breath margin** (`scripts/clarinet_margin_study.py` ->
+`reports/woodwind/clarinet/margin.json`): the loudness law puts pp at 1.00-1.04x each note's tongued
+speaking threshold (players: ~1.1-1.35x), but every note tongued from silence speaks at pp / p / mf,
+and flooring the breath at 1.1x buys ~4 ms in the clarion for 6 dB of pp. Not the cause. Measured
+there: the clarion reaches pitch 22-28 ms after its first sound (the Iowa clarion ~6 ms at mf, ~28 at
+pp), the vented first resonance -10 to -13 dB in the first 30 ms (Iowa ~-22).
+
+**The phrases** (`scripts/reed_phrases.py --inst clarinet|oboe` -> `reports/woodwind/phrases/`,
+README the listening guide and the numbers; every note's settle time and ms in a wrong regime from
+its key). What they found:
+- *The clarinet*: slurs down from the clarion to a chalumeau note a fifth or more below (C5 -> F4,
+  B4 -> E4, E5 -> G4) **squeak up to the lower note's twelfth and stay**, every take. It is the
+  fingers: with every control moving at once they land. The register key is still open a few ms
+  after the fingers lift, so the instrument plays the lower fingering's twelfth, and the regime holds
+  once the vent shuts (a student's crossing of the break). A practised thumb (scratch experiment: the
+  register key opens after the fingers land going up, shuts first going down) cuts them from 23 of 96
+  slurs to 7 (5 with the fingers waiting until the vent is fully shut), nothing else moving: open, the
+  player layer's rule to build (the user's call). The last 5 hold the twelfth on a fingering with no
+  vent open: the model's third regime is stable there (handed on as R3b). Also: B4 after G4
+  staccato 64-66 ms (40 ms in the low regime), C4 -> G5 slurred 59-72 ms; everything else settles in
+  15-31 ms.
+- *The oboe*: A#3, B3 and C4 wobble 65-150 ms after every attack at every dynamic (slurred, 12 ms);
+  a repeated tongued A#3 / B3 / C4 / C#4 flips an octave up (~40 c flat) a third of the time; tongued
+  C#5-G#5 pass through the octave below 20-118 ms; the slur G4 -> G5 lands ~670 c off at mp-f.
+
+**The audit** (values against sources): the clarinet's reed is provisional typical values and its
+damping chosen by ear; its p_M 4 kPa puts the mf mouth pressure at ~2 kPa where experts blow ~3 kPa;
+its tongue lets go before the breath is built. **The oboe's holes have no viscous chimney loss**
+(the term that fixed the clarinet's too-strong vented resonance). The oboe's soft lips damp at Q < 1.
+
+**Handed to Claude Fable 5.2**: `docs/fable/HANDOFF_REEDS.md` (R1 the oboe's low attacks, R2 its
+second register and octave slurs, R3 the clarinet's clarion attack, R3b its twelfth without a vent,
+R4 the oboe's soft range),
+results to `docs/fable/REEDS_FINDINGS.md`.
+
 ## Queued (the user's, 2026-11-29)
 
 The flute is its own plan since 2026-12-01: [FLUTE_PLAN.md](FLUTE_PLAN.md) (`jet.py`, `flute.py`).

@@ -373,12 +373,19 @@ class Geometry:
         return float(bore.radius(np.array([bore.length_m]))[0])
 
 
-def simulate(geo: Geometry, ctl: Controls, tract=None) -> dict[str, np.ndarray]:
+def simulate(
+    geo: Geometry, ctl: Controls, tract=None, engine: str | None = None
+) -> dict[str, np.ndarray]:
     """``tract``: the player's airway (``varimu.woodwind.tract``; None, the default: the mouth
     an ideal pressure source. The neutral tract, ``tract.from_story`` with the schwa, matches
     Fritz & Wolfe's clarinettists but changes little: a few cents, under 1 dB;
-    docs/WOODWIND_PLAN.md)."""
-    return _simulate(geo.bore(), ctl, tract)
+    docs/WOODWIND_PLAN.md). ``engine``: "rust" (the default, ``reed_rust.ENGINE``: circuitsim's
+    loop, ~within 1e-9 of the reference) or "python" (``air.simulate``, the reference)."""
+    from . import reed_rust
+
+    if reed_rust.check_engine(engine) == "python":
+        return _simulate(geo.bore(), ctl, tract)
+    return reed_rust.simulate_single(geo.bore(), ctl, tract)
 
 
 def perform(

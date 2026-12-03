@@ -648,15 +648,19 @@ def passive_table(geo: Oboe, targets_c: dict[int, float] | None = None) -> dict[
 # --- the played instrument (``oboe.py``'s player on a designed tube) -----------------------
 
 
-def simulate(geo: Oboe, ctl) -> dict[str, np.ndarray]:
+def simulate(geo: Oboe, ctl, engine: str | None = None) -> dict[str, np.ndarray]:
     """``double_reed.simulate`` on the designed tube and reed (its closure smoothing is a
-    module constant there: set for this run, then restored)."""
+    module constant there: set for this run, then restored). ``engine``: "rust" (the default,
+    ``reed_rust.ENGINE``) or "python" (``double_reed.simulate``, the reference)."""
+    from . import reed_rust
+
+    run = dr.simulate if reed_rust.check_engine(engine) == "python" else reed_rust.simulate_double
     if geo.smooth_s is None:
-        return dr.simulate(geo.bore(), ctl, geo.reed())
+        return run(geo.bore(), ctl, geo.reed())
     keep = dr.SMOOTH_S
     dr.SMOOTH_S = geo.smooth_s
     try:
-        return dr.simulate(geo.bore(), ctl, geo.reed())
+        return run(geo.bore(), ctl, geo.reed())
     finally:
         dr.SMOOTH_S = keep
 

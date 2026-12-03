@@ -33,9 +33,7 @@ def test_the_twin_plays_a_key_as_note_play_does(compiled, n):
     header, arrays = compiled
     for vel in (1.0, 4.0):
         out = live.play_note(header, arrays, n, vel, 0.2, 0.2)
-        ref = note.play(
-            n, vel, 0.2, tail_s=0.2, oversample=1, f_cut_hz=cc.LIVE_BAND_HZ, **OFF
-        )
+        ref = note.play(n, vel, 0.2, tail_s=0.2, oversample=1, f_cut_hz=cc.LIVE_BAND_HZ, **OFF)
         for j, w in enumerate(note.PICKUPS):
             r = ref.emf_v[w]
             m = min(out.shape[1], r.size)

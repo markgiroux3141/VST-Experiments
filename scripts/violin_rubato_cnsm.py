@@ -134,7 +134,9 @@ def _align(job: tuple[str, dict]) -> dict:
     # pitch near each aligned onset
     agree = []
     for (a, _b), m in zip(spans, midis, strict=True):
-        near = [abs(q["t0"] - a) for q in row["tracked"] if q["midi"] == m and abs(q["t0"] - a) < 0.15]
+        near = [
+            abs(q["t0"] - a) for q in row["tracked"] if q["midi"] == m and abs(q["t0"] - a) < 0.15
+        ]
         agree.append(min(near) if near else None)
     margins = []
     for j, (a, b) in enumerate(spans):
@@ -156,7 +158,9 @@ def _align(job: tuple[str, dict]) -> dict:
 
 def cmd_align(args) -> None:
     tracked, tnotes = {}, {}
-    for r in json.loads((ROOT / "reports" / "violin" / "vibrato_rules" / "notes.json").read_bytes()):
+    for r in json.loads(
+        (ROOT / "reports" / "violin" / "vibrato_rules" / "notes.json").read_bytes()
+    ):
         if r["player"] == "cnsm":
             k = (r["excerpt"], r["violin"], r["take"])
             tracked[k] = r["tuning_cents"]
@@ -166,14 +170,26 @@ def cmd_align(args) -> None:
         for r in takes(ex):
             k = (ex, r["violin"], r["take"])
             jobs.append(
-                (ex, {**r, "tracker_tuning_cents": tracked[k], "tracked": tnotes[k], "method": args.method})
+                (
+                    ex,
+                    {
+                        **r,
+                        "tracker_tuning_cents": tracked[k],
+                        "tracked": tnotes[k],
+                        "method": args.method,
+                    },
+                )
             )
     out = []
     with ProcessPoolExecutor(args.workers) as pool:
         for res in pool.map(_align, jobs):
             dt = [x for x in res["tracker_dt_s"] if x is not None]
             ok = sum(1 for x in dt if x <= 0.05) / len(res["tracker_dt_s"])
-            print(res["folder"], f"tuning {res['tuning_cents']:+.1f} c, tracker within 50 ms {ok:.0%}", flush=True)
+            print(
+                res["folder"],
+                f"tuning {res['tuning_cents']:+.1f} c, tracker within 50 ms {ok:.0%}",
+                flush=True,
+            )
             out.append(res)
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / args.out).write_bytes(json.dumps(out, indent=1).encode("utf-8"))
@@ -283,7 +299,9 @@ def cmd_analyse(args) -> None:
             "tempo_cv": float(np.std(tempos) / np.mean(tempos)),
             "intention_rms": float(np.std(intention)),
             "random_rms": float(np.sqrt(np.mean(rnd**2))),
-            "random_rms_between_violins": float(np.sqrt(np.mean(np.array(list(by_v.values())) ** 2))),
+            "random_rms_between_violins": float(
+                np.sqrt(np.mean(np.array(list(by_v.values())) ** 2))
+            ),
             "random_rms_within_violin": float(np.sqrt(np.mean(within**2))),
             "random_lag1": lag1,
             "random_beta": spectral_beta(rnd),
@@ -292,16 +310,30 @@ def cmd_analyse(args) -> None:
             "intention_split_half_r": half,
             "rules_fit": w,
             "rules_fit_r": float(np.corrcoef(intention, pred)[0, 1]),
-            "elman_rules_r": float(np.corrcoef(intention, el_pred)[0, 1]) if np.std(el_pred) > 0 else None,
-            "run_end_mean": float(intention[f["run_end"] > 0].mean()) if (f["run_end"] > 0).any() else None,
-            "run_body_mean": float(intention[f["run_body"] > 0].mean()) if (f["run_body"] > 0).any() else None,
+            "elman_rules_r": float(np.corrcoef(intention, el_pred)[0, 1])
+            if np.std(el_pred) > 0
+            else None,
+            "run_end_mean": float(intention[f["run_end"] > 0].mean())
+            if (f["run_end"] > 0).any()
+            else None,
+            "run_body_mean": float(intention[f["run_body"] > 0].mean())
+            if (f["run_body"] > 0).any()
+            else None,
             "separate_group_last_mean": float(np.mean(sep_last)) if sep_last else None,
             "separate_group_body_mean": float(np.mean(sep_body)) if sep_body else None,
             "intention": intention.tolist(),
             "random": rnd.tolist(),
-            "margins_median": float(np.median([x for r in sel for x in r["margins"] if x is not None])),
+            "margins_median": float(
+                np.median([x for r in sel for x in r["margins"] if x is not None])
+            ),
         }
-        print(excerpt, json.dumps({k: v for k, v in rep[excerpt].items() if k not in ("intention", "random")}, indent=1))
+        print(
+            excerpt,
+            json.dumps(
+                {k: v for k, v in rep[excerpt].items() if k not in ("intention", "random")},
+                indent=1,
+            ),
+        )
     (OUT / "cnsm_analysis.json").write_bytes(json.dumps(rep, indent=1).encode("utf-8"))
 
 
@@ -311,7 +343,9 @@ def main() -> None:
     a = sub.add_parser("align")
     a.add_argument("--only", nargs="*", default=list(EXCERPTS))
     a.add_argument("--workers", type=int, default=6)
-    a.add_argument("--method", default="durations", help="durations (align_durations) | plain (align)")
+    a.add_argument(
+        "--method", default="durations", help="durations (align_durations) | plain (align)"
+    )
     a.add_argument("--out", default="cnsm_align.json")
     b = sub.add_parser("analyse")
     b.add_argument("--only", nargs="*", default=list(EXCERPTS))

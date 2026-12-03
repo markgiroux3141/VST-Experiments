@@ -190,13 +190,24 @@ These are the project's rules (CLAUDE.md) as they apply here. Follow them withou
 
   ```python
   s = spec.load_circuit(CIRCUIT)
-  ir = builder.build_ir(s, spec.resolve(s, {"cutoff": 0.5}), cores="ja")   # overrides: a dict
+  ir = builder.build_ir(s, spec.resolve(s, {"cutoff": 0.5}), cores="ja")  # overrides: a dict
   st = dataclasses.replace(
       io.TransientSettings.from_sim_settings(engine="circuitsim", quality="draft"),
-      full_scale_volts_peak=1.0, partition=PARTITION)                      # the app's split
-  v = fast.run_transient(ir, np.zeros(n), settings=st, controls={
-      "gate": gate, "pitch": np.full(n, pitch_v), "key": np.zeros(n),
-      "pressure": np.zeros(n), "pitch2": np.zeros(n)}).vectors            # every control, always
+      full_scale_volts_peak=1.0,
+      partition=PARTITION,
+  )  # the app's split
+  v = fast.run_transient(
+      ir,
+      np.zeros(n),
+      settings=st,
+      controls={
+          "gate": gate,
+          "pitch": np.full(n, pitch_v),
+          "key": np.zeros(n),
+          "pressure": np.zeros(n),
+          "pitch2": np.zeros(n),
+      },
+  ).vectors  # every control, always
   ```
 
   `KEY_UP_V, KEY_DOWN_V = -110.0, -1.0`; -15 V on `pitch` is ~497 Hz. Readings (cycle
