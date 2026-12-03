@@ -1,0 +1,47 @@
+{
+ "base": {
+  "tongue_release_s": 0.004,
+  "tongue_close_s": 0.004,
+  "lead_s": 0.0,
+  "breath_on_s": 0.02,
+  "breath_lead_s": 0.02,
+  "onset_cents": 0.0,
+  "settle_s": 0.05,
+  "breath_release_s": 0.004,
+  "sounding_share": 0.91,
+  "slur_s": 0.02,
+  "legato_breath_s": 0.03,
+  "breath_wander": 0.0,
+  "wander_hz": 2.5,
+  "breath_scatter": 0.0,
+  "swell_db": 0.0,
+  "swell_min_s": 0.6,
+  "level_slope": 1.0
+ },
+ "targets": {
+  "wander_cents": "~4",
+  "level_wander_db": "(URMP: measured by the same analyzer)"
+ },
+ "rows": [
+  {
+   "breath_wander": 0.0,
+   "wander_cents": 0.1,
+   "level_wander_db": 0.1
+  },
+  {
+   "breath_wander": 0.03,
+   "wander_cents": 1.2,
+   "level_wander_db": 0.2
+  },
+  {
+   "breath_wander": 0.06,
+   "wander_cents": 2.4,
+   "level_wander_db": 0.5
+  },
+  {
+   "breath_wander": 0.1,
+   "wander_cents": 3.9,
+   "level_wander_db": 0.7
+  }
+ ]
+}

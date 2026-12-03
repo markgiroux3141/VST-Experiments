@@ -924,6 +924,7 @@ fn circuitsim(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(phono_play, m)?)?;
     m.add_function(wrap_pyfunction!(phono_drive, m)?)?;
     m.add_function(wrap_pyfunction!(flute_run, m)?)?;
+    crate::brass::register(m)?;
     m.add_class::<PyStream>()?;
     Ok(())
 }

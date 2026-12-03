@@ -12,6 +12,7 @@
 use std::fmt;
 
 pub mod barkhausen;
+pub mod brass;
 pub mod cathode;
 pub mod clavinet;
 pub mod convolve;

@@ -1,0 +1,52 @@
+{
+ "base": {
+  "tongue_release_s": 0.004,
+  "tongue_close_s": 0.004,
+  "lead_s": 0.0,
+  "breath_on_s": 0.02,
+  "breath_lead_s": 0.02,
+  "onset_cents": 0.0,
+  "settle_s": 0.05,
+  "breath_release_s": 0.004,
+  "sounding_share": 0.91,
+  "slur_s": 0.02,
+  "legato_breath_s": 0.03,
+  "wander_cents": 0.0,
+  "wander_hz": 1.0,
+  "intonation_cents": 0.0,
+  "swell_db": 0.0,
+  "swell_min_s": 0.6,
+  "level_slope": 1.0
+ },
+ "targets": {
+  "rise_ms": "10-15 (PHENICX 10, URMP 15)",
+  "onset_error_ms": "~0 (the -20 dB point re the written onset)"
+ },
+ "rows": [
+  {
+   "tongue_release_s": 0.004,
+   "rise_ms": 6.6,
+   "onset_error_ms": 20.0
+  },
+  {
+   "tongue_release_s": 0.008,
+   "rise_ms": 8.7,
+   "onset_error_ms": 25.0
+  },
+  {
+   "tongue_release_s": 0.012,
+   "rise_ms": 6.3,
+   "onset_error_ms": 30.0
+  },
+  {
+   "tongue_release_s": 0.018,
+   "rise_ms": 7.3,
+   "onset_error_ms": 40.0
+  },
+  {
+   "tongue_release_s": 0.026,
+   "rise_ms": 6.3,
+   "onset_error_ms": 50.0
+  }
+ ]
+}

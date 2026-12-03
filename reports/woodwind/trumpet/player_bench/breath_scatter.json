@@ -1,0 +1,47 @@
+{
+ "base": {
+  "tongue_release_s": 0.004,
+  "tongue_close_s": 0.004,
+  "lead_s": 0.0,
+  "breath_on_s": 0.02,
+  "breath_lead_s": 0.02,
+  "onset_cents": 0.0,
+  "settle_s": 0.05,
+  "breath_release_s": 0.004,
+  "sounding_share": 0.91,
+  "slur_s": 0.02,
+  "legato_breath_s": 0.03,
+  "breath_wander": 0.0,
+  "wander_hz": 2.5,
+  "breath_scatter": 0.0,
+  "swell_db": 0.0,
+  "swell_min_s": 0.6,
+  "level_slope": 1.0
+ },
+ "targets": {
+  "cents_sd": "10-12",
+  "level_sd_db": "(URMP 4.4-4.9 with the pieces' dynamics: an upper bound)"
+ },
+ "rows": [
+  {
+   "breath_scatter": 0.0,
+   "cents_sd": 15.2,
+   "level_sd_db": 2.3
+  },
+  {
+   "breath_scatter": 0.05,
+   "cents_sd": 14.5,
+   "level_sd_db": 2.0
+  },
+  {
+   "breath_scatter": 0.1,
+   "cents_sd": 13.8,
+   "level_sd_db": 2.1
+  },
+  {
+   "breath_scatter": 0.15,
+   "cents_sd": 14.2,
+   "level_sd_db": 1.7
+  }
+ ]
+}
