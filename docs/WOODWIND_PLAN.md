@@ -1426,6 +1426,411 @@ second register and octave slurs, R3 the clarinet's clarion attack, R3b its twel
 R4 the oboe's soft range),
 results to `docs/fable/REEDS_FINDINGS.md`.
 
+## The reeds' fixes (2026-12-03, Fable's answer built: `docs/fable/HANDOFF_REEDS_ADOPT.md`)
+
+Fable's findings (`docs/fable/REEDS_FINDINGS.md`, its "After the user's listening" first) put into
+the instruments, first as switches off by default until the user had listened, then **adopted the
+same day** (the user: "damped sounds good, let's go with it", "holevisc sounds good, let's go with
+it"): `clarinet.REED` is the clarinet's reed and attack, `double_reed.HOLE_VISCOUS` is 1; the
+switches for the old (`$VARIMU_CLARINET_REED`, `$VARIMU_OBOE_HOLE_VISCOUS`) and the old renders are
+gone (the phrase bench's takes and measures, K. 314 and K. 622 re-rendered on the new defaults:
+K. 622 508 of 508 in tune; the old clarinet loudness table replaced by the damped reed's).
+`clarinet.use_reed` stays for experiments (any reed; tuning and loudness table kept per reed).
+
+### Step 1: the clarinet's damped reed and the attack's overshoot
+
+Built in `clarinet.py` (the numbers below compare the reed of before, "today", with the one adopted): the reed's place and damping (`REED_F_HZ`, `REED_DAMPING_S`, set for the
+clarinet's runs inside `clarinet.simulate` for both engines, try / finally; `air.py` and the
+chalumeau untouched) and the attack's breath overshoot on every tongued note
+(`attack_overshoot`, `tongued_onsets`: a note from silence, `air.perform`'s rule; `ATTACK_OVER` over
+the note's breath from the key until `ATTACK_HOLD_S` after the tongue leaves, back over
+`ATTACK_FALL_S`), with the engine's 4 ms tongue release (Fable's 0.5 ms release popped). Switched
+for experiments by `clarinet.use_reed((f, g, over, hold, fall))`; the tuning and the loudness table
+(`config/woodwind/clarinet_loudness.json` for `clarinet.REED`, `clarinet_loudness_reed<F>_<G>.json`
+for another, `loudness.CLARINET_TABLE`) are kept per reed. Tests: `tests/test_reed_rust.py` (the damped reed
+alike in both engines, the module's reed restored).
+
+**Tuned together on the bench** (`scripts/clarinet_reed_attack_tune.py`: the whole phrase bench,
+456 notes, plus per tongued note the key to the fundamental within 10 dB of its level, `t10`, and
+the radiated level above 5 kHz in the 25 ms after the tongue leaves re the note's steady part, the
+pop check; on today's tube, mouthpiece 19.935 mm; `reports/woodwind/clarinet/reed_attack/`):
+
+| Reed, overshoot | ok | wrong | late | `break_down_slurred` ok / wrong | tongued clarion late | clarion t10 p / mf | soft entrances t10 p / mf | HF burst | median c |
+|---|---|---|---|---|---|---|---|---|---|
+| today (2500 Hz, 6000 1/s, q_r 0.38), none | 440 | 11 | 5 | 37 / 11 | 0 | 63 / 42 ms | 123 / 60 ms | -3.7 dB | +7 |
+| Fable's (1800, 11300, q_r 1.0), 0.15 | 440 | 1 | 15 | 44 / 0 | 7 | 35 / 35 | 50 / 62 | -2.8 | -12 |
+| ... no overshoot | 446 | 1 | 9 | 44 / 0 | 1 | 16 / 56 | 22 / 107 | -2.3 | -10 |
+| 1600, 8042 (q_r 0.8), 0.15 | **450** | 1 | 5 | 44 / 1 | **0** | 40 / 33 | 56 / 52 | -4.0 | -12 |
+| 2000, 12566 (q_r 1.0), none | 445 | **0** | 11 | 44 / 0 | 2 | 16 / 56 | 171 / 97 | -2.4 | -8 |
+
+(grid1: 1600 / 1800 / 2000 Hz x q_r 0.8 / 1.0 / 1.2 x overshoot 0 / 0.08 / 0.15.) Read: q_r 1.2
+brings the squeaks back as wrong notes elsewhere (C6 and the soft entrances: 10-25 wrong); q_r 1.0
+leaves B5 / C6 at p 30-40 c flat and late with the overshoot; q_r 0.8 at 1600 Hz keeps the clarion
+whole but one B4 -> E4 slur at mf squeaks. The overshoot is what buys the clarion's mf (56 -> 33-35
+ms) and the soft entrances; it never popped (the burst above 5 kHz -2 to -4 dB re the steady tone
+in every cell). grid2 (1500 / 1600 / 1700 Hz x q_r 0.85 / 0.9 / 0.95 x overshoot 0.15 / 0.20)
+found the one cell that meets every bar of the handoff, **1600 Hz, 9550 1/s (q_r 0.95), overshoot
+0.20, hold 30 / fall 60 ms: `clarinet.REED`** (q_r 0.95 is inside Gazengel's lipped range;
+0.20 of 2 kPa is 4 cm H2O, inside Fuks & Sundberg's 3-7). At 0.15 it also passes (446 ok, 0 wrong).
+
+**The candidate, retuned** (`clarinet.tune` with the reed: the mouthpiece's deficit 19.935 -> 23.836
+mm; the damped reed pulled the notes ~16 c flat on today's tube) **with its own loudness table**:
+
+| | today | the damped reed + the overshoot |
+|---|---|---|
+| the bench: ok / wrong / late, of 456 | 440 / 11 / 5 | **447 / 0 / 9** |
+| `break_down_slurred` ok / wrong (48) | 37 / 11 | 43 / 0 |
+| `leaps_slurred` (40) | 37-39 | 40 |
+| tongued clarion (132) late | 0 | 0 |
+| clarion key -> within 10 dB of level, p / mf | 63 / 42 ms | 39 / 32 ms |
+| soft entrances, p / mf | 123 / 60 ms | 56 / 56 ms |
+| HF burst at the tongue's release (re steady, above 5 kHz) | -3.7 dB | -3.8 dB (no pop) |
+| tone vs Iowa mf (velocity 0.25), bands rms / mean diff per band | 7.39 dB / -0.1, +5.5, +6.3, +3.5 | 7.41 dB / 0.0, +0.9, +2.9, +0.1 |
+| tone vs Iowa ff (velocity 0.85), bands rms | 8.38 dB | 7.87 dB |
+| loudness: mf - pp / ff - mf (Iowa 10.9 / 2.1) | 10.7 / 2.8 dB | **9.4** / 2.8 dB |
+| notes speaking at pp, p, mf and ff | 32 of 33 (A4) | 32 of 33 (A4) |
+| pitch at mf: median / rms; pp's median | +1.5 / 10.2 c; +10.8 | +2.6 / 11.1 c; +12.7 |
+| twelfths (clarion - chalumeau), median | -3 c | -7 c (the same shape, +23 at the bottom to -29 at the top) |
+
+Read: the squeaks across the break are gone with the fingers untouched (no practised thumb needed),
+the clarion speaks ~25 ms sooner, and the tone is darker in the bands where the model was too bright
+(the rms per note the same). What it costs: ~1.3 dB of the soft range (the clarion's thresholds rose
+from gamma 0.41-0.44 to 0.44-0.47, `config/woodwind/clarinet_loudness.json` now), and C6
+at p plays 40-48 c flat (late on the bench by 2-9 ms: the bench's remaining "late" notes are C6 at p
+and the slurs onto E4 / F4).
+
+The user listened (the bench's phrases) and adopted it; the takes are
+`reports/woodwind/phrases/clarinet/<phrase>_<dyn>.wav`. If notes ever sound accented, the overshoot
+at 0.15 also passes the bench. Scripts: `scripts/clarinet_reed_attack_tune.py` (the bench per
+setting), `scripts/clarinet_loudness_check.py` (the dynamics table above), the tone fit
+`scripts/clarinet_tone.py --vel 0.25`, the table `woodwind_loudness_study.py table --inst clarinet`.
+
+### Step 2: the oboe's holes' viscous loss
+
+Built: `double_reed.HOLE_VISCOUS` (1 the wide-tube theory, `air.hole_loss_terms`' law, as on the
+clarinet, the default since the user adopted it; 0 the engine before, bit for bit), its branch in
+`double_reed.simulate`, the Rust call (`reed_rust.simulate_double` passes `viscous`; the loop had
+it), `oboe_design.input_impedance` with the same term, and `oboe_design.Oboe.hole_viscous` (None =
+the module's; in the tube's cache key when set). Tests: both engines alike with the loss on, the design's impedance
+equal to `fable.reeds.tube_impedance(hole_viscous=1)` to 1e-9. `oboe_mozart_k314.py --dir`.
+
+| | today | with the hole loss |
+|---|---|---|
+| `mid_tongued_scale` ok of 30, pp / mp / mf / f | 13 / 24 / 25 / 24 | **19** / 23 / 25 / **26** |
+| ... ms in wrong regimes, pp / f | 805 / 598 | 668 / 395 |
+| the bench, the 688 notes measured in both: ok / wrong | 484 / 35 | 486 / 38 |
+| `low_tongued` at mp, ok of 60 | 36 | **31**: F4 at mp lands ~1620 c up on 4 of 6 attacks (all in tune today) |
+| survey (27 notes) speaking at pp / mf / ff | 25 / 27 / 26 | 25 / 27 / 26 (pp: A5, A#5 now speak; D#5, F5 now silent) |
+| survey pitch rms at mf / mean | 10.8 / +1.6 c | 10.4 / -0.5 c (most notes 1-3 c flat, G#5 / B5 / C6 6-8 c) |
+| held notes not periodic (over -15 dB off the harmonics) | pp G5 | pp G#5, B5, C6; mf F#5, B5; ff B5 (B5 -18 -> -11 dB at every dynamic) |
+
+Read: Fable's gain on the second register is real (the mid scale at pp 13 -> 19), the handoff's "no
+worse anywhere" is not met: F4 at mp and the upper notes' periodicity (B5 worst) move the wrong
+way, the embouchure cells having been searched without the loss. The low notes' other changes (C4 /
+C#4 / D4 octaves) go both ways, as between seeds today. The user listened (the bench and K. 314)
+and adopted it; `reports/woodwind/phrases/oboe/` and `reports/woodwind/mozart_k314/` are on it.
+`scripts/oboe_hole_loss_check.py` -> `reports/woodwind/oboe/hole_loss/survey.json` (the "today"
+column is now the engine with `hole_viscous=0`). B5 / F#5 / F4's cells want a re-search on it (or
+the reed law below replaces them).
+
+### Step 3: the oboe's low register (research; nothing proposed for adoption)
+
+From Fable's best cell (the reed 2.8 kHz, 12566 1/s, Q 1.4, 11.5 kPa, the reed opening over 2 ms;
+three tongued attacks and a note held 1 s, judged periodic under -10 dB and in its register; A#3-D4
+x pp / mp / mf / f; `fable_oboe_lowgrid.py --hold 1.0`, `reports/woodwind/fable/r1/s3_*.json`):
+
+| Upper bore u[1], u[2] | overshoot 0 | 250 Pa | 490 Pa (today's) | 700 Pa | 900 Pa |
+|---|---|---|---|---|---|
+| +0.5 | | | 50 ok / 1 wrong / 2 held fail | 35 / 15 / 5 | 39 / 8 / 3 |
+| +0.525 | 17 / 15 / 14 | 42 / 8 / 6 | 53 / 1 / 1 | | |
+| **+0.55** | 15 / 13 / 14 | 38 / 10 / 7 | **55 / 0 / 1** | 38 / 15 / 5 | 40 / 10 / 4 |
+| +0.575 | 20 / 12 / 13 | 36 / 10 / 8 | 47 / 2 / 2 | | |
+| +0.6 (Fable's) | | | 44 / 2 / 3 | 42 / 13 / 5 | 40 / 12 / 6 |
+| +0.65 | | | 49 / 4 / 5 | 43 / 11 / 6 | 41 / 9 / 4 |
+| +0.7 | | | 52 / 3 / 4 | 44 / 15 / 5 | 45 / 8 / 3 |
+| only u[1] / only u[2] +0.55 | | | 46 / 5 / 7; 40 / 10 / 4 | | |
+
+(attacks ok of 60 / wrong / held notes failing of 20; the hole loss on changes nothing here: +0.55
+at 490 Pa 55 / 0 / 1 with it too). What it says:
+1. **The overshoot has an optimum, and it is today's** (490 Pa, the middle of Fuks & Sundberg's
+   3-7 cm H2O): without it 15-20 attacks of 60 and 14 of 20 held notes fail; a larger kick (700-900
+   Pa, Fable's lever for A#3) puts 8-15 attacks on wrong regimes.
+2. **The window is narrow and not smooth**: +0.525-0.55 on both variables together, then scattered
+   (one seed per cell: a landscape this rough wants several before any value is trusted).
+3. At +0.55 the one failing held note is **A#3 at mp**, which settles on a non-harmonic regime
+   (+654 c, +18 dB off the harmonics); at that breath every mode decays in the linear analysis
+   (-201 to -659 dB/s), so the note is a regime kicked into and at mp it is kicked into the wrong one.
+4. **The pitch is the cost**: held at +0.55 the low notes play sharp, A#3 +23 c, B3 +11, C4 +30 to
+   +45, C#4 / D4 -9 to +12 (the stiff, damped reed pulls less, as Fable said: 20-45 c).
+
+So the redesign Fable outlines (the bell notes' second resonance with the reed on, ~2.013-2.025 x the
+first here, as a target of the design fit; the reed law carried up the instrument; the tube retuned
+for the reed's smaller pull; every candidate judged on attacks and a held note's periodicity at four
+dynamics, several seeds) is the next step if the user wants it: a redesign round, not a tweak.
+The user said go: "The reed law" below.
+
+## The reed law (2026-12-03, Fable's plan for the low register, the user's go)
+
+The main oboe plays each note on an embouchure cell of its own (reed resonance, lips' pressure,
+damping, closure smoothing, a pp and an ff cell blended by dynamic: four or five free numbers a
+note, picked where the note speaks). Fable's plan: one lip-damped reed for every note (its
+resonance over the bore's cutoff, Q ~1-1.4, the reed opening over 2 ms after the tongue), the tube
+redesigned for it, the bell notes' second resonance ~2.015 x the first with the reed on, every
+candidate judged on attacks and a held note's periodicity at four dynamics, several seeds.
+`scripts/oboe_reed_law_study.py` (`pm-grid`, `converge`, `dyn`, `survey`) ->
+`reports/woodwind/oboe/reed_law/`; built for it: `oboe_design.reed_law`, `Oboe.tongue_open_s`
+(`tongue_opening`), the fit's optional `harm2_c` (a note's None leaves its second resonance out),
+`oboe_design.main_oboe_from`, `$VARIMU_OBOE` (a candidate config, played by every script).
+
+What it found, in order:
+1. **One reed and one lip pressure for every note fails.** On the main tube (2.8 kHz, Q 1.4, 11.5
+   kPa) 409 of 768 attacks ok; the low notes on the octave (the tube's ratio 1.98), G5 / G#5 a fifth
+   high, C#5-D#5 every attack late, the dynamics 0.5-3 dB (only the breath moves).
+2. **The lips' pressure has to follow the note** (`pm-grid`: 6-22 kPa x every note x four
+   dynamics): ~11.5 kPa low, ~13 in the middle, 8-10 at the top; and it is the dynamic: the
+   lowest pressure that still plays is pp, the highest f (the breath hardly moves on the oboe:
+   Fuks & Sundberg 1996), worth 6-9 dB in the upper register and ~2-3 dB on A#3-E4, where only
+   10-13 kPa play at all.
+3. **The half-hole and octave-key notes' trouble is the tube**: a passive resonance at 1.5 x the
+   note at 0.8-0.97 of the note's own peak (the design's octave-below limit is 0.35), which the
+   damped reed starts first (C#5-D#5 late; G5 plays that 1.5 x regime: the "fifth high"). The fit's
+   `sub` constraint (opt-in since 2026-11-30) brings it to 0.30-0.38, and C#5 / D5 then attack 36 of
+   36 (`law1`: the start tube Fable's +0.55, the bell notes' passive second resonance aimed at +25 c,
+   which is ~2.015 with the reed on; 6 fits of ~3 min).
+4. **One reed for the whole range doesn't hold**: on the new tube a 2.2 kHz reed at Q 1.0 plays
+   G5 / G#5 and the second register best, the 2.8 kHz one the low notes and the top. So each note
+   picks one of the two (both lip-damped) and its lip pressure: two physical choices a note, in place
+   of four to five free cells.
+5. **The fit stalled twice on its own kinks**: targets winding up while the tube couldn't move (now
+   anchored at the tube's own resonances), and A5's second resonance coming and going near 2 kHz
+   (a Jacobian of ~8500 per unit: least squares stopped at its first step; A5-C6's second resonance
+   now left out, `H2_OFF`).
+
+Every candidate on the same measure (32 notes incl. the third octave x pp / mp / mf / f x seeds 1-3;
+three tongued attacks and a note held 1 s each):
+
+| | attacks ok of 1152 | wrong | held notes clean of 384 | pitch at mf, rms | f - pp |
+|---|---|---|---|---|---|
+| the main oboe (its own cells) | 890 | 68 | 368 | 11.4 c | 5-16 dB mid / top, ~0 low |
+| `law2`: the reed law, the cells per note, no dynamic | 1034 | 62 | 355 | 16.8 c | 0-7 dB |
+| **`law3`: `law2` + pp / f by the lips' pressure** | **1072** | **32** | **367** | 16.8 c | 1-12, mostly 3-6 dB |
+| `law5`: `law3`'s cells, the tube retuned for them | 1003 | 59 | 363 | 14.2 c | similar |
+
+| **`law6`: `law5`'s tube, the cells and dynamics re-picked on it** | 1052 | 36 | **369** | 16.2 c (the chart 12.3, A#3-G4 7.7; the main oboe 10.7 / 7.2) | 1-12 dB |
+
+(Two of my bugs on the way, fixed and rerun: a grid on a candidate tube kept the candidate's own
+reed per note and its pp / f cells, so `law6`'s first two runs were wrong; `law1`-`law3`'s grids
+predate both and are clean.) **`law6` is the candidate** (`reports/woodwind/oboe/reed_law/
+law6_config.json`): the reed opening over 2 ms, per note one of two lip-damped reeds (2.8 kHz Q 1.4
+or 2.2 kHz Q 1.0) and the lips' pressure, pp and f by that pressure. On the phrase bench
+(`VARIMU_OBOE=<law6_config.json> scripts/reed_phrases.py --inst oboe --tag reedlaw`) against the main
+oboe with the hole loss:
+
+| Phrase, ok of (pp / mp / mf / f) | main | `law6` |
+|---|---|---|
+| `low_tongued` (60 each) | 36 / 31 / 41 / 42 | **48 / 45 / 51 / 54** |
+| `low_held` (14) | 7 / 6 / 5 / 6 | 11 / 8 / 9 / 11 |
+| `low_slurred_chromatic` (38) | 36 / 36 / 36 / 36 | **26** / 36 / 36 / 36 (8 wrong at pp) |
+| `low_swells` (10) | 5 / 5 / 4 / 4 | 10 / 10 / 8 / 8 |
+| `octave_slurs` (20) | 17 / 13 / 13 / 14 | 20 / 18 / 19 / 19 (the G4 -> G5 slur lands) |
+| `mid_tongued_scale` (30) | 19 / 23 / 25 / 26 | 28 / 29 / 30 / 30 |
+| all 688 notes: ok / wrong | 486 / 38 | **600 / 30** |
+
+Listening (the user's): `reports/woodwind/phrases/oboe/<phrase>_<dyn>_reedlaw.wav` against
+`<phrase>_<dyn>.wav`; `reports/woodwind/mozart_k314_reedlaw/` (bars 32-47, 39-47 two takes)
+against `reports/woodwind/mozart_k314/`.
+
+**The user's verdict (2026-12-03): "way worse, the notes break and squeak like crazy"**
+(`low_held_f_reedlaw` the example). Not adopted. The bench was blind to it: it scores when a note
+settles and its last 40 %'s median pitch, so a note that settles fast and then breaks is "ok". An
+audit over each note's whole body (regime flips > 150 c after the first 60 ms, the pitch's
+wobble; a scratch script, to become the bench's) shows it: `law6`'s D4 flips between the note and
+its octave 4-8 times inside a swell (22 flips over `low_swells`, the main oboe 0), C#4 held on the
+octave at mf / pp, B3 flipping at mp, C4 / B3 in another regime in the pp chromatic scale, A#3
+wobbling 16-28 c everywhere. The Iowa oboe's A#3-E4 at pp / mf / ff on the same audit: 0 flips,
+1-3 c of wobble. Part of it is the method: `dyn` put pp at the lowest and f at the highest lip
+pressure that still played, i.e. on the edges of each note's stable window, and a swell sweeps
+across them. Not done: the third octave's pitch (A5 -31, C6 -39, D#6
+-48 c: the fit leaves A5-C6's second resonance out, and the third octave's notes aren't in its
+targets), F6 (12 of 36 attacks), A#3's attacks (4 of 36; its held notes 10 of 12), the soft range
+of A#3-E4 (nothing under 10-11.5 kPa plays them: ~1-2 dB pp to f, Iowa 12), tone against Iowa
+(not measured on `law6`).
+
+## Listening tools: sweeps and the workbench (2026-12-03, the user's ideas)
+
+- **Sweeps** (`scripts/oboe_sweep_listen.py` -> `reports/woodwind/oboe/sweeps/`): the main oboe holds a
+  low note 26 s while one value goes up over 12 s and back (lip pressure 7-17 kPa on D4, A#3, C4;
+  breath 0.6-1.6 x on D4, A#3; the reed's resonance 1.2-3.6 kHz on D4); `manifest.json` has the value
+  and the model's pitch every 50 ms. Played in the **Sweep Ear Test** page
+  (https://claude.ai/artifact/TQxHBHdZAXPsrqQ2Atzn2V; the page `sweep_ear_test.html` beside them):
+  the user marks spans best / good / bad / squeak / breaks, saved to the page's database
+  (collection `marks`: sweep, t0, t1, the value at both ends, rising or falling, a comment), which
+  Claude reads (`ArtifactData list`) and sets beside the model's measures. Already read off D4's
+  lip sweep: under ~9.5 kPa D4 plays its **twelfth** (+1930 c), not its octave; and its pitch has two
+  branches (rising through 10-12 kPa 27-37 c flat, falling 2-17 c sharp).
+- **The workbench** (`scripts/woodwind_workbench.py`, then http://127.0.0.1:8770; a standalone local
+  tool, not `varimu listen`): one note on the main oboe, every value a slider (the dynamic, the length,
+  breath, lip pressure, reed resonance, lip damping, closure smoothing, each with a start and an end
+  over the note; attack overshoot and its fall, the reed's opening after the tongue, vibrato, breath
+  turbulence, the holes' loss, the reed volume), rendered in ~1.3 s with the whole-note audit's
+  numbers and the pitch track; a history to replay; "Keep this one" with a comment ->
+  `reports/woodwind/workbench/kept.jsonl` (every render's settings in `renders.jsonl`).
+
+**Do controls change within a note?** In the engine every control is a per-sample array. The player
+moves them by rules: the breath builds behind the tongue and overshoots (`ATTACK_OVER_PA`, falling
+over 0.25 s), legato changes fade over 30 ms, the embouchure blends between pp / mf / ff cells as a
+note's dynamic moves (`dynamics.py`: hairpins, phrase arcs), vibrato modulates breath and lips, and
+the breath has turbulence. A plain held note at one dynamic is otherwise constant after its attack.
+Real players are not: they shape the pressure through a note (Fuks & Sundberg's pressure patterns)
+and correct it by ear and feel, which the next section starts on.
+
+## A player who listens (2026-12-03, research, the user's idea)
+
+`varimu/woodwind/feedback.py` (`LipListener`): every 5 ms the player hears the last 30 ms at the
+staple, reads "on the note" (periodic at its period, its pitch), "an upper regime" (periodic at a
+half, third or quarter of it: octave, twelfth) or "lost", and acts on what it heard 60 ms ago by
+moving only its lip pressure (a PI hold of the pitch on the note: more pressure plays flatter here,
+about -2 c per kPa on D4, -7 on A#3; relax toward more pressure off it; within 0.75-1.4 x the note's
+own, at most 1.5 x per s). It runs in the Python reference through `double_reed.simulate(...,
+player=)` (none: bit for bit as before; the Rust loop can't be steered). `scripts/oboe_feedback_study.py`
+-> `reports/woodwind/oboe/feedback/` (WAVs open loop and listening; `results.json`).
+
+First pass: on the main oboe's D4 under the lip sweep, the frames off the note **38 % open loop -> 23 %
+listening** (the player relaxes its lips and keeps D4 where it had gone to its twelfth), at the cost
+of more breaks; `law6`'s D4 swell barely moves (6 -> 4 breaks) and its held D4 / C#4 didn't break alone
+(they broke inside phrases: the cases have to come from where it broke). What it says so far:
+1. The player's ear has to be checked against labelled audio (its first version heard the twelfth as
+   the note; on the swell it still disagrees with the audit): the Sweep Ear Test's marks are that label.
+2. **Lips bend this model's pitch very little** (-2 c per kPa on D4 against the several tens of cents
+   oboists bend with the lips): the lips as "the opening shrunk at the same stiffness" miss what lips
+   do (mass, damping, the reed's working length), the same gap as the pressure recovery (REEDS_FINDINGS
+   R4). A player can only correct with levers the model gives them.
+Next, the user's calls: the user's marks on the sweeps; a player whose ear is validated on them; the
+lip model; whether a listening player belongs in renders (Rust) once it helps.
+
+### The second pass (2026-12-03, docs/LISTENING_PLAYER_HANDOFF.md's order)
+
+**1. The ear first: the whole-note audit is a bench function.** `varimu/woodwind/audit.py`
+(`track`, `audit_note`, `audit`, `faults`, `summary`; `tests/test_woodwind_audit.py`, 8 tests on tones
+whose answer is known), on the **radiated sound at any rate**, so a recording and a render are judged
+alike. Per 64 ms frame it reads the note's harmonic series in the spectrum, independent of the
+player's ear (a time-domain autocorrelation), so it can check it:
+- the regime by which part of the series is *absent* (the octave has no odd harmonics, the twelfth
+  none outside multiples of 3): D4, whose 4th harmonic leads its fundamental by 12-25 dB, is the
+  note, which a first-dip pitch tracker (YIN) mistakes for an upper regime. **The earlier scratch
+  audit ran YIN on the staple: its "22 flips over `low_swells`" for `law6` were mostly the tracker's.**
+- a note's body: after 60 ms, every frame's window inside the note (one reaching past the end hears
+  the next note), within 25 dB of its loudest, gaps inside it counted; a break is a run off the note
+  of 50 ms or more (Iowa's breathy pp has 20-60 ms noisy moments; the model's breaks last 60-640 ms);
+- per note: off share, breaks with their regime, wobble / jitter / range of the pitch, the level's
+  pulsing, how near it comes to its octave / twelfth while still on it (the odd / non-multiple-of-3
+  harmonics' share, 5th percentile), and `aperiodic_db` (the body's energy off the harmonics on a
+  fine spectrum: the quasi-periodic warble a frame can't resolve; Fable's R1 variant C4 read +7 to +8).
+- `faults(row)`: outside what the real low notes do (break; near octave under -18 dB; near twelfth
+  under -8; range over 30 c; aperiodic over -12).
+
+Checked by `scripts/oboe_audit_check.py` -> `reports/woodwind/oboe/audit/check.json`:
+
+| | notes | with a fault | breaks | wobble (median) | aperiodic, worst low note |
+|---|---|---|---|---|---|
+| Iowa pp / mf / ff (every note) | 77 | 6 (mostly pp) | 1 | 2-6 c | -22.9 dB |
+| URMP's four oboe takes | 604 | 11 | 1 | 1.7-2.6 c | -13.7 (a room) |
+| main oboe, the phrase renders | 284 | 59 | 16 | | -14.1 |
+| `law6`, the phrase renders | 284 | 35 | 9 | | -3.9 (B3 held mp) |
+
+Found on the way: **Iowa's pp C4-B4 file has no C#4 above the gate**, so `reference.notes`' chromatic
+order names D4 "C#4" and so on up to a fragment (the check names runs by their own pitch). The
+player's ear (`LipListener.hear`) set against the audit frame by frame: on real notes it agrees on
+99.8 % (Iowa note -> lost 18 of 10,577 frames; URMP note -> octave 35 of 32,500), it catches every
+octave frame of the renders, and it calls "octave" where the audit still has the note with its odd
+harmonics fading (`law6` 107 frames): the early warning a player wants. The user's marks (the Sweep
+Ear Test's `marks`) and workbench picks were empty, so the only labels are the user's words.
+
+**The audit does not reproduce the user's verdict on the files the user heard**: on the saved phrase
+renders `law6` reads fewer faulted notes than the main oboe (35 against 59), `low_held_f_reedlaw` 1
+break (D4's odd harmonics fall 25 dB for ~0.3 s at 5.87 s, a near-octave flicker) and A#3 ~75 c flat
+and rough for its first 0.4 s. Onset and release bursts over 2.5 kHz aren't worse on `law6` either
+(Iowa's onsets are brighter than both). Open: are those what the user heard as "breaks and squeaks"?
+
+**2. Where it breaks, in context** (`scripts/oboe_player_study.py open`: invented low-register phrases,
+held / swells / crescendo / decrescendo / a slurred line / skips / tongued repeats x pp-f x seeds 1-4,
+Rust, open loop -> `reports/woodwind/oboe/player/open.json`): over the contexts `law6` is worse (186
+faulted notes against 131: C#4 and D4 near the octave and twelfth everywhere), as the user heard. The
+**main oboe's** faults are three:
+- **C4 starts on its octave** ~120 ms after the key and stays there (held at pp / mp, every swell, the
+  mp decrescendo): 17 of 80;
+- **C#4 slips to its octave** 100-200 ms in (held at mf, tongued repeats at mf / f): 6 of 176;
+- **A#3 settles slowly from flat** (~-40 c rising over ~300 ms, every tongued attack): 92 of 176.
+
+**The levers** (`levers`: one lever scaled on a held note): the low notes' fate is not monotone in any
+lever. C4 at mp breaks at its own setting and holds at 0.9 and 1.1 of its lip pressure and its breath;
+at mf it breaks at 0.9 and 1.1 and holds at 1.0. So no "more X when it slips" rule exists for the
+attack. Pitch: on D4 at mf the note's own setting plays -2.8 c, 0.9 of its p_M -35 c, 1.1 -10.7 c:
+**the lips (p_M) are not a monotone pitch lever here**; the reed's resonance is (about +1 c per %:
+A#3, C4, D4). (Naming: `p_m_pa` is the reed's closing pressure, larger = more open = a lighter bite.)
+
+**But a broken note can be steered back** (`rescue`: C4 at mp, on its octave, one maneuver 300 ms in):
+opening the reed 10-30 % (a lighter bite) brings the note back and it stays at its own setting after
+(held there or for 300 ms and back); so does a 300 ms dip of the breath (0.7-0.8) or the reed's
+resonance (0.7-0.8), and more damping held (x1.3). The note is bistable: the attack lands on the wrong
+branch and a short maneuver after it returns it, as oboists are taught (relax the bite when a low note
+cracks up).
+
+**3. The player as a physiology** (`feedback.Player`, `feedback.humanize`; tests in
+`tests/test_woodwind_feedback.py`): senses feel (the reed's regime at the staple, 40 ms) and the ear
+(pitch, 120 ms: singers' pitch-shift reflex, Burnett et al. 1998); three muscles, each a lag and a
+rate limit: bite (p_M x (1 - bite)), cushion (damping and resonance together), breath; the muscles
+never hold still: a slow wander (0.8 s) and a 6-10 Hz tremor (bite 1.5 % / 0.3 %, cushion 2 % / 0.3 %,
+breath 1 % / 0.2 %, provisional), the same in an open-loop and a listening run of one seed. Strategies:
+`open`, `fluct` (the muscles' motion alone), `pitch` (the ear holds the pitch by the bite), `rescue`
+(on a felt slip: open the bite 20 % for 300 ms and back), `both`. The rescue's first version also
+cushioned the reed (damping x1.22): a rescued C4 went silent 0.28 s; the bite alone turns C4's 0.86 s
+on the octave into a 0.11 s crack and the note.
+
+The comparison (`players`: the main oboe, the seven phrases x pp-f x seeds 1-2, 612 notes a strategy,
+-> `reports/woodwind/oboe/player/players.json`):
+
+| strategy | notes faulted | notes with a break | time off the note | in excursions |
+|---|---|---|---|---|
+| `open` | 99 | 13 | 3.9 % | 11.9 s |
+| `fluct` (the muscles' motion) | 112 | 24 | 8.7 % | 26.5 s |
+| `pitch` | 117 | 26 | 9.1 % | 27.9 s |
+| **`rescue`** | 112 | 24 | **1.1 %** | **3.3 s** |
+| `both` | 117 | 26 | 1.2 % | 3.6 s |
+
+1. **The muscles' natural motion breaks notes the open loop doesn't** (the crescendos and the pp
+   decrescendo: clean open loop, 2 of 10 on the octave with it): the low notes sit on a knife edge, a
+   real player's lips wander, so a real player has to listen.
+2. **The rescue works**: every break becomes a 90-160 ms crack to the octave and back (the open loop
+   held it 0.8-1.4 s), the time off the note 8 x less than the same muscles without listening. The count of
+   notes with a break stays (a caught crack still lasts over 50 ms): the ~130 ms is the felt slip (the octave from
+   the attack, 40 ms to feel it, the bite's 60 ms lag).
+3. **The pitch hold does nothing useful**: the bite isn't a pitch lever here (above), and A#3's range
+   (31 c, its slow settle from flat) happens before the ear can act; unchanged under every strategy.
+4. Not yet tried: prevention (the ear's early "octave" on fading odd harmonics, or a rehearsed attack:
+   C4 at mp holds at 0.9 or 1.1 of its lip pressure, so a player who knows the note sets it there).
+
+Listening (the user's): `reports/woodwind/oboe/player/listen/` (README), three short phrases where C4
+breaks, each `open` / `fluct` / `rescue`, loudness-matched (`oboe_player_study.py listen`).
+
+**4. The levers' physics, options with numbers (nothing changed in the model; the user's call):**
+- **(a) Lips that move the reed together** (bite: rest opening down, resonance and damping up,
+  stiffness up; REEDS_FINDINGS R4's pressure recovery kept): measured here, the reed's resonance is
+  the monotone pitch lever (+1 c per %: C4 +15 c over +10 %), p_M is not (D4 mf: both directions
+  flatter), and the rescue also works through the resonance (a 0.7-0.8 dip and back). So a coupled lip
+  gives the player a pitch lever of ~+-10-20 c for +-10-20 % of resonance and a rescue that moves one
+  muscle. Cost: a lip law (no source gives how lips change k_s and S0 separately: R4), the cells
+  re-searched. Provisional.
+- **(b) Turbulence at the reed's slit**: a stand-in measured (more breath noise at the mouth, Rust,
+  A#3 / C4 / C#4 / D4 held x pp-f x 6 seeds): 3 % puts the floor between the harmonics at -27.5 dB,
+  Iowa pp's (-27 to -31; the model now -36.6 at every dynamic), and C4's octave starts go 6 -> 14 of
+  24; 10 %: -18 dB, 41 of 96 notes faulted. So noise makes the instrument sound more real and break
+  more: it needs the listening player. The slit's own (flow-dependent) noise is a model change.
+- **(c) An airway for the oboe** (the clarinet's `tract.py`): not measured; the low register's breaks
+  are the reed's and the tube's, the tract matters most upward: lowest priority.
+- **(d) The player in the Rust loop** (renders; the Python reference is ~4 x slower than real time),
+  only once the user has heard whether a listening player is worth it.
+
 ## Queued (the user's, 2026-11-29)
 
 The flute is its own plan since 2026-12-01: [FLUTE_PLAN.md](FLUTE_PLAN.md) (`jet.py`, `flute.py`).

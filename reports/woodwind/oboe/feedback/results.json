@@ -1,0 +1,58 @@
+[
+ {
+  "case": "law6_D4_swell_mf",
+  "listening": false,
+  "latency_s": 0.06,
+  "off_pct": 74.2,
+  "breaks": 6,
+  "wobble_c": 5.3,
+  "cents_median": -23.0
+ },
+ {
+  "case": "law6_D4_swell_mf",
+  "listening": true,
+  "latency_s": 0.06,
+  "off_pct": 70.8,
+  "breaks": 4,
+  "wobble_c": 4.9,
+  "cents_median": -19.0,
+  "factor_range": [
+   0.942,
+   1.044
+  ],
+  "heard": {
+   "note": 246,
+   "octave": 36,
+   "twelfth": 0,
+   "lost": 0
+  }
+ },
+ {
+  "case": "main_D4_lips_sweep",
+  "listening": false,
+  "latency_s": 0.06,
+  "off_pct": 37.6,
+  "breaks": 2,
+  "wobble_c": 14.7,
+  "cents_median": -12.6
+ },
+ {
+  "case": "main_D4_lips_sweep",
+  "listening": true,
+  "latency_s": 0.06,
+  "off_pct": 22.5,
+  "breaks": 4,
+  "wobble_c": 16.9,
+  "cents_median": -11.3,
+  "factor_range": [
+   0.875,
+   1.4
+  ],
+  "heard": {
+   "note": 1871,
+   "octave": 373,
+   "twelfth": 129,
+   "lost": 0
+  }
+ }
+]

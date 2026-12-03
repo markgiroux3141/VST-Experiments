@@ -1,0 +1,730 @@
+[
+ {
+  "oboe": "main",
+  "phrase": "listen_C4_held",
+  "dyn": "mp",
+  "seed": 1,
+  "strategy": "open",
+  "take": "listen_C4_held_mp_s1_open",
+  "notes": [
+   {
+    "midi": 59,
+    "t0_s": 0.15,
+    "t1_s": 1.0,
+    "frames": 76,
+    "off_pct": 0.0,
+    "breaks": 0,
+    "glitches": 0,
+    "excursions": [],
+    "off_harmonic_db": -36.6,
+    "cents_median": -20.7,
+    "wobble_c": 6.6,
+    "jitter_c": 5.6,
+    "pulse_db": 0.28,
+    "range_c": 9.6,
+    "odd_db_p5": -3.3,
+    "non3_db_p5": -1.2,
+    "aperiodic_db": -43.8,
+    "kind": "t",
+    "note": "B3",
+    "faults": []
+   },
+   {
+    "midi": 60,
+    "t0_s": 1.5,
+    "t1_s": 2.69,
+    "frames": 110,
+    "off_pct": 94.5,
+    "breaks": 1,
+    "glitches": 0,
+    "excursions": [
+     {
+      "t_s": 1.62,
+      "dur_s": 1.04,
+      "regime": "octave"
+     }
+    ],
+    "off_harmonic_db": -35.2,
+    "cents_median": -34.5,
+    "wobble_c": 3.5,
+    "jitter_c": 3.5,
+    "pulse_db": 0.47,
+    "range_c": 8.5,
+    "odd_db_p5": -20.2,
+    "non3_db_p5": -0.6,
+    "aperiodic_db": -32.7,
+    "kind": "t",
+    "note": "C4",
+    "faults": [
+     "break",
+     "near_octave"
+    ]
+   }
+  ]
+ },
+ {
+  "oboe": "main",
+  "phrase": "listen_C4_held",
+  "dyn": "mp",
+  "seed": 1,
+  "strategy": "fluct",
+  "take": "listen_C4_held_mp_s1_fluct",
+  "notes": [
+   {
+    "midi": 59,
+    "t0_s": 0.15,
+    "t1_s": 1.0,
+    "frames": 76,
+    "off_pct": 0.0,
+    "breaks": 0,
+    "glitches": 0,
+    "excursions": [],
+    "off_harmonic_db": -36.5,
+    "cents_median": -18.8,
+    "wobble_c": 6.5,
+    "jitter_c": 5.4,
+    "pulse_db": 0.27,
+    "range_c": 9.2,
+    "odd_db_p5": -3.4,
+    "non3_db_p5": -1.2,
+    "aperiodic_db": -39.2,
+    "kind": "t",
+    "note": "B3",
+    "faults": []
+   },
+   {
+    "midi": 60,
+    "t0_s": 1.5,
+    "t1_s": 2.69,
+    "frames": 110,
+    "off_pct": 94.5,
+    "breaks": 1,
+    "glitches": 0,
+    "excursions": [
+     {
+      "t_s": 1.62,
+      "dur_s": 1.04,
+      "regime": "octave"
+     }
+    ],
+    "off_harmonic_db": -35.1,
+    "cents_median": -35.9,
+    "wobble_c": 2.8,
+    "jitter_c": 2.8,
+    "pulse_db": 0.44,
+    "range_c": 6.9,
+    "odd_db_p5": -22.5,
+    "non3_db_p5": -0.6,
+    "aperiodic_db": -7.4,
+    "kind": "t",
+    "note": "C4",
+    "faults": [
+     "break",
+     "near_octave",
+     "aperiodic"
+    ]
+   }
+  ]
+ },
+ {
+  "oboe": "main",
+  "phrase": "listen_C4_held",
+  "dyn": "mp",
+  "seed": 1,
+  "strategy": "rescue",
+  "take": "listen_C4_held_mp_s1_rescue",
+  "notes": [
+   {
+    "midi": 59,
+    "t0_s": 0.15,
+    "t1_s": 1.0,
+    "frames": 76,
+    "off_pct": 0.0,
+    "breaks": 0,
+    "glitches": 0,
+    "excursions": [],
+    "off_harmonic_db": -36.5,
+    "cents_median": -18.8,
+    "wobble_c": 6.5,
+    "jitter_c": 5.4,
+    "pulse_db": 0.27,
+    "range_c": 9.2,
+    "odd_db_p5": -3.4,
+    "non3_db_p5": -1.2,
+    "aperiodic_db": -39.2,
+    "kind": "t",
+    "note": "B3",
+    "faults": []
+   },
+   {
+    "midi": 60,
+    "t0_s": 1.5,
+    "t1_s": 2.69,
+    "frames": 110,
+    "off_pct": 11.8,
+    "breaks": 1,
+    "glitches": 0,
+    "excursions": [
+     {
+      "t_s": 1.62,
+      "dur_s": 0.13,
+      "regime": "octave"
+     }
+    ],
+    "off_harmonic_db": -36.5,
+    "cents_median": -9.5,
+    "wobble_c": 10.9,
+    "jitter_c": 3.7,
+    "pulse_db": 0.35,
+    "range_c": 29.1,
+    "odd_db_p5": -7.8,
+    "non3_db_p5": -0.7,
+    "aperiodic_db": -15.6,
+    "kind": "t",
+    "note": "C4",
+    "faults": [
+     "break"
+    ]
+   }
+  ],
+  "rescues": 1,
+  "bite_range": [
+   -0.1981,
+   0.0
+  ]
+ },
+ {
+  "oboe": "main",
+  "phrase": "listen_C4_swell",
+  "dyn": "mf",
+  "seed": 1,
+  "strategy": "open",
+  "take": "listen_C4_swell_mf_s1_open",
+  "notes": [
+   {
+    "midi": 59,
+    "t0_s": 0.15,
+    "t1_s": 1.702,
+    "frames": 147,
+    "off_pct": 0.0,
+    "breaks": 0,
+    "glitches": 0,
+    "excursions": [],
+    "off_harmonic_db": -36.5,
+    "cents_median": -16.8,
+    "wobble_c": 5.2,
+    "jitter_c": 3.9,
+    "pulse_db": 0.17,
+    "range_c": 5.8,
+    "odd_db_p5": -2.5,
+    "non3_db_p5": -1.3,
+    "aperiodic_db": -39.4,
+    "kind": "w",
+    "note": "B3",
+    "faults": []
+   },
+   {
+    "midi": 60,
+    "t0_s": 2.1,
+    "t1_s": 3.652,
+    "frames": 147,
+    "off_pct": 0.0,
+    "breaks": 0,
+    "glitches": 0,
+    "excursions": [],
+    "off_harmonic_db": -36.5,
+    "cents_median": -6.3,
+    "wobble_c": 9.3,
+    "jitter_c": 2.7,
+    "pulse_db": 0.14,
+    "range_c": 8.5,
+    "odd_db_p5": -3.2,
+    "non3_db_p5": -0.8,
+    "aperiodic_db": -38.3,
+    "kind": "w",
+    "note": "C4",
+    "faults": []
+   }
+  ]
+ },
+ {
+  "oboe": "main",
+  "phrase": "listen_C4_swell",
+  "dyn": "mf",
+  "seed": 1,
+  "strategy": "fluct",
+  "take": "listen_C4_swell_mf_s1_fluct",
+  "notes": [
+   {
+    "midi": 59,
+    "t0_s": 0.15,
+    "t1_s": 1.702,
+    "frames": 147,
+    "off_pct": 0.0,
+    "breaks": 0,
+    "glitches": 0,
+    "excursions": [],
+    "off_harmonic_db": -36.5,
+    "cents_median": -16.4,
+    "wobble_c": 5.0,
+    "jitter_c": 3.8,
+    "pulse_db": 0.17,
+    "range_c": 6.2,
+    "odd_db_p5": -2.5,
+    "non3_db_p5": -1.3,
+    "aperiodic_db": -37.5,
+    "kind": "w",
+    "note": "B3",
+    "faults": []
+   },
+   {
+    "midi": 60,
+    "t0_s": 2.1,
+    "t1_s": 3.652,
+    "frames": 147,
+    "off_pct": 96.6,
+    "breaks": 1,
+    "glitches": 0,
+    "excursions": [
+     {
+      "t_s": 2.21,
+      "dur_s": 1.42,
+      "regime": "octave"
+     }
+    ],
+    "off_harmonic_db": -35.5,
+    "cents_median": -36.4,
+    "wobble_c": 2.1,
+    "jitter_c": 2.1,
+    "pulse_db": 0.5,
+    "range_c": 4.8,
+    "odd_db_p5": -16.1,
+    "non3_db_p5": -0.6,
+    "aperiodic_db": -16.0,
+    "kind": "w",
+    "note": "C4",
+    "faults": [
+     "break"
+    ]
+   }
+  ]
+ },
+ {
+  "oboe": "main",
+  "phrase": "listen_C4_swell",
+  "dyn": "mf",
+  "seed": 1,
+  "strategy": "rescue",
+  "take": "listen_C4_swell_mf_s1_rescue",
+  "notes": [
+   {
+    "midi": 59,
+    "t0_s": 0.15,
+    "t1_s": 1.702,
+    "frames": 147,
+    "off_pct": 0.0,
+    "breaks": 0,
+    "glitches": 0,
+    "excursions": [],
+    "off_harmonic_db": -36.5,
+    "cents_median": -16.4,
+    "wobble_c": 5.0,
+    "jitter_c": 3.8,
+    "pulse_db": 0.17,
+    "range_c": 6.2,
+    "odd_db_p5": -2.5,
+    "non3_db_p5": -1.3,
+    "aperiodic_db": -37.5,
+    "kind": "w",
+    "note": "B3",
+    "faults": []
+   },
+   {
+    "midi": 60,
+    "t0_s": 2.1,
+    "t1_s": 3.652,
+    "frames": 147,
+    "off_pct": 9.5,
+    "breaks": 1,
+    "glitches": 0,
+    "excursions": [
+     {
+      "t_s": 2.21,
+      "dur_s": 0.14,
+      "regime": "octave"
+     }
+    ],
+    "off_harmonic_db": -36.5,
+    "cents_median": -7.8,
+    "wobble_c": 9.8,
+    "jitter_c": 3.1,
+    "pulse_db": 0.26,
+    "range_c": 29.6,
+    "odd_db_p5": -4.0,
+    "non3_db_p5": -0.7,
+    "aperiodic_db": -17.1,
+    "kind": "w",
+    "note": "C4",
+    "faults": [
+     "break"
+    ]
+   }
+  ],
+  "rescues": 1,
+  "bite_range": [
+   -0.1979,
+   0.0
+  ]
+ },
+ {
+  "oboe": "main",
+  "phrase": "listen_C4_cresc",
+  "dyn": "mf",
+  "seed": 1,
+  "strategy": "open",
+  "take": "listen_C4_cresc_mf_s1_open",
+  "notes": [
+   {
+    "midi": 58,
+    "t0_s": 0.15,
+    "t1_s": 1.605,
+    "frames": 137,
+    "off_pct": 0.0,
+    "breaks": 0,
+    "glitches": 0,
+    "excursions": [],
+    "off_harmonic_db": -36.4,
+    "cents_median": -6.7,
+    "wobble_c": 8.5,
+    "jitter_c": 4.9,
+    "pulse_db": 0.11,
+    "range_c": 13.7,
+    "odd_db_p5": -3.3,
+    "non3_db_p5": -1.3,
+    "aperiodic_db": -42.6,
+    "kind": "c",
+    "note": "A#3",
+    "faults": []
+   },
+   {
+    "midi": 60,
+    "t0_s": 2.0,
+    "t1_s": 3.552,
+    "frames": 147,
+    "off_pct": 0.0,
+    "breaks": 0,
+    "glitches": 0,
+    "excursions": [],
+    "off_harmonic_db": -36.5,
+    "cents_median": -6.4,
+    "wobble_c": 9.5,
+    "jitter_c": 2.5,
+    "pulse_db": 0.14,
+    "range_c": 9.5,
+    "odd_db_p5": -3.3,
+    "non3_db_p5": -0.8,
+    "aperiodic_db": -38.2,
+    "kind": "c",
+    "note": "C4",
+    "faults": []
+   }
+  ]
+ },
+ {
+  "oboe": "main",
+  "phrase": "listen_C4_cresc",
+  "dyn": "mf",
+  "seed": 1,
+  "strategy": "fluct",
+  "take": "listen_C4_cresc_mf_s1_fluct",
+  "notes": [
+   {
+    "midi": 58,
+    "t0_s": 0.15,
+    "t1_s": 1.605,
+    "frames": 137,
+    "off_pct": 0.0,
+    "breaks": 0,
+    "glitches": 0,
+    "excursions": [],
+    "off_harmonic_db": -36.4,
+    "cents_median": -7.1,
+    "wobble_c": 8.5,
+    "jitter_c": 5.6,
+    "pulse_db": 0.11,
+    "range_c": 11.8,
+    "odd_db_p5": -3.2,
+    "non3_db_p5": -1.3,
+    "aperiodic_db": -38.0,
+    "kind": "c",
+    "note": "A#3",
+    "faults": []
+   },
+   {
+    "midi": 60,
+    "t0_s": 2.0,
+    "t1_s": 3.552,
+    "frames": 147,
+    "off_pct": 96.6,
+    "breaks": 1,
+    "glitches": 0,
+    "excursions": [
+     {
+      "t_s": 2.11,
+      "dur_s": 1.42,
+      "regime": "octave"
+     }
+    ],
+    "off_harmonic_db": -35.7,
+    "cents_median": -37.2,
+    "wobble_c": 1.9,
+    "jitter_c": 1.9,
+    "pulse_db": 0.51,
+    "range_c": 4.4,
+    "odd_db_p5": -16.0,
+    "non3_db_p5": -0.6,
+    "aperiodic_db": -14.4,
+    "kind": "c",
+    "note": "C4",
+    "faults": [
+     "break"
+    ]
+   }
+  ]
+ },
+ {
+  "oboe": "main",
+  "phrase": "listen_C4_cresc",
+  "dyn": "mf",
+  "seed": 1,
+  "strategy": "rescue",
+  "take": "listen_C4_cresc_mf_s1_rescue",
+  "notes": [
+   {
+    "midi": 58,
+    "t0_s": 0.15,
+    "t1_s": 1.605,
+    "frames": 137,
+    "off_pct": 0.0,
+    "breaks": 0,
+    "glitches": 0,
+    "excursions": [],
+    "off_harmonic_db": -36.4,
+    "cents_median": -7.1,
+    "wobble_c": 8.5,
+    "jitter_c": 5.6,
+    "pulse_db": 0.11,
+    "range_c": 11.8,
+    "odd_db_p5": -3.2,
+    "non3_db_p5": -1.3,
+    "aperiodic_db": -38.0,
+    "kind": "c",
+    "note": "A#3",
+    "faults": []
+   },
+   {
+    "midi": 60,
+    "t0_s": 2.0,
+    "t1_s": 3.552,
+    "frames": 147,
+    "off_pct": 10.2,
+    "breaks": 1,
+    "glitches": 0,
+    "excursions": [
+     {
+      "t_s": 2.11,
+      "dur_s": 0.15,
+      "regime": "octave"
+     }
+    ],
+    "off_harmonic_db": -36.5,
+    "cents_median": -8.1,
+    "wobble_c": 9.9,
+    "jitter_c": 3.1,
+    "pulse_db": 0.24,
+    "range_c": 30.2,
+    "odd_db_p5": -3.8,
+    "non3_db_p5": -0.7,
+    "aperiodic_db": -15.8,
+    "kind": "c",
+    "note": "C4",
+    "faults": [
+     "break",
+     "range"
+    ]
+   }
+  ],
+  "rescues": 1,
+  "bite_range": [
+   -0.1981,
+   0.0
+  ]
+ },
+ {
+  "oboe": "main",
+  "phrase": "listen_Cs4_held",
+  "dyn": "mf",
+  "seed": 1,
+  "strategy": "open",
+  "take": "listen_Cs4_held_mf_s1_open",
+  "notes": [
+   {
+    "midi": 60,
+    "t0_s": 0.15,
+    "t1_s": 1.0,
+    "frames": 76,
+    "off_pct": 0.0,
+    "breaks": 0,
+    "glitches": 0,
+    "excursions": [],
+    "off_harmonic_db": -36.4,
+    "cents_median": -6.2,
+    "wobble_c": 8.5,
+    "jitter_c": 5.8,
+    "pulse_db": 0.11,
+    "range_c": 16.3,
+    "odd_db_p5": -3.6,
+    "non3_db_p5": -0.8,
+    "aperiodic_db": -44.9,
+    "kind": "t",
+    "note": "C4",
+    "faults": []
+   },
+   {
+    "midi": 61,
+    "t0_s": 1.5,
+    "t1_s": 2.69,
+    "frames": 110,
+    "off_pct": 0.0,
+    "breaks": 0,
+    "glitches": 0,
+    "excursions": [],
+    "off_harmonic_db": -36.9,
+    "cents_median": -8.0,
+    "wobble_c": 1.9,
+    "jitter_c": 0.8,
+    "pulse_db": 0.49,
+    "range_c": 5.8,
+    "odd_db_p5": -5.5,
+    "non3_db_p5": -1.2,
+    "aperiodic_db": -41.2,
+    "kind": "t",
+    "note": "C#4",
+    "faults": []
+   }
+  ]
+ },
+ {
+  "oboe": "main",
+  "phrase": "listen_Cs4_held",
+  "dyn": "mf",
+  "seed": 1,
+  "strategy": "fluct",
+  "take": "listen_Cs4_held_mf_s1_fluct",
+  "notes": [
+   {
+    "midi": 60,
+    "t0_s": 0.15,
+    "t1_s": 1.0,
+    "frames": 76,
+    "off_pct": 0.0,
+    "breaks": 0,
+    "glitches": 0,
+    "excursions": [],
+    "off_harmonic_db": -36.3,
+    "cents_median": -6.1,
+    "wobble_c": 7.0,
+    "jitter_c": 5.4,
+    "pulse_db": 0.11,
+    "range_c": 9.5,
+    "odd_db_p5": -3.5,
+    "non3_db_p5": -0.9,
+    "aperiodic_db": -41.7,
+    "kind": "t",
+    "note": "C4",
+    "faults": []
+   },
+   {
+    "midi": 61,
+    "t0_s": 1.5,
+    "t1_s": 2.69,
+    "frames": 110,
+    "off_pct": 0.0,
+    "breaks": 0,
+    "glitches": 0,
+    "excursions": [],
+    "off_harmonic_db": -36.7,
+    "cents_median": -8.0,
+    "wobble_c": 1.2,
+    "jitter_c": 0.9,
+    "pulse_db": 0.47,
+    "range_c": 3.2,
+    "odd_db_p5": -5.4,
+    "non3_db_p5": -1.1,
+    "aperiodic_db": -36.0,
+    "kind": "t",
+    "note": "C#4",
+    "faults": []
+   }
+  ]
+ },
+ {
+  "oboe": "main",
+  "phrase": "listen_Cs4_held",
+  "dyn": "mf",
+  "seed": 1,
+  "strategy": "rescue",
+  "take": "listen_Cs4_held_mf_s1_rescue",
+  "notes": [
+   {
+    "midi": 60,
+    "t0_s": 0.15,
+    "t1_s": 1.0,
+    "frames": 76,
+    "off_pct": 0.0,
+    "breaks": 0,
+    "glitches": 0,
+    "excursions": [],
+    "off_harmonic_db": -36.3,
+    "cents_median": -6.1,
+    "wobble_c": 7.0,
+    "jitter_c": 5.4,
+    "pulse_db": 0.11,
+    "range_c": 9.5,
+    "odd_db_p5": -3.5,
+    "non3_db_p5": -0.9,
+    "aperiodic_db": -41.7,
+    "kind": "t",
+    "note": "C4",
+    "faults": []
+   },
+   {
+    "midi": 61,
+    "t0_s": 1.5,
+    "t1_s": 2.69,
+    "frames": 110,
+    "off_pct": 0.0,
+    "breaks": 0,
+    "glitches": 0,
+    "excursions": [],
+    "off_harmonic_db": -36.7,
+    "cents_median": -8.0,
+    "wobble_c": 1.2,
+    "jitter_c": 0.9,
+    "pulse_db": 0.47,
+    "range_c": 3.2,
+    "odd_db_p5": -5.4,
+    "non3_db_p5": -1.1,
+    "aperiodic_db": -36.0,
+    "kind": "t",
+    "note": "C#4",
+    "faults": []
+   }
+  ],
+  "rescues": 0,
+  "bite_range": [
+   0.0,
+   0.0
+  ]
+ }
+]

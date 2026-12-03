@@ -421,6 +421,61 @@ Found: the clarinet squeaks a twelfth on slurs down across the break (the regist
 fingers: a player fix), the oboe's A#3-C4 wobble 65-150 ms after every attack and flip an octave on
 re-attacks. The hard parts are handed to Fable: `docs/fable/HANDOFF_REEDS.md` (results to
 `docs/fable/REEDS_FINDINGS.md`).
+**The reeds' fixes** (2026-12-03, Fable's `docs/fable/HANDOFF_REEDS_ADOPT.md` built;
+WOODWIND_PLAN.md "The reeds' fixes"), **adopted by the user the same day**:
+- the clarinet's damped reed and the attack's breath overshoot, `clarinet.REED` (1600 Hz, 9550 1/s,
+  q_r 0.95, +20 % breath to 30 ms past the tongue; the engine's 4 ms release; tuned together on the
+  bench by `scripts/clarinet_reed_attack_tune.py`; mouthpiece 23.836 mm; its loudness table is
+  `config/woodwind/clarinet_loudness.json`; `clarinet.use_reed` for experiments): bench 447 ok / 0
+  wrong (was 440 / 11), the squeaks across the break gone, the clarion ~25 ms quicker, tone 7.41 dB
+  vs Iowa mf (7.39) and darker, mf - pp 9.4 dB (10.7), K. 622 508 of 508;
+- the oboe's holes' viscous loss, `double_reed.HOLE_VISCOUS` 1 (both engines and
+  `oboe_design.input_impedance`; `Oboe.hole_viscous` for experiments): the mid scale at pp 13 -> 19
+  of 30; F4 at mp and B5's periodicity worse (cells searched without it);
+- the oboe redesigned for one reed law (Fable's plan, the user's go; WOODWIND_PLAN.md "The reed
+  law"): `scripts/oboe_reed_law_study.py` (`pm-grid`, `survey`, `converge`; candidates in
+  `reports/woodwind/oboe/reed_law/<name>_config.json`, played by any script with
+  `$VARIMU_OBOE=<path>`), `oboe_design.reed_law`, `Oboe.tongue_open_s`, the fit's optional
+  `harm2_c` targets. The candidate `law6` (per note one of two lip-damped reeds, 2.8 kHz Q 1.4 /
+  2.2 kHz Q 1.0, and the lips' pressure, pp / f by it; the tube refitted with the 1.5 x resonance
+  of the half-hole / octave-key notes held down by `sub`): the bench 600 of 688 ok (the main oboe
+  486), held notes 369 of 384 (368), but the third octave out of tune and A#3-E4 still without a
+  soft range; listening `reports/woodwind/phrases/oboe/*_reedlaw.wav`,
+  `reports/woodwind/mozart_k314_reedlaw/`. **The user: "way worse, the notes break and squeak"**:
+  not adopted; the bench (settle times) was blind to breaks inside notes (a whole-note audit sees
+  them; Iowa's low notes: 0 breaks, 1-3 c wobble).
+- Listening tools (WOODWIND_PLAN.md "Listening tools"): sweeps (`scripts/oboe_sweep_listen.py`) in the
+  **Sweep Ear Test** page (https://claude.ai/artifact/TQxHBHdZAXPsrqQ2Atzn2V; the user's marks in its
+  db collection `marks`) and the **workbench** (`scripts/woodwind_workbench.py`, http://127.0.0.1:8770:
+  every value a slider with a start and end over the note; kept picks in
+  `reports/woodwind/workbench/kept.jsonl`).
+- A player who listens (research; WOODWIND_PLAN.md section of that name): `varimu/woodwind/feedback.py`
+  through `double_reed.simulate(..., player=)` (the Python reference), `scripts/oboe_feedback_study.py`;
+  the next session starts from [docs/LISTENING_PLAYER_HANDOFF.md](docs/LISTENING_PLAYER_HANDOFF.md)
+  (also why sweeps sound synthetic: clean quasi-periodic regimes, no reed-slit turbulence, one-axis
+  control paths). **Second pass (2026-12-03; WOODWIND_PLAN.md "The second pass"; nothing a default):**
+  the whole-note audit is a bench function, `varimu/woodwind/audit.py` (`audit`, `faults`, `summary`;
+  on the radiated sound, a harmonic sieve per 64 ms frame, so D4's strong 4th harmonic isn't read as an
+  upper regime; plus a fine-spectrum `aperiodic_db` for warbles; `tests/test_woodwind_audit.py`),
+  checked by `scripts/oboe_audit_check.py` (Iowa and URMP read clean: 6 / 77 and 11 / 604 notes faulted;
+  the ear agrees on 99.8 % of real frames; Iowa's pp C4-B4 file has no C#4, so `reference.notes`
+  misnames it). The earlier scratch audit's `law6` flips were mostly YIN's; on the saved renders `law6`
+  isn't worse, in new contexts it is. `scripts/oboe_player_study.py (open | levers | rescue | players |
+  listen)` -> `reports/woodwind/oboe/player/`: the main oboe's faults are C4 starting on its octave,
+  C#4 slipping to it, A#3's slow flat settle; no lever is monotone for the attack, p_M isn't a pitch
+  lever (the reed's resonance is, ~+1 c per %), but a broken C4 comes back with the reed opened 10-30 %
+  for 300 ms. `feedback.Player` (feel 40 ms, ear 120 ms; bite / cushion / breath with lags; the
+  muscles' wander and tremor, `feedback.humanize`): the rescue cuts the time off the note 8.7 -> 1.1 %
+  (every break a 90-160 ms crack), the pitch hold does nothing; the muscles' motion alone breaks more.
+  Owed: the user listens (`player/listen/README.md`) and answers whether the audit's events in
+  `low_held_f_reedlaw` are what was heard; step 4's options (a coupled lip, slit turbulence, an airway)
+  are the user's.
+- The clarinet taken apart and put back together ([docs/CLARINET_DEPTH_PLAN.md](docs/CLARINET_DEPTH_PLAN.md),
+  2026-12-03, the user's idea; nothing built): each part (bore, reed static and dynamic, mouthpiece,
+  slit turbulence, airway, lips, the player's gestures) tested alone against its own reference, then on
+  a plain cylinder whose answer is known, then reassembled; milestones D0-D8, then the oboe.
+URMP's clarinet and oboe parts (separately recorded players in pieces, note annotations) are in
+`real instrument samples/URMP_woodwinds/` (README; from `DataDryad/Dataset.tar.gz`).
 Measuring the user's own clarinet and mouth ([docs/CLARINET_MEASUREMENTS_PLAN.md](docs/CLARINET_MEASUREMENTS_PLAN.md),
 2026-12-03, a plan; nothing measured yet): home protocols (a water manometer, a syringe, taps, a plain tube,
 vowels, a $5 pressure sensor later) for the reed's closing pressure, resonance and damping, the mouthpiece, a
