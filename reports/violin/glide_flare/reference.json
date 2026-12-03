@@ -1,0 +1,919 @@
+{
+ "violin_A6_phrase_mezzo-forte_arco-glissando.mp3": {
+  "glide_frames": 154,
+  "f0_range_hz": [
+   587.2,
+   1794.4
+  ],
+  "crosses_g5": true,
+  "at_G5": {
+   "frames": 0
+  },
+  "at_other_coincidences": {
+   "frames": 108,
+   "median_db": 1.1,
+   "p90_db": 3.3,
+   "max_db": 5.0,
+   "share_over_6db": 0.0
+  },
+  "away": {
+   "frames": 8,
+   "median_db": 0.9,
+   "p90_db": 1.6,
+   "max_db": 1.9,
+   "share_over_6db": 0.0
+  },
+  "near_g5": []
+ },
+ "violin_As3_phrase_mezzo-forte_arco-glissando.mp3": {
+  "glide_frames": 149,
+  "f0_range_hz": [
+   235.3,
+   527.9
+  ],
+  "crosses_g5": false,
+  "at_G5": {
+   "frames": 0
+  },
+  "at_other_coincidences": {
+   "frames": 0
+  },
+  "away": {
+   "frames": 149,
+   "median_db": 1.8,
+   "p90_db": 3.5,
+   "max_db": 7.3,
+   "share_over_6db": 0.007
+  },
+  "near_g5": []
+ },
+ "violin_As4_phrase_mezzo-forte_arco-glissando.mp3": {
+  "glide_frames": 185,
+  "f0_range_hz": [
+   458.5,
+   671.8
+  ],
+  "crosses_g5": false,
+  "at_G5": {
+   "frames": 0
+  },
+  "at_other_coincidences": {
+   "frames": 9,
+   "median_db": 0.1,
+   "p90_db": 2.2,
+   "max_db": 3.3,
+   "share_over_6db": 0.0
+  },
+  "away": {
+   "frames": 168,
+   "median_db": 0.6,
+   "p90_db": 1.9,
+   "max_db": 7.1,
+   "share_over_6db": 0.006
+  },
+  "near_g5": []
+ },
+ "violin_As4_phrase_mezzo-piano_arco-glissando.mp3": {
+  "glide_frames": 134,
+  "f0_range_hz": [
+   462.1,
+   669.3
+  ],
+  "crosses_g5": false,
+  "at_G5": {
+   "frames": 0
+  },
+  "at_other_coincidences": {
+   "frames": 3,
+   "median_db": -0.9,
+   "p90_db": 1.3,
+   "max_db": 1.8,
+   "share_over_6db": 0.0
+  },
+  "away": {
+   "frames": 126,
+   "median_db": 0.6,
+   "p90_db": 1.9,
+   "max_db": 5.1,
+   "share_over_6db": 0.0
+  },
+  "near_g5": []
+ },
+ "violin_As5_phrase_mezzo-forte_arco-glissando.mp3": {
+  "glide_frames": 218,
+  "f0_range_hz": [
+   518.8,
+   967.5
+  ],
+  "crosses_g5": true,
+  "at_G5": {
+   "frames": 8,
+   "median_db": 0.3,
+   "p90_db": 2.5,
+   "max_db": 2.9,
+   "share_over_6db": 0.0
+  },
+  "at_other_coincidences": {
+   "frames": 15,
+   "median_db": 1.1,
+   "p90_db": 1.7,
+   "max_db": 1.8,
+   "share_over_6db": 0.0
+  },
+  "away": {
+   "frames": 141,
+   "median_db": 0.5,
+   "p90_db": 2.1,
+   "max_db": 4.2,
+   "share_over_6db": 0.0
+  },
+  "near_g5": [
+   {
+    "t_s": 1.435,
+    "f0_hz": 794.6,
+    "rate_st_s": -4.3,
+    "near": "Gx4",
+    "cents": 23.2,
+    "g5_cents": 23.2,
+    "excess_db": -1.2
+   },
+   {
+    "t_s": 1.445,
+    "f0_hz": 792.3,
+    "rate_st_s": -5.6,
+    "near": "Gx4",
+    "cents": 18.2,
+    "g5_cents": 18.2,
+    "excess_db": -2.9
+   },
+   {
+    "t_s": 1.455,
+    "f0_hz": 789.5,
+    "rate_st_s": -7.1,
+    "near": "Gx4",
+    "cents": 12.1,
+    "g5_cents": 12.1,
+    "excess_db": -2.8
+   },
+   {
+    "t_s": 1.465,
+    "f0_hz": 785.8,
+    "rate_st_s": -8.0,
+    "near": "Gx4",
+    "cents": 4.1,
+    "g5_cents": 4.1,
+    "excess_db": 0.2
+   },
+   {
+    "t_s": 1.475,
+    "f0_hz": 782.2,
+    "rate_st_s": -7.9,
+    "near": "Gx4",
+    "cents": -4.0,
+    "g5_cents": -4.0,
+    "excess_db": 0.5
+   },
+   {
+    "t_s": 1.485,
+    "f0_hz": 778.7,
+    "rate_st_s": -7.4,
+    "near": "Gx4",
+    "cents": -11.6,
+    "g5_cents": -11.6,
+    "excess_db": 0.5
+   },
+   {
+    "t_s": 1.495,
+    "f0_hz": 775.5,
+    "rate_st_s": -7.4,
+    "near": "Gx4",
+    "cents": -18.8,
+    "g5_cents": -18.7,
+    "excess_db": 2.3
+   },
+   {
+    "t_s": 1.505,
+    "f0_hz": 772.1,
+    "rate_st_s": -7.3,
+    "near": "Gx4",
+    "cents": -26.5,
+    "g5_cents": -26.5,
+    "excess_db": 2.9
+   }
+  ]
+ },
+ "violin_B4_phrase_mezzo-forte_arco-glissando.mp3": {
+  "glide_frames": 111,
+  "f0_range_hz": [
+   390.7,
+   501.5
+  ],
+  "crosses_g5": false,
+  "at_G5": {
+   "frames": 0
+  },
+  "at_other_coincidences": {
+   "frames": 0
+  },
+  "away": {
+   "frames": 111,
+   "median_db": 0.9,
+   "p90_db": 2.1,
+   "max_db": 3.8,
+   "share_over_6db": 0.0
+  },
+  "near_g5": []
+ },
+ "violin_B5_phrase_mezzo-forte_arco-glissando.mp3": {
+  "glide_frames": 242,
+  "f0_range_hz": [
+   987.4,
+   1626.5
+  ],
+  "crosses_g5": false,
+  "at_G5": {
+   "frames": 0
+  },
+  "at_other_coincidences": {
+   "frames": 45,
+   "median_db": 0.5,
+   "p90_db": 2.3,
+   "max_db": 3.4,
+   "share_over_6db": 0.0
+  },
+  "away": {
+   "frames": 139,
+   "median_db": 0.3,
+   "p90_db": 2.5,
+   "max_db": 4.5,
+   "share_over_6db": 0.0
+  },
+  "near_g5": []
+ },
+ "violin_C5_phrase_mezzo-forte_arco-glissando.mp3": {
+  "glide_frames": 185,
+  "f0_range_hz": [
+   272.8,
+   582.4
+  ],
+  "crosses_g5": false,
+  "at_G5": {
+   "frames": 0
+  },
+  "at_other_coincidences": {
+   "frames": 1,
+   "median_db": -1.3,
+   "p90_db": -1.3,
+   "max_db": -1.3,
+   "share_over_6db": 0.0
+  },
+  "away": {
+   "frames": 181,
+   "median_db": 1.5,
+   "p90_db": 3.6,
+   "max_db": 6.2,
+   "share_over_6db": 0.006
+  },
+  "near_g5": []
+ },
+ "violin_Cs4_phrase_mezzo-forte_arco-glissando.mp3": {
+  "glide_frames": 245,
+  "f0_range_hz": [
+   276.1,
+   358.1
+  ],
+  "crosses_g5": false,
+  "at_G5": {
+   "frames": 0
+  },
+  "at_other_coincidences": {
+   "frames": 0
+  },
+  "away": {
+   "frames": 245,
+   "median_db": 1.2,
+   "p90_db": 2.9,
+   "max_db": 4.8,
+   "share_over_6db": 0.0
+  },
+  "near_g5": []
+ },
+ "violin_Cs6_phrase_mezzo-forte_arco-glissando.mp3": {
+  "glide_frames": 191,
+  "f0_range_hz": [
+   1111.7,
+   1791.7
+  ],
+  "crosses_g5": false,
+  "at_G5": {
+   "frames": 0
+  },
+  "at_other_coincidences": {
+   "frames": 98,
+   "median_db": 0.2,
+   "p90_db": 1.5,
+   "max_db": 2.6,
+   "share_over_6db": 0.0
+  },
+  "away": {
+   "frames": 66,
+   "median_db": 0.6,
+   "p90_db": 2.6,
+   "max_db": 6.6,
+   "share_over_6db": 0.03
+  },
+  "near_g5": []
+ },
+ "violin_D4_phrase_mezzo-forte_arco-glissando.mp3": {
+  "glide_frames": 95,
+  "f0_range_hz": [
+   277.7,
+   295.3
+  ],
+  "crosses_g5": false,
+  "at_G5": {
+   "frames": 0
+  },
+  "at_other_coincidences": {
+   "frames": 0
+  },
+  "away": {
+   "frames": 95,
+   "median_db": 1.3,
+   "p90_db": 3.1,
+   "max_db": 4.5,
+   "share_over_6db": 0.0
+  },
+  "near_g5": []
+ },
+ "violin_D4_phrase_mezzo-piano_arco-glissando.mp3": {
+  "glide_frames": 178,
+  "f0_range_hz": [
+   273.4,
+   565.7
+  ],
+  "crosses_g5": false,
+  "at_G5": {
+   "frames": 0
+  },
+  "at_other_coincidences": {
+   "frames": 0
+  },
+  "away": {
+   "frames": 178,
+   "median_db": 1.6,
+   "p90_db": 3.1,
+   "max_db": 4.6,
+   "share_over_6db": 0.0
+  },
+  "near_g5": []
+ },
+ "violin_D5_phrase_mezzo-forte_arco-glissando.mp3": {
+  "glide_frames": 190,
+  "f0_range_hz": [
+   386.9,
+   508.9
+  ],
+  "crosses_g5": false,
+  "at_G5": {
+   "frames": 0
+  },
+  "at_other_coincidences": {
+   "frames": 0
+  },
+  "away": {
+   "frames": 190,
+   "median_db": 1.1,
+   "p90_db": 3.2,
+   "max_db": 5.8,
+   "share_over_6db": 0.0
+  },
+  "near_g5": []
+ },
+ "violin_D6_phrase_mezzo-forte_arco-glissando.mp3": {
+  "glide_frames": 195,
+  "f0_range_hz": [
+   824.2,
+   1189.4
+  ],
+  "crosses_g5": false,
+  "at_G5": {
+   "frames": 0
+  },
+  "at_other_coincidences": {
+   "frames": 58,
+   "median_db": 0.7,
+   "p90_db": 2.5,
+   "max_db": 4.1,
+   "share_over_6db": 0.0
+  },
+  "away": {
+   "frames": 118,
+   "median_db": 0.9,
+   "p90_db": 3.0,
+   "max_db": 5.0,
+   "share_over_6db": 0.0
+  },
+  "near_g5": []
+ },
+ "violin_Ds5_phrase_mezzo-forte_arco-glissando.mp3": {
+  "glide_frames": 156,
+  "f0_range_hz": [
+   484.9,
+   978.3
+  ],
+  "crosses_g5": true,
+  "at_G5": {
+   "frames": 0
+  },
+  "at_other_coincidences": {
+   "frames": 9,
+   "median_db": 0.6,
+   "p90_db": 1.2,
+   "max_db": 1.5,
+   "share_over_6db": 0.0
+  },
+  "away": {
+   "frames": 143,
+   "median_db": 0.9,
+   "p90_db": 2.1,
+   "max_db": 3.9,
+   "share_over_6db": 0.0
+  },
+  "near_g5": []
+ },
+ "violin_E4_phrase_mezzo-piano_arco-glissando.mp3": {
+  "glide_frames": 161,
+  "f0_range_hz": [
+   288.2,
+   337.7
+  ],
+  "crosses_g5": false,
+  "at_G5": {
+   "frames": 0
+  },
+  "at_other_coincidences": {
+   "frames": 0
+  },
+  "away": {
+   "frames": 161,
+   "median_db": 1.6,
+   "p90_db": 3.6,
+   "max_db": 5.4,
+   "share_over_6db": 0.0
+  },
+  "near_g5": []
+ },
+ "violin_E5_phrase_mezzo-forte_arco-glissando.mp3": {
+  "glide_frames": 220,
+  "f0_range_hz": [
+   658.7,
+   1007.1
+  ],
+  "crosses_g5": true,
+  "at_G5": {
+   "frames": 6,
+   "median_db": 0.2,
+   "p90_db": 0.5,
+   "max_db": 0.5,
+   "share_over_6db": 0.0
+  },
+  "at_other_coincidences": {
+   "frames": 89,
+   "median_db": 0.6,
+   "p90_db": 1.9,
+   "max_db": 3.1,
+   "share_over_6db": 0.0
+  },
+  "away": {
+   "frames": 70,
+   "median_db": 0.9,
+   "p90_db": 2.2,
+   "max_db": 3.9,
+   "share_over_6db": 0.0
+  },
+  "near_g5": [
+   {
+    "t_s": 1.105,
+    "f0_hz": 780.1,
+    "rate_st_s": 5.1,
+    "near": "Gx4",
+    "cents": -8.7,
+    "g5_cents": -8.7,
+    "excess_db": 0.5
+   },
+   {
+    "t_s": 1.115,
+    "f0_hz": 782.9,
+    "rate_st_s": 6.8,
+    "near": "Gx4",
+    "cents": -2.3,
+    "g5_cents": -2.3,
+    "excess_db": 0.4
+   },
+   {
+    "t_s": 1.125,
+    "f0_hz": 786.2,
+    "rate_st_s": 7.3,
+    "near": "Gx4",
+    "cents": 4.9,
+    "g5_cents": 4.9,
+    "excess_db": 0.4
+   },
+   {
+    "t_s": 1.135,
+    "f0_hz": 789.6,
+    "rate_st_s": 7.8,
+    "near": "Gx4",
+    "cents": 12.3,
+    "g5_cents": 12.3,
+    "excess_db": -0.1
+   },
+   {
+    "t_s": 1.145,
+    "f0_hz": 793.3,
+    "rate_st_s": 7.8,
+    "near": "Gx4",
+    "cents": 20.5,
+    "g5_cents": 20.5,
+    "excess_db": -0.6
+   },
+   {
+    "t_s": 1.155,
+    "f0_hz": 796.7,
+    "rate_st_s": 6.6,
+    "near": "Gx4",
+    "cents": 27.9,
+    "g5_cents": 27.9,
+    "excess_db": -1.5
+   }
+  ]
+ },
+ "violin_F4_phrase_mezzo-forte_arco-glissando.mp3": {
+  "glide_frames": 253,
+  "f0_range_hz": [
+   346.8,
+   479.1
+  ],
+  "crosses_g5": false,
+  "at_G5": {
+   "frames": 0
+  },
+  "at_other_coincidences": {
+   "frames": 0
+  },
+  "away": {
+   "frames": 253,
+   "median_db": 1.0,
+   "p90_db": 2.3,
+   "max_db": 3.9,
+   "share_over_6db": 0.0
+  },
+  "near_g5": []
+ },
+ "violin_F4_phrase_mezzo-piano_arco-glissando.mp3": {
+  "glide_frames": 213,
+  "f0_range_hz": [
+   343.5,
+   969.1
+  ],
+  "crosses_g5": true,
+  "at_G5": {
+   "frames": 0
+  },
+  "at_other_coincidences": {
+   "frames": 1,
+   "median_db": 3.4,
+   "p90_db": 3.4,
+   "max_db": 3.4,
+   "share_over_6db": 0.0
+  },
+  "away": {
+   "frames": 212,
+   "median_db": 1.1,
+   "p90_db": 2.6,
+   "max_db": 4.7,
+   "share_over_6db": 0.0
+  },
+  "near_g5": []
+ },
+ "violin_Fs4_phrase_mezzo-forte_arco-glissando.mp3": {
+  "glide_frames": 132,
+  "f0_range_hz": [
+   370.0,
+   665.0
+  ],
+  "crosses_g5": false,
+  "at_G5": {
+   "frames": 0
+  },
+  "at_other_coincidences": {
+   "frames": 8,
+   "median_db": 0.2,
+   "p90_db": 1.8,
+   "max_db": 2.1,
+   "share_over_6db": 0.0
+  },
+  "away": {
+   "frames": 114,
+   "median_db": 0.7,
+   "p90_db": 2.5,
+   "max_db": 3.7,
+   "share_over_6db": 0.0
+  },
+  "near_g5": []
+ },
+ "violin_Fs4_phrase_mezzo-piano_arco-glissando.mp3": {
+  "glide_frames": 198,
+  "f0_range_hz": [
+   364.5,
+   666.1
+  ],
+  "crosses_g5": false,
+  "at_G5": {
+   "frames": 0
+  },
+  "at_other_coincidences": {
+   "frames": 3,
+   "median_db": -0.4,
+   "p90_db": 2.7,
+   "max_db": 3.5,
+   "share_over_6db": 0.0
+  },
+  "away": {
+   "frames": 190,
+   "median_db": 1.6,
+   "p90_db": 3.8,
+   "max_db": 6.2,
+   "share_over_6db": 0.011
+  },
+  "near_g5": []
+ },
+ "violin_G3_phrase_mezzo-forte_arco-glissando.mp3": {
+  "glide_frames": 79,
+  "f0_range_hz": [
+   206.7,
+   415.9
+  ],
+  "crosses_g5": false,
+  "at_G5": {
+   "frames": 0
+  },
+  "at_other_coincidences": {
+   "frames": 0
+  },
+  "away": {
+   "frames": 79,
+   "median_db": 1.9,
+   "p90_db": 3.0,
+   "max_db": 5.3,
+   "share_over_6db": 0.0
+  },
+  "near_g5": []
+ },
+ "violin_G3_phrase_mezzo-piano_arco-glissando.mp3": {
+  "glide_frames": 119,
+  "f0_range_hz": [
+   277.5,
+   378.5
+  ],
+  "crosses_g5": false,
+  "at_G5": {
+   "frames": 0
+  },
+  "at_other_coincidences": {
+   "frames": 0
+  },
+  "away": {
+   "frames": 119,
+   "median_db": 1.7,
+   "p90_db": 3.4,
+   "max_db": 4.7,
+   "share_over_6db": 0.0
+  },
+  "near_g5": []
+ },
+ "violin_G4_phrase_mezzo-forte_arco-glissando.mp3": {
+  "glide_frames": 155,
+  "f0_range_hz": [
+   327.3,
+   398.0
+  ],
+  "crosses_g5": false,
+  "at_G5": {
+   "frames": 0
+  },
+  "at_other_coincidences": {
+   "frames": 0
+  },
+  "away": {
+   "frames": 155,
+   "median_db": 1.4,
+   "p90_db": 3.4,
+   "max_db": 6.5,
+   "share_over_6db": 0.006
+  },
+  "near_g5": []
+ },
+ "violin_G4_phrase_mezzo-piano_arco-glissando.mp3": {
+  "glide_frames": 100,
+  "f0_range_hz": [
+   327.4,
+   394.5
+  ],
+  "crosses_g5": false,
+  "at_G5": {
+   "frames": 0
+  },
+  "at_other_coincidences": {
+   "frames": 0
+  },
+  "away": {
+   "frames": 100,
+   "median_db": 1.8,
+   "p90_db": 3.0,
+   "max_db": 5.0,
+   "share_over_6db": 0.0
+  },
+  "near_g5": []
+ },
+ "violin_G6_phrase_mezzo-forte_arco-glissando.mp3": {
+  "glide_frames": 176,
+  "f0_range_hz": [
+   533.7,
+   1636.3
+  ],
+  "crosses_g5": true,
+  "at_G5": {
+   "frames": 0
+  },
+  "at_other_coincidences": {
+   "frames": 4,
+   "median_db": 3.2,
+   "p90_db": 4.5,
+   "max_db": 5.0,
+   "share_over_6db": 0.0
+  },
+  "away": {
+   "frames": 156,
+   "median_db": 0.4,
+   "p90_db": 3.2,
+   "max_db": 5.2,
+   "share_over_6db": 0.0
+  },
+  "near_g5": []
+ },
+ "violin_Gs3_phrase_mezzo-forte_arco-glissando.mp3": {
+  "glide_frames": 206,
+  "f0_range_hz": [
+   207.1,
+   473.2
+  ],
+  "crosses_g5": false,
+  "at_G5": {
+   "frames": 0
+  },
+  "at_other_coincidences": {
+   "frames": 0
+  },
+  "away": {
+   "frames": 206,
+   "median_db": 1.8,
+   "p90_db": 3.3,
+   "max_db": 4.9,
+   "share_over_6db": 0.0
+  },
+  "near_g5": []
+ },
+ "violin_Gs5_phrase_mezzo-forte_arco-glissando.mp3": {
+  "glide_frames": 173,
+  "f0_range_hz": [
+   611.7,
+   847.7
+  ],
+  "crosses_g5": true,
+  "at_G5": {
+   "frames": 9,
+   "median_db": 0.1,
+   "p90_db": 1.3,
+   "max_db": 1.3,
+   "share_over_6db": 0.0
+  },
+  "at_other_coincidences": {
+   "frames": 0
+  },
+  "away": {
+   "frames": 155,
+   "median_db": 1.1,
+   "p90_db": 2.6,
+   "max_db": 5.3,
+   "share_over_6db": 0.0
+  },
+  "near_g5": [
+   {
+    "t_s": 0.935,
+    "f0_hz": 796.9,
+    "rate_st_s": -6.4,
+    "near": "Gx4",
+    "cents": 28.3,
+    "g5_cents": 28.3,
+    "excess_db": 1.3
+   },
+   {
+    "t_s": 0.945,
+    "f0_hz": 794.2,
+    "rate_st_s": -6.2,
+    "near": "Gx4",
+    "cents": 22.4,
+    "g5_cents": 22.4,
+    "excess_db": -1.1
+   },
+   {
+    "t_s": 0.955,
+    "f0_hz": 791.2,
+    "rate_st_s": -5.5,
+    "near": "Gx4",
+    "cents": 15.9,
+    "g5_cents": 15.9,
+    "excess_db": -1.2
+   },
+   {
+    "t_s": 0.965,
+    "f0_hz": 789.1,
+    "rate_st_s": -4.6,
+    "near": "Gx4",
+    "cents": 11.3,
+    "g5_cents": 11.3,
+    "excess_db": -1.8
+   },
+   {
+    "t_s": 0.975,
+    "f0_hz": 787.1,
+    "rate_st_s": -4.4,
+    "near": "Gx4",
+    "cents": 6.8,
+    "g5_cents": 6.8,
+    "excess_db": 0.1
+   },
+   {
+    "t_s": 0.985,
+    "f0_hz": 785.1,
+    "rate_st_s": -4.1,
+    "near": "Gx4",
+    "cents": 2.5,
+    "g5_cents": 2.5,
+    "excess_db": 1.3
+   },
+   {
+    "t_s": 1.045,
+    "f0_hz": 776.3,
+    "rate_st_s": -4.2,
+    "near": "Gx4",
+    "cents": -17.1,
+    "g5_cents": -17.1,
+    "excess_db": 0.2
+   },
+   {
+    "t_s": 1.055,
+    "f0_hz": 774.3,
+    "rate_st_s": -4.7,
+    "near": "Gx4",
+    "cents": -21.5,
+    "g5_cents": -21.5,
+    "excess_db": -0.5
+   },
+   {
+    "t_s": 1.065,
+    "f0_hz": 772.1,
+    "rate_st_s": -4.9,
+    "near": "Gx4",
+    "cents": -26.5,
+    "g5_cents": -26.5,
+    "excess_db": 0.3
+   }
+  ]
+ },
+ "_all": {
+  "at_G5": {
+   "frames": 23,
+   "median_db": 0.2,
+   "p90_db": 1.3,
+   "max_db": 2.9,
+   "share_over_6db": 0.0
+  },
+  "at_other_coincidences": {
+   "frames": 451,
+   "median_db": 0.6,
+   "p90_db": 2.4,
+   "max_db": 5.0,
+   "share_over_6db": 0.0
+  },
+  "away": {
+   "frames": 4028,
+   "median_db": 1.1,
+   "p90_db": 3.0,
+   "max_db": 7.3,
+   "share_over_6db": 0.002
+  }
+ }
+}

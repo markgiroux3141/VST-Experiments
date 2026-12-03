@@ -1,0 +1,13 @@
+{
+ "default": null,
+ "cnsm_soloist": {
+  "source": "fitted (scripts/violin_fingering.py fit) on the CNSM soloist's strings in his Tchaikovsky Op. 35 bars 23-29 (9 takes, read from the motion capture's bow inclination), among the weights that shift at most twice the fewest his strings need + 2; held out on his Bach BWV 1004 Allemanda: 0.81 of notes on his string (the note-by-note player 0.67); the other weights fingering.Style's provisional ones",
+  "weights": {"cross": 1.0, "open": 2.0, "thin": 0.0, "pos": 0.02},
+  "slides": false
+ },
+ "elman_1919": {
+  "source": "the soloist's fingering (cnsm_soloist) with Elman's expressive slides (player.SLIDE_*, from his five measured slides) at its shifts on one string between connected notes a third or more apart; where Elman slides isn't predicted by any weight tried (docs/VIOLIN_PLAN.md 'Expressive slides')",
+  "weights": {"cross": 1.0, "open": 2.0, "thin": 0.0, "pos": 0.02},
+  "slides": true
+ }
+}

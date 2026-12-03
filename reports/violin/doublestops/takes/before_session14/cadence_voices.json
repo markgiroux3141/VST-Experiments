@@ -1,0 +1,183 @@
+{
+ "summary": {
+  "chords": 7,
+  "voices_helmholtz_mean": 0.857
+ },
+ "rows": [
+  {
+   "t": 0.4,
+   "chord": [
+    55,
+    62
+   ],
+   "voices": [
+    {
+     "midi": 55,
+     "string": "G",
+     "motion": "helmholtz"
+    },
+    {
+     "midi": 62,
+     "string": "D",
+     "motion": "helmholtz"
+    }
+   ]
+  },
+  {
+   "t": 2.4,
+   "chord": [
+    59,
+    67
+   ],
+   "voices": [
+    {
+     "midi": 59,
+     "string": "G",
+     "motion": "helmholtz"
+    },
+    {
+     "midi": 67,
+     "string": "D",
+     "motion": "helmholtz"
+    }
+   ]
+  },
+  {
+   "t": 4.4,
+   "chord": [
+    62,
+    69,
+    78
+   ],
+   "voices": [
+    {
+     "midi": 62,
+     "string": "D",
+     "motion": "rolled"
+    },
+    {
+     "midi": 69,
+     "string": "A",
+     "motion": "helmholtz"
+    },
+    {
+     "midi": 78,
+     "string": "E",
+     "motion": "helmholtz"
+    }
+   ]
+  },
+  {
+   "t": 6.4,
+   "chord": [
+    55,
+    62,
+    71,
+    79
+   ],
+   "voices": [
+    {
+     "midi": 55,
+     "string": "G",
+     "motion": "rolled"
+    },
+    {
+     "midi": 62,
+     "string": "D",
+     "motion": "rolled"
+    },
+    {
+     "midi": 71,
+     "string": "A",
+     "motion": "helmholtz"
+    },
+    {
+     "midi": 79,
+     "string": "E",
+     "motion": "helmholtz"
+    }
+   ]
+  },
+  {
+   "t": 8.4,
+   "chord": [
+    60,
+    67,
+    76
+   ],
+   "voices": [
+    {
+     "midi": 60,
+     "string": "G",
+     "motion": "rolled"
+    },
+    {
+     "midi": 67,
+     "string": "D",
+     "motion": "helmholtz"
+    },
+    {
+     "midi": 76,
+     "string": "A",
+     "motion": "helmholtz"
+    }
+   ]
+  },
+  {
+   "t": 10.4,
+   "chord": [
+    62,
+    69,
+    78
+   ],
+   "voices": [
+    {
+     "midi": 62,
+     "string": "D",
+     "motion": "rolled"
+    },
+    {
+     "midi": 69,
+     "string": "A",
+     "motion": "helmholtz"
+    },
+    {
+     "midi": 78,
+     "string": "E",
+     "motion": "helmholtz"
+    }
+   ]
+  },
+  {
+   "t": 12.4,
+   "chord": [
+    55,
+    62,
+    71,
+    79
+   ],
+   "voices": [
+    {
+     "midi": 55,
+     "string": "G",
+     "motion": "rolled"
+    },
+    {
+     "midi": 62,
+     "string": "D",
+     "motion": "rolled"
+    },
+    {
+     "midi": 71,
+     "string": "A",
+     "motion": "multiple"
+    },
+    {
+     "midi": 79,
+     "string": "E",
+     "motion": "multiple"
+    }
+   ]
+  }
+ ]
+}

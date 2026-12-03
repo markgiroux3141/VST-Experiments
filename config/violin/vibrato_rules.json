@@ -1,0 +1,40 @@
+{
+ "source": "scripts/violin_vibrato_rules.py fit (docs/VIOLIN_PLAN.md \"Vibrato rules\"): each note's swing by varimu.violin.vibrato_rules.note_swing on its pitch_curve, through the forward model of the hand (reading_gain), the floor out in quadrature; Elman: Victor 6100 (1919, public domain), bars 3-14 (15-21 held out); the soloist: the CNSM dataset's Test Violinist (Zenodo 10.5281/zenodo.18696785, CC BY 4.0), motion-capture phase 1, five excerpts",
+ "styles": {
+  "elman_1919": {
+   "level_c": 26.94765619116943,
+   "rate_hz": 6.795984543989437,
+   "dyn": 1.0,
+   "phrase_end_db": 0.0,
+   "fast_half_hz": 99.0,
+   "depth": 1.0,
+   "name": "elman_1919",
+   "fast_none_hz": 6.0,
+   "fast_none_s": 0.2
+  },
+  "cnsm_soloist": {
+   "level_c": 8.900617272150003,
+   "rate_hz": 5.75,
+   "dyn": 0.0,
+   "phrase_end_db": 4.5,
+   "fast_half_hz": 99.0,
+   "depth": 1.0,
+   "name": "cnsm_soloist",
+   "fast_none_hz": 6.0,
+   "fast_none_s": 0.2
+  }
+ },
+ "default_depth": {
+  "elman_1919": 0.69,
+  "cnsm_soloist": 1.0
+ },
+ "default_depth_source": "the user's choice (session 19: depth 0.6 of his per-note vibrato 'definitely sounds more natural'); that take reads 0.69 of Elman's swing note by note by this measure (meditation_elman_vib60 and _take2: 0.69 / 0.68)",
+ "excerpt_factor_cnsm": {
+  "Mozart": 0.932,
+  "Glazounov": 1.593,
+  "Sibelius": 0.927,
+  "Bach": 0.759,
+  "Tchaikovsky": 1.155
+ },
+ "excerpt_factor_source": "the soloist's level per excerpt re his whole (Bach his narrowest)"
+}

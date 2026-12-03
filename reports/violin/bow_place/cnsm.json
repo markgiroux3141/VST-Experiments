@@ -1,0 +1,734 @@
+{
+ "Long_note": {
+  "takes": [
+   {
+    "folder": "mocap/Phase 1/Klimke/Long_note/1",
+    "audio_lag_s": 0.18,
+    "lag_corr": -0.2
+   },
+   {
+    "folder": "mocap/Phase 1/Klimke/Long_note/2",
+    "audio_lag_s": 0.18,
+    "lag_corr": -0.22
+   },
+   {
+    "folder": "mocap/Phase 1/Klimke/Long_note/3",
+    "audio_lag_s": 0.18,
+    "lag_corr": -0.22
+   },
+   {
+    "folder": "mocap/Phase 1/Levaggi/Long_note/1",
+    "audio_lag_s": 0.18,
+    "lag_corr": -0.34
+   },
+   {
+    "folder": "mocap/Phase 1/Levaggi/Long_note/2",
+    "audio_lag_s": 0.18,
+    "lag_corr": -0.24
+   },
+   {
+    "folder": "mocap/Phase 1/Levaggi/Long_note/3",
+    "audio_lag_s": 0.18,
+    "lag_corr": -0.13
+   },
+   {
+    "folder": "mocap/Phase 1/Test_player_violin/Long_note/1",
+    "audio_lag_s": 0.18,
+    "lag_corr": -0.14
+   },
+   {
+    "folder": "mocap/Phase 1/Test_player_violin/Long_note/2",
+    "audio_lag_s": 0.18,
+    "lag_corr": -0.32
+   },
+   {
+    "folder": "mocap/Phase 1/Test_player_violin/Long_note/3",
+    "audio_lag_s": 0.18,
+    "lag_corr": -0.27
+   }
+  ],
+  "level": {
+   "frames": 102,
+   "notes": 9,
+   "per_place_db": -1.63,
+   "per_place_se": 6.93,
+   "per_speed_doubling_db": 0.93,
+   "per_mm_db": 0.518,
+   "place_range": [
+    -0.03,
+    0.02
+   ]
+  },
+  "brightness": {
+   "frames": 102,
+   "notes": 9,
+   "per_place_db": 20.15,
+   "per_place_se": 7.18,
+   "per_speed_doubling_db": -0.75,
+   "per_mm_db": -0.132,
+   "place_range": [
+    -0.03,
+    0.02
+   ]
+  },
+  "changes_frog": {
+   "dip_db": {
+    "n": 32,
+    "median": -7.2,
+    "q25": -9.3,
+    "q75": -4.6
+   },
+   "hf_burst_db": {
+    "n": 32,
+    "median": 25.1,
+    "q25": 24.6,
+    "q75": 26.1
+   }
+  },
+  "changes_tip": {
+   "dip_db": {
+    "n": 12,
+    "median": -8.2,
+    "q25": -10.4,
+    "q75": -4.7
+   },
+   "hf_burst_db": {
+    "n": 12,
+    "median": 25.1,
+    "q25": 22.9,
+    "q75": 26.0
+   }
+  }
+ },
+ "Scale": {
+  "takes": [
+   {
+    "folder": "mocap/Phase 1/Klimke/Scale/1",
+    "audio_lag_s": 0.18,
+    "lag_corr": 0.39
+   },
+   {
+    "folder": "mocap/Phase 1/Klimke/Scale/2",
+    "audio_lag_s": 0.18,
+    "lag_corr": 0.5
+   },
+   {
+    "folder": "mocap/Phase 1/Klimke/Scale/3",
+    "audio_lag_s": 0.18,
+    "lag_corr": 0.38
+   },
+   {
+    "folder": "mocap/Phase 1/Levaggi/Scale/1",
+    "audio_lag_s": 0.18,
+    "lag_corr": 0.41
+   },
+   {
+    "folder": "mocap/Phase 1/Levaggi/Scale/2",
+    "audio_lag_s": 0.18,
+    "lag_corr": 0.39
+   },
+   {
+    "folder": "mocap/Phase 1/Levaggi/Scale/3",
+    "audio_lag_s": 0.18,
+    "lag_corr": 0.13
+   },
+   {
+    "folder": "mocap/Phase 1/Levaggi/Scale/4",
+    "audio_lag_s": 0.18,
+    "lag_corr": 0.53
+   },
+   {
+    "folder": "mocap/Phase 1/Levaggi/Scale/5",
+    "audio_lag_s": 0.18,
+    "lag_corr": 0.34
+   },
+   {
+    "folder": "mocap/Phase 1/Test_player_violin/Scale/1",
+    "audio_lag_s": 0.18,
+    "lag_corr": 0.47
+   },
+   {
+    "folder": "mocap/Phase 1/Test_player_violin/Scale/2",
+    "audio_lag_s": 0.18,
+    "lag_corr": 0.38
+   },
+   {
+    "folder": "mocap/Phase 1/Test_player_violin/Scale/3",
+    "audio_lag_s": 0.18,
+    "lag_corr": 0.29
+   }
+  ],
+  "level": {
+   "frames": 7261,
+   "notes": 402,
+   "per_place_db": 0.57,
+   "per_place_se": 0.15,
+   "per_speed_doubling_db": 5.31,
+   "per_mm_db": -0.356,
+   "place_range": [
+    -0.15,
+    0.15
+   ]
+  },
+  "brightness": {
+   "frames": 7261,
+   "notes": 402,
+   "per_place_db": 6.55,
+   "per_place_se": 0.26,
+   "per_speed_doubling_db": 0.3,
+   "per_mm_db": -0.392,
+   "place_range": [
+    -0.15,
+    0.15
+   ]
+  },
+  "changes_frog": {
+   "dip_db": {
+    "n": 101,
+    "median": -9.3,
+    "q25": -12.2,
+    "q75": -6.2
+   },
+   "hf_burst_db": {
+    "n": 101,
+    "median": 4.0,
+    "q25": 2.5,
+    "q75": 5.9
+   }
+  },
+  "changes_tip": {
+   "dip_db": {
+    "n": 114,
+    "median": -8.9,
+    "q25": -11.2,
+    "q75": -6.6
+   },
+   "hf_burst_db": {
+    "n": 114,
+    "median": 4.5,
+    "q25": 3.0,
+    "q75": 7.2
+   }
+  }
+ },
+ "Bach": {
+  "takes": [
+   {
+    "folder": "mocap/Phase 1/Klimke/Bach/1",
+    "audio_lag_s": 0.18,
+    "lag_corr": 0.62
+   },
+   {
+    "folder": "mocap/Phase 1/Klimke/Bach/2",
+    "audio_lag_s": 0.18,
+    "lag_corr": 0.55
+   },
+   {
+    "folder": "mocap/Phase 1/Klimke/Bach/3",
+    "audio_lag_s": 0.18,
+    "lag_corr": 0.64
+   },
+   {
+    "folder": "mocap/Phase 1/Levaggi/Bach/1",
+    "audio_lag_s": 0.18,
+    "lag_corr": 0.35
+   },
+   {
+    "folder": "mocap/Phase 1/Levaggi/Bach/2",
+    "audio_lag_s": 0.18,
+    "lag_corr": 0.57
+   },
+   {
+    "folder": "mocap/Phase 1/Levaggi/Bach/3",
+    "audio_lag_s": 0.18,
+    "lag_corr": 0.62
+   },
+   {
+    "folder": "mocap/Phase 1/Test_player_violin/Bach/1",
+    "audio_lag_s": 0.18,
+    "lag_corr": 0.68
+   },
+   {
+    "folder": "mocap/Phase 1/Test_player_violin/Bach/2",
+    "audio_lag_s": 0.18,
+    "lag_corr": 0.68
+   },
+   {
+    "folder": "mocap/Phase 1/Test_player_violin/Bach/3",
+    "audio_lag_s": 0.18,
+    "lag_corr": 0.7
+   }
+  ],
+  "level": {
+   "frames": 1526,
+   "notes": 98,
+   "per_place_db": -10.48,
+   "per_place_se": 0.35,
+   "per_speed_doubling_db": 4.82,
+   "per_mm_db": -0.168,
+   "place_range": [
+    -0.16,
+    0.17
+   ]
+  },
+  "brightness": {
+   "frames": 1526,
+   "notes": 98,
+   "per_place_db": -11.09,
+   "per_place_se": 0.67,
+   "per_speed_doubling_db": -1.33,
+   "per_mm_db": -0.096,
+   "place_range": [
+    -0.16,
+    0.17
+   ]
+  },
+  "changes_frog": {
+   "dip_db": {
+    "n": 10,
+    "median": -4.8,
+    "q25": -7.1,
+    "q75": -3.5
+   },
+   "hf_burst_db": {
+    "n": 10,
+    "median": 4.9,
+    "q25": 3.6,
+    "q75": 6.1
+   }
+  },
+  "changes_tip": {
+   "dip_db": {
+    "n": 50,
+    "median": -7.4,
+    "q25": -9.2,
+    "q75": -5.3
+   },
+   "hf_burst_db": {
+    "n": 50,
+    "median": 6.9,
+    "q25": 5.2,
+    "q75": 8.6
+   }
+  }
+ },
+ "Tchaikovsky": {
+  "takes": [
+   {
+    "folder": "mocap/Phase 1/Klimke/Tchaikovsky/1",
+    "audio_lag_s": 0.18,
+    "lag_corr": 0.5
+   },
+   {
+    "folder": "mocap/Phase 1/Klimke/Tchaikovsky/2",
+    "audio_lag_s": 0.18,
+    "lag_corr": 0.59
+   },
+   {
+    "folder": "mocap/Phase 1/Klimke/Tchaikovsky/3",
+    "audio_lag_s": 0.18,
+    "lag_corr": 0.4
+   },
+   {
+    "folder": "mocap/Phase 1/Levaggi/Tchaikovsky/1",
+    "audio_lag_s": 0.18,
+    "lag_corr": 0.49
+   },
+   {
+    "folder": "mocap/Phase 1/Levaggi/Tchaikovsky/2",
+    "audio_lag_s": 0.18,
+    "lag_corr": 0.54
+   },
+   {
+    "folder": "mocap/Phase 1/Levaggi/Tchaikovsky/3",
+    "audio_lag_s": 0.18,
+    "lag_corr": 0.18
+   },
+   {
+    "folder": "mocap/Phase 1/Test_player_violin/Tchaikovsky/1",
+    "audio_lag_s": 0.18,
+    "lag_corr": 0.48
+   },
+   {
+    "folder": "mocap/Phase 1/Test_player_violin/Tchaikovsky/2",
+    "audio_lag_s": 0.18,
+    "lag_corr": 0.51
+   },
+   {
+    "folder": "mocap/Phase 1/Test_player_violin/Tchaikovsky/3",
+    "audio_lag_s": 0.18,
+    "lag_corr": 0.21
+   }
+  ],
+  "level": {
+   "frames": 5580,
+   "notes": 155,
+   "per_place_db": -1.31,
+   "per_place_se": 0.22,
+   "per_speed_doubling_db": 5.34,
+   "per_mm_db": -0.336,
+   "place_range": [
+    -0.22,
+    0.2
+   ]
+  },
+  "brightness": {
+   "frames": 5580,
+   "notes": 155,
+   "per_place_db": -5.01,
+   "per_place_se": 0.36,
+   "per_speed_doubling_db": 0.17,
+   "per_mm_db": -0.038,
+   "place_range": [
+    -0.22,
+    0.2
+   ]
+  },
+  "changes_frog": {
+   "dip_db": {
+    "n": 41,
+    "median": -7.0,
+    "q25": -8.6,
+    "q75": -4.4
+   },
+   "hf_burst_db": {
+    "n": 41,
+    "median": 5.8,
+    "q25": 4.2,
+    "q75": 7.0
+   }
+  },
+  "changes_tip": {
+   "dip_db": {
+    "n": 57,
+    "median": -7.5,
+    "q25": -8.8,
+    "q75": -5.3
+   },
+   "hf_burst_db": {
+    "n": 57,
+    "median": 6.9,
+    "q25": 4.4,
+    "q75": 9.8
+   }
+  }
+ },
+ "Mozart": {
+  "takes": [
+   {
+    "folder": "mocap/Phase 1/Klimke/Mozart/1",
+    "audio_lag_s": 0.18,
+    "lag_corr": 0.3
+   },
+   {
+    "folder": "mocap/Phase 1/Klimke/Mozart/2",
+    "audio_lag_s": 0.18,
+    "lag_corr": 0.52
+   },
+   {
+    "folder": "mocap/Phase 1/Klimke/Mozart/3",
+    "audio_lag_s": 0.18,
+    "lag_corr": 0.27
+   },
+   {
+    "folder": "mocap/Phase 1/Levaggi/Mozart/1",
+    "audio_lag_s": 0.18,
+    "lag_corr": 0.31
+   },
+   {
+    "folder": "mocap/Phase 1/Levaggi/Mozart/2",
+    "audio_lag_s": 0.18,
+    "lag_corr": 0.38
+   },
+   {
+    "folder": "mocap/Phase 1/Levaggi/Mozart/3",
+    "audio_lag_s": 0.18,
+    "lag_corr": 0.36
+   },
+   {
+    "folder": "mocap/Phase 1/Test_player_violin/Mozart/1",
+    "audio_lag_s": 0.18,
+    "lag_corr": 0.36
+   },
+   {
+    "folder": "mocap/Phase 1/Test_player_violin/Mozart/2",
+    "audio_lag_s": 0.18,
+    "lag_corr": 0.48
+   },
+   {
+    "folder": "mocap/Phase 1/Test_player_violin/Mozart/3",
+    "audio_lag_s": 0.18,
+    "lag_corr": 0.31
+   }
+  ],
+  "level": {
+   "frames": 20730,
+   "notes": 326,
+   "per_place_db": 2.3,
+   "per_place_se": 0.1,
+   "per_speed_doubling_db": 5.43,
+   "per_mm_db": -0.31,
+   "place_range": [
+    -0.26,
+    0.25
+   ]
+  },
+  "brightness": {
+   "frames": 20730,
+   "notes": 326,
+   "per_place_db": -4.01,
+   "per_place_se": 0.16,
+   "per_speed_doubling_db": 0.24,
+   "per_mm_db": -0.012,
+   "place_range": [
+    -0.26,
+    0.25
+   ]
+  },
+  "changes_frog": {
+   "dip_db": {
+    "n": 83,
+    "median": -8.0,
+    "q25": -10.4,
+    "q75": -6.2
+   },
+   "hf_burst_db": {
+    "n": 83,
+    "median": 3.9,
+    "q25": 2.9,
+    "q75": 5.9
+   }
+  },
+  "changes_tip": {
+   "dip_db": {
+    "n": 78,
+    "median": -6.6,
+    "q25": -10.2,
+    "q75": -4.3
+   },
+   "hf_burst_db": {
+    "n": 78,
+    "median": 4.7,
+    "q25": 3.3,
+    "q75": 6.0
+   }
+  }
+ },
+ "Glazounov": {
+  "takes": [
+   {
+    "folder": "mocap/Phase 1/Klimke/Glazounov/1",
+    "audio_lag_s": 0.18,
+    "lag_corr": 0.42
+   },
+   {
+    "folder": "mocap/Phase 1/Klimke/Glazounov/2",
+    "audio_lag_s": 0.18,
+    "lag_corr": 0.42
+   },
+   {
+    "folder": "mocap/Phase 1/Klimke/Glazounov/3",
+    "audio_lag_s": 0.18,
+    "lag_corr": 0.56
+   },
+   {
+    "folder": "mocap/Phase 1/Levaggi/Glazounov/1",
+    "audio_lag_s": 0.18,
+    "lag_corr": 0.47
+   },
+   {
+    "folder": "mocap/Phase 1/Levaggi/Glazounov/2",
+    "audio_lag_s": 0.18,
+    "lag_corr": 0.53
+   },
+   {
+    "folder": "mocap/Phase 1/Levaggi/Glazounov/3",
+    "audio_lag_s": 0.18,
+    "lag_corr": 0.59
+   },
+   {
+    "folder": "mocap/Phase 1/Test_player_violin/Glazounov/1",
+    "audio_lag_s": 0.18,
+    "lag_corr": 0.42
+   },
+   {
+    "folder": "mocap/Phase 1/Test_player_violin/Glazounov/2",
+    "audio_lag_s": 0.18,
+    "lag_corr": 0.46
+   },
+   {
+    "folder": "mocap/Phase 1/Test_player_violin/Glazounov/3",
+    "audio_lag_s": 0.18,
+    "lag_corr": 0.56
+   }
+  ],
+  "level": {
+   "frames": 2682,
+   "notes": 146,
+   "per_place_db": -5.06,
+   "per_place_se": 0.36,
+   "per_speed_doubling_db": 5.2,
+   "per_mm_db": -0.038,
+   "place_range": [
+    -0.13,
+    0.12
+   ]
+  },
+  "brightness": {
+   "frames": 2682,
+   "notes": 146,
+   "per_place_db": -3.49,
+   "per_place_se": 0.67,
+   "per_speed_doubling_db": -0.56,
+   "per_mm_db": -0.014,
+   "place_range": [
+    -0.13,
+    0.12
+   ]
+  },
+  "changes_frog": {
+   "dip_db": {
+    "n": 61,
+    "median": -6.7,
+    "q25": -7.9,
+    "q75": -4.7
+   },
+   "hf_burst_db": {
+    "n": 61,
+    "median": 6.5,
+    "q25": 4.9,
+    "q75": 8.5
+   }
+  },
+  "changes_tip": {
+   "dip_db": {
+    "n": 35,
+    "median": -7.2,
+    "q25": -8.4,
+    "q75": -5.4
+   },
+   "hf_burst_db": {
+    "n": 35,
+    "median": 7.9,
+    "q25": 6.2,
+    "q75": 9.9
+   }
+  }
+ },
+ "Sibelius": {
+  "takes": [
+   {
+    "folder": "mocap/Phase 1/Klimke/Sibelius/1",
+    "audio_lag_s": 0.18,
+    "lag_corr": 0.62
+   },
+   {
+    "folder": "mocap/Phase 1/Klimke/Sibelius/2",
+    "audio_lag_s": 0.18,
+    "lag_corr": 0.67
+   },
+   {
+    "folder": "mocap/Phase 1/Klimke/Sibelius/3",
+    "audio_lag_s": 0.18,
+    "lag_corr": 0.64
+   },
+   {
+    "folder": "mocap/Phase 1/Levaggi/Sibelius/1",
+    "audio_lag_s": 0.18,
+    "lag_corr": 0.64
+   },
+   {
+    "folder": "mocap/Phase 1/Levaggi/Sibelius/2",
+    "audio_lag_s": 0.18,
+    "lag_corr": 0.59
+   },
+   {
+    "folder": "mocap/Phase 1/Levaggi/Sibelius/3",
+    "audio_lag_s": 0.18,
+    "lag_corr": 0.57
+   },
+   {
+    "folder": "mocap/Phase 1/Levaggi/Sibelius/4",
+    "audio_lag_s": 0.18,
+    "lag_corr": 0.61
+   },
+   {
+    "folder": "mocap/Phase 1/Test_player_violin/Sibelius/1",
+    "audio_lag_s": 0.18,
+    "lag_corr": 0.61
+   },
+   {
+    "folder": "mocap/Phase 1/Test_player_violin/Sibelius/2",
+    "audio_lag_s": 0.18,
+    "lag_corr": 0.51
+   },
+   {
+    "folder": "mocap/Phase 1/Test_player_violin/Sibelius/3",
+    "audio_lag_s": 0.18,
+    "lag_corr": 0.54
+   },
+   {
+    "folder": "mocap/Phase 1/Test_player_violin/Sibelius/4",
+    "audio_lag_s": 0.18,
+    "lag_corr": 0.04
+   },
+   {
+    "folder": "mocap/Phase 1/Test_player_violin/Sibelius/5",
+    "audio_lag_s": 0.18,
+    "lag_corr": 0.29
+   }
+  ],
+  "level": {
+   "frames": 21202,
+   "notes": 378,
+   "per_place_db": 2.14,
+   "per_place_se": 0.11,
+   "per_speed_doubling_db": 5.1,
+   "per_mm_db": -0.271,
+   "place_range": [
+    -0.27,
+    0.23
+   ]
+  },
+  "brightness": {
+   "frames": 21202,
+   "notes": 378,
+   "per_place_db": 0.68,
+   "per_place_se": 0.18,
+   "per_speed_doubling_db": 0.41,
+   "per_mm_db": -0.121,
+   "place_range": [
+    -0.27,
+    0.23
+   ]
+  },
+  "changes_frog": {
+   "dip_db": {
+    "n": 223,
+    "median": -5.0,
+    "q25": -7.7,
+    "q75": -2.6
+   },
+   "hf_burst_db": {
+    "n": 223,
+    "median": 3.5,
+    "q25": 2.4,
+    "q75": 5.2
+   }
+  },
+  "changes_tip": {
+   "dip_db": {
+    "n": 184,
+    "median": -4.6,
+    "q25": -7.0,
+    "q75": -2.3
+   },
+   "hf_burst_db": {
+    "n": 184,
+    "median": 3.8,
+    "q25": 2.6,
+    "q75": 5.4
+   }
+  }
+ }
+}

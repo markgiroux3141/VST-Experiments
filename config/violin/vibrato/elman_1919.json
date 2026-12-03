@@ -1,0 +1,210 @@
+{
+ "source": "Mischa Elman, Josef Bonime (piano), Victor 6100, matrix C-13186 take 3, 1919-11-10 (web: https://adp.library.ucsb.edu/index.php/objects/refer/39469); transfer web: https://rsa.fau.edu/album/4281 (public domain); aligned by scripts/violin_elman.py; measured by scripts/violin_elman.py vibrato (align.pitch_track / align.vibrato: rates exact, swings within 10 % on synthetic vibrato)",
+ "notes": [
+  {
+   "bar": 3,
+   "index": 0,
+   "pitch": "F#5",
+   "rate_hz": 6.598,
+   "extent_cents": 27.994,
+   "onset_s": 0.206
+  },
+  {
+   "bar": 4,
+   "index": 0,
+   "pitch": "B5",
+   "rate_hz": 6.826,
+   "extent_cents": 32.964,
+   "onset_s": 0.051
+  },
+  {
+   "bar": 4,
+   "index": 1,
+   "pitch": "C#6",
+   "rate_hz": 6.78,
+   "extent_cents": 41.05,
+   "onset_s": 0.03
+  },
+  {
+   "bar": 4,
+   "index": 2,
+   "pitch": "D6",
+   "rate_hz": 6.515,
+   "extent_cents": 23.017,
+   "onset_s": 0.015
+  },
+  {
+   "bar": 5,
+   "index": 0,
+   "pitch": "D5",
+   "rate_hz": 6.026,
+   "extent_cents": 30.609,
+   "onset_s": 0.239
+  },
+  {
+   "bar": 5,
+   "index": 8,
+   "pitch": "A4",
+   "rate_hz": 5.574,
+   "extent_cents": 5.482,
+   "onset_s": 0.003
+  },
+  {
+   "bar": 6,
+   "index": 0,
+   "pitch": "B4",
+   "rate_hz": 6.847,
+   "extent_cents": 32.763,
+   "onset_s": 0.227
+  },
+  {
+   "bar": 7,
+   "index": 0,
+   "pitch": "F#5",
+   "rate_hz": 7.351,
+   "extent_cents": 36.452,
+   "onset_s": 0.075
+  },
+  {
+   "bar": 7,
+   "index": 2,
+   "pitch": "G5",
+   "rate_hz": 5.637,
+   "extent_cents": 34.11,
+   "onset_s": 0.179
+  },
+  {
+   "bar": 8,
+   "index": 1,
+   "pitch": "G5",
+   "rate_hz": 7.041,
+   "extent_cents": 37.183,
+   "onset_s": 0.009
+  },
+  {
+   "bar": 8,
+   "index": 4,
+   "pitch": "B5",
+   "rate_hz": 6.494,
+   "extent_cents": 33.474,
+   "onset_s": 0.003
+  },
+  {
+   "bar": 8,
+   "index": 5,
+   "pitch": "B4",
+   "rate_hz": 7.056,
+   "extent_cents": 27.033,
+   "onset_s": 0.039
+  },
+  {
+   "bar": 9,
+   "index": 0,
+   "pitch": "C#5",
+   "rate_hz": 6.716,
+   "extent_cents": 26.925,
+   "onset_s": 0.024
+  },
+  {
+   "bar": 9,
+   "index": 1,
+   "pitch": "D5",
+   "rate_hz": 6.872,
+   "extent_cents": 35.446,
+   "onset_s": 0.072
+  },
+  {
+   "bar": 9,
+   "index": 5,
+   "pitch": "D5",
+   "rate_hz": 7.432,
+   "extent_cents": 42.487,
+   "onset_s": 0.024
+  },
+  {
+   "bar": 10,
+   "index": 0,
+   "pitch": "E5",
+   "rate_hz": 6.103,
+   "extent_cents": 33.884,
+   "onset_s": 0.033
+  },
+  {
+   "bar": 10,
+   "index": 1,
+   "pitch": "F5",
+   "rate_hz": 5.958,
+   "extent_cents": 39.304,
+   "onset_s": 0.018
+  },
+  {
+   "bar": 11,
+   "index": 0,
+   "pitch": "F#5",
+   "rate_hz": 6.422,
+   "extent_cents": 34.152,
+   "onset_s": 0.006
+  },
+  {
+   "bar": 11,
+   "index": 1,
+   "pitch": "D5",
+   "rate_hz": 7.516,
+   "extent_cents": 41.374,
+   "onset_s": 0.021
+  },
+  {
+   "bar": 12,
+   "index": 0,
+   "pitch": "B5",
+   "rate_hz": 7.432,
+   "extent_cents": 29.835,
+   "onset_s": 0.009
+  },
+  {
+   "bar": 12,
+   "index": 2,
+   "pitch": "D6",
+   "rate_hz": 4.155,
+   "extent_cents": 25.177,
+   "onset_s": 0.009
+  },
+  {
+   "bar": 13,
+   "index": 0,
+   "pitch": "F#5",
+   "rate_hz": 6.59,
+   "extent_cents": 31.547,
+   "onset_s": 0.039
+  },
+  {
+   "bar": 14,
+   "index": 0,
+   "pitch": "C6",
+   "rate_hz": 6.379,
+   "extent_cents": 36.523,
+   "onset_s": 0.072
+  },
+  {
+   "bar": 14,
+   "index": 2,
+   "pitch": "E6",
+   "rate_hz": 7.351,
+   "extent_cents": 45.332,
+   "onset_s": 0.182
+  },
+  {
+   "bar": 15,
+   "index": 0,
+   "pitch": "F#6",
+   "rate_hz": 6.632,
+   "extent_cents": 41.99,
+   "onset_s": 0.051
+  }
+ ],
+ "default": [
+  6.632,
+  33.884,
+  0.033
+ ]
+}

@@ -1,0 +1,517 @@
+{
+ "take": "take",
+ "seconds": 23.2,
+ "playback": "0 dBFS = 2.0 Pa peak at 1 m (fixed for every take)",
+ "spl_db_rms": 71.71109086106392,
+ "spl_db_peak": 85.92412371757966,
+ "spl_db_0p4s_max": 75.7025112966751,
+ "spl_db_0p4s_median": 71.37112853329651,
+ "peak_dbfs_dry": -14.075876282420335,
+ "peak_dbfs_plate": -13.954130351410292,
+ "bars": [
+  1,
+  6
+ ],
+ "tempo_bpm": 60.0,
+ "seed": 1,
+ "helmholtz_share": 0.9090909090909091,
+ "settled_90ms_share": 0.5909090909090909,
+ "settled_10ms_share": 0.0,
+ "finger_k_n_m": 110000.0,
+ "rubato": 0.0,
+ "swell_vel": 0.0,
+ "bow_change_dip_db": [
+  -6.39,
+  -4.22,
+  -11.67,
+  -11.13,
+  -10.89,
+  -9.97,
+  -11.73,
+  -10.9,
+  -11.72,
+  -6.94,
+  -10.99,
+  -13.75,
+  -11.54,
+  -5.34,
+  -17.31,
+  -7.05,
+  -11.68,
+  -14.14,
+  -12.33,
+  -10.69,
+  -16.38
+ ],
+ "tremolo": [],
+ "trills": [],
+ "notes": [
+  {
+   "bar": 1,
+   "beat": 0.0,
+   "midi": 62,
+   "string": "D",
+   "finger": 0,
+   "stroke": 1,
+   "motion": "helmholtz",
+   "settle_s": 0.15,
+   "voice_settle_s": [
+    0.15,
+    0.03
+   ]
+  },
+  {
+   "bar": 1,
+   "beat": 1.0,
+   "midi": 62,
+   "string": "D",
+   "finger": 0,
+   "stroke": 2,
+   "motion": "multiple",
+   "settle_s": 0.19,
+   "voice_settle_s": [
+    0.11,
+    0.19
+   ]
+  },
+  {
+   "bar": 1,
+   "beat": 2.0,
+   "midi": 69,
+   "string": "A",
+   "finger": 0,
+   "stroke": 3,
+   "motion": "helmholtz",
+   "settle_s": 0.08,
+   "voice_settle_s": [
+    0.08,
+    0.06
+   ]
+  },
+  {
+   "bar": 1,
+   "beat": 3.0,
+   "midi": 69,
+   "string": "A",
+   "finger": 0,
+   "stroke": 4,
+   "motion": "helmholtz",
+   "settle_s": 0.13,
+   "voice_settle_s": [
+    0.13,
+    0.04
+   ]
+  },
+  {
+   "bar": 2,
+   "beat": 0.0,
+   "midi": 71,
+   "string": "A",
+   "finger": 1,
+   "stroke": 5,
+   "motion": "helmholtz",
+   "settle_s": 0.15,
+   "voice_settle_s": [
+    0.13,
+    0.15
+   ]
+  },
+  {
+   "bar": 2,
+   "beat": 1.0,
+   "midi": 71,
+   "string": "A",
+   "finger": 1,
+   "stroke": 6,
+   "motion": "helmholtz",
+   "settle_s": 0.13,
+   "voice_settle_s": [
+    0.13,
+    0.05
+   ]
+  },
+  {
+   "bar": 2,
+   "beat": 2.0,
+   "midi": 74,
+   "string": "A",
+   "finger": 2,
+   "stroke": 7,
+   "motion": "multiple",
+   "settle_s": 0.26,
+   "voice_settle_s": [
+    0.26,
+    0.22
+   ]
+  },
+  {
+   "bar": 2,
+   "beat": 3.0,
+   "midi": 74,
+   "string": "A",
+   "finger": 2,
+   "stroke": 8,
+   "motion": "helmholtz",
+   "settle_s": 0.09,
+   "voice_settle_s": [
+    0.09,
+    0.03
+   ]
+  },
+  {
+   "bar": 3,
+   "beat": 0.0,
+   "midi": 74,
+   "string": "A",
+   "finger": 2,
+   "stroke": 9,
+   "motion": "helmholtz",
+   "settle_s": 0.11,
+   "voice_settle_s": [
+    0.11,
+    0.03
+   ]
+  },
+  {
+   "bar": 3,
+   "beat": 1.0,
+   "midi": 74,
+   "string": "A",
+   "finger": 2,
+   "stroke": 10,
+   "motion": "helmholtz",
+   "settle_s": 0.06,
+   "voice_settle_s": [
+    0.06,
+    0.03
+   ]
+  },
+  {
+   "bar": 3,
+   "beat": 2.0,
+   "midi": 73,
+   "string": "A",
+   "finger": 1,
+   "stroke": 11,
+   "motion": "helmholtz",
+   "settle_s": 0.07,
+   "voice_settle_s": [
+    0.06,
+    0.07
+   ]
+  },
+  {
+   "bar": 3,
+   "beat": 3.0,
+   "midi": 73,
+   "string": "A",
+   "finger": 1,
+   "stroke": 12,
+   "motion": "helmholtz",
+   "settle_s": 0.04,
+   "voice_settle_s": [
+    0.04,
+    0.04
+   ]
+  },
+  {
+   "bar": 4,
+   "beat": 0.0,
+   "midi": 74,
+   "string": "A",
+   "finger": 2,
+   "stroke": 13,
+   "motion": "helmholtz",
+   "settle_s": 0.24,
+   "voice_settle_s": [
+    0.24,
+    0.03
+   ]
+  },
+  {
+   "bar": 4,
+   "beat": 1.0,
+   "midi": 74,
+   "string": "A",
+   "finger": 2,
+   "stroke": 14,
+   "motion": "helmholtz",
+   "settle_s": 0.13,
+   "voice_settle_s": [
+    0.13,
+    0.03
+   ]
+  },
+  {
+   "bar": 4,
+   "beat": 2.0,
+   "midi": 79,
+   "string": "E",
+   "finger": 1,
+   "stroke": 15,
+   "motion": "helmholtz",
+   "settle_s": 0.03,
+   "voice_settle_s": [
+    0.03,
+    0.0
+   ]
+  },
+  {
+   "bar": 4,
+   "beat": 3.0,
+   "midi": 79,
+   "string": "E",
+   "finger": 1,
+   "stroke": 16,
+   "motion": "helmholtz",
+   "settle_s": 0.05,
+   "voice_settle_s": [
+    0.05,
+    0.05
+   ]
+  },
+  {
+   "bar": 5,
+   "beat": 0.0,
+   "midi": 85,
+   "string": "E",
+   "finger": 2,
+   "stroke": 17,
+   "motion": "helmholtz",
+   "settle_s": 0.06,
+   "voice_settle_s": [
+    0.06,
+    0.05
+   ]
+  },
+  {
+   "bar": 5,
+   "beat": 1.0,
+   "midi": 85,
+   "string": "E",
+   "finger": 2,
+   "stroke": 18,
+   "motion": "helmholtz",
+   "settle_s": 0.05,
+   "voice_settle_s": [
+    0.05,
+    0.03
+   ]
+  },
+  {
+   "bar": 5,
+   "beat": 2.0,
+   "midi": 89,
+   "string": "E",
+   "finger": 4,
+   "stroke": 19,
+   "motion": "helmholtz",
+   "settle_s": 0.04,
+   "voice_settle_s": [
+    0.04,
+    0.03
+   ]
+  },
+  {
+   "bar": 5,
+   "beat": 3.0,
+   "midi": 89,
+   "string": "E",
+   "finger": 4,
+   "stroke": 20,
+   "motion": "helmholtz",
+   "settle_s": 0.04,
+   "voice_settle_s": [
+    0.03,
+    0.04
+   ]
+  },
+  {
+   "bar": 6,
+   "beat": 0.0,
+   "midi": 87,
+   "string": "E",
+   "finger": 2,
+   "stroke": 21,
+   "motion": "helmholtz",
+   "settle_s": 0.05,
+   "voice_settle_s": [
+    0.05,
+    0.03
+   ]
+  },
+  {
+   "bar": 6,
+   "beat": 1.0,
+   "midi": 87,
+   "string": "E",
+   "finger": 2,
+   "stroke": 22,
+   "motion": "helmholtz",
+   "settle_s": 0.05,
+   "voice_settle_s": [
+    0.02,
+    0.05
+   ]
+  }
+ ],
+ "note_times": [
+  {
+   "t": 0.4,
+   "end": 1.4,
+   "midi": 62,
+   "bar": 1,
+   "string": "D"
+  },
+  {
+   "t": 1.4,
+   "end": 2.4,
+   "midi": 62,
+   "bar": 1,
+   "string": "D"
+  },
+  {
+   "t": 2.4,
+   "end": 3.4,
+   "midi": 69,
+   "bar": 1,
+   "string": "A"
+  },
+  {
+   "t": 3.4,
+   "end": 4.4,
+   "midi": 69,
+   "bar": 1,
+   "string": "A"
+  },
+  {
+   "t": 4.4,
+   "end": 5.4,
+   "midi": 71,
+   "bar": 2,
+   "string": "A"
+  },
+  {
+   "t": 5.4,
+   "end": 6.4,
+   "midi": 71,
+   "bar": 2,
+   "string": "A"
+  },
+  {
+   "t": 6.4,
+   "end": 7.4,
+   "midi": 74,
+   "bar": 2,
+   "string": "A"
+  },
+  {
+   "t": 7.4,
+   "end": 8.4,
+   "midi": 74,
+   "bar": 2,
+   "string": "A"
+  },
+  {
+   "t": 8.4,
+   "end": 9.4,
+   "midi": 74,
+   "bar": 3,
+   "string": "A"
+  },
+  {
+   "t": 9.4,
+   "end": 10.4,
+   "midi": 74,
+   "bar": 3,
+   "string": "A"
+  },
+  {
+   "t": 10.4,
+   "end": 11.4,
+   "midi": 73,
+   "bar": 3,
+   "string": "A"
+  },
+  {
+   "t": 11.4,
+   "end": 12.4,
+   "midi": 73,
+   "bar": 3,
+   "string": "A"
+  },
+  {
+   "t": 12.4,
+   "end": 13.4,
+   "midi": 74,
+   "bar": 4,
+   "string": "A"
+  },
+  {
+   "t": 13.4,
+   "end": 14.4,
+   "midi": 74,
+   "bar": 4,
+   "string": "A"
+  },
+  {
+   "t": 14.4,
+   "end": 15.4,
+   "midi": 79,
+   "bar": 4,
+   "string": "E"
+  },
+  {
+   "t": 15.4,
+   "end": 16.4,
+   "midi": 79,
+   "bar": 4,
+   "string": "E"
+  },
+  {
+   "t": 16.4,
+   "end": 17.4,
+   "midi": 85,
+   "bar": 5,
+   "string": "E"
+  },
+  {
+   "t": 17.4,
+   "end": 18.4,
+   "midi": 85,
+   "bar": 5,
+   "string": "E"
+  },
+  {
+   "t": 18.4,
+   "end": 19.4,
+   "midi": 89,
+   "bar": 5,
+   "string": "E"
+  },
+  {
+   "t": 19.4,
+   "end": 20.4,
+   "midi": 89,
+   "bar": 5,
+   "string": "E"
+  },
+  {
+   "t": 20.4,
+   "end": 21.4,
+   "midi": 87,
+   "bar": 6,
+   "string": "E"
+  },
+  {
+   "t": 21.4,
+   "end": 22.4,
+   "midi": 87,
+   "bar": 6,
+   "string": "E"
+  }
+ ],
+ "section_spl_db": {
+  "all": 71.93715058468634
+ }
+}

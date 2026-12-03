@@ -1,0 +1,49 @@
+{
+ "s08": {
+  "tau_open_s": 0.448,
+  "tau_stopped_s": 0.296,
+  "tau_ratio": 0.661
+ },
+ "model": [
+  {
+   "variant": "open",
+   "stop": 1.0,
+   "f1_hz": 293.7,
+   "tau1_s": 0.4199,
+   "q1": 387.4,
+   "tau_ratio": 1.0
+  },
+  {
+   "variant": "k1e5",
+   "stop": 1.032,
+   "f1_hz": 303.1,
+   "tau1_s": 0.2597,
+   "q1": 247.3,
+   "tau_ratio": 0.618
+  },
+  {
+   "variant": "k1.1e5",
+   "stop": 1.032,
+   "f1_hz": 303.1,
+   "tau1_s": 0.2752,
+   "q1": 262.0,
+   "tau_ratio": 0.655
+  },
+  {
+   "variant": "k1.2e5",
+   "stop": 1.032,
+   "f1_hz": 303.1,
+   "tau1_s": 0.2894,
+   "q1": 275.5,
+   "tau_ratio": 0.689
+  },
+  {
+   "variant": "k1.3e5",
+   "stop": 1.032,
+   "f1_hz": 303.1,
+   "tau1_s": 0.3024,
+   "q1": 287.9,
+   "tau_ratio": 0.72
+  }
+ ]
+}

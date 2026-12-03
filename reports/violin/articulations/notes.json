@@ -1,0 +1,472 @@
+{
+ "summary": {
+  "tremolo_rate_hz": [
+   11.52,
+   12.49,
+   13.49
+  ],
+  "tremolo_swing_db": [
+   8.91,
+   9.64,
+   9.79
+  ],
+  "tremolo_stroke_helmholtz": 0.04,
+  "trill_rate_hz": [
+   12.68,
+   12.7,
+   17.0
+  ],
+  "trill_transition_s": [
+   0.0205,
+   0.032,
+   0.036
+  ],
+  "trill_depth_db": [
+   30.86,
+   40.12,
+   44.1
+  ],
+  "trill_note_one_slip": 0.95
+ },
+ "rows": [
+  {
+   "kind": "tremolo",
+   "note": "G3",
+   "dynamic": "mezzo-forte",
+   "string": "G",
+   "finger": 0,
+   "seed": 1,
+   "set": [],
+   "rate_hz": 13.49,
+   "swing_db": [
+    5.93,
+    7.59,
+    9.27
+   ],
+   "mod_db": 2.35,
+   "seconds": 2.01,
+   "strokes": 25,
+   "stroke_helmholtz_share": 0.0,
+   "stroke_classes": {
+    "multiple": 25
+   },
+   "peak_speed_m_s": 0.547
+  },
+  {
+   "kind": "tremolo",
+   "note": "D4",
+   "dynamic": "pianissimo",
+   "string": "D",
+   "finger": 0,
+   "seed": 1,
+   "set": [],
+   "rate_hz": 13.69,
+   "swing_db": [
+    8.39,
+    9.6,
+    11.36
+   ],
+   "mod_db": 3.09,
+   "seconds": 1.93,
+   "strokes": 25,
+   "stroke_helmholtz_share": 0.0,
+   "stroke_classes": {
+    "decaying": 2,
+    "multiple": 10,
+    "raucous": 13
+   },
+   "peak_speed_m_s": 0.352
+  },
+  {
+   "kind": "tremolo",
+   "note": "D4",
+   "dynamic": "mezzo-forte",
+   "string": "D",
+   "finger": 0,
+   "seed": 1,
+   "set": [],
+   "rate_hz": 13.46,
+   "swing_db": [
+    8.57,
+    9.76,
+    11.37
+   ],
+   "mod_db": 3.17,
+   "seconds": 1.78,
+   "strokes": 25,
+   "stroke_helmholtz_share": 0.0,
+   "stroke_classes": {
+    "multiple": 25
+   },
+   "peak_speed_m_s": 0.547
+  },
+  {
+   "kind": "tremolo",
+   "note": "D4",
+   "dynamic": "fortissimo",
+   "string": "D",
+   "finger": 0,
+   "seed": 1,
+   "set": [],
+   "rate_hz": 11.53,
+   "swing_db": [
+    6.36,
+    8.42,
+    10.5
+   ],
+   "mod_db": 2.73,
+   "seconds": 1.82,
+   "strokes": 21,
+   "stroke_helmholtz_share": 0.0,
+   "stroke_classes": {
+    "multiple": 21
+   },
+   "peak_speed_m_s": 0.762
+  },
+  {
+   "kind": "tremolo",
+   "note": "G4",
+   "dynamic": "pianissimo",
+   "string": "D",
+   "finger": 3,
+   "seed": 1,
+   "set": [],
+   "rate_hz": 13.52,
+   "swing_db": [
+    7.74,
+    9.68,
+    11.05
+   ],
+   "mod_db": 3.17,
+   "seconds": 1.77,
+   "strokes": 25,
+   "stroke_helmholtz_share": 0.0,
+   "stroke_classes": {
+    "multiple": 8,
+    "raucous": 16,
+    "decaying": 1
+   },
+   "peak_speed_m_s": 0.352
+  },
+  {
+   "kind": "tremolo",
+   "note": "G4",
+   "dynamic": "fortissimo",
+   "string": "D",
+   "finger": 3,
+   "seed": 1,
+   "set": [],
+   "rate_hz": 11.47,
+   "swing_db": [
+    7.69,
+    8.67,
+    10.02
+   ],
+   "mod_db": 2.73,
+   "seconds": 2.0,
+   "strokes": 21,
+   "stroke_helmholtz_share": 0.0,
+   "stroke_classes": {
+    "multiple": 21
+   },
+   "peak_speed_m_s": 0.762
+  },
+  {
+   "kind": "tremolo",
+   "note": "A4",
+   "dynamic": "pianissimo",
+   "string": "A",
+   "finger": 0,
+   "seed": 1,
+   "set": [],
+   "rate_hz": 13.45,
+   "swing_db": [
+    8.92,
+    9.88,
+    11.05
+   ],
+   "mod_db": 3.16,
+   "seconds": 1.92,
+   "strokes": 25,
+   "stroke_helmholtz_share": 0.12,
+   "stroke_classes": {
+    "raucous": 6,
+    "multiple": 16,
+    "helmholtz": 3
+   },
+   "peak_speed_m_s": 0.352
+  },
+  {
+   "kind": "tremolo",
+   "note": "A4",
+   "dynamic": "fortissimo",
+   "string": "A",
+   "finger": 0,
+   "seed": 1,
+   "set": [],
+   "rate_hz": 11.54,
+   "swing_db": [
+    8.43,
+    9.71,
+    12.37
+   ],
+   "mod_db": 2.93,
+   "seconds": 1.85,
+   "strokes": 21,
+   "stroke_helmholtz_share": 0.0,
+   "stroke_classes": {
+    "multiple": 21
+   },
+   "peak_speed_m_s": 0.762
+  },
+  {
+   "kind": "tremolo",
+   "note": "D5",
+   "dynamic": "pianissimo",
+   "string": "A",
+   "finger": 3,
+   "seed": 1,
+   "set": [],
+   "rate_hz": 13.49,
+   "swing_db": [
+    8.72,
+    9.91,
+    12.39
+   ],
+   "mod_db": 3.39,
+   "seconds": 1.75,
+   "strokes": 25,
+   "stroke_helmholtz_share": 0.08,
+   "stroke_classes": {
+    "helmholtz": 2,
+    "raucous": 9,
+    "multiple": 14
+   },
+   "peak_speed_m_s": 0.352
+  },
+  {
+   "kind": "tremolo",
+   "note": "D5",
+   "dynamic": "fortissimo",
+   "string": "A",
+   "finger": 3,
+   "seed": 1,
+   "set": [],
+   "rate_hz": 11.44,
+   "swing_db": [
+    7.29,
+    8.99,
+    11.36
+   ],
+   "mod_db": 2.85,
+   "seconds": 1.78,
+   "strokes": 21,
+   "stroke_helmholtz_share": 0.047619047619047616,
+   "stroke_classes": {
+    "multiple": 20,
+    "helmholtz": 1
+   },
+   "peak_speed_m_s": 0.762
+  },
+  {
+   "kind": "tremolo",
+   "note": "E5",
+   "dynamic": "fortissimo",
+   "string": "E",
+   "finger": 0,
+   "seed": 1,
+   "set": [],
+   "rate_hz": 11.54,
+   "swing_db": [
+    8.06,
+    9.21,
+    10.53
+   ],
+   "mod_db": 2.57,
+   "seconds": 1.85,
+   "strokes": 21,
+   "stroke_helmholtz_share": 0.09523809523809523,
+   "stroke_classes": {
+    "raucous": 2,
+    "multiple": 17,
+    "helmholtz": 2
+   },
+   "peak_speed_m_s": 0.762
+  },
+  {
+   "kind": "tremolo",
+   "note": "G5",
+   "dynamic": "fortissimo",
+   "string": "E",
+   "finger": 2,
+   "seed": 1,
+   "set": [],
+   "rate_hz": 11.49,
+   "swing_db": [
+    10.81,
+    13.03,
+    14.03
+   ],
+   "mod_db": 3.95,
+   "seconds": 1.71,
+   "strokes": 21,
+   "stroke_helmholtz_share": 0.14285714285714285,
+   "stroke_classes": {
+    "raucous": 1,
+    "helmholtz": 3,
+    "multiple": 17
+   },
+   "peak_speed_m_s": 0.762
+  },
+  {
+   "kind": "trill",
+   "note": "D4",
+   "dynamic": "mezzo-piano",
+   "string": "D",
+   "finger": 0,
+   "seed": 1,
+   "set": [],
+   "rate_hz": 18.05,
+   "transition_s": 0.036,
+   "depth_db": 23.68,
+   "seconds": 1.89,
+   "trill_notes": 24,
+   "trill_note_one_slip_share": 0.9583333333333334
+  },
+  {
+   "kind": "trill",
+   "note": "G4",
+   "dynamic": "mezzo-piano",
+   "string": "D",
+   "finger": 3,
+   "seed": 1,
+   "set": [],
+   "rate_hz": 35.43,
+   "transition_s": 0.17,
+   "depth_db": 13.39,
+   "seconds": 2.07,
+   "trill_notes": 24,
+   "trill_note_one_slip_share": 0.9583333333333334
+  },
+  {
+   "kind": "trill",
+   "note": "A#4",
+   "dynamic": "mezzo-piano",
+   "string": "A",
+   "finger": 1,
+   "seed": 1,
+   "set": [],
+   "rate_hz": 12.67,
+   "transition_s": 0.02,
+   "depth_db": 42.34,
+   "seconds": 1.69,
+   "trill_notes": 24,
+   "trill_note_one_slip_share": 0.9583333333333334
+  },
+  {
+   "kind": "trill",
+   "note": "B4",
+   "dynamic": "mezzo-piano",
+   "string": "A",
+   "finger": 1,
+   "seed": 1,
+   "set": [],
+   "rate_hz": 12.03,
+   "transition_s": 0.036,
+   "depth_db": 44.69,
+   "seconds": 1.83,
+   "trill_notes": 24,
+   "trill_note_one_slip_share": 0.9166666666666666
+  },
+  {
+   "kind": "trill",
+   "note": "C5",
+   "dynamic": "mezzo-piano",
+   "string": "A",
+   "finger": 2,
+   "seed": 1,
+   "set": [],
+   "rate_hz": 12.69,
+   "transition_s": 0.028,
+   "depth_db": 34.29,
+   "seconds": 1.71,
+   "trill_notes": 24,
+   "trill_note_one_slip_share": 0.9583333333333334
+  },
+  {
+   "kind": "trill",
+   "note": "D#5",
+   "dynamic": "mezzo-piano",
+   "string": "A",
+   "finger": 3,
+   "seed": 1,
+   "set": [],
+   "rate_hz": 12.7,
+   "transition_s": 0.022,
+   "depth_db": 62.19,
+   "seconds": 1.71,
+   "trill_notes": 24,
+   "trill_note_one_slip_share": 0.9583333333333334
+  },
+  {
+   "kind": "trill",
+   "note": "E5",
+   "dynamic": "mezzo-piano",
+   "string": "E",
+   "finger": 0,
+   "seed": 1,
+   "set": [],
+   "rate_hz": 12.7,
+   "transition_s": 0.019,
+   "depth_db": 69.09,
+   "seconds": 1.8,
+   "trill_notes": 24,
+   "trill_note_one_slip_share": 0.9583333333333334
+  },
+  {
+   "kind": "trill",
+   "note": "A5",
+   "dynamic": "mezzo-piano",
+   "string": "E",
+   "finger": 3,
+   "seed": 1,
+   "set": [],
+   "rate_hz": 13.87,
+   "transition_s": 0.017,
+   "depth_db": 38.36,
+   "seconds": 1.73,
+   "trill_notes": 24,
+   "trill_note_one_slip_share": 0.9166666666666666
+  },
+  {
+   "kind": "trill",
+   "note": "B5",
+   "dynamic": "mezzo-piano",
+   "string": "E",
+   "finger": 3,
+   "seed": 1,
+   "set": [],
+   "rate_hz": 18.63,
+   "transition_s": 0.037,
+   "depth_db": 29.72,
+   "seconds": 1.89,
+   "trill_notes": 24,
+   "trill_note_one_slip_share": 0.9583333333333334
+  },
+  {
+   "kind": "trill",
+   "note": "D6",
+   "dynamic": "mezzo-piano",
+   "string": "E",
+   "finger": 3,
+   "seed": 1,
+   "set": [],
+   "rate_hz": 12.15,
+   "transition_s": 0.036,
+   "depth_db": 41.89,
+   "seconds": 1.88,
+   "trill_notes": 24,
+   "trill_note_one_slip_share": 0.9583333333333334
+  }
+ ]
+}

@@ -1,0 +1,215 @@
+{
+ "Klimke": {
+  "file": "config\\violin\\bodies\\klimke_p1.json",
+  "rms_db": 1.026281819770964,
+  "median_abs_db": 0.6109059288674844,
+  "above_split_rms_db": 3.5273064764217508,
+  "above_split_mean_db": 1.6739973932971848,
+  "measurement_spread": 0.06176147591796713,
+  "poles": 75,
+  "modes": 60,
+  "tail": {
+   "from_hz": 6000.0,
+   "to_hz": 16000.0,
+   "spacing_hz": 115.38461538461539,
+   "q": 13.244275159242994,
+   "mass_kg": 0.0804791729970478,
+   "source": "statistical: spacing from the fit's top octave; Q from the measured scatter in dB 6000-12000 Hz; mass fitted with the modes on the data to 12000 Hz"
+  },
+  "state_space_vs_modal_db": 2.2083098984070557e-13,
+  "below_800_hz": [
+   {
+    "f_hz": 181.4184,
+    "q": 14.7307,
+    "mass_kg": 1.9715
+   },
+   {
+    "f_hz": 266.775,
+    "q": 20.1694,
+    "mass_kg": 0.5409
+   },
+   {
+    "f_hz": 370.0251,
+    "q": 24.8605,
+    "mass_kg": 0.3668
+   },
+   {
+    "f_hz": 446.4519,
+    "q": 10.4586,
+    "mass_kg": 0.0606
+   },
+   {
+    "f_hz": 457.6402,
+    "q": 499.2401,
+    "mass_kg": 41.5212
+   },
+   {
+    "f_hz": 536.3892,
+    "q": 22.4338,
+    "mass_kg": 0.0485
+   },
+   {
+    "f_hz": 602.074,
+    "q": 13.7521,
+    "mass_kg": 0.4724
+   },
+   {
+    "f_hz": 641.9017,
+    "q": 18.9775,
+    "mass_kg": 0.9982
+   },
+   {
+    "f_hz": 789.9304,
+    "q": 37.947,
+    "mass_kg": 0.2198
+   }
+  ]
+ },
+ "Levaggi": {
+  "file": "config\\violin\\bodies\\levaggi_p1.json",
+  "rms_db": 1.053027202625583,
+  "median_abs_db": 0.64305494756965,
+  "above_split_rms_db": 2.6776624044818673,
+  "above_split_mean_db": 1.2746178527256513,
+  "measurement_spread": 0.08055059446397705,
+  "poles": 78,
+  "modes": 63,
+  "tail": {
+   "from_hz": 6000.0,
+   "to_hz": 16000.0,
+   "spacing_hz": 111.11111111111111,
+   "q": 10.204749692105905,
+   "mass_kg": 0.13640019314008683,
+   "source": "statistical: spacing from the fit's top octave; Q from the measured scatter in dB 6000-12000 Hz; mass fitted with the modes on the data to 12000 Hz"
+  },
+  "state_space_vs_modal_db": 2.2565262717347212e-13,
+  "below_800_hz": [
+   {
+    "f_hz": 221.3086,
+    "q": 147.7596,
+    "mass_kg": 1.6593
+   },
+   {
+    "f_hz": 265.1351,
+    "q": 42.5231,
+    "mass_kg": 1.1412
+   },
+   {
+    "f_hz": 273.4313,
+    "q": 26.4929,
+    "mass_kg": 1.0887
+   },
+   {
+    "f_hz": 306.786,
+    "q": 27.0453,
+    "mass_kg": 5.5839
+   },
+   {
+    "f_hz": 374.126,
+    "q": 32.206,
+    "mass_kg": 1.7274
+   },
+   {
+    "f_hz": 395.1232,
+    "q": 26.404,
+    "mass_kg": 0.9123
+   },
+   {
+    "f_hz": 437.5566,
+    "q": 12.8357,
+    "mass_kg": 0.0553
+   },
+   {
+    "f_hz": 527.9606,
+    "q": 22.4354,
+    "mass_kg": 0.0393
+   },
+   {
+    "f_hz": 599.2701,
+    "q": 8.3623,
+    "mass_kg": 0.24
+   },
+   {
+    "f_hz": 659.829,
+    "q": 28.1091,
+    "mass_kg": 1.2905
+   },
+   {
+    "f_hz": 711.7668,
+    "q": 31.4,
+    "mass_kg": 0.7143
+   },
+   {
+    "f_hz": 786.6383,
+    "q": 22.1842,
+    "mass_kg": 0.268
+   }
+  ]
+ },
+ "Stoppani": {
+  "file": "config\\violin\\bodies\\stoppani_p1.json",
+  "rms_db": 1.0116534174321186,
+  "median_abs_db": 0.6166717154954766,
+  "above_split_rms_db": 3.3182929891743194,
+  "above_split_mean_db": 1.547966142889537,
+  "measurement_spread": 0.05502379687731061,
+  "poles": 77,
+  "modes": 67,
+  "tail": {
+   "from_hz": 6000.0,
+   "to_hz": 16000.0,
+   "spacing_hz": 120.0,
+   "q": 15.187963929741274,
+   "mass_kg": 0.11281938373623608,
+   "source": "statistical: spacing from the fit's top octave; Q from the measured scatter in dB 6000-12000 Hz; mass fitted with the modes on the data to 12000 Hz"
+  },
+  "state_space_vs_modal_db": 1.8322221864512262e-13,
+  "below_800_hz": [
+   {
+    "f_hz": 191.5081,
+    "q": 63.6727,
+    "mass_kg": 2.7831
+   },
+   {
+    "f_hz": 271.3732,
+    "q": 43.0112,
+    "mass_kg": 1.8528
+   },
+   {
+    "f_hz": 277.5739,
+    "q": 26.8197,
+    "mass_kg": 0.9646
+   },
+   {
+    "f_hz": 432.2839,
+    "q": 11.8526,
+    "mass_kg": 0.1841
+   },
+   {
+    "f_hz": 457.8011,
+    "q": 16.9864,
+    "mass_kg": 0.0736
+   },
+   {
+    "f_hz": 534.9719,
+    "q": 23.9189,
+    "mass_kg": 0.0361
+   },
+   {
+    "f_hz": 599.1312,
+    "q": 16.9029,
+    "mass_kg": 0.369
+   },
+   {
+    "f_hz": 660.8369,
+    "q": 20.0856,
+    "mass_kg": 0.4837
+   },
+   {
+    "f_hz": 757.1339,
+    "q": 20.0975,
+    "mass_kg": 0.6093
+   }
+  ]
+ }
+}

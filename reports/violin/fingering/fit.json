@@ -1,0 +1,45 @@
+{
+ "baseline": {
+  "Bach": 0.6730769230769231,
+  "Tchaikovsky": 0.6744186046511628
+ },
+ "defaults": {
+  "Bach": 0.8269230769230769,
+  "Tchaikovsky": 0.6744186046511628
+ },
+ "fits": {
+  "on Bach": {
+   "weights": {
+    "cross": 1.0,
+    "open": 0.0,
+    "thin": 1.0,
+    "pos": 0.2
+   },
+   "train": 0.9038461538461539,
+   "held out (Tchaikovsky)": 0.6744186046511628
+  },
+  "on Tchaikovsky": {
+   "weights": {
+    "cross": 2.0,
+    "open": 4.0,
+    "thin": 1.0,
+    "pos": 0.1
+   },
+   "train": 0.9069767441860465,
+   "held out (Bach)": 0.7307692307692307
+  },
+  "on both": {
+   "weights": {
+    "cross": 1.0,
+    "open": 0.25,
+    "thin": 4.0,
+    "pos": 0.4
+   },
+   "train": {
+    "Bach": 0.9038461538461539,
+    "Tchaikovsky": 0.8604651162790697
+   }
+  }
+ },
+ "near_best": 2
+}

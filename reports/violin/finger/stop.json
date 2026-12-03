@@ -1,0 +1,667 @@
+[
+ {
+  "variant": "rigid",
+  "midi": 77,
+  "f1_hz": 698.5,
+  "speaking_m": 0.30959,
+  "after_m": 0.01841,
+  "decay_per_s": [
+   2.201,
+   2.46,
+   2.891,
+   3.494
+  ],
+  "loss_per_reflection": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "variant": "rigid",
+  "midi": 78,
+  "f1_hz": 740.0,
+  "speaking_m": 0.29221,
+  "after_m": 0.03579,
+  "decay_per_s": [
+   2.212,
+   2.504,
+   2.99,
+   3.669
+  ],
+  "loss_per_reflection": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "variant": "rigid",
+  "midi": 80,
+  "f1_hz": 830.6,
+  "speaking_m": 0.26033,
+  "after_m": 0.06767,
+  "decay_per_s": [
+   2.236,
+   2.601,
+   3.209,
+   4.057
+  ],
+  "loss_per_reflection": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "variant": "rigid",
+  "midi": 82,
+  "f1_hz": 932.3,
+  "speaking_m": 0.23193,
+  "after_m": 0.09607,
+  "decay_per_s": [
+   2.268,
+   2.727,
+   3.492,
+   4.556
+  ],
+  "loss_per_reflection": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "variant": "rigid",
+  "midi": 84,
+  "f1_hz": 1046.5,
+  "speaking_m": 0.20663,
+  "after_m": 0.12137,
+  "decay_per_s": [
+   2.31,
+   2.897,
+   3.868,
+   5.226
+  ],
+  "loss_per_reflection": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "variant": "now",
+  "midi": 77,
+  "f1_hz": 698.5,
+  "speaking_m": 0.30959,
+  "after_m": 0.01841,
+  "decay_per_s": [
+   7.097,
+   9.674,
+   10.789,
+   11.652
+  ],
+  "loss_per_reflection": [
+   0.01392,
+   0.02044,
+   0.02236,
+   0.02309
+  ]
+ },
+ {
+  "variant": "now",
+  "midi": 78,
+  "f1_hz": 740.0,
+  "speaking_m": 0.29221,
+  "after_m": 0.03579,
+  "decay_per_s": [
+   7.947,
+   10.549,
+   11.555,
+   12.241
+  ],
+  "loss_per_reflection": [
+   0.01538,
+   0.02151,
+   0.02288,
+   0.0229
+  ]
+ },
+ {
+  "variant": "now",
+  "midi": 80,
+  "f1_hz": 830.6,
+  "speaking_m": 0.26033,
+  "after_m": 0.06767,
+  "decay_per_s": [
+   8.89,
+   11.364,
+   12.105,
+   20.2
+  ],
+  "loss_per_reflection": [
+   0.01589,
+   0.02088,
+   0.02119,
+   0.03812
+  ]
+ },
+ {
+  "variant": "now",
+  "midi": 82,
+  "f1_hz": 932.3,
+  "speaking_m": 0.23193,
+  "after_m": 0.09607,
+  "decay_per_s": [
+   10.226,
+   12.37,
+   14.639,
+   15.105
+  ],
+  "loss_per_reflection": [
+   0.01693,
+   0.02047,
+   0.02363,
+   0.02238
+  ]
+ },
+ {
+  "variant": "now",
+  "midi": 84,
+  "f1_hz": 1046.5,
+  "speaking_m": 0.20663,
+  "after_m": 0.12137,
+  "decay_per_s": [
+   11.764,
+   15.925,
+   14.569,
+   18.407
+  ],
+  "loss_per_reflection": [
+   0.01791,
+   0.02459,
+   0.02024,
+   0.02488
+  ]
+ },
+ {
+  "variant": "esoft",
+  "midi": 77,
+  "f1_hz": 698.5,
+  "speaking_m": 0.30959,
+  "after_m": 0.01841,
+  "decay_per_s": [
+   7.836,
+   18.827,
+   15.741,
+   5.713
+  ],
+  "loss_per_reflection": [
+   0.01601,
+   0.04578,
+   0.03612,
+   0.00633
+  ]
+ },
+ {
+  "variant": "esoft",
+  "midi": 78,
+  "f1_hz": 740.0,
+  "speaking_m": 0.29221,
+  "after_m": 0.03579,
+  "decay_per_s": [
+   11.042,
+   15.134,
+   8.923,
+   2.599
+  ],
+  "loss_per_reflection": [
+   0.02358,
+   0.03356,
+   0.01591,
+   -0.0029
+  ]
+ },
+ {
+  "variant": "esoft",
+  "midi": 80,
+  "f1_hz": 830.6,
+  "speaking_m": 0.26033,
+  "after_m": 0.06767,
+  "decay_per_s": [
+   15.876,
+   9.782,
+   8.326,
+   17.351
+  ],
+  "loss_per_reflection": [
+   0.03231,
+   0.01714,
+   0.01225,
+   0.0315
+  ]
+ },
+ {
+  "variant": "esoft",
+  "midi": 82,
+  "f1_hz": 932.3,
+  "speaking_m": 0.23193,
+  "after_m": 0.09607,
+  "decay_per_s": [
+   18.821,
+   3.921,
+   4.127,
+   2.182
+  ],
+  "loss_per_reflection": [
+   0.03489,
+   0.00256,
+   0.00136,
+   -0.00511
+  ]
+ },
+ {
+  "variant": "esoft",
+  "midi": 84,
+  "f1_hz": 1046.5,
+  "speaking_m": 0.20663,
+  "after_m": 0.12137,
+  "decay_per_s": [
+   15.095,
+   7.679,
+   2.075,
+   2.082
+  ],
+  "loss_per_reflection": [
+   0.02414,
+   0.0091,
+   -0.00343,
+   -0.00603
+  ]
+ },
+ {
+  "variant": "esoft_nut0.3",
+  "midi": 77,
+  "f1_hz": 698.5,
+  "speaking_m": 0.30959,
+  "after_m": 0.01841,
+  "decay_per_s": [
+   9.857,
+   16.884,
+   11.189,
+   4.443
+  ],
+  "loss_per_reflection": [
+   0.02168,
+   0.04046,
+   0.02348,
+   0.00271
+  ]
+ },
+ {
+  "variant": "esoft_nut0.3",
+  "midi": 78,
+  "f1_hz": 740.0,
+  "speaking_m": 0.29221,
+  "after_m": 0.03579,
+  "decay_per_s": [
+   14.432,
+   11.474,
+   6.282,
+   2.679
+  ],
+  "loss_per_reflection": [
+   0.03249,
+   0.02395,
+   0.00886,
+   -0.00268
+  ]
+ },
+ {
+  "variant": "esoft_nut0.3",
+  "midi": 80,
+  "f1_hz": 830.6,
+  "speaking_m": 0.26033,
+  "after_m": 0.06767,
+  "decay_per_s": [
+   18.01,
+   5.987,
+   3.342,
+   10.45
+  ],
+  "loss_per_reflection": [
+   0.03727,
+   0.00812,
+   0.00032,
+   0.01528
+  ]
+ },
+ {
+  "variant": "esoft_nut0.3",
+  "midi": 82,
+  "f1_hz": 932.3,
+  "speaking_m": 0.23193,
+  "after_m": 0.09607,
+  "decay_per_s": [
+   15.58,
+   2.571,
+   3.239,
+   2.073
+  ],
+  "loss_per_reflection": [
+   0.02815,
+   -0.00033,
+   -0.00054,
+   -0.00534
+  ]
+ },
+ {
+  "variant": "esoft_nut0.3",
+  "midi": 84,
+  "f1_hz": 1046.5,
+  "speaking_m": 0.20663,
+  "after_m": 0.12137,
+  "decay_per_s": [
+   10.051,
+   5.861,
+   2.073,
+   2.081
+  ],
+  "loss_per_reflection": [
+   0.01469,
+   0.00565,
+   -0.00344,
+   -0.00603
+  ]
+ },
+ {
+  "variant": "esoft_nut1",
+  "midi": 77,
+  "f1_hz": 698.5,
+  "speaking_m": 0.30959,
+  "after_m": 0.01841,
+  "decay_per_s": [
+   13.849,
+   13.741,
+   9.796,
+   5.557
+  ],
+  "loss_per_reflection": [
+   0.0328,
+   0.03178,
+   0.01958,
+   0.00589
+  ]
+ },
+ {
+  "variant": "esoft_nut1",
+  "midi": 78,
+  "f1_hz": 740.0,
+  "speaking_m": 0.29221,
+  "after_m": 0.03579,
+  "decay_per_s": [
+   16.609,
+   10.942,
+   9.022,
+   5.014
+  ],
+  "loss_per_reflection": [
+   0.03816,
+   0.02255,
+   0.01617,
+   0.00363
+  ]
+ },
+ {
+  "variant": "esoft_nut1",
+  "midi": 80,
+  "f1_hz": 830.6,
+  "speaking_m": 0.26033,
+  "after_m": 0.06767,
+  "decay_per_s": [
+   15.512,
+   7.11,
+   6.466,
+   5.278
+  ],
+  "loss_per_reflection": [
+   0.03146,
+   0.0108,
+   0.00781,
+   0.00294
+  ]
+ },
+ {
+  "variant": "esoft_nut1",
+  "midi": 82,
+  "f1_hz": 932.3,
+  "speaking_m": 0.23193,
+  "after_m": 0.09607,
+  "decay_per_s": [
+   11.479,
+   5.31,
+   4.001,
+   2.282
+  ],
+  "loss_per_reflection": [
+   0.01957,
+   0.00553,
+   0.00109,
+   -0.00489
+  ]
+ },
+ {
+  "variant": "esoft_nut1",
+  "midi": 84,
+  "f1_hz": 1046.5,
+  "speaking_m": 0.20663,
+  "after_m": 0.12137,
+  "decay_per_s": [
+   8.468,
+   5.415,
+   3.016,
+   2.081
+  ],
+  "loss_per_reflection": [
+   0.0117,
+   0.0048,
+   -0.00163,
+   -0.00603
+  ]
+ },
+ {
+  "variant": "esoft_nut3",
+  "midi": 77,
+  "f1_hz": 698.5,
+  "speaking_m": 0.30959,
+  "after_m": 0.01841,
+  "decay_per_s": [
+   16.276,
+   15.996,
+   15.903,
+   10.842
+  ],
+  "loss_per_reflection": [
+   0.0395,
+   0.03802,
+   0.03657,
+   0.02082
+  ]
+ },
+ {
+  "variant": "esoft_nut3",
+  "midi": 78,
+  "f1_hz": 740.0,
+  "speaking_m": 0.29221,
+  "after_m": 0.03579,
+  "decay_per_s": [
+   16.475,
+   16.613,
+   16.699,
+   8.726
+  ],
+  "loss_per_reflection": [
+   0.03782,
+   0.03741,
+   0.03637,
+   0.01357
+  ]
+ },
+ {
+  "variant": "esoft_nut3",
+  "midi": 80,
+  "f1_hz": 830.6,
+  "speaking_m": 0.26033,
+  "after_m": 0.06767,
+  "decay_per_s": [
+   17.008,
+   14.61,
+   12.412,
+   6.201
+  ],
+  "loss_per_reflection": [
+   0.03494,
+   0.0285,
+   0.02192,
+   0.00515
+  ]
+ },
+ {
+  "variant": "esoft_nut3",
+  "midi": 82,
+  "f1_hz": 932.3,
+  "speaking_m": 0.23193,
+  "after_m": 0.09607,
+  "decay_per_s": [
+   15.498,
+   14.353,
+   7.531,
+   3.624
+  ],
+  "loss_per_reflection": [
+   0.02798,
+   0.02463,
+   0.00863,
+   -0.002
+  ]
+ },
+ {
+  "variant": "esoft_nut3",
+  "midi": 84,
+  "f1_hz": 1046.5,
+  "speaking_m": 0.20663,
+  "after_m": 0.12137,
+  "decay_per_s": [
+   14.243,
+   9.154,
+   5.039,
+   2.205
+  ],
+  "loss_per_reflection": [
+   0.02255,
+   0.01189,
+   0.00224,
+   -0.00579
+  ]
+ },
+ {
+  "variant": "nutpulp1",
+  "midi": 77,
+  "f1_hz": 698.5,
+  "speaking_m": 0.30959,
+  "after_m": 0.01841,
+  "decay_per_s": [
+   6.882,
+   9.326,
+   10.718,
+   12.023
+  ],
+  "loss_per_reflection": [
+   0.01331,
+   0.01947,
+   0.02216,
+   0.02413
+  ]
+ },
+ {
+  "variant": "nutpulp1",
+  "midi": 78,
+  "f1_hz": 740.0,
+  "speaking_m": 0.29221,
+  "after_m": 0.03579,
+  "decay_per_s": [
+   7.119,
+   12.752,
+   19.438,
+   22.174
+  ],
+  "loss_per_reflection": [
+   0.01317,
+   0.02732,
+   0.04348,
+   0.04878
+  ]
+ },
+ {
+  "variant": "nutpulp1",
+  "midi": 80,
+  "f1_hz": 830.6,
+  "speaking_m": 0.26033,
+  "after_m": 0.06767,
+  "decay_per_s": [
+   9.049,
+   13.018,
+   16.291,
+   20.048
+  ],
+  "loss_per_reflection": [
+   0.01627,
+   0.02477,
+   0.03101,
+   0.03777
+  ]
+ },
+ {
+  "variant": "nutpulp1",
+  "midi": 82,
+  "f1_hz": 932.3,
+  "speaking_m": 0.23193,
+  "after_m": 0.09607,
+  "decay_per_s": [
+   10.409,
+   14.74,
+   16.968,
+   19.337
+  ],
+  "loss_per_reflection": [
+   0.01731,
+   0.02544,
+   0.0285,
+   0.03121
+  ]
+ },
+ {
+  "variant": "nutpulp1",
+  "midi": 84,
+  "f1_hz": 1046.5,
+  "speaking_m": 0.20663,
+  "after_m": 0.12137,
+  "decay_per_s": [
+   12.467,
+   19.371,
+   18.293,
+   13.479
+  ],
+  "loss_per_reflection": [
+   0.01922,
+   0.03099,
+   0.02719,
+   0.01565
+  ]
+ }
+]

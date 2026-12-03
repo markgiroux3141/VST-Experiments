@@ -1,0 +1,953 @@
+{
+ "reports/violin/fingering/takes/meditation_vn5_slides.wav": {
+  "by_kind": {
+   "in hand": {
+    "n": 17,
+    "median_ms": 2.7,
+    "range_ms": [
+     2.7,
+     2.7
+    ]
+   },
+   "crossing": {
+    "n": 17,
+    "median_ms": 2.7,
+    "range_ms": [
+     2.7,
+     2.7
+    ]
+   },
+   "slide": {
+    "n": 5,
+    "median_ms": 72.0,
+    "range_ms": [
+     40.0,
+     130.7
+    ]
+   }
+  },
+  "changes": [
+   {
+    "bar": 3,
+    "from": 78,
+    "to": 74,
+    "kind": "in hand",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 3,
+    "from": 74,
+    "to": 69,
+    "kind": "crossing",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 3,
+    "from": 69,
+    "to": 74,
+    "kind": "crossing",
+    "glide_s": null
+   },
+   {
+    "bar": 3,
+    "from": 74,
+    "to": 78,
+    "kind": "in hand",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 4,
+    "from": 78,
+    "to": 83,
+    "kind": "crossing",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 5,
+    "from": 78,
+    "to": 81,
+    "kind": "slide",
+    "glide_s": 0.04
+   },
+   {
+    "bar": 7,
+    "from": 74,
+    "to": 78,
+    "kind": "crossing",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 7,
+    "from": 76,
+    "to": 79,
+    "kind": "in hand",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 7,
+    "from": 79,
+    "to": 75,
+    "kind": "slide",
+    "glide_s": 0.0667
+   },
+   {
+    "bar": 11,
+    "from": 78,
+    "to": 74,
+    "kind": "in hand",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 11,
+    "from": 74,
+    "to": 69,
+    "kind": "crossing",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 11,
+    "from": 69,
+    "to": 74,
+    "kind": "crossing",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 11,
+    "from": 74,
+    "to": 78,
+    "kind": "in hand",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 12,
+    "from": 78,
+    "to": 83,
+    "kind": "crossing",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 13,
+    "from": 86,
+    "to": 78,
+    "kind": "crossing",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 13,
+    "from": 78,
+    "to": 74,
+    "kind": "in hand",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 13,
+    "from": 74,
+    "to": 69,
+    "kind": "crossing",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 13,
+    "from": 69,
+    "to": 74,
+    "kind": "crossing",
+    "glide_s": null
+   },
+   {
+    "bar": 13,
+    "from": 74,
+    "to": 78,
+    "kind": "in hand",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 13,
+    "from": 78,
+    "to": 81,
+    "kind": "crossing",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 14,
+    "from": 81,
+    "to": 84,
+    "kind": "in hand",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 15,
+    "from": 90,
+    "to": 87,
+    "kind": "slide",
+    "glide_s": 0.1307
+   },
+   {
+    "bar": 15,
+    "from": 87,
+    "to": 83,
+    "kind": "in hand",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 15,
+    "from": 83,
+    "to": 78,
+    "kind": "crossing",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 15,
+    "from": 78,
+    "to": 75,
+    "kind": "in hand",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 16,
+    "from": 75,
+    "to": 81,
+    "kind": "in hand",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 16,
+    "from": 79,
+    "to": 76,
+    "kind": "slide",
+    "glide_s": 0.088
+   },
+   {
+    "bar": 16,
+    "from": 76,
+    "to": 71,
+    "kind": "crossing",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 16,
+    "from": 71,
+    "to": 67,
+    "kind": "in hand",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 16,
+    "from": 67,
+    "to": 78,
+    "kind": "crossing",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 16,
+    "from": 76,
+    "to": 71,
+    "kind": "in hand",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 16,
+    "from": 71,
+    "to": 67,
+    "kind": "crossing",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 16,
+    "from": 67,
+    "to": 64,
+    "kind": "in hand",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 17,
+    "from": 64,
+    "to": 74,
+    "kind": "crossing",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 17,
+    "from": 74,
+    "to": 69,
+    "kind": "crossing",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 17,
+    "from": 69,
+    "to": 66,
+    "kind": "in hand",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 17,
+    "from": 66,
+    "to": 62,
+    "kind": "crossing",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 17,
+    "from": 62,
+    "to": 57,
+    "kind": "in hand",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 19,
+    "from": 67,
+    "to": 64,
+    "kind": "in hand",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 19,
+    "from": 66,
+    "to": 59,
+    "kind": "crossing",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 19,
+    "from": 59,
+    "to": 64,
+    "kind": "slide",
+    "glide_s": 0.072
+   }
+  ]
+ },
+ "reports/violin/fingering/takes/meditation_vn5_slides_take2.wav": {
+  "by_kind": {
+   "in hand": {
+    "n": 17,
+    "median_ms": 2.7,
+    "range_ms": [
+     2.7,
+     2.7
+    ]
+   },
+   "crossing": {
+    "n": 17,
+    "median_ms": 2.7,
+    "range_ms": [
+     2.7,
+     2.7
+    ]
+   },
+   "slide": {
+    "n": 5,
+    "median_ms": 74.7,
+    "range_ms": [
+     45.3,
+     122.7
+    ]
+   }
+  },
+  "changes": [
+   {
+    "bar": 3,
+    "from": 78,
+    "to": 74,
+    "kind": "in hand",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 3,
+    "from": 74,
+    "to": 69,
+    "kind": "crossing",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 3,
+    "from": 69,
+    "to": 74,
+    "kind": "crossing",
+    "glide_s": null
+   },
+   {
+    "bar": 3,
+    "from": 74,
+    "to": 78,
+    "kind": "in hand",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 4,
+    "from": 78,
+    "to": 83,
+    "kind": "crossing",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 5,
+    "from": 78,
+    "to": 81,
+    "kind": "slide",
+    "glide_s": 0.0453
+   },
+   {
+    "bar": 7,
+    "from": 74,
+    "to": 78,
+    "kind": "crossing",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 7,
+    "from": 76,
+    "to": 79,
+    "kind": "in hand",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 7,
+    "from": 79,
+    "to": 75,
+    "kind": "slide",
+    "glide_s": 0.0747
+   },
+   {
+    "bar": 11,
+    "from": 78,
+    "to": 74,
+    "kind": "in hand",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 11,
+    "from": 74,
+    "to": 69,
+    "kind": "crossing",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 11,
+    "from": 69,
+    "to": 74,
+    "kind": "crossing",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 11,
+    "from": 74,
+    "to": 78,
+    "kind": "in hand",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 12,
+    "from": 78,
+    "to": 83,
+    "kind": "crossing",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 13,
+    "from": 86,
+    "to": 78,
+    "kind": "crossing",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 13,
+    "from": 78,
+    "to": 74,
+    "kind": "in hand",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 13,
+    "from": 74,
+    "to": 69,
+    "kind": "crossing",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 13,
+    "from": 69,
+    "to": 74,
+    "kind": "crossing",
+    "glide_s": null
+   },
+   {
+    "bar": 13,
+    "from": 74,
+    "to": 78,
+    "kind": "in hand",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 13,
+    "from": 78,
+    "to": 81,
+    "kind": "crossing",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 14,
+    "from": 81,
+    "to": 84,
+    "kind": "in hand",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 15,
+    "from": 90,
+    "to": 87,
+    "kind": "slide",
+    "glide_s": 0.1227
+   },
+   {
+    "bar": 15,
+    "from": 87,
+    "to": 83,
+    "kind": "in hand",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 15,
+    "from": 83,
+    "to": 78,
+    "kind": "crossing",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 15,
+    "from": 78,
+    "to": 75,
+    "kind": "in hand",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 16,
+    "from": 75,
+    "to": 81,
+    "kind": "in hand",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 16,
+    "from": 79,
+    "to": 76,
+    "kind": "slide",
+    "glide_s": 0.0773
+   },
+   {
+    "bar": 16,
+    "from": 76,
+    "to": 71,
+    "kind": "crossing",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 16,
+    "from": 71,
+    "to": 67,
+    "kind": "in hand",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 16,
+    "from": 67,
+    "to": 78,
+    "kind": "crossing",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 16,
+    "from": 76,
+    "to": 71,
+    "kind": "in hand",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 16,
+    "from": 71,
+    "to": 67,
+    "kind": "crossing",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 16,
+    "from": 67,
+    "to": 64,
+    "kind": "in hand",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 17,
+    "from": 64,
+    "to": 74,
+    "kind": "crossing",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 17,
+    "from": 74,
+    "to": 69,
+    "kind": "crossing",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 17,
+    "from": 69,
+    "to": 66,
+    "kind": "in hand",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 17,
+    "from": 66,
+    "to": 62,
+    "kind": "crossing",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 17,
+    "from": 62,
+    "to": 57,
+    "kind": "in hand",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 19,
+    "from": 67,
+    "to": 64,
+    "kind": "in hand",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 19,
+    "from": 66,
+    "to": 59,
+    "kind": "crossing",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 19,
+    "from": 59,
+    "to": 64,
+    "kind": "slide",
+    "glide_s": 0.072
+   }
+  ]
+ },
+ "reports/violin/fingering/takes/meditation_vn5_clean.wav": {
+  "by_kind": {
+   "in hand": {
+    "n": 17,
+    "median_ms": 2.7,
+    "range_ms": [
+     2.7,
+     2.7
+    ]
+   },
+   "crossing": {
+    "n": 16,
+    "median_ms": 2.7,
+    "range_ms": [
+     2.7,
+     8.0
+    ]
+   },
+   "shift": {
+    "n": 5,
+    "median_ms": 32.0,
+    "range_ms": [
+     18.7,
+     56.0
+    ]
+   }
+  },
+  "changes": [
+   {
+    "bar": 3,
+    "from": 78,
+    "to": 74,
+    "kind": "in hand",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 3,
+    "from": 74,
+    "to": 69,
+    "kind": "crossing",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 3,
+    "from": 69,
+    "to": 74,
+    "kind": "crossing",
+    "glide_s": null
+   },
+   {
+    "bar": 3,
+    "from": 74,
+    "to": 78,
+    "kind": "in hand",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 4,
+    "from": 78,
+    "to": 83,
+    "kind": "crossing",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 5,
+    "from": 78,
+    "to": 81,
+    "kind": "shift",
+    "glide_s": 0.032
+   },
+   {
+    "bar": 7,
+    "from": 74,
+    "to": 78,
+    "kind": "crossing",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 7,
+    "from": 76,
+    "to": 79,
+    "kind": "in hand",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 7,
+    "from": 79,
+    "to": 75,
+    "kind": "shift",
+    "glide_s": 0.0187
+   },
+   {
+    "bar": 11,
+    "from": 78,
+    "to": 74,
+    "kind": "in hand",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 11,
+    "from": 74,
+    "to": 69,
+    "kind": "crossing",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 11,
+    "from": 69,
+    "to": 74,
+    "kind": "crossing",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 11,
+    "from": 74,
+    "to": 78,
+    "kind": "in hand",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 12,
+    "from": 78,
+    "to": 83,
+    "kind": "crossing",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 13,
+    "from": 86,
+    "to": 78,
+    "kind": "crossing",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 13,
+    "from": 78,
+    "to": 74,
+    "kind": "in hand",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 13,
+    "from": 74,
+    "to": 69,
+    "kind": "crossing",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 13,
+    "from": 69,
+    "to": 74,
+    "kind": "crossing",
+    "glide_s": null
+   },
+   {
+    "bar": 13,
+    "from": 74,
+    "to": 78,
+    "kind": "in hand",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 13,
+    "from": 78,
+    "to": 81,
+    "kind": "crossing",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 14,
+    "from": 81,
+    "to": 84,
+    "kind": "in hand",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 15,
+    "from": 90,
+    "to": 87,
+    "kind": "shift",
+    "glide_s": 0.056
+   },
+   {
+    "bar": 15,
+    "from": 87,
+    "to": 83,
+    "kind": "in hand",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 15,
+    "from": 83,
+    "to": 78,
+    "kind": "crossing",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 15,
+    "from": 78,
+    "to": 75,
+    "kind": "in hand",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 16,
+    "from": 75,
+    "to": 81,
+    "kind": "in hand",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 16,
+    "from": 79,
+    "to": 76,
+    "kind": "shift",
+    "glide_s": 0.0213
+   },
+   {
+    "bar": 16,
+    "from": 76,
+    "to": 71,
+    "kind": "crossing",
+    "glide_s": null
+   },
+   {
+    "bar": 16,
+    "from": 71,
+    "to": 67,
+    "kind": "in hand",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 16,
+    "from": 67,
+    "to": 78,
+    "kind": "crossing",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 16,
+    "from": 76,
+    "to": 71,
+    "kind": "in hand",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 16,
+    "from": 71,
+    "to": 67,
+    "kind": "crossing",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 16,
+    "from": 67,
+    "to": 64,
+    "kind": "in hand",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 17,
+    "from": 64,
+    "to": 74,
+    "kind": "crossing",
+    "glide_s": 0.0053
+   },
+   {
+    "bar": 17,
+    "from": 74,
+    "to": 69,
+    "kind": "crossing",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 17,
+    "from": 69,
+    "to": 66,
+    "kind": "in hand",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 17,
+    "from": 66,
+    "to": 62,
+    "kind": "crossing",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 17,
+    "from": 62,
+    "to": 57,
+    "kind": "in hand",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 19,
+    "from": 67,
+    "to": 64,
+    "kind": "in hand",
+    "glide_s": 0.0027
+   },
+   {
+    "bar": 19,
+    "from": 66,
+    "to": 59,
+    "kind": "crossing",
+    "glide_s": 0.008
+   },
+   {
+    "bar": 19,
+    "from": 59,
+    "to": 64,
+    "kind": "shift",
+    "glide_s": 0.04
+   }
+  ]
+ }
+}
