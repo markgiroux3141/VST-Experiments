@@ -517,8 +517,15 @@ Open:
   `tests/test_flute_tone.py` (A5's loud-brighter-than-soft guard xfails: the player's lips scale).
   The proper search `scripts/flute_search.py` (step 3: two-note phrases, level line, hiss, speech
   by dynamic) ran as `search_v9_*`, **not adopted**: quiet high cells are 10-18 dB too dull, so it
-  measured worse (level +10-12 dB per octave). Step 6 (the jet's drive) waits on the user's ear
-  (`reports/woodwind/fable/flute_tone/sarabande_ern_width_plate.wav`).
+  measured worse (level +10-12 dB per octave).
+- **Step 6 (2026-12-02, the user preferred `sarabande_ern_width`): the dynamic is the jet's drive.**
+  `JetControls.drive` (a per-sample scale on the jet's source, both engines; ones = before, bit for
+  bit; a constant x = DELTA_D_SCALE x x), `flute_player.Drive` (each note's drive solved from a
+  level line, C5 at 1.2, +5 dB per octave, the dynamic x 1.5, through the note's measured level
+  against the drive, frozen as `config/woodwind/flute.json`'s `drive`; the coverage holds the
+  pitch; the drive follows the tongue's envelope, `DRIVE_LAG_S`, or tongued low notes clicked).
+  The main Sarabande: level +4.9 dB per octave, brightness +0.99 dB per dB, tuning 4.2 c sd,
+  8 faint octaves below (was 14), no clicks; the loud-brighter guard passes on G4 / D5 / A5.
 
 **The human voice** ([docs/VOICE_PLAN.md](docs/VOICE_PLAN.md), 2026-11-29/30, the user's ask after
 the woodwinds; **parked by the user 2026-11-30**: "a good experiment", still far from a real voice).

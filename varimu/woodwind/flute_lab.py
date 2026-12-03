@@ -79,12 +79,15 @@ def held(
     rise_s: float = 0.012,
     engine: str | None = None,
     simulate=None,
+    drive: float | None = None,
     **kw,
 ) -> dict:
     """A held note at a cell under ``kw`` jet constants. ``simulate``: another loop with
     ``jet.simulate``'s signature (the experiments' copies)."""
     emb = embouchure(midi, cell)
     ctl = fl.held_note(midi, seconds, emb, rise_s)
+    if drive is not None:  # the jet's drive (JetControls.drive), constant
+        ctl.drive = np.full(ctl.mouth_pa.size, float(drive))
     if turb:
         ctl.turbulence = np.full(ctl.mouth_pa.size, float(turb))
     with consts(**kw):

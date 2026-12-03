@@ -39,32 +39,32 @@
  "seconds": 83.66333333333333,
  "model": {
   "notes": 412,
-  "s_per_quarter": 0.5626007677001926,
-  "tempo_wander_pct": 6.9142984357888935,
-  "tempo_arch_pct": 6.252773824915331,
-  "tempo_end_vs_start_pct": -0.08366964964612034,
-  "final_ritard_pct": 4.734973087669925,
-  "note_timing_rms_pct": 18.359769263391357,
-  "note_timing_robust_pct": 13.933845212511592,
-  "note_timing_lag1": -0.4024746296239547,
+  "s_per_quarter": 0.5635451086044768,
+  "tempo_wander_pct": 6.277868797174749,
+  "tempo_arch_pct": 5.64936384497097,
+  "tempo_end_vs_start_pct": 0.5476784992596087,
+  "final_ritard_pct": 11.848196677460177,
+  "note_timing_rms_pct": 17.173193944683025,
+  "note_timing_robust_pct": 14.662535951672123,
+  "note_timing_lag1": -0.2983510724152579,
   "timing_by_beat_fraction_pct": {
-   "0": -3.6,
-   "0.25": 8.2,
-   "0.5": -3.3,
-   "0.75": 3.5
+   "0": -2.7,
+   "0.25": 7.7,
+   "0.5": -2.2,
+   "0.75": -0.5
   },
   "timing_by_written_length_pct": {
-   "0.25": 0.8,
-   "0.5": -1.6
+   "0.25": 0.3,
+   "0.5": -0.5
   },
-  "slips": 25,
+  "slips": 23,
   "breaths": 15,
-  "breath_taken_s_median": 0.23680519917800247,
-  "breath_gap_s_median": 0.2149999999999963,
-  "phrase_s_median": 4.547499999999996,
+  "breath_taken_s_median": 0.2547509495405979,
+  "breath_gap_s_median": 0.21499999999999986,
+  "phrase_s_median": 4.550000000000001,
   "phrase_s_range": [
-   1.9349999999999987,
-   6.379999999999999
+   1.9049999999999976,
+   6.385
   ],
   "breath_at_beat": [
    0.0,
@@ -83,25 +83,25 @@
    1.5,
    0.0
   ],
-  "level_rel_pitch_rms_db": 2.9250952855760843,
-  "level_contour_rms_db": 0.9408336685444951,
-  "level_note_rms_db": 2.7061345371849637,
-  "level_arch_db": -0.4425988633628327,
-  "level_end_vs_start_db": 1.6655470404608743,
+  "level_rel_pitch_rms_db": 2.7612732870463192,
+  "level_contour_rms_db": 0.7892708182279529,
+  "level_note_rms_db": 2.5794658302636355,
+  "level_arch_db": -0.07666083242754917,
+  "level_end_vs_start_db": 1.5864413025787971,
   "level_by_beat_db": {
-   "0": -0.73,
-   "0.25": 0.35,
-   "0.5": -0.29,
-   "0.75": -0.55,
-   "1": 0.96,
-   "1.25": 0.29,
-   "1.5": 0.27,
-   "1.75": -0.7
+   "0": -0.31,
+   "0.25": 0.33,
+   "0.5": -0.31,
+   "0.75": -1.14,
+   "1": 0.84,
+   "1.25": 0.24,
+   "1.5": 0.08,
+   "1.75": -0.25
   },
-  "vibrato_notes": 65,
-  "vibrato_cents_rms": 5.493400652868601,
+  "vibrato_notes": 67,
+  "vibrato_cents_rms": 5.975437057933898,
   "vibrato_hz": 6.640625,
-  "vibrato_level_db_rms": 1.015284896621542
+  "vibrato_level_db_rms": 0.9922402136822459
  },
  "reference": {
   "notes": 412,

@@ -101,7 +101,10 @@ def load_cells(names: str) -> tuple[fp.Cells, dict]:
 def _phrase(args) -> tuple[int, np.ndarray]:
     k, phrase, emb, style, seed, vib = args
     cells, glob = cells_for(emb)
-    ctl = fp.controls(phrase, cells, style, seed + k, float(glob.get("turb", 0.003)), vib)
+    main = fl.main_flute()
+    drive = fp.Drive(main.drive) if emb is None and main.drive else None  # the main flute's lever
+    ctl = fp.controls(phrase, cells, style, seed + k, float(glob.get("turb", 0.003)), vib,
+                      drive=drive)  # fmt: skip
     return k, jet.simulate(fl.pearl_pf661(), ctl, seed=seed + k)["radiated"]
 
 

@@ -4,7 +4,12 @@
 / `sarabande_plate.wav` are bit for bit `../../fable/flute_tone/sarabande_ern_level2*.wav`, rendered
 by plain `flute_play.py --piece sarabande` from `config/woodwind/flute.json` (the jet's measured
 growth, ALPHA_I_H 0.195 and DELTA_D_SCALE 2.25; its cells and floors; docs/fable/FLUTE_TONE_FABLE.md).
-`bouree*.wav` are on the same flute. The tone round's flute ("now") and the one before it ("b") and
+`bouree*.wav` are on the same flute. **Since step 6 (later the same day) the renders here play the
+dynamic on the jet's drive** (the user preferred `sarabande_ern_width`): the prototype's lever
+with each note's drive on a level line (+5 dB per octave, was +7.7) and no tongue clicks; the user
+heard `sarabande_plate.wav` as the best of the three, and the prototype passages
+(`../../fable/flute_tone/sarabande_ern_*`, `bouree_ern_*`) were deleted. Numbers:
+docs/FLUTE_PLAN.md "Step 6, adopted". The tone round's flute ("now") and the one before it ("b") and
 their renders are gone. The sections below are this folder's history; their tables describe those
 older flutes.
 

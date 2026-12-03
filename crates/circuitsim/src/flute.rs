@@ -99,6 +99,9 @@ pub struct FluteInputs<'a> {
     pub nz: &'a [f64],
     pub nzt: &'a [f64],
     pub nf: &'a [f64],
+    /// The jet's drive, a scale on its source (ones: as before): how much of the hole's width
+    /// the jet covers and the loop's absolute gain (FLUTE_TONE_FABLE.md section 8).
+    pub jd: &'a [f64],
     /// Empty: the jet drives; else a pressure source at the window in its place.
     pub drive: &'a [f64],
     pub hole_row: &'a [u32],
@@ -311,7 +314,7 @@ pub fn run(m: &FluteModel, inp: &FluteInputs) -> FluteOut {
                 };
             }
             let delta_d = m.delta_d_scale * 4.0 / std::f64::consts::PI * (2.0 * hj * wj).sqrt();
-            dp_src = m.jet_sign * rho_j * delta_d / wj * (g_now - g_prev) / dt;
+            dp_src = m.jet_sign * rho_j * delta_d / wj * (g_now - g_prev) / dt * inp.jd[i];
             out.eta[i] = eta;
         } else {
             x_front = 0.0;

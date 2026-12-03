@@ -76,28 +76,24 @@ def test_jet_constants_come_back_after_an_experiment():
     assert (jet.ALPHA_I_H, jet.DELTA_D_SCALE) == before
 
 
-# A5 fails on the approved take (2026-12-02): at -4 dB the player narrows the lips to 0.7 x and the
-# jet swings past the edge again (eta / b 1.12; +4 dB 0.38), 6.7 dB brighter than loud. That is
-# the equal scaling of breath and lips (flute_player.dynamic_scales), which HANDOFF_FLUTE_ADOPT.md
-# step 4 replaces: strict, so the test says when it is fixed.
-_A5_OWED = pytest.mark.xfail(strict=True, reason="the player's lips scale (step 4)")
-
-
-@pytest.mark.parametrize("midi", [67, 74, pytest.param(81, marks=_A5_OWED)])  # G4, D5, A5
+@pytest.mark.parametrize("midi", [67, 74, 81])  # G4, D5, A5
 def test_the_player_s_loud_dynamic_is_brighter_than_its_soft_one(midi):
     """The guard against the old fault (FLUTE_TONE_FABLE.md "The answer": soft notes were the
-    harshest): on the main flute, the player's dynamic at +4 dB measures brighter above 3 kHz
-    than at -4 dB (scripts/flute_levers.py's "dynamic" rows)."""
+    harshest): on the main flute, the player's dynamic (the jet's drive, flute_player.Drive, the
+    coverage holding the pitch) at +4 dB measures brighter above 3 kHz than at -4 dB. (With the
+    dynamic on breath and lips together, before the drive, A5's soft end was 6.7 dB brighter.)"""
     from varimu.woodwind import flute as fl
     from varimu.woodwind import flute_player as fp
 
+    main = fl.main_flute()
     cells = jetx.main_cells()
-    line = fp.Cells(cells)
+    drive = fp.Drive(main.drive)
+    p0 = fp.note_scales(midi, 0.0, fp.Cells(cells).breath(midi))[0]
     bright = {}
     for d in (-4.0, 4.0):
-        p_abs, hs = fp.note_scales(midi, d, line.breath(midi))
-        cell = {**cells[midi], "p": p_abs, "wh": cells[midi]["wh"] / hs}
-        r = jetx.inside(jetx.held(midi, cell, turb=fl.main_flute().turb))
+        x, k = drive.at(midi, d)
+        cell = {**cells[midi], "p": p0, "window_r": cells[midi]["window_r"] * (1 + k)}
+        r = jetx.inside(jetx.held(midi, cell, turb=main.turb, drive=x))
         assert abs(r["cents"]) < 60  # on its note
         bright[d] = r["above_3k_db"]
     assert bright[4.0] > bright[-4.0]

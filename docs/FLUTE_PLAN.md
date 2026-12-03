@@ -594,8 +594,37 @@ opening in log, aim, coverage; each end tuned at its own breath), `flute_play.py
 [--base]`, a piece's base dynamic (`PIECE_BASE`: the Sarabande 0.35, the Bourrée 0.7). It waits for
 a soft / loud pair better than the approved cells. The Python loop's `cosh` overflow is fixed.
 
-**Open:** step 5 (the noise per dynamic, the vibrato) after the cells; step 6 after the user hears
-`sarabande_ern_width`; note endings (below).
+**Step 6, adopted (2026-12-02; the user preferred `sarabande_ern_width` to the approved take):**
+- the engine: `JetControls.drive`, a per-sample scale on the jet's source (`dp_src`) in both loops
+  (Rust's 11th per-sample column); default ones, the old renders bit for bit; a constant x plays as
+  DELTA_D_SCALE x x (`tests/test_flute_rust.py`);
+- the player (`flute_player.Drive`, the main flute's lever in `flute_play.py`): the cells' breath
+  and lips stay; each note's drive is solved from a level line (C5 at drive 1.2, +5 dB per octave,
+  the interpretation's dynamic x 1.5) through its measured level against the drive (frozen in
+  `config/woodwind/flute.json`'s `drive`, from `fable_flute_width.py --pitch-table`); the coverage
+  holds the pitch (cents against the drive, cents per relative coverage). The prototype held one
+  drive for all notes: +7.7 dB per octave. At 1.4 / +4 dB C4-E4 sat at the table's 2.8;
+- the drive's excess over 1 follows the tongue's envelope through a 15 ms lag (`DRIVE_LAG_S`): at
+  full drive from the release, the jet front's kick (linear in the drive) clicked at 8 tongued
+  low notes 15-25 dB over their 6-16 kHz level.
+
+| | above 3 kHz per register | level / octave | brightness / level | level sd | tuning sd | octave below | clicks > 15 dB |
+|---|---|---|---|---|---|---|---|
+| Sarabande, main (drive) | -45 / -47 / -48 / -40 | +4.9 | +0.99 | 1.9 | 4.2 | 8 of 301 | 0 |
+| Sarabande, width prototype | -45 / -43 / -44 / -35 | +7.7 | +1.51 | 1.9 | 5.0 | 8 | 5 |
+| Sarabande, approved take | -46 / -48 / -50 / -43 | +5.9 | +0.60 | 1.2 | 6.3 | 14 | 0 |
+| Bourrée, main (drive) | -46 / -48 / -48 / -37 | +5.1 | +0.26 | 1.7 | 3.7 | 28 of 341 | 1 |
+| Bourrée, approved take | -46 / -47 / -48 / -39 | +5.9 | -0.47 | 1.1 | 5.2 | 40 | 0 |
+
+The loud-brighter guard (`tests/test_flute_tone.py`) now runs on the drive and passes on G4, D5
+and A5 (A5 failed on the lips' scaling).
+
+**The user (2026-12-02): the drive's `sarabande_plate.wav` is the best** (over the width prototype
+and the approved take, whose passage renders were deleted).
+
+**Open:** step 5 (the noise per dynamic, the vibrato's
+per-harmonic swing); the search on the drive axis (step 3's dull quiet top, now that the dynamic
+is the drive); the Bourrée's 28 faint octaves below; note endings (below).
 
 **Note endings (the user, 2026-12-02, for later):** "the notes stop pretty abruptly". Flutists end
 notes with the breath, not the tongue: at a breath or a phrase end the air tapers over ~50-200 ms

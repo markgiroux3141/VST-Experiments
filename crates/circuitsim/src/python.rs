@@ -859,7 +859,7 @@ fn flute_run<'py>(
     let hr = hole_row.as_slice().map_err(invalid)?;
     let ht = hole_table.as_slice().map_err(invalid)?;
     let n = hr.len();
-    if ps.len() != 10 * n || !(dr.is_empty() || dr.len() == n) || ht.len() % (4 * m.nh.max(1)) != 0
+    if ps.len() != 11 * n || !(dr.is_empty() || dr.len() == n) || ht.len() % (4 * m.nh.max(1)) != 0
     {
         return Err(invalid("flute_run: inputs don't match"));
     }
@@ -880,6 +880,7 @@ fn flute_run<'py>(
         nz: col(7),
         nzt: col(8),
         nf: col(9),
+        jd: col(10),
         drive: dr,
         hole_row: hr,
         l_out: &ht[..t],

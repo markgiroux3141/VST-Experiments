@@ -28,6 +28,7 @@ from dataclasses import dataclass, replace
 from pathlib import Path
 
 import numpy as np
+from scipy import signal
 
 from varimu.invented.common import rng
 from varimu.performance.rules import Played, Style
@@ -133,6 +134,56 @@ class Blend:
         return self.at(midi, 0.0)[0]
 
 
+# The dynamic on the jet's drive (HANDOFF_FLUTE_ADOPT.md step 6; docs/fable/FLUTE_TONE_FABLE.md
+# section 8; the user preferred the prototype take ``sarabande_ern_width``, 2026-12-02). The cells'
+# breath and lip opening stay; the dynamic scales the jet's source (``JetControls.drive``: how much
+# of the hole's width the jet covers). Each note's drive is solved from a level line through its
+# measured level against the drive (the main flute's ``drive`` table, from
+# ``fable_flute_width.py --pitch-table``): DRIVE_C5 at C5, DRIVE_SLOPE_DB per octave (the prototype
+# held one base drive for every note and its balance rose +7.7 dB per octave), the note's dynamic
+# stretched by DRIVE_GAIN dB per dB. The coverage holds the pitch as the drive moves (each note's
+# cents against the drive and its cents per relative coverage). design: chosen.
+# 1.2 and +5 leave the low notes room to play louder (at 1.4 / +4 C4-E4 sat at the table's 2.8
+# at the piece's level) and keep C5's soft end over 0.8, where second-octave notes stop speaking.
+DRIVE_C5 = 1.2  # the drive at C5 at the piece's level (the prototype's WIDTH_BASE was 1.4)
+DRIVE_SLOPE_DB = 5.0  # the level line per octave (the handoff: +4 to +6; Goff -0.7)
+DRIVE_GAIN = 1.5  # dB of level per dB of the interpretation's dynamic (its notes 1.4 dB sd)
+COVERAGE_LIMITS = (0.75, 1.15)  # the window's radius, x Dickens's 3.9 mm (the searches')
+# The jet's coverage regrows as the tongue releases (the lip slit opening across): the drive's
+# excess over 1 follows the tongue's envelope through a one-pole lag. At full drive from the
+# tongue's release, the jet front's arrival kick (linear in the drive, while the steady tone
+# saturates) clicked at 8 tongued low notes 15-25 dB over the notes' 6-16 kHz level (the
+# approved take: none). design: chosen.
+DRIVE_LAG_S = 0.015
+
+
+@dataclass
+class Drive:
+    """Per MIDI note, the level (dB SPL) and pitch (cents) against the drive, and the cents per
+    relative change of the uncovered window."""
+
+    table: dict[int, dict]
+
+    def _row(self, midi: int) -> dict:
+        return self.table[min(self.table, key=lambda m: abs(m - midi))]
+
+    def level_at(self, midi: int, x: float) -> float:
+        r = self._row(midi)
+        return float(np.interp(math.log(x), np.log(r["x"]), r["spl_db"]))
+
+    def at(self, midi: int, dyn_db: float) -> tuple[float, float]:
+        """(drive, relative coverage change) for a note at a dynamic."""
+        r = self._row(midi)
+        ref = self.level_at(72, DRIVE_C5)
+        want = ref + DRIVE_SLOPE_DB * (midi - 72) / 12 + DRIVE_GAIN * dyn_db
+        lv, xs = np.asarray(r["spl_db"]), np.log(r["x"])
+        order = np.argsort(lv)
+        x = float(np.exp(np.interp(want, lv[order], xs[order])))  # clipped to the table's range
+        off = float(np.interp(math.log(x), xs, r["cents"]) - np.interp(0.0, xs, r["cents"]))
+        k = -off / r["cents_per_window"] if r.get("cents_per_window") else 0.0
+        return x, k
+
+
 def cell_embouchure(midi: int, c: dict, p: float) -> fl.Embouchure:
     """A cell's embouchure at breath ``p`` x Fletcher's median (``flute_embouchure.emb_of``'s
     reading of a cell)."""
@@ -203,7 +254,7 @@ def note_scales(midi: int, dyn_db: float, base: float = BASE_P) -> tuple[float, 
 
 def controls(phrase: list[Played], cells: Cells | Blend, style: Style, seed: int, turb: float,
              vibrato: bool = True, scales: list[tuple[float, float]] | None = None,
-             ) -> jet.JetControls:  # fmt: skip
+             drive: Drive | None = None) -> jet.JetControls:  # fmt: skip
     """One phrase's controls, its first onset at t = 0 (``scales``: each note's (breath, lip
     opening) in place of ``note_scales``, for studies)."""
     flute = fl.pearl_pf661()
@@ -221,6 +272,9 @@ def controls(phrase: list[Played], cells: Cells | Blend, style: Style, seed: int
             (ps, hs), c = scales[k], cells.of(p.midi)
         elif isinstance(cells, Blend):
             (c, ps), hs = cells.at(p.midi, p.dyn_db), 1.0
+        elif drive is not None:  # the cell's breath (over its floor) and lips; the drive below
+            c, hs = cells.of(p.midi), 1.0
+            ps = note_scales(p.midi, 0.0, cells.breath(p.midi))[0]
         else:
             ps, hs = note_scales(p.midi, p.dyn_db, cells.breath(p.midi))
             c = cells.of(p.midi)
@@ -249,6 +303,7 @@ def controls(phrase: list[Played], cells: Cells | Blend, style: Style, seed: int
     rel = np.clip((end - t) / 0.02, 0, 1)
     breath = np.where(t > end - 0.02, breath * rel, breath)
     pressure = emb[:, 0] * breath
+    tongue = breath.copy()  # the tongue's (and the phrase end's) envelope, before the vibrato
     if vibrato:
         v = vb.Vibrato(
             rate_hz=style.vibrato_hz,
@@ -260,9 +315,20 @@ def controls(phrase: list[Played], cells: Cells | Blend, style: Style, seed: int
             pressure = pressure * (
                 1 + v.breath * vb.envelope(n, spans, v) * vb.oscillator(n, v, seed)
             )
+    window = emb[:, 4]
+    jd = None
+    if drive is not None:
+        xk = np.array([drive.at(p.midi, p.dyn_db) for p in phrase])
+        both = _glide(xk[idx], EMB_GLIDE_S, EMB_LEAD_S)
+        a_lag = math.exp(-1.0 / (DRIVE_LAG_S * FS_SIM))
+        lagged = signal.lfilter([1 - a_lag], [1, -a_lag], tongue, zi=[a_lag * tongue[0]])[0]
+        jd = 1.0 + (both[:, 0] - 1.0) * np.minimum(lagged, tongue)
+        lo, hi = (fl.WINDOW_R_M * v for v in COVERAGE_LIMITS)
+        window = np.clip(window * (1 + both[:, 1]), lo, hi)
     return jet.JetControls(
         mouth_pa=pressure, jet_w_m=emb[:, 1], lip_h_m=emb[:, 2], y0_m=emb[:, 3],
-        window_r_m=emb[:, 4], hole_lift_m=lifts, face=emb[:, 5], turbulence=np.full(n, turb),
+        window_r_m=window, hole_lift_m=lifts, face=emb[:, 5], turbulence=np.full(n, turb),
+        drive=jd,
     )  # fmt: skip
 
 

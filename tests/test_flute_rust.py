@@ -77,3 +77,17 @@ def test_an_asymmetric_window_loss_runs_alike(monkeypatch):
     a = jet.simulate(fl.pearl_pf661(), ctl, seed=2, engine="rust")
     b = jet.simulate(fl.pearl_pf661(), ctl, seed=2, engine="python")
     _close(a, b)
+
+
+def test_a_constant_jet_drive_is_delta_d_scale_times_it(monkeypatch):
+    """HANDOFF_FLUTE_ADOPT.md step 6: JetControls.drive scales the jet's source, so a constant
+    drive x plays as DELTA_D_SCALE x x, in both engines."""
+    ctl = fl.held_note(74, 0.15)
+    ctl.drive = np.full(ctl.mouth_pa.size, 1.6)
+    for engine in ("rust", "python"):
+        a = jet.simulate(fl.pearl_pf661(), ctl, engine=engine)["radiated"]
+        with monkeypatch.context() as m:
+            m.setattr(jet, "DELTA_D_SCALE", jet.DELTA_D_SCALE * 1.6)
+            ctl0 = fl.held_note(74, 0.15)
+            b = jet.simulate(fl.pearl_pf661(), ctl0, engine=engine)["radiated"]
+        assert np.max(np.abs(a - b)) <= 1e-9 * np.max(np.abs(b))

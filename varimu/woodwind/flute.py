@@ -342,8 +342,9 @@ MAIN_CONFIG = Path(__file__).resolve().parents[2] / "config" / "woodwind" / "flu
 class MainFlute:
     """The main flute as frozen in ``config/woodwind/flute.json`` (``scripts/flute_freeze.py``):
     the jet's constants, the position turbulence (x b), each note's embouchure cell (by MIDI
-    note), the second octave's register floors (MIDI -> (lip openings, breath floors)) and the
-    player's breath line."""
+    note), the second octave's register floors (MIDI -> (lip openings, breath floors)), the
+    player's breath line and each note's level and pitch against the jet's drive (the dynamic's
+    lever: ``flute_player.Drive``)."""
 
     jet: dict
     turb: float
@@ -351,6 +352,7 @@ class MainFlute:
     floors: dict
     breath_from_cells: bool
     p_range: tuple[float, float]
+    drive: dict | None = None  # MIDI -> the note's level and pitch against the jet's drive
 
     def apply_jet(self) -> None:
         """Sets the jet's module constants to this flute's (``jet.py``'s defaults are the same:
@@ -373,6 +375,7 @@ def main_flute() -> MainFlute:
         floors=floors,
         breath_from_cells=bool(d["player"]["breath_from_cells"]),
         p_range=tuple(d["player"]["p_range"]),
+        drive={midi_of(n): v for n, v in d["drive"]["notes"].items()} if "drive" in d else None,
     )
 
 

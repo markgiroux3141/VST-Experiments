@@ -29,6 +29,7 @@ from varimu.woodwind import jet  # noqa: E402
 FABLE = ROOT / "reports" / "woodwind" / "fable" / "flute_tone"
 EMB = FABLE / "search_ern_pp_level3.json"
 FLOORS = FABLE / "floors_search_ern_pp_level3.json"
+DRIVE = FABLE / "width_pitch.json"
 # What the player reads (flute_player.cell_embouchure), then the search's record of each cell.
 CELL_KEYS = ("p", "w", "wh", "yh", "window_r")
 MEASURED = ("cents", "f0_hz", "rms_pa", "speak_ms", "wobble", "hiss_db", "h_db")
@@ -47,8 +48,9 @@ SOURCES = {
 }
 
 
-def build(emb: Path, floors: Path) -> dict:
+def build(emb: Path, floors: Path, drive: Path = DRIVE) -> dict:
     res = json.loads(emb.read_text(encoding="utf-8"))
+    dt = json.loads(drive.read_text(encoding="utf-8"))
     fls = json.loads(floors.read_text(encoding="utf-8"))
     cells = {}
     for name, v in res["notes"].items():
@@ -80,6 +82,14 @@ def build(emb: Path, floors: Path) -> dict:
             f"scripts/fable_flute_search.py, {res.get('note', '')})",
             "target": res.get("target"),
             "notes": cells,
+        },
+        "drive": {
+            "source": f"measured: {drive.relative_to(ROOT).as_posix()} "
+            "(scripts/fable_flute_width.py --pitch-table: each note held on its cell at five "
+            "drives, its level and pitch, and its cents per relative coverage); the dynamic "
+            "on the jet's drive since 2026-12-02 (the user preferred sarabande_ern_width; "
+            "flute_player.Drive)",
+            "notes": {fl.name_of(int(m)): v for m, v in dt.items()},
         },
         "floors": {
             "source": f"measured: {floors.relative_to(ROOT).as_posix()} "

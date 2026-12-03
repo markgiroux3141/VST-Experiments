@@ -626,6 +626,11 @@ class JetControls:
     hole_lift_m: np.ndarray
     face: np.ndarray | None = None
     turbulence: np.ndarray | None = None
+    # The jet's drive (None: ones), a scale on the flux's source dp_src that leaves the growth along
+    # the jet alone: how much of the hole's width the jet covers and the flute's absolute loop gain
+    # (docs/fable/FLUTE_TONE_FABLE.md section 8; a constant x is DELTA_D_SCALE x x). The player's
+    # dynamic moves it (HANDOFF_FLUTE_ADOPT.md step 6).
+    drive: np.ndarray | None = None
 
 
 def radiate(
@@ -718,7 +723,7 @@ def _run_rust(v: dict) -> tuple:
     }  # fmt: skip
     n = v["n"]
     cols = [ctl.mouth_pa, ctl.jet_w_m, ctl.lip_h_m, ctl.y0_m, v["r_w"], v["face"], v["turb"],
-            v["nz"], v["nzt"], v["nf"]]  # fmt: skip
+            v["nz"], v["nzt"], v["nf"], v["jd"]]  # fmt: skip
     per = np.ascontiguousarray(
         np.concatenate([np.broadcast_to(np.asarray(c, float), (n,)) for c in cols])
     )
@@ -819,6 +824,7 @@ def simulate(
     n = ctl.mouth_pa.size
     face = np.ones(n) if ctl.face is None else ctl.face
     turb = np.zeros(n) if ctl.turbulence is None else ctl.turbulence
+    jd = np.ones(n) if ctl.drive is None else np.asarray(ctl.drive, float)
     rho_j = g.emb_rho
     r_w = ctl.window_r_m
     s_w = math.pi * r_w * r_w
@@ -963,7 +969,7 @@ def simulate(
                 out_front[i] = r
                 g_now = r * (g_now - bj * uj) if FRONT_MEAN else r * g_now
             delta_d = DELTA_D_SCALE * 4 / math.pi * math.sqrt(2 * hj * wj)
-            dp_src = JET_SIGN * rho_j * delta_d / wj * (g_now - g_prev) / dt
+            dp_src = JET_SIGN * rho_j * delta_d / wj * (g_now - g_prev) / dt * float(jd[i])
             out_eta[i] = eta
         else:
             x_front = 0.0  # the jet has stopped: a new one starts from the lips
