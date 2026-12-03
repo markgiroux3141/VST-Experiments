@@ -82,6 +82,39 @@ def test_the_oboe_runs_alike_in_both_engines():
     _close(od.simulate(geo, ctl, engine="rust"), od.simulate(geo, ctl, engine="python"))
 
 
+def test_the_oboe_with_the_holes_viscous_loss_runs_alike(monkeypatch):
+    """double_reed.HOLE_VISCOUS on (docs/fable/REEDS_FINDINGS.md R2): the half-hole and the
+    octave key open (D5, A5), the reference's new branch against the Rust tube's."""
+    monkeypatch.setattr(dr, "HOLE_VISCOUS", 1.0)
+    geo = od.main_oboe()
+    ev = [
+        dr.Event(0.02, 74, True, 2 / 3),
+        dr.Event(0.12, 81, True, 2 / 3),
+        dr.Event(0.13, 74, False),
+        dr.Event(0.22, 81, False),
+    ]
+    ctl = od.perform(geo, ev, 0.24, seed=2)
+    a = od.simulate(geo, ctl, engine="rust")
+    _close(a, od.simulate(geo, ctl, engine="python"))
+    monkeypatch.setattr(dr, "HOLE_VISCOUS", 0.0)
+    b = od.simulate(geo, ctl, engine="rust")
+    assert np.max(np.abs(a["mouthpiece"] - b["mouthpiece"])) > 1.0  # the loss acts
+
+
+def test_the_clarinets_reed_is_its_own():
+    """clarinet.REED (set inside clarinet.simulate for both engines, the chalumeau's air.py reed
+    restored after) with its attack's overshoot, in both engines."""
+    geo, ctl = _clarinet_phrase()
+    a = cl.simulate(geo, ctl, engine="rust")
+    assert (air.REED_F_HZ, air.REED_DAMPING_S) == (2500.0, 6000.0)
+    try:
+        cl.use_reed((2500.0, 6000.0, 0.0, 0.03, 0.06))
+        b = cl.simulate(geo, ctl, engine="rust")
+    finally:
+        cl.use_reed()
+    assert np.max(np.abs(a["mouthpiece"] - b["mouthpiece"])) > 1.0
+
+
 def test_the_bare_double_reed_runs_alike():
     """No embouchure arrays: the reed's own constants."""
     geo = od.main_oboe()

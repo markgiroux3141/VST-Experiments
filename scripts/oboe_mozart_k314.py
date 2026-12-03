@@ -6,7 +6,7 @@ designed oboe"):
 - bars 82-90, the second solo's climb, D6 four times.
 D6 plays the main oboe's third octave (``oboe_design.THIRD_OCTAVE``).
 
-    uv run --extra listen python scripts/oboe_mozart_k314.py [--only TAKE ...]
+    uv run --extra listen python scripts/oboe_mozart_k314.py [--only TAKE ...] [--dir NAME]
 
 The notes and articulation are read from the solo oboe part typeset by "Notenschreiber"
 (IMSLP #33631, 2009, CC BY-SA 3.0; web: https://imslp.org/wiki/Special:ImagefromIndex/33631):
@@ -408,6 +408,7 @@ def _score(passage: str) -> list[dict]:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--only", nargs="*", default=None)
+    ap.add_argument("--dir", default=NAME, help="the output folder under reports/woodwind/")
     args = ap.parse_args()
     jobs = [  # (take, seed, passage, mode): the main oboe, vibrato on the long notes
         (f"k314_b{passage}{'_take2' if seed == 2 else ''}", seed, passage, "lips")
@@ -425,11 +426,11 @@ def main() -> None:
         longs = [j for j in longs if j[0] in args.only]
     with Pool(max(1, min(11, len(jobs) + len(longs)))) as p:
         res = p.map(_render, jobs) + p.map(_long_notes, longs)
-    out = study.ROOT / NAME
+    out = study.ROOT / args.dir
     old = out / "performance.json"
     takes = {t["take"]: t for t in json.loads(old.read_text())["takes"]} if old.exists() else {}
     for take, y, n, seconds in res:
-        takes[take] = common.finish(NAME, take, y, root=study.ROOT)
+        takes[take] = common.finish(args.dir, take, y, root=study.ROOT)
         print(f"{take}: {n} notes, {seconds:.1f} s", flush=True)
     meta = {"source": SOURCE, "instrument": "oboe_design.main_oboe() (config/woodwind/oboe.json)",
             "vibrato": vars(vibrato.Vibrato())}  # fmt: skip

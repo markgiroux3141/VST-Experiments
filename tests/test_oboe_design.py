@@ -6,6 +6,7 @@ import math
 from dataclasses import replace
 
 import numpy as np
+import pytest
 
 from varimu.woodwind import oboe as ob
 from varimu.woodwind import oboe_design as od
@@ -186,3 +187,40 @@ def test_the_main_oboe_speaks_at_ff():
         assert np.isfinite(f), name
         assert abs(od.cents(f, ob.hz(m))) < od.ACCEPT["pitch_ppff_c"], name
         assert off < od.ACCEPT["periodic_ppff_db"], name
+
+
+def test_the_reed_law_sets_every_note_and_the_tongue_opens_linearly():
+    """oboe_design.reed_law (2026-12-03, docs/WOODWIND_PLAN.md "The reed law"): one embouchure
+    for every chart and third-octave note, no per-dynamic cells; the reed's opening share after
+    the tongue rises linearly over ``tongue_open_s``."""
+    from varimu.woodwind import double_reed as dr
+
+    geo = od.reed_law(od.main_oboe(), 2800.0, 12566.0, 11500.0, 0.1, 0.002)
+    notes = set(ob.NOTES) | {m for m, _ in geo.extra}
+    assert {m for m, _, _ in geo.slots} == notes
+    assert all((f, pm) == (2800.0, 11500.0) for _, f, pm in geo.slots)
+    assert not (geo.pp_slots or geo.ff_slots or geo.ff_lips or geo.pp_lips)
+    m = ob.midi_of("C5")
+    ev = [dr.Event(0.02, m, True, 2 / 3), dr.Event(0.2, m, False)]
+    ctl = od.perform(geo, ev, 0.25, ideal=True)
+    fs = dr.FS_SIM
+    t_rel = 0.02 + dr.TONGUE_DELAY_S
+    share = 1 / (1 + dr.CONTACT_STIFFNESS * ctl.tongue)
+    assert share[int((t_rel + 0.001) * fs)] == pytest.approx(0.5, abs=0.02)
+    assert share[int((t_rel + 0.003) * fs)] == pytest.approx(1.0)
+    assert ctl.tongue[int(0.01 * fs)] == 1.0  # before the key: the tongue on the reed
+
+
+def test_a_candidate_config_reads_back(tmp_path, monkeypatch):
+    """$VARIMU_OBOE: a config of config/woodwind/oboe.json's form is the main oboe."""
+    import json
+
+    d = json.loads(od.MAIN_CONFIG.read_text(encoding="utf-8"))
+    d["tongue_open_s"] = 0.002
+    p = tmp_path / "cand.json"
+    p.write_text(json.dumps(d), encoding="utf-8")
+    monkeypatch.setenv("VARIMU_OBOE", str(p))
+    geo = od.main_oboe()
+    assert geo.tongue_open_s == 0.002
+    monkeypatch.delenv("VARIMU_OBOE")
+    assert od.main_oboe().tongue_open_s is None

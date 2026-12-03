@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oboe Workbench</title>
+<style>
+/* Layout: the controls on the left (a value's start and end over the note), the result on the right (play, the pitch track, what the audit reads, the history). */
+:root {
+  --bg: #f3f1f4; --panel: #ffffff; --ink: #1f1a24; --muted: #6b6373; --line: #dcd5e1; --accent: #5a3e7a; --accent-ink: #fff;
+  --ok: #13836f; --warn: #b7791f; --bad: #c0392b; --plot: #5a3e7a; --grid: #e6e0ea;
+  --body: system-ui, -apple-system, "Segoe UI", sans-serif; --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root {
+  --bg: #16121a; --panel: #211b27; --ink: #ece6f1; --muted: #a59bb0; --line: #352c3e; --accent: #b79ad8; --accent-ink: #16121a;
+  --ok: #39c2a6; --warn: #e0a948; --bad: #ef6a5a; --plot: #d8c3f0; --grid: #2e2636; color-scheme: dark } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.4 var(--body); }
+.wrap { display: grid; grid-template-columns: minmax(320px, 440px) 1fr; gap: 16px; padding: 16px; max-width: 1400px; margin: 0 auto; }
+@media (max-width: 900px) { .wrap { grid-template-columns: 1fr; } }
+h1 { font-size: 1.3rem; margin: 0 0 4px; }
+.sub { color: var(--muted); margin: 0 0 12px; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; min-width: 0; }
+.row { display: grid; gap: 4px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.row:last-child { border-bottom: 0; }
+.row .lab { display: flex; justify-content: space-between; gap: 8px; font-weight: 600; }
+.row .lab span { font: 12px var(--mono); color: var(--muted); font-weight: 400; }
+.row .hint { font-size: 12px; color: var(--muted); }
+.pair { display: grid; grid-template-columns: 44px 1fr 74px; gap: 6px; align-items: center; font-size: 12px; color: var(--muted); }
+input[type=range] { width: 100%; accent-color: var(--accent); }
+input[type=number] { width: 74px; font: 12px var(--mono); background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 4px; padding: 2px 4px; }
+.changed .lab { color: var(--accent); }
+select, button, input[type=text] { font: inherit; border-radius: 6px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); padding: 6px 10px; }
+button { cursor: pointer; }
+button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+button:disabled { opacity: 0.5; cursor: default; }
+.top { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.top label { display: flex; gap: 6px; align-items: center; }
+.link { font-size: 12px; color: var(--muted); display: flex; gap: 4px; align-items: center; }
+canvas { width: 100%; height: 220px; display: block; background: var(--bg); border-radius: 6px; }
+.meas { display: flex; flex-wrap: wrap; gap: 8px 18px; font: 13px var(--mono); margin: 8px 0; }
+.meas b { font-weight: 600; }
+.good { color: var(--ok); } .warnc { color: var(--warn); } .badc { color: var(--bad); }
+.hist { display: grid; gap: 6px; max-height: 420px; overflow: auto; }
+.h { display: grid; grid-template-columns: 1fr auto; gap: 6px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; font-size: 12px; }
+.h.cur { border-color: var(--accent); }
+.h .d { font-family: var(--mono); color: var(--muted); overflow-wrap: anywhere; }
+.h .act { display: flex; gap: 4px; }
+.h button { padding: 2px 8px; font-size: 12px; }
+.status { color: var(--muted); font-size: 13px; min-height: 1.3em; }
+kbd { font: 11px var(--mono); border: 1px solid var(--line); border-radius: 3px; padding: 0 3px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section>
+    <h1>Oboe Workbench</h1>
+    <p class="sub">One note on the main oboe. Every value starts at what the main oboe uses for this note and dynamic. A value with a different end moves linearly from the key to the release, the way a player can change something during a note.</p>
+    <div class="panel">
+      <div class="top">
+        <label>Note <select id="note"></select></label>
+        <button id="reset" type="button">Reset to the note's defaults</button>
+      </div>
+      <div id="sliders"></div>
+    </div>
+  </section>
+  <section style="display:grid; gap:16px; align-content:start; min-width:0">
+    <div class="panel">
+      <div class="top">
+        <button class="primary" id="render" type="button">Render <kbd>R</kbd></button>
+        <label><input type="checkbox" id="norm" checked> Same loudness (-20 LUFS)</label>
+        <label>Seed <input type="number" id="seed" value="1" min="1" max="99"></label>
+        <span class="status" id="status"></span>
+      </div>
+      <audio id="audio" controls style="width:100%; margin-top:10px"></audio>
+      <div class="meas" id="meas"></div>
+      <canvas id="plot"></canvas>
+      <div class="top" style="margin-top:10px">
+        <input type="text" id="comment" placeholder="What you hear (kept with the setting)" style="flex:1; min-width:0">
+        <button id="keep" type="button" disabled>Keep this one</button>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="top" style="justify-content:space-between"><b>History</b><span class="status">click a render to hear it again and load its settings</span></div>
+      <div class="hist" id="hist"></div>
+    </div>
+  </section>
+</div>
+<script>
+const $ = (id) => document.getElementById(id);
+let setup = null, defs = null, cur = null;
+const hist = [];
+const vals = {};
+
+function fmt(v, step) { const d = Math.max(0, -Math.floor(Math.log10(step))); return Number(v).toFixed(d); }
+
+function slider(key, label, unit, lo, hi, step, hint, ramped) {
+  const row = document.createElement("div"); row.className = "row"; row.dataset.key = key;
+  const lab = document.createElement("div"); lab.className = "lab";
+  const t = document.createElement("div"); t.textContent = label;
+  const u = document.createElement("span"); u.textContent = unit; lab.append(t, u);
+  row.append(lab);
+  const ends = ramped ? ["start", "end"] : [""];
+  for (const e of ends) {
+    const k = e ? `${key}_${e}` : key;
+    const p = document.createElement("div"); p.className = "pair";
+    const nm = document.createElement("span"); nm.textContent = e || "";
+    const r = document.createElement("input"); r.type = "range"; r.min = lo; r.max = hi; r.step = step; r.id = "r_" + k;
+    const n = document.createElement("input"); n.type = "number"; n.min = lo; n.max = hi; n.step = step; n.id = "n_" + k;
+    r.addEventListener("input", () => { set(k, +r.value, step); if (ramped && e === "start" && $("lk_" + key).checked) set(`${key}_end`, +r.value, step); });
+    n.addEventListener("change", () => { set(k, +n.value, step); if (ramped && e === "start" && $("lk_" + key).checked) set(`${key}_end`, +n.value, step); });
+    p.append(nm, r, n); row.append(p);
+  }
+  if (ramped) {
+    const l = document.createElement("label"); l.className = "link";
+    const c = document.createElement("input"); c.type = "checkbox"; c.id = "lk_" + key; c.checked = true;
+    c.addEventListener("change", () => { if (c.checked) set(`${key}_end`, vals[`${key}_start`], step); });
+    l.append(c, "constant through the note (end follows start)"); row.append(l);
+  }
+  if (hint) { const h = document.createElement("div"); h.className = "hint"; h.textContent = hint; row.append(h); }
+  return row;
+}
+
+function set(k, v, step) {
+  vals[k] = v;
+  if ($("r_" + k)) $("r_" + k).value = v;
+  if ($("n_" + k)) $("n_" + k).value = fmt(v, step || 0.01);
+  const key = k.replace(/_(start|end)$/, "");
+  const row = document.querySelector(`.row[data-key="${key}"]`);
+  if (row && defs) {
+    const changed = Object.keys(defs).filter((d) => d === key || d.startsWith(key + "_")).some((d) => Math.abs((vals[d] ?? defs[d]) - defs[d]) > 1e-9);
+    row.classList.toggle("changed", changed);
+  }
+}
+
+async function init() {
+  setup = await (await fetch("/api/setup")).json();
+  const sel = $("note");
+  for (const n of setup.notes) { const o = document.createElement("option"); o.value = n.midi; o.textContent = n.name; sel.append(o); }
+  sel.value = String(setup.notes.find((n) => n.name === "D4").midi);
+  const box = $("sliders");
+  const order = [["dyn", 0], ["seconds", 0], ["breath", 1], ["lips", 1], ["reed", 1], ["damping", 1], ["smooth", 1],
+    ["over", 0], ["over_fall", 0], ["open_ms", 0], ["vib_depth", 0], ["vib_rate", 0], ["noise", 0], ["hole_loss", 0], ["reed_volume", 0]];
+  for (const [k, r] of order) {
+    const s = r ? setup.ramped[k] : setup.scalars[k];
+    box.append(slider(k, s[0], s[1], s[2], s[3], s[4], s[5], !!r));
+  }
+  $("r_dyn").addEventListener("change", () => loadDefaults(true));
+  sel.addEventListener("change", () => loadDefaults(false));
+  await loadDefaults(false);
+}
+
+function stepOf(k) {
+  const key = k.replace(/_(start|end)$/, "");
+  return (setup.ramped[key] || setup.scalars[key])[4];
+}
+
+async function loadDefaults(keepDyn) {
+  const dyn = keepDyn ? vals.dyn : (vals.dyn ?? 0.6667);
+  defs = await (await fetch(`/api/defaults?midi=${$("note").value}&dyn=${dyn}`)).json();
+  for (const [k, v] of Object.entries(defs)) {
+    if (keepDyn && (k === "seconds")) continue;
+    set(k, v, stepOf(k));
+  }
+  for (const k of Object.keys(setup.ramped)) $("lk_" + k).checked = true;
+}
+$("reset").addEventListener("click", () => loadDefaults(false));
+
+async function render() {
+  const btn = $("render"); btn.disabled = true; $("status").textContent = "Rendering…";
+  const p = { midi: +$("note").value, seed: +$("seed").value, normalize: $("norm").checked, ...vals };
+  try {
+    const res = await fetch("/api/render", { method: "POST", body: JSON.stringify(p) });
+    const r = await res.json();
+    if (r.error) throw new Error(r.error);
+    const blob = new Blob([Uint8Array.from(atob(r.wav), (c) => c.charCodeAt(0))], { type: "audio/wav" });
+    const item = { id: r.id, params: p, measures: r.measures, url: URL.createObjectURL(blob),
+      note: $("note").selectedOptions[0].textContent };
+    hist.unshift(item); show(item); $("audio").play().catch(() => {});
+    $("status").textContent = `Rendered in ${r.measures.sim_s} s`;
+  } catch (e) { $("status").textContent = "Render failed: " + e.message; }
+  btn.disabled = false;
+}
+$("render").addEventListener("click", render);
+document.addEventListener("keydown", (e) => { if (e.key.toLowerCase() === "r" && !["INPUT", "SELECT"].includes(e.target.tagName)) render(); });
+
+function cls(v, a, b) { return v == null ? "" : v <= a ? "good" : v <= b ? "warnc" : "badc"; }
+
+function show(item) {
+  cur = item; $("audio").src = item.url; $("keep").disabled = false;
+  const m = item.measures, meas = $("meas"); meas.textContent = "";
+  const add = (label, v, c) => { const s = document.createElement("span"); s.append(label + " "); const b = document.createElement("b"); b.textContent = v; if (c) b.className = c; s.append(b); meas.append(s); };
+  add("pitch", m.cents_median == null ? "–" : `${m.cents_median > 0 ? "+" : ""}${m.cents_median} c`);
+  add("off the note", m.off_pct == null ? "–" : `${m.off_pct} %`, cls(m.off_pct, 0.5, 5));
+  add("breaks", String(m.breaks), cls(m.breaks, 0, 1));
+  add("wobble", m.wobble_c == null ? "–" : `${m.wobble_c} c`, cls(m.wobble_c, 4, 10));
+  add("off-harmonic", m.off_harmonic_db == null ? "–" : `${m.off_harmonic_db} dB`, cls(m.off_harmonic_db, -15, -10));
+  add("level", `${m.spl_db} dB SPL`);
+  plot(m); renderHist();
+}
+
+function plot(m) {
+  const c = $("plot"), dpr = devicePixelRatio || 1, r = c.getBoundingClientRect();
+  c.width = r.width * dpr; c.height = r.height * dpr;
+  const g = c.getContext("2d"), W = c.width, H = c.height, cs = getComputedStyle(document.documentElement);
+  const tmax = m.t[m.t.length - 1] || 1, Y = (v) => H / 2 - (v / 1300) * (H / 2 - 6 * dpr), X = (t) => (t / tmax) * W;
+  g.strokeStyle = cs.getPropertyValue("--grid"); g.lineWidth = dpr; g.fillStyle = cs.getPropertyValue("--muted"); g.font = `${11 * dpr}px monospace`;
+  for (const v of [-1200, -700, 0, 700, 1200]) { g.beginPath(); g.moveTo(0, Y(v)); g.lineTo(W, Y(v)); g.stroke(); g.fillText(`${v} c`, 4 * dpr, Y(v) - 2 * dpr); }
+  g.fillStyle = cs.getPropertyValue("--plot");
+  m.t.forEach((t, i) => { const v = m.cents[i]; if (v == null) return; g.fillRect(X(t) - dpr, Y(Math.max(-1300, Math.min(1300, v))) - dpr, 2.5 * dpr, 2.5 * dpr); });
+  g.fillStyle = cs.getPropertyValue("--muted");
+  for (const t of [m.t_on, m.t_off]) g.fillRect(X(t), 0, dpr, H);
+}
+
+function summary(p) {
+  const out = [];
+  for (const k of Object.keys(p)) {
+    if (!defs || !(k in defs) || k === "dyn" || k === "seconds") continue;
+    if (Math.abs(p[k] - (cur && cur.defaults ? cur.defaults[k] : defs[k])) > 1e-9) out.push(`${k} ${p[k]}`);
+  }
+  return `dyn ${(+p.dyn).toFixed(2)}, ${p.seconds} s` + (out.length ? " · " + out.join(", ") : " · defaults");
+}
+
+function renderHist() {
+  const box = $("hist"); box.textContent = "";
+  for (const it of hist) {
+    const row = document.createElement("div"); row.className = "h" + (it === cur ? " cur" : "");
+    const d = document.createElement("div");
+    const top = document.createElement("div"); const m = it.measures;
+    top.textContent = `${it.note} · breaks ${m.breaks} · off ${m.off_pct}% · wobble ${m.wobble_c ?? "–"} c · ${m.cents_median ?? "–"} c`;
+    const dd = document.createElement("div"); dd.className = "d"; dd.textContent = summary(it.params);
+    d.append(top, dd);
+    const act = document.createElement("div"); act.className = "act";
+    const b = document.createElement("button"); b.type = "button"; b.textContent = "Load";
+    b.addEventListener("click", () => { for (const [k, v] of Object.entries(it.params)) if (k in vals) set(k, v, stepOf(k)); $("note").value = it.params.midi; show(it); $("audio").play().catch(() => {}); });
+    act.append(b); row.append(d, act); box.append(row);
+  }
+}
+
+$("keep").addEventListener("click", async () => {
+  if (!cur) return;
+  await fetch("/api/keep", { method: "POST", body: JSON.stringify({ id: cur.id, note: cur.note, params: cur.params,
+    measures: Object.fromEntries(Object.entries(cur.measures).filter(([k]) => !["t", "cents"].includes(k))), comment: $("comment").value }) });
+  $("status").textContent = "Kept, with your comment. Claude reads these from reports/woodwind/workbench/kept.jsonl.";
+  $("comment").value = "";
+});
+
+init().catch((e) => { $("status").textContent = "The workbench server isn't answering: " + e.message; });
+</script>
+</body>
+</html>

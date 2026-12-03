@@ -195,6 +195,50 @@ LINKS[27] = ("C", ("Reg",), False)
 PAD_LIFT_B = 0.6  # a pad's lift over its hole, x b
 PAD_LIFT_MIN_M = 1.5e-3
 
+# The clarinet's reed with the lip on it (2026-12-03, docs/fable/REEDS_FINDINGS.md R3b and
+# HANDOFF_REEDS_ADOPT.md step 1), set for its runs in place of ``air.REED_F_HZ`` /
+# ``air.REED_DAMPING_S`` (the chalumeau's, unchanged). The lip damps a clarinet reed from q_r 0.05
+# bare to 1.54 at high lip pressure (Gazengel et al. as cited by Karkar, Vergez & Cochelin 2012,
+# web: https://arxiv.org/abs/1202.2562, Sec. 4.2), and a strongly damped reed always gives the
+# first register (Silva et al. 2008, web: https://arxiv.org/abs/0810.2870): with q_r 0.38 (2500 Hz,
+# 6000 1/s, chosen by ear) the twelfth's mode grew as fast as the fundamental on written E4-G4, and
+# slurs down across the break stayed on it. The place: design, chosen on the phrase bench
+# (scripts/clarinet_reed_attack_tune.py), q_r 0.95 inside Gazengel's lipped range.
+# The attack: every tongued note (from silence) is blown ATTACK_OVER over its breath from the key
+# until ATTACK_HOLD_S after the tongue leaves, back over ATTACK_FALL_S (a raised cosine). Sources:
+# the oboe's pre-tone overshoot, 3-7 cm H2O over the steady pressure (Fuks & Sundberg 1996, KTH
+# TMH-QPSR 37(3), Fig. 7; 15 % of 2 kPa is 3 cm H2O); clarinettists' accents ~3.0 kPa against ~2.6
+# (Li, Almeida, Smith & Wolfe 2016, JASA 139, 825). The amounts: design, tuned with the reed on
+# the phrase bench. The tongue's own release is the engine's 4 ms (the user's by ear: a 0.5 ms
+# release popped, docs/fable/REEDS_FINDINGS.md "After the user's listening").
+# The clarinet's since 2026-12-03 (the user, by ear: "damped sounds good, let's go with it"); it
+# replaced 2500 Hz, 6000 1/s and no overshoot (the bench 440 ok / 11 wrong; this reed 447 / 0).
+# Fable's first point was (1800, 11300, 0.15): 15 late notes, B5 / C6 at p 30-40 c flat; the
+# bench's best (docs/WOODWIND_PLAN.md "The reeds' fixes"): (f Hz, g 1/s, over, hold s, fall s).
+REED = (1600.0, 9550.0, 0.20, 0.030, 0.060)  # q_r = g / w_r = 0.95
+REED_F_HZ, REED_DAMPING_S, ATTACK_OVER, ATTACK_HOLD_S, ATTACK_FALL_S = REED
+
+
+def use_reed(reed: tuple[float, float, float, float, float] = REED) -> None:
+    """Sets the clarinet's reed and attack for an experiment (any (f Hz, g 1/s, over, hold s,
+    fall s); default ``REED``, the clarinet's); ``tune`` and the loudness table are kept per
+    reed. Pool workers must call it too (module state)."""
+    global REED_F_HZ, REED_DAMPING_S, ATTACK_OVER, ATTACK_HOLD_S, ATTACK_FALL_S
+    REED_F_HZ, REED_DAMPING_S, ATTACK_OVER, ATTACK_HOLD_S, ATTACK_FALL_S = map(float, reed)
+    loudness.CLARINET_TABLE = loudness_table_name()
+
+
+def reed_tag() -> str:
+    """'' for the clarinet's reed; else the reed's place (the tuning and loudness caches' tag)."""
+    if (REED_F_HZ, REED_DAMPING_S) == REED[:2]:
+        return ""
+    return f"_reed{REED_F_HZ:.0f}_{REED_DAMPING_S:.0f}"
+
+
+def loudness_table_name() -> str:
+    return f"clarinet_loudness{reed_tag()}.json"
+
+
 ALL = ("T", "L1", "L2", "L3", "R1", "R2", "R3")
 CHALUMEAU = {  # written note -> controls pressed (without the register key)
     "E3": ALL + ("E",),
@@ -381,11 +425,52 @@ def simulate(
     Fritz & Wolfe's clarinettists but changes little: a few cents, under 1 dB;
     docs/WOODWIND_PLAN.md). ``engine``: "rust" (the default, ``reed_rust.ENGINE``: circuitsim's
     loop, ~within 1e-9 of the reference) or "python" (``air.simulate``, the reference)."""
-    from . import reed_rust
+    from . import air, reed_rust
 
-    if reed_rust.check_engine(engine) == "python":
-        return _simulate(geo.bore(), ctl, tract)
-    return reed_rust.simulate_single(geo.bore(), ctl, tract)
+    keep = air.REED_F_HZ, air.REED_DAMPING_S
+    air.REED_F_HZ, air.REED_DAMPING_S = REED_F_HZ, REED_DAMPING_S
+    try:
+        if reed_rust.check_engine(engine) == "python":
+            return _simulate(geo.bore(), ctl, tract)
+        return reed_rust.simulate_single(geo.bore(), ctl, tract)
+    finally:
+        air.REED_F_HZ, air.REED_DAMPING_S = keep
+
+
+def tongued_onsets(events: list[Event]) -> list[float]:
+    """The key times of the notes ``air.perform`` tongues (a note from silence: no key held)."""
+    out: list[float] = []
+    held: list[int] = []
+    playable = [e for e in events if KEYWORK.fingering(e.midi) is not None]
+    for e in sorted(playable, key=lambda e: (e.t_s, e.on)):
+        if e.on:
+            if not held:
+                out.append(e.t_s)
+            held = [h for h in held if h != e.midi] + [e.midi]
+        else:  # air.perform's "sounding" is "a key held"
+            held = [h for h in held if h != e.midi]
+    return out
+
+
+def attack_overshoot(ctl: Controls, onsets: list[float], over: float | None = None) -> Controls:
+    """The breath ``ATTACK_OVER`` over the note's from each tongued key until ``ATTACK_HOLD_S``
+    after the tongue leaves (``air.TONGUE_DELAY_S`` after the key), back over ``ATTACK_FALL_S``."""
+    from dataclasses import replace
+
+    from . import air
+
+    over = ATTACK_OVER if over is None else over
+    if not onsets or over == 0:
+        return ctl
+    t = np.arange(ctl.mouth_pa.size) / FS_SIM
+    gain = np.ones_like(t)
+    for t0 in onsets:
+        x = (t - (t0 + air.TONGUE_DELAY_S + ATTACK_HOLD_S)) / ATTACK_FALL_S
+        bump = np.where(
+            t < t0, 0.0, np.where(x < 0, 1.0, 0.5 + 0.5 * np.cos(np.pi * np.clip(x, 0, 1)))
+        )
+        gain *= 1 + over * bump
+    return replace(ctl, mouth_pa=ctl.mouth_pa * gain)
 
 
 def perform(
@@ -395,15 +480,19 @@ def perform(
     ideal: bool = False,
     start_midi: int | None = None,
     law: str = "level",
+    attack: bool = True,
 ) -> Controls:
     """``air.perform`` on the clarinet's keywork. ``law``: "level" (since 2026-12-01) the
     breath below mf per note from its measured level curve, pp ~11 dB under the note's mf
     (``loudness.clarinet_gamma``; from mf up, and so at every velocity >= 0.25, bit for bit
-    the old law); "linear" ``air.perform``'s own (0.47-0.60 p_M)."""
+    the old law); "linear" ``air.perform``'s own (0.47-0.60 p_M). ``attack``: the breath's
+    overshoot on tongued notes (``attack_overshoot``; False: the breath as the law gives it)."""
     ctl = _perform(KEYWORK, HOLE_B, events, seconds, seed, ideal, start_midi)
-    if law == "linear":
-        return ctl
-    return loudness.reshape_breath(ctl, KEYWORK, events, seconds, loudness.clarinet_gamma)
+    if law != "linear":
+        ctl = loudness.reshape_breath(ctl, KEYWORK, events, seconds, loudness.clarinet_gamma)
+    if attack:
+        ctl = attack_overshoot(ctl, tongued_onsets(events))
+    return ctl
 
 
 def blow(geo: Geometry, midi: int, seconds: float = 0.4, vel: float = 0.4) -> dict:
@@ -436,6 +525,7 @@ def tune(verbose: bool = True) -> Geometry:
     """The one tuned value, the mouthpiece's deficit, by the secant method (steps clipped
     to +-30 %) on the reference notes' mean deviation. Cached by the sources."""
     tag = "" if (VENTS, THROAT) == ("designed", "rh_down") else f"_{VENTS}_{THROAT}"
+    tag += reed_tag()
     path = CACHE / f"clarinet_tuning_{source_key('air.py', 'clarinet.py')}{tag}.json"
     if path.exists():
         return Geometry(json.loads(path.read_text())["mp_short_m"])

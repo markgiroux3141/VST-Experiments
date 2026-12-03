@@ -192,7 +192,7 @@ def simulate_double(bore, ctl, reed) -> dict[str, np.ndarray]:
     """``double_reed.simulate`` in Rust: the same outputs."""
     import circuitsim
 
-    tube, _v = _tube(bore, dr, reed.volume_m3)
+    tube, _v = _tube(bore, dr, reed.volume_m3, viscous=bool(dr.HOLE_VISCOUS))
     n = ctl.mouth_pa.size
     f_fixed = dr.REED_F_HZ if reed.f_hz is None else reed.f_hz
     reed_hz = getattr(ctl, "reed_hz", None)

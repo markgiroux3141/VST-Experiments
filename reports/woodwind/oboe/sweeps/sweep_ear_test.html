@@ -1,0 +1,421 @@
+<title>Sweep Ear Test</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a listening bench — sweep picker, one wide timeline (spectrogram + the swept value), the rating row, the marks. */
+:root {
+  --bg: #f4f2f5; --panel: #ffffff; --ink: #1f1a24; --muted: #6c6474; --line: #ddd6e2;
+  --accent: #5a3e7a; --accent-ink: #ffffff; --track: #e9e4ee;
+  --best: #13836f; --good: #4f8a2a; --bad: #b7791f; --squeak: #b0367f; --break: #c0392b;
+  --sel: rgba(90, 62, 122, 0.28); --curve: #f3d36b;
+  --display: "Spectral", Georgia, serif; --body: "Public Sans", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #17131b; --panel: #211b27; --ink: #ece6f1; --muted: #a59bb0; --line: #352c3e;
+  --accent: #b79ad8; --accent-ink: #17131b; --track: #2b2333;
+  --best: #39c2a6; --good: #8cc45a; --bad: #e0a948; --squeak: #e070b5; --break: #ef6a5a;
+  --sel: rgba(183, 154, 216, 0.30); --curve: #f3d36b; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #17131b; --panel: #211b27; --ink: #ece6f1; --muted: #a59bb0; --line: #352c3e;
+  --accent: #b79ad8; --accent-ink: #17131b; --track: #2b2333;
+  --best: #39c2a6; --good: #8cc45a; --bad: #e0a948; --squeak: #e070b5; --break: #ef6a5a;
+  --sel: rgba(183, 154, 216, 0.30); --curve: #f3d36b; color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); line-height: 1.45; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-block: 20px 40px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 18px; }
+h1 { font-family: var(--display); font-weight: 600; font-size: 1.7rem; margin: 0; text-wrap: balance; }
+.sub { color: var(--muted); margin: 4px 0 0; max-width: 70ch; }
+.picker { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 999px;
+  padding: 6px 12px; font: 500 0.9rem var(--body); cursor: pointer; display: flex; gap: 6px; align-items: baseline; }
+.chip small { color: var(--muted); font-family: var(--mono); font-size: 0.75rem; }
+.chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.chip[aria-pressed="true"] small { color: var(--accent-ink); opacity: 0.8; }
+.chip:focus-visible, button:focus-visible, input:focus-visible, canvas:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.bench { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: grid; gap: 12px; min-width: 0; }
+.head { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: baseline; justify-content: space-between; }
+.head h2 { font-family: var(--display); font-weight: 500; font-size: 1.25rem; margin: 0; }
+.readout { font-family: var(--mono); font-size: 0.9rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.readout b { color: var(--ink); font-weight: 500; }
+.tl { position: relative; width: 100%; min-width: 0; }
+canvas { display: block; width: 100%; height: 240px; border-radius: 6px; background: var(--track); cursor: crosshair; touch-action: none; }
+.axis { display: flex; justify-content: space-between; font: 0.75rem var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+button { font: 500 0.9rem var(--body); border-radius: 6px; border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+  padding: 7px 12px; cursor: pointer; }
+button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+button.rate { display: flex; gap: 6px; align-items: center; }
+button.rate i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+button.rate kbd, .keys kbd { font: 0.72rem var(--mono); color: var(--muted); }
+button[disabled] { opacity: 0.45; cursor: default; }
+.spacer { flex: 1; }
+label.tog { display: flex; gap: 6px; align-items: center; font-size: 0.9rem; color: var(--muted); }
+input[type="text"] { font: 0.9rem var(--body); padding: 7px 10px; border-radius: 6px; border: 1px solid var(--line);
+  background: var(--bg); color: var(--ink); flex: 1 1 240px; min-width: 0; }
+.keys { font-size: 0.82rem; color: var(--muted); }
+.keys kbd { border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; margin: 0 2px; }
+.marks { display: grid; gap: 6px; }
+.mark { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; padding: 8px 10px;
+  border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
+.mark .pill { font: 600 0.75rem var(--body); letter-spacing: 0.04em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; color: #fff; }
+.mark .what { font-family: var(--mono); font-size: 0.85rem; font-variant-numeric: tabular-nums; min-width: 0; overflow-wrap: anywhere; }
+.mark .what span { color: var(--muted); font-family: var(--body); }
+.mark .act { display: flex; gap: 6px; }
+.mark button { padding: 4px 8px; font-size: 0.8rem; }
+.status { font-size: 0.85rem; color: var(--muted); }
+.status.warn { color: var(--bad); }
+.empty { color: var(--muted); font-size: 0.9rem; padding: 8px 0; }
+@media (max-width: 560px) { canvas { height: 180px; } .mark { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Sweep Ear Test</h1>
+    <p class="sub">The main oboe holds one low note while one thing about the player changes slowly: up for 12 s, then back. Mark the stretches that sound best, and the ones that break or squeak. Each mark records the time span and the value at both ends.</p>
+  </header>
+
+  <nav class="picker" id="picker" aria-label="Sweeps"></nav>
+
+  <section class="bench" aria-live="polite">
+    <div class="head">
+      <h2 id="title">Loading the sweeps…</h2>
+      <div class="readout" id="readout">t <b>0.0 s</b></div>
+    </div>
+    <div class="tl">
+      <canvas id="tl" tabindex="0" aria-label="Timeline: drag to select a span, click to jump"></canvas>
+    </div>
+    <div class="axis" id="axis"></div>
+    <audio id="audio" preload="auto"></audio>
+    <div class="controls">
+      <button class="primary" id="play" type="button">Play</button>
+      <button id="markIn" type="button">Start here <kbd>[</kbd></button>
+      <button id="markOut" type="button">End here <kbd>]</kbd></button>
+      <label class="tog"><input type="checkbox" id="loop"> Loop the span</label>
+      <label class="tog"><input type="checkbox" id="model"> Show the model's pitch check</label>
+      <span class="spacer"></span>
+      <span class="readout" id="selread">No span selected</span>
+    </div>
+    <div class="controls" id="rates"></div>
+    <div class="controls">
+      <input type="text" id="note" placeholder="A note about this span (optional): e.g. warm, a bit reedy, wobbles…">
+    </div>
+    <div class="keys"><kbd>Space</kbd> play / pause · drag on the timeline or <kbd>[</kbd> <kbd>]</kbd> while it plays to mark a span · <kbd>1</kbd>–<kbd>5</kbd> rate it · <kbd>L</kbd> loop · <kbd>Esc</kbd> clear</div>
+    <div class="status" id="status">Connecting to the shared marks…</div>
+  </section>
+
+  <section class="bench">
+    <div class="head"><h2>Your marks on this sweep</h2><button id="copy" type="button">Copy all marks as text</button></div>
+    <div class="marks" id="marks"><div class="empty">No marks yet. Play the sweep, drag across a stretch, then press a rating.</div></div>
+  </section>
+</div>
+
+<script>
+const RATINGS = [
+  { key: "best", label: "Best", color: "--best" },
+  { key: "good", label: "Good", color: "--good" },
+  { key: "bad", label: "Bad", color: "--bad" },
+  { key: "squeak", label: "Squeak", color: "--squeak" },
+  { key: "break", label: "Breaks", color: "--break" },
+];
+const $ = (id) => document.getElementById(id);
+const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const state = { sweeps: [], cur: null, sel: null, marks: [], db: null, imgs: {}, drag: null, local: false };
+const audio = $("audio");
+const canvas = $("tl");
+
+function fmtVal(sw, v) {
+  if (v == null) return "–";
+  if (sw.unit === "Pa") return (v / 1000).toFixed(2) + " kPa";
+  if (sw.unit === "Hz") return Math.round(v) + " Hz";
+  return v.toFixed(3) + " ×";
+}
+function whatName(sw) {
+  return { lips: "lip pressure", breath: "breath", reed: "reed resonance (where the lips sit)", damping: "lip damping" }[sw.what] || sw.what;
+}
+function valueAt(sw, t) {
+  const i = Math.max(0, Math.min(sw.value.length - 1, Math.round(t / sw.hop_s)));
+  return sw.value[i];
+}
+function direction(sw, t) {
+  const a = sw.lead_s, r = sw.ramp_s;
+  if (t < a) return "holding";
+  if (t < a + r) return "rising";
+  if (t < a + 2 * r) return "falling";
+  return "holding";
+}
+
+async function load() {
+  try {
+    const res = await fetch("manifest.json");
+    const m = await res.json();
+    state.sweeps = m.sweeps;
+  } catch (e) {
+    $("title").textContent = "The sweeps could not be loaded. Republish the page with manifest.json beside it.";
+    return;
+  }
+  const picker = $("picker");
+  for (const sw of state.sweeps) {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.dataset.name = sw.name;
+    const n = document.createElement("span"); n.textContent = sw.note;
+    const s = document.createElement("small"); s.textContent = sw.what;
+    b.append(n, s);
+    b.addEventListener("click", () => select(sw.name));
+    picker.append(b);
+  }
+  const RATE = $("rates");
+  RATINGS.forEach((r, i) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "rate"; b.id = "rate-" + r.key; b.disabled = true;
+    const dot = document.createElement("i"); dot.style.background = `var(${r.color})`;
+    const t = document.createElement("span"); t.textContent = r.label;
+    const k = document.createElement("kbd"); k.textContent = String(i + 1);
+    b.append(dot, t, k);
+    b.addEventListener("click", () => rate(r.key));
+    RATE.append(b);
+  });
+  select(state.sweeps[0].name);
+  connect();
+}
+
+function select(name) {
+  state.cur = state.sweeps.find((s) => s.name === name);
+  state.sel = null;
+  for (const b of document.querySelectorAll(".chip")) b.setAttribute("aria-pressed", String(b.dataset.name === name));
+  const sw = state.cur;
+  $("title").textContent = `${sw.note}: ${whatName(sw)} ${fmtVal(sw, sw.start)} → ${fmtVal(sw, sw.peak)} → ${fmtVal(sw, sw.start)}`;
+  audio.src = sw.wav;
+  if (!state.imgs[name]) {
+    const img = new Image();
+    img.onload = draw;
+    img.src = sw.png;
+    state.imgs[name] = img;
+  }
+  const ax = $("axis"); ax.textContent = "";
+  for (let k = 0; k <= 5; k++) {
+    const t = (sw.seconds * k) / 5;
+    const s = document.createElement("span");
+    s.textContent = `${t.toFixed(0)} s · ${fmtVal(sw, valueAt(sw, t))}`;
+    ax.append(s);
+  }
+  updateSel(); renderMarks(); draw();
+}
+
+function resize() {
+  const r = canvas.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = Math.round(r.width * dpr); canvas.height = Math.round(r.height * dpr);
+  draw();
+}
+
+function draw() {
+  const sw = state.cur; if (!sw) return;
+  const ctx = canvas.getContext("2d");
+  const W = canvas.width, H = canvas.height, dpr = window.devicePixelRatio || 1;
+  ctx.clearRect(0, 0, W, H);
+  const img = state.imgs[sw.name];
+  const band = 18 * dpr;
+  if (img && img.complete) ctx.drawImage(img, 0, 0, W, H - band);
+  const X = (t) => (t / sw.seconds) * W;
+  // the swept value
+  const vmin = Math.min(...sw.value), vmax = Math.max(...sw.value);
+  ctx.strokeStyle = css("--curve"); ctx.lineWidth = 2 * dpr; ctx.beginPath();
+  sw.value.forEach((v, i) => {
+    const x = X(i * sw.hop_s), y = (H - band) - 8 * dpr - ((v - vmin) / (vmax - vmin || 1)) * ((H - band) * 0.55);
+    i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+  });
+  ctx.stroke();
+  // the model's own pitch check: frames more than 150 c off the note
+  if ($("model").checked) {
+    ctx.fillStyle = css("--break");
+    sw.cents.forEach((c, i) => {
+      if (c == null || Math.abs(c) > 150) ctx.fillRect(X(i * sw.hop_s), 0, Math.max(1, X(sw.hop_s)), 5 * dpr);
+    });
+  }
+  // marks band
+  ctx.fillStyle = css("--panel"); ctx.fillRect(0, H - band, W, band);
+  for (const m of state.marks.filter((m) => m.sweep === sw.name)) {
+    const r = RATINGS.find((r) => r.key === m.rating);
+    ctx.fillStyle = css(r ? r.color : "--muted");
+    ctx.fillRect(X(m.t0), H - band + 3 * dpr, Math.max(2, X(m.t1) - X(m.t0)), band - 6 * dpr);
+  }
+  // selection
+  if (state.sel) {
+    ctx.fillStyle = css("--sel");
+    const a = Math.min(state.sel.t0, state.sel.t1 ?? state.sel.t0), b = Math.max(state.sel.t0, state.sel.t1 ?? state.sel.t0);
+    ctx.fillRect(X(a), 0, Math.max(2 * dpr, X(b) - X(a)), H - band);
+  }
+  // playhead
+  ctx.fillStyle = css("--ink");
+  ctx.fillRect(X(audio.currentTime || 0) - dpr, 0, 2 * dpr, H);
+}
+
+function tAt(ev) {
+  const r = canvas.getBoundingClientRect();
+  return Math.max(0, Math.min(state.cur.seconds, ((ev.clientX - r.left) / r.width) * state.cur.seconds));
+}
+canvas.addEventListener("pointerdown", (ev) => {
+  if (!state.cur) return;
+  canvas.setPointerCapture(ev.pointerId);
+  state.drag = { t: tAt(ev), moved: false };
+});
+canvas.addEventListener("pointermove", (ev) => {
+  if (!state.cur) return;
+  const t = tAt(ev);
+  if (!state.drag) { $("readout").innerHTML = ""; readout(t, true); return; }
+  if (Math.abs(t - state.drag.t) > 0.05) state.drag.moved = true;
+  if (state.drag.moved) { state.sel = { t0: state.drag.t, t1: t }; updateSel(); draw(); }
+});
+canvas.addEventListener("pointerup", (ev) => {
+  if (!state.drag) return;
+  const t = tAt(ev);
+  if (!state.drag.moved) { audio.currentTime = t; }
+  else { state.sel = { t0: Math.min(state.drag.t, t), t1: Math.max(state.drag.t, t) }; audio.currentTime = state.sel.t0; }
+  state.drag = null; updateSel(); draw();
+});
+canvas.addEventListener("pointerleave", () => readout(audio.currentTime || 0));
+
+function readout(t, hover) {
+  const sw = state.cur; if (!sw) return;
+  const el = $("readout"); el.textContent = "";
+  const b1 = document.createElement("b"); b1.textContent = `${t.toFixed(1)} s`;
+  const b2 = document.createElement("b"); b2.textContent = fmtVal(sw, valueAt(sw, t));
+  el.append(hover ? "cursor " : "t ", b1, ` · ${sw.what} `, b2, ` (${direction(sw, t)})`);
+}
+
+function updateSel() {
+  const sw = state.cur, s = state.sel;
+  const has = s && s.t1 != null && s.t1 > s.t0;
+  for (const r of RATINGS) $("rate-" + r.key).disabled = !has;
+  $("selread").textContent = has
+    ? `Span ${s.t0.toFixed(1)}–${s.t1.toFixed(1)} s · ${fmtVal(sw, valueAt(sw, s.t0))} → ${fmtVal(sw, valueAt(sw, s.t1))}`
+    : (s ? `Start ${s.t0.toFixed(1)} s, now set the end` : "No span selected");
+}
+
+function tick() {
+  readout(audio.currentTime || 0);
+  if ($("loop").checked && state.sel && state.sel.t1 > state.sel.t0 && audio.currentTime >= state.sel.t1) audio.currentTime = state.sel.t0;
+  draw();
+  if (!audio.paused) requestAnimationFrame(tick);
+}
+audio.addEventListener("play", () => { $("play").textContent = "Pause"; requestAnimationFrame(tick); });
+audio.addEventListener("pause", () => { $("play").textContent = "Play"; draw(); });
+audio.addEventListener("ended", () => { $("play").textContent = "Play"; });
+$("play").addEventListener("click", togglePlay);
+function togglePlay() {
+  if (audio.paused) {
+    if (state.sel && state.sel.t1 > state.sel.t0 && (audio.currentTime < state.sel.t0 || audio.currentTime >= state.sel.t1)) audio.currentTime = state.sel.t0;
+    audio.play().catch(() => setStatus("The browser blocked playback: press Play again.", true));
+  } else audio.pause();
+}
+$("markIn").addEventListener("click", markIn);
+$("markOut").addEventListener("click", markOut);
+function markIn() { state.sel = { t0: audio.currentTime, t1: null }; updateSel(); draw(); }
+function markOut() {
+  const t = audio.currentTime;
+  if (!state.sel) state.sel = { t0: Math.max(0, t - 1), t1: t };
+  else state.sel = { t0: Math.min(state.sel.t0, t), t1: Math.max(state.sel.t0, t) };
+  updateSel(); draw();
+}
+$("model").addEventListener("change", draw);
+
+document.addEventListener("keydown", (ev) => {
+  if (ev.target && (ev.target.tagName === "INPUT" && ev.target.type === "text")) return;
+  if (ev.code === "Space") { ev.preventDefault(); togglePlay(); }
+  else if (ev.key === "[") markIn();
+  else if (ev.key === "]") markOut();
+  else if (ev.key.toLowerCase() === "l") { $("loop").checked = !$("loop").checked; }
+  else if (ev.key === "Escape") { state.sel = null; updateSel(); draw(); }
+  else if (/^[1-5]$/.test(ev.key)) { const r = RATINGS[Number(ev.key) - 1]; if (!$("rate-" + r.key).disabled) rate(r.key); }
+});
+
+async function rate(key) {
+  const sw = state.cur, s = state.sel;
+  if (!s || !(s.t1 > s.t0)) return;
+  const mark = {
+    sweep: sw.name, note: sw.note, what: sw.what, unit: sw.unit, rating: key,
+    t0: +s.t0.toFixed(3), t1: +s.t1.toFixed(3),
+    value0: valueAt(sw, s.t0), value1: valueAt(sw, s.t1),
+    dir0: direction(sw, s.t0), dir1: direction(sw, s.t1),
+    comment: $("note").value.trim().slice(0, 500), at: new Date().toISOString(),
+  };
+  $("note").value = "";
+  state.sel = null; updateSel();
+  if (state.db) {
+    try { await state.db.collection("marks").add(mark); setStatus("Saved. Claude can read this mark."); }
+    catch (e) { setStatus("This mark could not be saved (" + (e.code || "error") + "). It is kept on this page only.", true); keepLocal(mark); }
+  } else keepLocal(mark);
+  draw();
+}
+function saveLocal() {
+  try { localStorage.setItem("sweep-marks", JSON.stringify(state.marks.filter((m) => m._local))); } catch (e) {}
+}
+function keepLocal(mark) {
+  mark._local = true; state.marks.push(mark); saveLocal(); renderMarks();
+}
+
+function renderMarks() {
+  const box = $("marks"); box.textContent = "";
+  const sw = state.cur;
+  const list = state.marks.filter((m) => sw && m.sweep === sw.name).sort((a, b) => a.t0 - b.t0);
+  if (!list.length) {
+    const e = document.createElement("div"); e.className = "empty";
+    e.textContent = "No marks yet. Play the sweep, drag across a stretch, then press a rating.";
+    box.append(e); return;
+  }
+  for (const m of list) {
+    const r = RATINGS.find((r) => r.key === m.rating);
+    const row = document.createElement("div"); row.className = "mark";
+    const pill = document.createElement("span"); pill.className = "pill"; pill.style.background = `var(${r ? r.color : "--muted"})`;
+    pill.textContent = r ? r.label : m.rating;
+    const what = document.createElement("div"); what.className = "what";
+    what.textContent = `${m.t0.toFixed(1)}–${m.t1.toFixed(1)} s · ${fmtVal(sw, m.value0)} → ${fmtVal(sw, m.value1)} `;
+    if (m.comment) { const c = document.createElement("span"); c.textContent = "· " + m.comment; what.append(c); }
+    const act = document.createElement("div"); act.className = "act";
+    const play = document.createElement("button"); play.type = "button"; play.textContent = "Play";
+    play.addEventListener("click", () => { state.sel = { t0: m.t0, t1: m.t1 }; updateSel(); audio.currentTime = m.t0; audio.play().catch(() => {}); });
+    const del = document.createElement("button"); del.type = "button"; del.textContent = "Delete";
+    del.addEventListener("click", async () => {
+      if (m._id && state.db) { try { await state.db.collection("marks").doc(m._id).delete(); } catch (e) { setStatus("Could not delete that mark.", true); } }
+      else { state.marks = state.marks.filter((x) => x !== m); saveLocal(); renderMarks(); draw(); }
+    });
+    act.append(play, del);
+    row.append(pill, what, act);
+    box.append(row);
+  }
+}
+
+$("copy").addEventListener("click", async () => {
+  const lines = state.marks.filter((m) => m.sweep).sort((a, b) => (a.sweep + a.t0).localeCompare(b.sweep + b.t0)).map((m) =>
+    `${m.sweep}\t${m.rating}\t${m.t0.toFixed(2)}-${m.t1.toFixed(2)} s\t${m.value0} -> ${m.value1}\t${m.comment || ""}`);
+  const text = lines.join("\n") || "(no marks)";
+  try { await navigator.clipboard.writeText(text); setStatus("Copied " + lines.length + " marks."); }
+  catch (e) { setStatus("Copy was blocked; the marks are listed below each sweep.", true); }
+});
+
+function setStatus(msg, warn) { const s = $("status"); s.textContent = msg; s.className = "status" + (warn ? " warn" : ""); }
+
+async function connect() {
+  let timer = setTimeout(() => setStatus("The shared marks can't be reached yet; new marks are kept on this page until they can.", true), 10000);
+  const db = window.claude ? await window.claude.use("db") : null;
+  if (!db) {
+    clearTimeout(timer);
+    try { state.marks = JSON.parse(localStorage.getItem("sweep-marks") || "[]").filter((m) => m.sweep); } catch (e) { state.marks = []; }
+    setStatus("Marks are kept in this browser only (the shared store isn't available here). Use \"Copy all marks as text\" to send them.", true);
+    renderMarks(); draw(); return;
+  }
+  state.db = db;
+  db.collection("marks").onSnapshot((snap) => {
+    if (!snap.metadata.fromCache) { clearTimeout(timer); setStatus("Marks are saved to the shared store; Claude reads them from there."); }
+    state.marks = snap.docs.map((d) => ({ ...d.data(), _id: d.id })).concat(state.marks.filter((m) => m._local));
+    renderMarks(); draw();
+  }, (e) => { clearTimeout(timer); setStatus("The shared marks stopped updating (" + (e.code || "error") + "). Reload the page to reconnect.", true); });
+}
+
+window.addEventListener("resize", resize);
+resize();
+load();
+</script>

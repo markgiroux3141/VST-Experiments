@@ -348,10 +348,11 @@ def write_clarinet_table(workers: int) -> None:
         "source": "design: measured on the model (scripts/woodwind_loudness_study.py table): "
         "each note tongued from silence at a fixed gamma (x p_M), 1.1 s, its radiated rms "
         "0.45 s .. the end; a note's grid starts where it speaks at every gamma above",
+        "reed": [cl.REED_F_HZ, cl.REED_DAMPING_S],
         "grid": list(CLARINET_GRID),
         "notes": notes,
     }
-    path = ROOT / "config" / "woodwind" / "clarinet_loudness.json"
+    path = ROOT / "config" / "woodwind" / cl.loudness_table_name()  # one per reed
     path.write_text(json.dumps(out, indent=1), encoding="utf-8")
     print("wrote", path)
 

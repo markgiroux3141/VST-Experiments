@@ -155,6 +155,14 @@ class Oboe(ob.Geometry):
     pp_breath: tuple[tuple[int, float], ...] = ()
     # Chart entries beyond oboe.CHART (the third octave: THIRD_OCTAVE): (MIDI, controls).
     extra: tuple[tuple[int, tuple[str, ...]], ...] = ()
+    # The open holes' viscous loss for an experiment (double_reed.HOLE_VISCOUS's factor for this
+    # oboe's runs and impedances; None: the module's, on since 2026-12-03).
+    hole_viscous: float | None = None
+    # The reed following the tongue's release (2026-12-03, docs/fable/REEDS_FINDINGS.md R1
+    # hypothesis 4, docs/WOODWIND_PLAN.md "The reed law"): the opening's share rises linearly
+    # over this many seconds from the release (``tongue_opening``); None: the engine's tongue,
+    # its 4 ms raised cosine.
+    tongue_open_s: float | None = None
 
     def embouchure_at(self, midi: int, vel: float) -> float:
         w = pp_share(vel)
@@ -257,7 +265,9 @@ class Oboe(ob.Geometry):
                else [self.damping_s, self.smooth_s])
             + ([] if not self.lips else [["lips", *self.lips]])
             + ([] if not self.ff_lips else [["ff_lips", *self.ff_lips]])
-            + ([] if not self.extra else [["extra", *self.extra]]),
+            + ([] if not self.extra else [["extra", *self.extra]])
+            + ([] if not self.hole_viscous else [["hole_viscous", self.hole_viscous]])
+            + ([] if self.tongue_open_s is None else [["tongue_open_s", self.tongue_open_s]]),
             sort_keys=True,
         )  # fmt: skip
         src = source_key("air.py", "double_reed.py", "oboe.py")
@@ -295,8 +305,16 @@ def main_oboe() -> Oboe:
     variables on the Strasser), the reed, each note's embouchure (and pp embouchure), the
     lips per note, the ff embouchure (``ff``: the cells and lips a note plays at ff, when it
     has its own), the soft embouchure (``soft``: the cells, lips and breath a note plays at
-    pp, when it has its own; its cells replace ``embouchure.pp``'s) and the third octave."""
-    d = json.loads(MAIN_CONFIG.read_text())
+    pp, when it has its own; its cells replace ``embouchure.pp``'s) and the third octave.
+    ``$VARIMU_OBOE``: another config of the same form (a candidate, to listen to)."""
+    import os
+
+    path = os.environ.get("VARIMU_OBOE") or MAIN_CONFIG
+    return main_oboe_from(json.loads(Path(path).read_text()))
+
+
+def main_oboe_from(d: dict) -> Oboe:
+    """``main_oboe`` from a config's contents."""
     midi = ob.midi_of
     ff = d.get("ff", {})
     soft = d.get("soft", {})
@@ -318,7 +336,24 @@ def main_oboe() -> Oboe:
         ff_lips=tuple((midi(n), dmp, sm) for n, (dmp, sm) in ff.get("lips", {}).items()),
         pp_lips=tuple((midi(n), dmp, sm) for n, (dmp, sm) in soft.get("lips", {}).items()),
         pp_breath=tuple((midi(n), k) for n, k in soft.get("breath", {}).items()),
+        tongue_open_s=d.get("tongue_open_s"),
     )
+
+
+def reed_law(
+    geo: Oboe, reed_hz: float, damping_s: float, p_m_pa: float, smooth: float, open_s: float
+) -> Oboe:
+    """One embouchure for every note and dynamic (2026-12-03, docs/fable/HANDOFF_REEDS_ADOPT.md
+    step 3: the per-note cells replaced by a reed law): the reed's resonance, the lips' damping
+    and beating pressure, the closure's smoothing and the reed's opening after the tongue."""
+    notes = list(ob.NOTES) + [m for m, _ in geo.extra]
+    return replace(
+        geo,
+        slots=tuple((m, reed_hz, p_m_pa) for m in notes),
+        lips=tuple((m, damping_s, smooth) for m in notes),
+        pp_slots=(), ff_slots=(), ff_lips=(), pp_lips=(), pp_breath=(),
+        tongue_open_s=open_s,
+    )  # fmt: skip
 
 
 def strasser(reed_volume_m3: float = 0.0756e-6) -> Oboe:
@@ -431,6 +466,14 @@ def input_impedance(geo: Oboe, freqs_hz: np.ndarray, pressed: np.ndarray | None 
     d = np.broadcast_to(diag, (nfing,) + diag.shape).copy()  # (fing, nodes, nf)
     o = np.broadcast_to(off, (nfing,) + off.shape).copy()
     l_in = RHO * (t + dr.HOLE_INNER_CORR * b) / hole_s
+    visc = dr.HOLE_VISCOUS if geo.hole_viscous is None else geo.hole_viscous
+    if visc:  # the engine's chimney loss: R_0 + sum R_k j w / (j w + w_k)
+        r0_h, rk_h = dr.hole_loss_terms(l_in, b, visc)
+        jw = 1j * w
+        r_h = r0_h[:, None, None] + sum(
+            rk_h[k][:, None, None] * jw / (jw + 2 * math.pi * fk)
+            for k, fk in enumerate(dr.LOSS_CORNERS_HZ)
+        )  # (holes, 1, nf)
     for h in range(b.size):
         open_ = area[:, h] > 1e-12
         if not open_.any():
@@ -438,7 +481,8 @@ def input_impedance(geo: Oboe, freqs_hz: np.ndarray, pressed: np.ndarray | None 
         ah = area[open_, h][:, None]
         l_out = RHO * dr.HOLE_OUTER_CORR * b[h] / ah
         z_out = 1 / (ah / (RHO * C) + 1 / (1j * w * l_out))
-        y_h = 1 / (1j * w * l_in[h] + z_out)  # (open fingerings, nf)
+        z_in = 1j * w * l_in[h] + (r_h[h] if visc else 0.0)
+        y_h = 1 / (z_in + z_out)  # (open fingerings, nf)
         jj, aa = j[h], a[h]
         d[open_, jj] += (1 - aa) ** 2 * y_h
         d[open_, jj + 1] += aa * aa * y_h
@@ -562,8 +606,17 @@ W_SUB = 0.05
 
 
 def residuals(
-    u: np.ndarray, base: Oboe, targets_c: dict[int, float], sub: bool = False
+    u: np.ndarray,
+    base: Oboe,
+    targets_c: dict[int, float],
+    sub: bool = False,
+    harm2_c: dict[int, float] | None = None,
 ) -> np.ndarray:
+    """``harm2_c``: per note the passive second resonance's target re 2 f (cents; absent: 0,
+    the exact octave, as before). The reed pulls it flat of the first (docs/fable/
+    REEDS_FINDINGS.md R1: a ratio of 1.98 with the reed on favours the octave on re-attacks),
+    so the bell notes' target sits a little over it. A note's None: its second resonance is
+    left out (near 2 kHz it comes and goes under a tiny change, a kink the fit can't step over)."""
     geo = from_vector(u, base)
     pas = passive(geo, targets_c)
     res = []
@@ -578,7 +631,8 @@ def residuals(
             res += [W_MISSING, 0.0, 0.0, 0.0]
             continue
         res.append((p.played_c - targets_c.get(m, 0.0)) / W_TUNE_C)
-        res.append(0.0 if p.harm2_c is None else p.harm2_c / W_H2_C)
+        h2 = 0.0 if harm2_c is None else harm2_c.get(m, 0.0)
+        res.append(0.0 if p.harm2_c is None or h2 is None else (p.harm2_c - h2) / W_H2_C)
         res.append(0.0 if p.harm3_c is None else p.harm3_c / W_H3_C)
         lim = WRONG_MAX[register(m)]
         res.append(0.0 if p.wrong_ratio is None else max(0.0, p.wrong_ratio - lim) / W_WRONG)
@@ -618,6 +672,8 @@ def design(
     u0: np.ndarray | None = None,
     verbose: bool = True,
     sub: bool = False,
+    harm2_c: dict[int, float] | None = None,
+    max_nfev: int | None = None,
 ) -> tuple[Oboe, np.ndarray]:
     """The tube fitted to the targets (least squares, bounded, finite differences); ``sub``
     also keeps the second register's octave-below support under SUB_MAX."""
@@ -628,10 +684,10 @@ def design(
         residuals,
         u0,
         bounds=(-np.ones(n_vars()), np.ones(n_vars())),
-        args=(base, targets_c, sub),
+        args=(base, targets_c, sub, harm2_c),
         diff_step=2e-3,
         x_scale=1.0,
-        max_nfev=60 * n_vars(),
+        max_nfev=max_nfev or 60 * n_vars(),
         verbose=2 if verbose else 0,
     )
     return from_vector(sol.x, base), sol.x
@@ -655,25 +711,55 @@ def simulate(geo: Oboe, ctl, engine: str | None = None) -> dict[str, np.ndarray]
     from . import reed_rust
 
     run = dr.simulate if reed_rust.check_engine(engine) == "python" else reed_rust.simulate_double
-    if geo.smooth_s is None:
+    if geo.smooth_s is None and geo.hole_viscous is None:
         return run(geo.bore(), ctl, geo.reed())
-    keep = dr.SMOOTH_S
-    dr.SMOOTH_S = geo.smooth_s
+    keep = dr.SMOOTH_S, dr.HOLE_VISCOUS
+    if geo.smooth_s is not None:
+        dr.SMOOTH_S = geo.smooth_s
+    if geo.hole_viscous is not None:
+        dr.HOLE_VISCOUS = geo.hole_viscous
     try:
         return run(geo.bore(), ctl, geo.reed())
     finally:
-        dr.SMOOTH_S = keep
+        dr.SMOOTH_S, dr.HOLE_VISCOUS = keep
 
 
 def perform(geo: Oboe, events, seconds, seed=1, ideal=False, start_midi=None, breath=None):
     """``breath``: the mouth pressure law (midi, vel) -> Pa; None: ``geo.breath_at`` (Ob1's,
     with the soft embouchure's factor at pp; ``oboe.breath_pa`` when the oboe has none)."""
     lips = bool(geo.lips or geo.ff_lips or geo.pp_lips)
-    return dr.perform(
+    ctl = dr.perform(
         geo.keys(), geo.hole_b_m, events, seconds, breath or geo.breath_at, seed, ideal,
         start_midi, geo.embouchure_at, geo.lip_pressure_at,
         geo.damping_at if lips else None, geo.smoothing_at if lips else None,
     )  # fmt: skip
+    if geo.tongue_open_s is not None:
+        tongue_opening(ctl, geo.keys(), events, geo.tongue_open_s)
+    return ctl
+
+
+def tongue_opening(ctl, keys, events, open_s: float) -> None:
+    """The tongued notes' release reshaped in place: from ``dr.TONGUE_DELAY_S`` after a key
+    pressed from silence until the tongue stops the reed again, the reed's opening share rises
+    linearly over ``open_s`` (the engine's tongue is a spring CONTACT_STIFFNESS x tongue x the
+    reed's: share = 1 / (1 + CONTACT_STIFFNESS x tongue)), as ``fable_oboe_lowgrid.py --open``."""
+    t = np.arange(ctl.tongue.size) / FS_SIM
+    held: list[int] = []
+    spans: list[list[float]] = []
+    for e in sorted((e for e in events if keys.fingering(e.midi) is not None),
+                    key=lambda e: (e.t_s, e.on)):  # fmt: skip
+        if e.on:
+            if not held:
+                spans.append([e.t_s + dr.TONGUE_DELAY_S, math.inf])
+            held = [h for h in held if h != e.midi] + [e.midi]
+        else:
+            held = [h for h in held if h != e.midi]
+            if not held and spans and spans[-1][1] == math.inf:
+                spans[-1][1] = e.t_s
+    for t_rel, t_end in spans:
+        sel = (t >= t_rel) & (t < t_end)
+        share = np.clip((t[sel] - t_rel) / open_s, 1e-3, 1.0)
+        ctl.tongue[sel] = np.minimum(1.0, (1 / share - 1) / dr.CONTACT_STIFFNESS)
 
 
 def blow(geo: Oboe, midi: int, seconds: float = 0.5, vel: float = 2 / 3) -> dict:

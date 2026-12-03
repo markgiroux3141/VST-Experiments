@@ -34,6 +34,8 @@ CONFIG = Path(__file__).resolve().parents[2] / "config" / "woodwind"
 # The Iowa MIS medians (woodwind_loudness_study.py iowa, reports/woodwind/loudness/iowa.json).
 CLARINET_PP_DB = -10.9  # pp re mf
 CLARINET_MF_VEL = 0.25  # the clarinet's mf in its velocities (the tone fit's, 0.50 p_M)
+# The table for the clarinet's reed (``clarinet.use_reed`` sets it: one per reed).
+CLARINET_TABLE = "clarinet_loudness.json"
 
 
 def linear_gamma(vel: float) -> float:
@@ -42,11 +44,17 @@ def linear_gamma(vel: float) -> float:
     return lo + (hi - lo) * min(max(vel, 0.0), 1.0)
 
 
-@cache
 def clarinet_table() -> dict[int, tuple[np.ndarray, np.ndarray]]:
     """Per concert MIDI: the gammas at which the note speaks tongued (ascending, from its
-    lowest) and its steady level there (dB, made non-decreasing)."""
-    d = json.loads((CONFIG / "clarinet_loudness.json").read_text(encoding="utf-8"))
+    lowest) and its steady level there (dB, made non-decreasing). From ``CLARINET_TABLE``; the
+    default table when the reed's own isn't measured yet."""
+    path = CONFIG / CLARINET_TABLE
+    return _clarinet_table(path if path.exists() else CONFIG / "clarinet_loudness.json")
+
+
+@cache
+def _clarinet_table(path: Path) -> dict[int, tuple[np.ndarray, np.ndarray]]:
+    d = json.loads(path.read_text(encoding="utf-8"))
     out = {}
     for m, row in d["notes"].items():
         g = np.asarray(row["gamma"], float)

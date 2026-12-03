@@ -311,7 +311,7 @@ def oboe_modes(
 ):
     bore = geo.bore()
     area = oboe_areas(geo, midi)
-    tube_kw = tube_kw or {}
+    tube_kw = {"hole_viscous": dr.HOLE_VISCOUS} | (tube_kw or {})
 
     def z_of_s(s):
         return tube_impedance(bore, area, s, geo.reed_volume_m3, **tube_kw)
@@ -325,19 +325,21 @@ def oboe_modes(
 def run_double(
     geo,
     ctl,
-    hole_viscous: float = 0.0,
+    hole_viscous: float | None = None,
     wall_scale: float = 1.0,
     model_edit: dict | None = None,
     smooth: float | None = None,
 ) -> dict[str, np.ndarray]:
     """``oboe_design.simulate``'s Rust run with options the reference lacks:
-    ``hole_viscous`` (``air.HOLE_VISCOUS``'s factor on the open chimneys, through the Rust
+    ``hole_viscous`` (``air.HOLE_VISCOUS``'s factor on the open chimneys, None: the engine's
+    ``double_reed.HOLE_VISCOUS``; through the Rust
     tube's own viscous branch), ``wall_scale`` (x the walls' loss), ``model_edit`` (keys of
     the Rust model: k_s, contact, inv_sc2, recovery_floor, swept_length_m)."""
     import circuitsim
 
     from .. import reed_rust
 
+    hole_viscous = dr.HOLE_VISCOUS if hole_viscous is None else hole_viscous
     reed = geo.reed()
     bore = geo.bore()
     ns = SimpleNamespace(**{k: getattr(dr, k) for k in dir(dr) if k.isupper()})

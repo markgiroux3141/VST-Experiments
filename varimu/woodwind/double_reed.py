@@ -40,6 +40,7 @@ from scipy import signal
 
 from varimu.invented.common import rng
 
+from . import air
 from .air import (  # noqa: F401  (re-exported)
     COURANT,
     FINGER_BIAS_S,
@@ -112,6 +113,26 @@ BREATH_OFF_S = 0.08
 ATTACK_OVER_PA = 490.0
 ATTACK_FALL_S = 0.25
 EMBOUCHURE_S = 0.02  # the lips' move on a slur (provisional, the trumpet's LIP_SLUR_S)
+# The open holes' viscous loss in their chimneys, ``air.HOLE_VISCOUS``'s law (2026-12-03,
+# docs/fable/REEDS_FINDINGS.md R2): 1 = the wide-tube theory, as on the clarinet; 0 = off (the
+# engine before 2026-12-03, bit for bit). The vents are the instrument's narrowest holes (the
+# half-hole's perforation 1 mm, the octave holes 2.6 mm), and without it the first register's
+# resonance they leave under C#5-A5 stood 6-10 dB too strong. On since 2026-12-03 (the user, by
+# ear: "holevisc sounds good, let's go with it"; the mid scale at pp 13 -> 19 of 30).
+HOLE_VISCOUS = 1.0
+
+
+def hole_loss_terms(
+    l_in: np.ndarray, b: np.ndarray, factor: float | None = None
+) -> tuple[np.ndarray, np.ndarray]:
+    """``air.hole_loss_terms`` at this module's HOLE_VISCOUS (``reed_rust._tube`` reads it)."""
+    return air.hole_loss_terms(l_in, b, HOLE_VISCOUS if factor is None else factor)
+
+
+def use_hole_viscous(factor: float) -> None:
+    """Sets HOLE_VISCOUS (module state: pool workers must call it too)."""
+    global HOLE_VISCOUS
+    HOLE_VISCOUS = float(factor)
 
 
 @dataclass(frozen=True)
@@ -141,10 +162,23 @@ class ReedControls(Controls):
     smooth_s: np.ndarray | None = None
 
 
-def simulate(bore: Bore, ctl: Controls, reed: Reed) -> dict[str, np.ndarray]:
+def simulate(
+    bore: Bore,
+    ctl: Controls,
+    reed: Reed,
+    player: Callable | None = None,
+    player_every: int = 480,
+) -> dict[str, np.ndarray]:
     """Runs the instrument over the controls (``ReedControls.reed_hz``, when given, is the
     reed's resonance per sample). Returns 'radiated' (Pa at 1 m), 'mouthpiece' (Pa at the
-    staple's top), 'reed' (the slit's area, m^2) and 'flow' (m^3/s), at FS_SIM."""
+    staple's top), 'reed' (the slit's area, m^2) and 'flow' (m^3/s), at FS_SIM.
+
+    ``player`` (research, 2026-12-03: a player who listens and corrects, docs/WOODWIND_PLAN.md
+    "A player who listens"): called every ``player_every`` samples as ``player(i, mouthpiece,
+    knobs)`` with the staple's pressure so far (samples 0..i-1 filled) and ``knobs`` the arrays
+    the loop reads ("mouth" Pa, "s0" the reed's rest opening m^2 = p_M / K_S, "w2" (2 pi f_r)^2,
+    "damping" 1/s), copies the player may change from sample i on. None: as before, bit for bit
+    (the Rust loop has no player)."""
     dt = 1.0 / FS_SIM
     dx = C * dt / COURANT
     n_cells = int(bore.length_m / dx)
@@ -181,6 +215,11 @@ def simulate(bore: Bore, ctl: Controls, reed: Reed) -> dict[str, np.ndarray]:
     l_out = RHO * HOLE_OUTER_CORR * b / ah
     k_hole = HOLE_LOSS * RHO / (2 * ah * ah)
     g_rad = 1.0 / (ah / (RHO * C) + dt / l_out)
+    if HOLE_VISCOUS:  # air.simulate's: u's low-passed parts per corner
+        r0_h, rk_h = hole_loss_terms(l_in, b)
+        r_visc = r0_h + rk_h.sum(axis=0)
+        km_h = np.array([[1 - math.exp(-2 * math.pi * fk * dt)] for fk in LOSS_CORNERS_HZ])
+        mh = np.zeros((len(LOSS_CORNERS_HZ), nh))
     z_half = RHO * C / s_half
     scale = LOSS_REF_RADIUS_M / r_half
     alpha0, alpha_k = loss_terms()
@@ -209,6 +248,12 @@ def simulate(bore: Bore, ctl: Controls, reed: Reed) -> dict[str, np.ndarray]:
     s0_arr = np.full(ctl.mouth_pa.size, reed.s0_m2) if p_m_ctl is None else p_m_ctl / K_S_PA_M2
     s0 = float(s0_arr[0])
     inv_sc2 = C_P / (S_C_M2 * S_C_M2)
+    if player is not None:  # the player's own copies of what it may change
+        w2_arr = np.array(w2_arr, dtype=float)
+        s0_arr = np.array(s0_arr, dtype=float)
+        damp_ctl = (
+            np.full(ctl.mouth_pa.size, damping) if damp_ctl is None else np.array(damp_ctl, float)
+        )
     kp0 = float(kp[0])
 
     n = ctl.mouth_pa.size
@@ -227,7 +272,12 @@ def simulate(bore: Bore, ctl: Controls, reed: Reed) -> dict[str, np.ndarray]:
     out_s = np.zeros(n)
     out_q = np.zeros(n)
     pm_arr, tongue_arr = ctl.mouth_pa, ctl.tongue
+    if player is not None:
+        pm_arr = np.array(pm_arr, dtype=float)
+        knobs = {"mouth": pm_arr, "s0": s0_arr, "w2": w2_arr, "damping": damp_ctl}
     for i in range(n):
+        if player is not None and i % player_every == 0:
+            player(i, out_mp, knobs)
         dq = q - m
         m += km * dq
         q *= c0
@@ -236,7 +286,13 @@ def simulate(bore: Bore, ctl: Controls, reed: Reed) -> dict[str, np.ndarray]:
         ph = w_t @ p
         lo = l_out[i]
         gr = g_rad[i]
-        u = (l_in * u / dt + ph + gr * phi_o / lo) / (l_in / dt + k_hole[i] * np.abs(u) + gr)
+        if HOLE_VISCOUS:
+            u = (l_in * u / dt + ph + gr * phi_o / lo + (rk_h * mh).sum(axis=0)) / (
+                l_in / dt + k_hole[i] * np.abs(u) + gr + r_visc
+            )
+            mh += km_h * (u - mh)
+        else:
+            u = (l_in * u / dt + ph + gr * phi_o / lo) / (l_in / dt + k_hole[i] * np.abs(u) + gr)
         phi_o += dt * gr * (u - phi_o / lo)
         # The reed, from the constriction's pressure difference at step i.
         pm = pm_arr[i]

@@ -1,0 +1,8433 @@
+{
+ "tube": "cand:law1",
+ "law": {
+  "reed_hz": 2200.0,
+  "damping_s": 9874.0,
+  "p_m_pa": 11500.0,
+  "smooth": 0.1,
+  "open_s": 0.002
+ },
+ "rows": [
+  {
+   "note": "A#3",
+   "midi": 58,
+   "vel": 0.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -54.4,
+     "settle_ms": 94.0,
+     "wrong_ms": 54,
+     "result": "late"
+    },
+    {
+     "cents": -54.2,
+     "settle_ms": 94.0,
+     "wrong_ms": 56,
+     "result": "late"
+    },
+    {
+     "cents": -54.8,
+     "settle_ms": 38.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    }
+   ],
+   "held": {
+    "cents": 1025.7,
+    "off_db": 46.4
+   },
+   "held_spl_db": 81.39,
+   "pm": 6000.0
+  },
+  {
+   "note": "A#3",
+   "midi": 58,
+   "vel": 0.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 1870.1,
+     "settle_ms": NaN,
+     "wrong_ms": 102,
+     "result": "wrong"
+    },
+    {
+     "cents": 1869.8,
+     "settle_ms": NaN,
+     "wrong_ms": 108,
+     "result": "wrong"
+    },
+    {
+     "cents": 1869.1,
+     "settle_ms": NaN,
+     "wrong_ms": 114,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": 1866.0,
+    "off_db": -28.4
+   },
+   "held_spl_db": 78.93,
+   "pm": 8000.0
+  },
+  {
+   "note": "A#3",
+   "midi": 58,
+   "vel": 0.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 9.0,
+     "settle_ms": 110.0,
+     "wrong_ms": 0,
+     "result": "late"
+    },
+    {
+     "cents": 9.2,
+     "settle_ms": 60.0,
+     "wrong_ms": 0,
+     "result": "late"
+    },
+    {
+     "cents": 13.6,
+     "settle_ms": 0.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    }
+   ],
+   "held": {
+    "cents": 12.4,
+    "off_db": -23.2
+   },
+   "held_spl_db": 79.51,
+   "pm": 10000.0
+  },
+  {
+   "note": "A#3",
+   "midi": 58,
+   "vel": 0.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 4.6,
+     "settle_ms": 109.0,
+     "wrong_ms": 0,
+     "result": "late"
+    },
+    {
+     "cents": 2.0,
+     "settle_ms": 28.0,
+     "wrong_ms": 3,
+     "result": "ok"
+    },
+    {
+     "cents": 5.1,
+     "settle_ms": 28.0,
+     "wrong_ms": 4,
+     "result": "ok"
+    }
+   ],
+   "held": {
+    "cents": 4.2,
+    "off_db": -20.5
+   },
+   "held_spl_db": 80.73,
+   "pm": 11500.0
+  },
+  {
+   "note": "A#3",
+   "midi": 58,
+   "vel": 0.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -33.3,
+     "settle_ms": 33.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": -48.4,
+     "settle_ms": NaN,
+     "wrong_ms": 10,
+     "result": "late"
+    },
+    {
+     "cents": -39.2,
+     "settle_ms": 133.0,
+     "wrong_ms": 0,
+     "result": "late"
+    }
+   ],
+   "held": {
+    "cents": 539.2,
+    "off_db": 14.3
+   },
+   "held_spl_db": 32.94,
+   "pm": 13000.0
+  },
+  {
+   "note": "A#3",
+   "midi": 58,
+   "vel": 0.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": 303.1,
+    "off_db": 14.3
+   },
+   "held_spl_db": 32.53,
+   "pm": 15000.0
+  },
+  {
+   "note": "A#3",
+   "midi": 58,
+   "vel": 0.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": 196.3,
+    "off_db": 13.4
+   },
+   "held_spl_db": 32.96,
+   "pm": 18000.0
+  },
+  {
+   "note": "A#3",
+   "midi": 58,
+   "vel": 0.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": 171.0,
+    "off_db": 16.0
+   },
+   "held_spl_db": 33.77,
+   "pm": 22000.0
+  },
+  {
+   "note": "A#3",
+   "midi": 58,
+   "vel": 0.3333333333333333,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -56.9,
+     "settle_ms": 54.0,
+     "wrong_ms": 2,
+     "result": "late"
+    },
+    {
+     "cents": 1145.8,
+     "settle_ms": NaN,
+     "wrong_ms": 217,
+     "result": "wrong"
+    },
+    {
+     "cents": -56.9,
+     "settle_ms": 39.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    }
+   ],
+   "held": {
+    "cents": 808.3,
+    "off_db": 40.7
+   },
+   "held_spl_db": 80.59,
+   "pm": 6000.0
+  },
+  {
+   "note": "A#3",
+   "midi": 58,
+   "vel": 0.3333333333333333,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 1861.5,
+     "settle_ms": NaN,
+     "wrong_ms": 167,
+     "result": "wrong"
+    },
+    {
+     "cents": 1862.2,
+     "settle_ms": NaN,
+     "wrong_ms": 150,
+     "result": "wrong"
+    },
+    {
+     "cents": 1861.6,
+     "settle_ms": NaN,
+     "wrong_ms": 174,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": 983.7,
+    "off_db": 45.6
+   },
+   "held_spl_db": 77.43,
+   "pm": 8000.0
+  },
+  {
+   "note": "A#3",
+   "midi": 58,
+   "vel": 0.3333333333333333,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 10.4,
+     "settle_ms": 85.0,
+     "wrong_ms": 0,
+     "result": "late"
+    },
+    {
+     "cents": 10.3,
+     "settle_ms": 75.0,
+     "wrong_ms": 0,
+     "result": "late"
+    },
+    {
+     "cents": 5.7,
+     "settle_ms": 137.0,
+     "wrong_ms": 0,
+     "result": "late"
+    }
+   ],
+   "held": {
+    "cents": 8.8,
+    "off_db": -38.0
+   },
+   "held_spl_db": 79.25,
+   "pm": 10000.0
+  },
+  {
+   "note": "A#3",
+   "midi": 58,
+   "vel": 0.3333333333333333,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -7.8,
+     "settle_ms": 33.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": -14.1,
+     "settle_ms": 33.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": -11.6,
+     "settle_ms": 33.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    }
+   ],
+   "held": {
+    "cents": 665.0,
+    "off_db": 17.8
+   },
+   "held_spl_db": 32.38,
+   "pm": 11500.0
+  },
+  {
+   "note": "A#3",
+   "midi": 58,
+   "vel": 0.3333333333333333,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": 337.6,
+    "off_db": 15.5
+   },
+   "held_spl_db": 31.64,
+   "pm": 13000.0
+  },
+  {
+   "note": "A#3",
+   "midi": 58,
+   "vel": 0.3333333333333333,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": 256.4,
+    "off_db": 14.5
+   },
+   "held_spl_db": 31.75,
+   "pm": 15000.0
+  },
+  {
+   "note": "A#3",
+   "midi": 58,
+   "vel": 0.3333333333333333,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": 183.8,
+    "off_db": 14.4
+   },
+   "held_spl_db": 32.4,
+   "pm": 18000.0
+  },
+  {
+   "note": "A#3",
+   "midi": 58,
+   "vel": 0.3333333333333333,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": 158.3,
+    "off_db": 15.2
+   },
+   "held_spl_db": 33.26,
+   "pm": 22000.0
+  },
+  {
+   "note": "A#3",
+   "midi": 58,
+   "vel": 0.6666666666666666,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -54.4,
+     "settle_ms": 94.0,
+     "wrong_ms": 54,
+     "result": "late"
+    },
+    {
+     "cents": -54.2,
+     "settle_ms": 94.0,
+     "wrong_ms": 56,
+     "result": "late"
+    },
+    {
+     "cents": -54.8,
+     "settle_ms": 38.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    }
+   ],
+   "held": {
+    "cents": 1025.7,
+    "off_db": 46.4
+   },
+   "held_spl_db": 81.39,
+   "pm": 6000.0
+  },
+  {
+   "note": "A#3",
+   "midi": 58,
+   "vel": 0.6666666666666666,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 1870.1,
+     "settle_ms": NaN,
+     "wrong_ms": 102,
+     "result": "wrong"
+    },
+    {
+     "cents": 1869.8,
+     "settle_ms": NaN,
+     "wrong_ms": 108,
+     "result": "wrong"
+    },
+    {
+     "cents": 1869.1,
+     "settle_ms": NaN,
+     "wrong_ms": 114,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": 1866.0,
+    "off_db": -28.4
+   },
+   "held_spl_db": 78.93,
+   "pm": 8000.0
+  },
+  {
+   "note": "A#3",
+   "midi": 58,
+   "vel": 0.6666666666666666,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 9.0,
+     "settle_ms": 110.0,
+     "wrong_ms": 0,
+     "result": "late"
+    },
+    {
+     "cents": 9.2,
+     "settle_ms": 60.0,
+     "wrong_ms": 0,
+     "result": "late"
+    },
+    {
+     "cents": 13.6,
+     "settle_ms": 0.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    }
+   ],
+   "held": {
+    "cents": 12.4,
+    "off_db": -23.2
+   },
+   "held_spl_db": 79.51,
+   "pm": 10000.0
+  },
+  {
+   "note": "A#3",
+   "midi": 58,
+   "vel": 0.6666666666666666,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 4.6,
+     "settle_ms": 109.0,
+     "wrong_ms": 0,
+     "result": "late"
+    },
+    {
+     "cents": 2.0,
+     "settle_ms": 28.0,
+     "wrong_ms": 3,
+     "result": "ok"
+    },
+    {
+     "cents": 5.1,
+     "settle_ms": 28.0,
+     "wrong_ms": 4,
+     "result": "ok"
+    }
+   ],
+   "held": {
+    "cents": 4.2,
+    "off_db": -20.5
+   },
+   "held_spl_db": 80.73,
+   "pm": 11500.0
+  },
+  {
+   "note": "A#3",
+   "midi": 58,
+   "vel": 0.6666666666666666,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -33.3,
+     "settle_ms": 33.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": -48.4,
+     "settle_ms": NaN,
+     "wrong_ms": 10,
+     "result": "late"
+    },
+    {
+     "cents": -39.2,
+     "settle_ms": 133.0,
+     "wrong_ms": 0,
+     "result": "late"
+    }
+   ],
+   "held": {
+    "cents": 539.2,
+    "off_db": 14.3
+   },
+   "held_spl_db": 32.94,
+   "pm": 13000.0
+  },
+  {
+   "note": "A#3",
+   "midi": 58,
+   "vel": 0.6666666666666666,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": 303.1,
+    "off_db": 14.3
+   },
+   "held_spl_db": 32.53,
+   "pm": 15000.0
+  },
+  {
+   "note": "A#3",
+   "midi": 58,
+   "vel": 0.6666666666666666,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": 196.3,
+    "off_db": 13.4
+   },
+   "held_spl_db": 32.96,
+   "pm": 18000.0
+  },
+  {
+   "note": "A#3",
+   "midi": 58,
+   "vel": 0.6666666666666666,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": 171.0,
+    "off_db": 16.0
+   },
+   "held_spl_db": 33.77,
+   "pm": 22000.0
+  },
+  {
+   "note": "A#3",
+   "midi": 58,
+   "vel": 1.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -54.0,
+     "settle_ms": 94.0,
+     "wrong_ms": 57,
+     "result": "late"
+    },
+    {
+     "cents": -53.0,
+     "settle_ms": 84.0,
+     "wrong_ms": 46,
+     "result": "late"
+    },
+    {
+     "cents": -52.9,
+     "settle_ms": 49.0,
+     "wrong_ms": 1,
+     "result": "ok"
+    }
+   ],
+   "held": {
+    "cents": 1070.0,
+    "off_db": 22.4
+   },
+   "held_spl_db": 81.91,
+   "pm": 6000.0
+  },
+  {
+   "note": "A#3",
+   "midi": 58,
+   "vel": 1.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -63.8,
+     "settle_ms": NaN,
+     "wrong_ms": 10,
+     "result": "wrong"
+    },
+    {
+     "cents": -63.5,
+     "settle_ms": NaN,
+     "wrong_ms": 5,
+     "result": "wrong"
+    },
+    {
+     "cents": -63.6,
+     "settle_ms": NaN,
+     "wrong_ms": 8,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": 1872.0,
+    "off_db": -22.0
+   },
+   "held_spl_db": 79.68,
+   "pm": 8000.0
+  },
+  {
+   "note": "A#3",
+   "midi": 58,
+   "vel": 1.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -10.0,
+     "settle_ms": 162.0,
+     "wrong_ms": 53,
+     "result": "late"
+    },
+    {
+     "cents": 16.0,
+     "settle_ms": 79.0,
+     "wrong_ms": 0,
+     "result": "late"
+    },
+    {
+     "cents": -13.8,
+     "settle_ms": 48.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    }
+   ],
+   "held": {
+    "cents": 15.4,
+    "off_db": -20.9
+   },
+   "held_spl_db": 79.7,
+   "pm": 10000.0
+  },
+  {
+   "note": "A#3",
+   "midi": 58,
+   "vel": 1.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 9.1,
+     "settle_ms": 80.0,
+     "wrong_ms": 0,
+     "result": "late"
+    },
+    {
+     "cents": 8.3,
+     "settle_ms": 101.0,
+     "wrong_ms": 0,
+     "result": "late"
+    },
+    {
+     "cents": 9.0,
+     "settle_ms": 0.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    }
+   ],
+   "held": {
+    "cents": 7.7,
+    "off_db": -27.8
+   },
+   "held_spl_db": 81.01,
+   "pm": 11500.0
+  },
+  {
+   "note": "A#3",
+   "midi": 58,
+   "vel": 1.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 1906.9,
+     "settle_ms": 33.0,
+     "wrong_ms": 0,
+     "result": "wrong"
+    },
+    {
+     "cents": 1908.9,
+     "settle_ms": 33.0,
+     "wrong_ms": 0,
+     "result": "wrong"
+    },
+    {
+     "cents": 1905.0,
+     "settle_ms": 33.0,
+     "wrong_ms": 0,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": 683.4,
+    "off_db": 14.2
+   },
+   "held_spl_db": 34.5,
+   "pm": 13000.0
+  },
+  {
+   "note": "A#3",
+   "midi": 58,
+   "vel": 1.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": 370.8,
+    "off_db": 17.9
+   },
+   "held_spl_db": 33.29,
+   "pm": 15000.0
+  },
+  {
+   "note": "A#3",
+   "midi": 58,
+   "vel": 1.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": 232.6,
+    "off_db": 13.8
+   },
+   "held_spl_db": 33.45,
+   "pm": 18000.0
+  },
+  {
+   "note": "A#3",
+   "midi": 58,
+   "vel": 1.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": 183.5,
+    "off_db": 14.5
+   },
+   "held_spl_db": 34.18,
+   "pm": 22000.0
+  },
+  {
+   "note": "D#4",
+   "midi": 63,
+   "vel": 0.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 1910.4,
+     "settle_ms": NaN,
+     "wrong_ms": 227,
+     "result": "wrong"
+    },
+    {
+     "cents": 1910.2,
+     "settle_ms": NaN,
+     "wrong_ms": 227,
+     "result": "wrong"
+    },
+    {
+     "cents": 1910.2,
+     "settle_ms": NaN,
+     "wrong_ms": 226,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": 1907.2,
+    "off_db": -24.4
+   },
+   "held_spl_db": 77.24,
+   "pm": 6000.0
+  },
+  {
+   "note": "D#4",
+   "midi": 63,
+   "vel": 0.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 1217.0,
+     "settle_ms": 60.0,
+     "wrong_ms": 28,
+     "result": "wrong"
+    },
+    {
+     "cents": 1216.9,
+     "settle_ms": 51.0,
+     "wrong_ms": 37,
+     "result": "wrong"
+    },
+    {
+     "cents": 1216.9,
+     "settle_ms": 51.0,
+     "wrong_ms": 37,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": 1215.5,
+    "off_db": -22.0
+   },
+   "held_spl_db": 76.95,
+   "pm": 8000.0
+  },
+  {
+   "note": "D#4",
+   "midi": 63,
+   "vel": 0.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 1195.2,
+     "settle_ms": 36.0,
+     "wrong_ms": 0,
+     "result": "wrong"
+    },
+    {
+     "cents": 1195.3,
+     "settle_ms": 36.0,
+     "wrong_ms": 0,
+     "result": "wrong"
+    },
+    {
+     "cents": 1195.5,
+     "settle_ms": 36.0,
+     "wrong_ms": 0,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": 1192.5,
+    "off_db": -18.9
+   },
+   "held_spl_db": 77.23,
+   "pm": 10000.0
+  },
+  {
+   "note": "D#4",
+   "midi": 63,
+   "vel": 0.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 8.1,
+     "settle_ms": 48.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": 8.1,
+     "settle_ms": 45.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": 8.2,
+     "settle_ms": 45.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    }
+   ],
+   "held": {
+    "cents": 6.3,
+    "off_db": -22.3
+   },
+   "held_spl_db": 79.74,
+   "pm": 11500.0
+  },
+  {
+   "note": "D#4",
+   "midi": 63,
+   "vel": 0.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -3.1,
+     "settle_ms": 33.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": 1886.1,
+     "settle_ms": 33.0,
+     "wrong_ms": 0,
+     "result": "wrong"
+    },
+    {
+     "cents": -2.6,
+     "settle_ms": 33.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    }
+   ],
+   "held": {
+    "cents": -5.1,
+    "off_db": -23.0
+   },
+   "held_spl_db": 80.46,
+   "pm": 13000.0
+  },
+  {
+   "note": "D#4",
+   "midi": 63,
+   "vel": 0.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": 190.1,
+    "off_db": 18.3
+   },
+   "held_spl_db": 32.39,
+   "pm": 15000.0
+  },
+  {
+   "note": "D#4",
+   "midi": 63,
+   "vel": 0.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": 125.0,
+    "off_db": 16.1
+   },
+   "held_spl_db": 32.73,
+   "pm": 18000.0
+  },
+  {
+   "note": "D#4",
+   "midi": 63,
+   "vel": 0.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": 58.6,
+    "off_db": 15.4
+   },
+   "held_spl_db": 33.42,
+   "pm": 22000.0
+  },
+  {
+   "note": "D#4",
+   "midi": 63,
+   "vel": 0.3333333333333333,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 1908.0,
+     "settle_ms": NaN,
+     "wrong_ms": 227,
+     "result": "wrong"
+    },
+    {
+     "cents": 1908.0,
+     "settle_ms": NaN,
+     "wrong_ms": 229,
+     "result": "wrong"
+    },
+    {
+     "cents": 1908.0,
+     "settle_ms": NaN,
+     "wrong_ms": 226,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": 1900.6,
+    "off_db": -2.6
+   },
+   "held_spl_db": 76.92,
+   "pm": 6000.0
+  },
+  {
+   "note": "D#4",
+   "midi": 63,
+   "vel": 0.3333333333333333,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 1214.8,
+     "settle_ms": 55.0,
+     "wrong_ms": 21,
+     "result": "wrong"
+    },
+    {
+     "cents": 1215.0,
+     "settle_ms": 49.0,
+     "wrong_ms": 33,
+     "result": "wrong"
+    },
+    {
+     "cents": 1215.0,
+     "settle_ms": 49.0,
+     "wrong_ms": 35,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": 1212.7,
+    "off_db": -41.1
+   },
+   "held_spl_db": 76.66,
+   "pm": 8000.0
+  },
+  {
+   "note": "D#4",
+   "midi": 63,
+   "vel": 0.3333333333333333,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 15.8,
+     "settle_ms": 51.0,
+     "wrong_ms": 0,
+     "result": "late"
+    },
+    {
+     "cents": 1190.6,
+     "settle_ms": 56.0,
+     "wrong_ms": 0,
+     "result": "wrong"
+    },
+    {
+     "cents": 15.9,
+     "settle_ms": 48.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    }
+   ],
+   "held": {
+    "cents": 1188.0,
+    "off_db": -12.2
+   },
+   "held_spl_db": 77.27,
+   "pm": 10000.0
+  },
+  {
+   "note": "D#4",
+   "midi": 63,
+   "vel": 0.3333333333333333,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 6.0,
+     "settle_ms": 54.0,
+     "wrong_ms": 0,
+     "result": "late"
+    },
+    {
+     "cents": 6.0,
+     "settle_ms": 48.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": 6.0,
+     "settle_ms": 48.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    }
+   ],
+   "held": {
+    "cents": 3.9,
+    "off_db": -22.0
+   },
+   "held_spl_db": 79.58,
+   "pm": 11500.0
+  },
+  {
+   "note": "D#4",
+   "midi": 63,
+   "vel": 0.3333333333333333,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -23.2,
+     "settle_ms": 33.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "cents": -27.0,
+     "settle_ms": 33.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    }
+   ],
+   "held": {
+    "cents": 443.7,
+    "off_db": 13.8
+   },
+   "held_spl_db": 32.05,
+   "pm": 13000.0
+  },
+  {
+   "note": "D#4",
+   "midi": 63,
+   "vel": 0.3333333333333333,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": 162.8,
+    "off_db": 18.5
+   },
+   "held_spl_db": 31.99,
+   "pm": 15000.0
+  },
+  {
+   "note": "D#4",
+   "midi": 63,
+   "vel": 0.3333333333333333,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": 106.1,
+    "off_db": 16.9
+   },
+   "held_spl_db": 32.42,
+   "pm": 18000.0
+  },
+  {
+   "note": "D#4",
+   "midi": 63,
+   "vel": 0.3333333333333333,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": 58.6,
+    "off_db": 15.4
+   },
+   "held_spl_db": 33.16,
+   "pm": 22000.0
+  },
+  {
+   "note": "D#4",
+   "midi": 63,
+   "vel": 0.6666666666666666,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 1912.0,
+     "settle_ms": NaN,
+     "wrong_ms": 227,
+     "result": "wrong"
+    },
+    {
+     "cents": 1912.0,
+     "settle_ms": NaN,
+     "wrong_ms": 227,
+     "result": "wrong"
+    },
+    {
+     "cents": 1912.0,
+     "settle_ms": NaN,
+     "wrong_ms": 226,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": 1906.8,
+    "off_db": -5.4
+   },
+   "held_spl_db": 77.51,
+   "pm": 6000.0
+  },
+  {
+   "note": "D#4",
+   "midi": 63,
+   "vel": 0.6666666666666666,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 1217.2,
+     "settle_ms": 61.0,
+     "wrong_ms": 31,
+     "result": "wrong"
+    },
+    {
+     "cents": 1217.5,
+     "settle_ms": 53.0,
+     "wrong_ms": 40,
+     "result": "wrong"
+    },
+    {
+     "cents": 1217.3,
+     "settle_ms": 50.0,
+     "wrong_ms": 38,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": 1217.5,
+    "off_db": -18.7
+   },
+   "held_spl_db": 77.19,
+   "pm": 8000.0
+  },
+  {
+   "note": "D#4",
+   "midi": 63,
+   "vel": 0.6666666666666666,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 1197.7,
+     "settle_ms": 35.0,
+     "wrong_ms": 0,
+     "result": "wrong"
+    },
+    {
+     "cents": 1197.7,
+     "settle_ms": 35.0,
+     "wrong_ms": 18,
+     "result": "wrong"
+    },
+    {
+     "cents": 1197.9,
+     "settle_ms": 35.0,
+     "wrong_ms": 18,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": 1195.5,
+    "off_db": -25.4
+   },
+   "held_spl_db": 77.57,
+   "pm": 10000.0
+  },
+  {
+   "note": "D#4",
+   "midi": 63,
+   "vel": 0.6666666666666666,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 9.9,
+     "settle_ms": 48.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": 10.0,
+     "settle_ms": 45.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": 9.9,
+     "settle_ms": 45.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    }
+   ],
+   "held": {
+    "cents": 8.3,
+    "off_db": -22.2
+   },
+   "held_spl_db": 79.88,
+   "pm": 11500.0
+  },
+  {
+   "note": "D#4",
+   "midi": 63,
+   "vel": 0.6666666666666666,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -0.3,
+     "settle_ms": 33.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": -0.2,
+     "settle_ms": 32.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": -0.2,
+     "settle_ms": 32.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    }
+   ],
+   "held": {
+    "cents": -2.6,
+    "off_db": -32.1
+   },
+   "held_spl_db": 80.67,
+   "pm": 13000.0
+  },
+  {
+   "note": "D#4",
+   "midi": 63,
+   "vel": 0.6666666666666666,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": 270.5,
+    "off_db": 19.8
+   },
+   "held_spl_db": 32.76,
+   "pm": 15000.0
+  },
+  {
+   "note": "D#4",
+   "midi": 63,
+   "vel": 0.6666666666666666,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": 124.9,
+    "off_db": 16.3
+   },
+   "held_spl_db": 33.0,
+   "pm": 18000.0
+  },
+  {
+   "note": "D#4",
+   "midi": 63,
+   "vel": 0.6666666666666666,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": 58.5,
+    "off_db": 15.3
+   },
+   "held_spl_db": 33.65,
+   "pm": 22000.0
+  },
+  {
+   "note": "D#4",
+   "midi": 63,
+   "vel": 1.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 1916.0,
+     "settle_ms": NaN,
+     "wrong_ms": 227,
+     "result": "wrong"
+    },
+    {
+     "cents": 1916.1,
+     "settle_ms": NaN,
+     "wrong_ms": 229,
+     "result": "wrong"
+    },
+    {
+     "cents": 1916.0,
+     "settle_ms": NaN,
+     "wrong_ms": 226,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": 1915.2,
+    "off_db": -36.4
+   },
+   "held_spl_db": 78.2,
+   "pm": 6000.0
+  },
+  {
+   "note": "D#4",
+   "midi": 63,
+   "vel": 1.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -7.0,
+     "settle_ms": 79.0,
+     "wrong_ms": 51,
+     "result": "late"
+    },
+    {
+     "cents": -6.8,
+     "settle_ms": 63.0,
+     "wrong_ms": 34,
+     "result": "late"
+    },
+    {
+     "cents": -6.8,
+     "settle_ms": 58.0,
+     "wrong_ms": 29,
+     "result": "late"
+    }
+   ],
+   "held": {
+    "cents": 653.9,
+    "off_db": 31.9
+   },
+   "held_spl_db": 79.23,
+   "pm": 8000.0
+  },
+  {
+   "note": "D#4",
+   "midi": 63,
+   "vel": 1.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 1204.9,
+     "settle_ms": 41.0,
+     "wrong_ms": 3,
+     "result": "wrong"
+    },
+    {
+     "cents": 1204.8,
+     "settle_ms": 48.0,
+     "wrong_ms": 7,
+     "result": "wrong"
+    },
+    {
+     "cents": 1204.9,
+     "settle_ms": 45.0,
+     "wrong_ms": 7,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": 1202.6,
+    "off_db": -21.4
+   },
+   "held_spl_db": 78.43,
+   "pm": 10000.0
+  },
+  {
+   "note": "D#4",
+   "midi": 63,
+   "vel": 1.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 1185.3,
+     "settle_ms": 36.0,
+     "wrong_ms": 0,
+     "result": "wrong"
+    },
+    {
+     "cents": 1184.7,
+     "settle_ms": 56.0,
+     "wrong_ms": 3,
+     "result": "wrong"
+    },
+    {
+     "cents": 1185.1,
+     "settle_ms": 36.0,
+     "wrong_ms": 1,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": 1182.8,
+    "off_db": -9.4
+   },
+   "held_spl_db": 79.67,
+   "pm": 11500.0
+  },
+  {
+   "note": "D#4",
+   "midi": 63,
+   "vel": 1.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 5.5,
+     "settle_ms": 48.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": 5.4,
+     "settle_ms": 42.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": 5.5,
+     "settle_ms": 42.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    }
+   ],
+   "held": {
+    "cents": 3.7,
+    "off_db": -22.2
+   },
+   "held_spl_db": 81.08,
+   "pm": 13000.0
+  },
+  {
+   "note": "D#4",
+   "midi": 63,
+   "vel": 1.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 1887.6,
+     "settle_ms": 33.0,
+     "wrong_ms": 0,
+     "result": "wrong"
+    },
+    {
+     "cents": -16.1,
+     "settle_ms": 33.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": 1879.6,
+     "settle_ms": 33.0,
+     "wrong_ms": 0,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": 601.0,
+    "off_db": 19.3
+   },
+   "held_spl_db": 33.95,
+   "pm": 15000.0
+  },
+  {
+   "note": "D#4",
+   "midi": 63,
+   "vel": 1.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": 162.6,
+    "off_db": 18.4
+   },
+   "held_spl_db": 33.81,
+   "pm": 18000.0
+  },
+  {
+   "note": "D#4",
+   "midi": 63,
+   "vel": 1.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": 57.9,
+    "off_db": 15.5
+   },
+   "held_spl_db": 34.31,
+   "pm": 22000.0
+  },
+  {
+   "note": "E4",
+   "midi": 64,
+   "vel": 0.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 1877.0,
+     "settle_ms": NaN,
+     "wrong_ms": 227,
+     "result": "wrong"
+    },
+    {
+     "cents": 1877.0,
+     "settle_ms": NaN,
+     "wrong_ms": 227,
+     "result": "wrong"
+    },
+    {
+     "cents": 1876.9,
+     "settle_ms": NaN,
+     "wrong_ms": 226,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": 1873.5,
+    "off_db": -19.5
+   },
+   "held_spl_db": 79.18,
+   "pm": 6000.0
+  },
+  {
+   "note": "E4",
+   "midi": 64,
+   "vel": 0.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -29.4,
+     "settle_ms": 44.0,
+     "wrong_ms": 9,
+     "result": "ok"
+    },
+    {
+     "cents": 1173.1,
+     "settle_ms": NaN,
+     "wrong_ms": 163,
+     "result": "wrong"
+    },
+    {
+     "cents": 1172.0,
+     "settle_ms": NaN,
+     "wrong_ms": 100,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": 1170.8,
+    "off_db": -22.0
+   },
+   "held_spl_db": 79.15,
+   "pm": 8000.0
+  },
+  {
+   "note": "E4",
+   "midi": 64,
+   "vel": 0.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -11.6,
+     "settle_ms": 41.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": -11.7,
+     "settle_ms": 78.0,
+     "wrong_ms": 0,
+     "result": "late"
+    },
+    {
+     "cents": -11.7,
+     "settle_ms": 78.0,
+     "wrong_ms": 0,
+     "result": "late"
+    }
+   ],
+   "held": {
+    "cents": -13.3,
+    "off_db": -22.6
+   },
+   "held_spl_db": 79.46,
+   "pm": 10000.0
+  },
+  {
+   "note": "E4",
+   "midi": 64,
+   "vel": 0.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -22.3,
+     "settle_ms": 44.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": -22.5,
+     "settle_ms": 41.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": -22.4,
+     "settle_ms": 41.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    }
+   ],
+   "held": {
+    "cents": -25.6,
+    "off_db": -22.7
+   },
+   "held_spl_db": 80.37,
+   "pm": 11500.0
+  },
+  {
+   "note": "E4",
+   "midi": 64,
+   "vel": 0.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -35.2,
+     "settle_ms": 33.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": -35.4,
+     "settle_ms": 33.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": -35.2,
+     "settle_ms": 33.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    }
+   ],
+   "held": {
+    "cents": -38.4,
+    "off_db": -31.7
+   },
+   "held_spl_db": 81.13,
+   "pm": 13000.0
+  },
+  {
+   "note": "E4",
+   "midi": 64,
+   "vel": 0.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": 245.9,
+    "off_db": 17.9
+   },
+   "held_spl_db": 32.27,
+   "pm": 15000.0
+  },
+  {
+   "note": "E4",
+   "midi": 64,
+   "vel": 0.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": 89.1,
+    "off_db": 15.1
+   },
+   "held_spl_db": 32.58,
+   "pm": 18000.0
+  },
+  {
+   "note": "E4",
+   "midi": 64,
+   "vel": 0.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": 43.4,
+    "off_db": 14.5
+   },
+   "held_spl_db": 33.32,
+   "pm": 22000.0
+  },
+  {
+   "note": "E4",
+   "midi": 64,
+   "vel": 0.3333333333333333,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 1875.2,
+     "settle_ms": NaN,
+     "wrong_ms": 227,
+     "result": "wrong"
+    },
+    {
+     "cents": 1875.2,
+     "settle_ms": NaN,
+     "wrong_ms": 227,
+     "result": "wrong"
+    },
+    {
+     "cents": 1875.2,
+     "settle_ms": NaN,
+     "wrong_ms": 226,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": 1871.2,
+    "off_db": -22.9
+   },
+   "held_spl_db": 78.9,
+   "pm": 6000.0
+  },
+  {
+   "note": "E4",
+   "midi": 64,
+   "vel": 0.3333333333333333,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 1170.7,
+     "settle_ms": NaN,
+     "wrong_ms": 171,
+     "result": "wrong"
+    },
+    {
+     "cents": 1170.7,
+     "settle_ms": NaN,
+     "wrong_ms": 210,
+     "result": "wrong"
+    },
+    {
+     "cents": 1170.7,
+     "settle_ms": NaN,
+     "wrong_ms": 199,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": 1168.3,
+    "off_db": -43.9
+   },
+   "held_spl_db": 78.94,
+   "pm": 8000.0
+  },
+  {
+   "note": "E4",
+   "midi": 64,
+   "vel": 0.3333333333333333,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -13.7,
+     "settle_ms": 41.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": -13.6,
+     "settle_ms": 54.0,
+     "wrong_ms": 0,
+     "result": "late"
+    },
+    {
+     "cents": -13.6,
+     "settle_ms": 50.0,
+     "wrong_ms": 0,
+     "result": "late"
+    }
+   ],
+   "held": {
+    "cents": -15.3,
+    "off_db": -19.8
+   },
+   "held_spl_db": 79.3,
+   "pm": 10000.0
+  },
+  {
+   "note": "E4",
+   "midi": 64,
+   "vel": 0.3333333333333333,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -25.1,
+     "settle_ms": 50.0,
+     "wrong_ms": 0,
+     "result": "late"
+    },
+    {
+     "cents": -25.0,
+     "settle_ms": 44.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": -25.1,
+     "settle_ms": 44.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    }
+   ],
+   "held": {
+    "cents": -27.6,
+    "off_db": -21.5
+   },
+   "held_spl_db": 80.2,
+   "pm": 11500.0
+  },
+  {
+   "note": "E4",
+   "midi": 64,
+   "vel": 0.3333333333333333,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -55.4,
+     "settle_ms": 100.0,
+     "wrong_ms": 0,
+     "result": "late"
+    },
+    {
+     "cents": -21.4,
+     "settle_ms": 33.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": -24.2,
+     "settle_ms": 33.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    }
+   ],
+   "held": {
+    "cents": 562.7,
+    "off_db": 19.5
+   },
+   "held_spl_db": 32.05,
+   "pm": 13000.0
+  },
+  {
+   "note": "E4",
+   "midi": 64,
+   "vel": 0.3333333333333333,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": 177.8,
+    "off_db": 17.8
+   },
+   "held_spl_db": 31.86,
+   "pm": 15000.0
+  },
+  {
+   "note": "E4",
+   "midi": 64,
+   "vel": 0.3333333333333333,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": 42.8,
+    "off_db": 14.6
+   },
+   "held_spl_db": 32.29,
+   "pm": 18000.0
+  },
+  {
+   "note": "E4",
+   "midi": 64,
+   "vel": 0.3333333333333333,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": 43.5,
+    "off_db": 14.5
+   },
+   "held_spl_db": 33.07,
+   "pm": 22000.0
+  },
+  {
+   "note": "E4",
+   "midi": 64,
+   "vel": 0.6666666666666666,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 1878.9,
+     "settle_ms": NaN,
+     "wrong_ms": 227,
+     "result": "wrong"
+    },
+    {
+     "cents": 1878.9,
+     "settle_ms": NaN,
+     "wrong_ms": 227,
+     "result": "wrong"
+    },
+    {
+     "cents": 1878.9,
+     "settle_ms": NaN,
+     "wrong_ms": 226,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": 1876.1,
+    "off_db": -24.4
+   },
+   "held_spl_db": 79.47,
+   "pm": 6000.0
+  },
+  {
+   "note": "E4",
+   "midi": 64,
+   "vel": 0.6666666666666666,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -54.1,
+     "settle_ms": 147.0,
+     "wrong_ms": 114,
+     "result": "late"
+    },
+    {
+     "cents": 1168.4,
+     "settle_ms": 174.0,
+     "wrong_ms": 0,
+     "result": "wrong"
+    },
+    {
+     "cents": -49.2,
+     "settle_ms": 32.0,
+     "wrong_ms": 8,
+     "result": "ok"
+    }
+   ],
+   "held": {
+    "cents": 1173.4,
+    "off_db": -21.4
+   },
+   "held_spl_db": 79.35,
+   "pm": 8000.0
+  },
+  {
+   "note": "E4",
+   "midi": 64,
+   "vel": 0.6666666666666666,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -9.7,
+     "settle_ms": 48.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": 1154.3,
+     "settle_ms": NaN,
+     "wrong_ms": 197,
+     "result": "wrong"
+    },
+    {
+     "cents": -9.8,
+     "settle_ms": 38.0,
+     "wrong_ms": 5,
+     "result": "ok"
+    }
+   ],
+   "held": {
+    "cents": -11.1,
+    "off_db": -21.8
+   },
+   "held_spl_db": 79.63,
+   "pm": 10000.0
+  },
+  {
+   "note": "E4",
+   "midi": 64,
+   "vel": 0.6666666666666666,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -19.7,
+     "settle_ms": 41.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": -19.7,
+     "settle_ms": 41.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": -19.8,
+     "settle_ms": 41.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    }
+   ],
+   "held": {
+    "cents": -21.6,
+    "off_db": -25.0
+   },
+   "held_spl_db": 80.56,
+   "pm": 11500.0
+  },
+  {
+   "note": "E4",
+   "midi": 64,
+   "vel": 0.6666666666666666,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -31.6,
+     "settle_ms": 33.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": -31.5,
+     "settle_ms": 32.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": -31.5,
+     "settle_ms": 32.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    }
+   ],
+   "held": {
+    "cents": -34.8,
+    "off_db": -22.3
+   },
+   "held_spl_db": 81.37,
+   "pm": 13000.0
+  },
+  {
+   "note": "E4",
+   "midi": 64,
+   "vel": 0.6666666666666666,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": 343.2,
+    "off_db": 18.5
+   },
+   "held_spl_db": 32.76,
+   "pm": 15000.0
+  },
+  {
+   "note": "E4",
+   "midi": 64,
+   "vel": 0.6666666666666666,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": 79.7,
+    "off_db": 16.4
+   },
+   "held_spl_db": 32.92,
+   "pm": 18000.0
+  },
+  {
+   "note": "E4",
+   "midi": 64,
+   "vel": 0.6666666666666666,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": 62.0,
+    "off_db": 15.4
+   },
+   "held_spl_db": 33.59,
+   "pm": 22000.0
+  },
+  {
+   "note": "E4",
+   "midi": 64,
+   "vel": 1.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 1883.1,
+     "settle_ms": NaN,
+     "wrong_ms": 227,
+     "result": "wrong"
+    },
+    {
+     "cents": 1883.2,
+     "settle_ms": NaN,
+     "wrong_ms": 227,
+     "result": "wrong"
+    },
+    {
+     "cents": 1883.1,
+     "settle_ms": NaN,
+     "wrong_ms": 226,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": 1879.9,
+    "off_db": -13.6
+   },
+   "held_spl_db": 80.22,
+   "pm": 6000.0
+  },
+  {
+   "note": "E4",
+   "midi": 64,
+   "vel": 1.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 1860.0,
+     "settle_ms": NaN,
+     "wrong_ms": 226,
+     "result": "wrong"
+    },
+    {
+     "cents": 1860.0,
+     "settle_ms": NaN,
+     "wrong_ms": 226,
+     "result": "wrong"
+    },
+    {
+     "cents": 1860.1,
+     "settle_ms": NaN,
+     "wrong_ms": 223,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": 1856.0,
+    "off_db": -21.5
+   },
+   "held_spl_db": 80.92,
+   "pm": 8000.0
+  },
+  {
+   "note": "E4",
+   "midi": 64,
+   "vel": 1.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 1162.3,
+     "settle_ms": NaN,
+     "wrong_ms": 202,
+     "result": "wrong"
+    },
+    {
+     "cents": 1162.3,
+     "settle_ms": NaN,
+     "wrong_ms": 204,
+     "result": "wrong"
+    },
+    {
+     "cents": 1162.3,
+     "settle_ms": NaN,
+     "wrong_ms": 203,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": 1160.3,
+    "off_db": -32.6
+   },
+   "held_spl_db": 81.11,
+   "pm": 10000.0
+  },
+  {
+   "note": "E4",
+   "midi": 64,
+   "vel": 1.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -13.6,
+     "settle_ms": 38.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": -13.7,
+     "settle_ms": 75.0,
+     "wrong_ms": 0,
+     "result": "late"
+    },
+    {
+     "cents": 1145.8,
+     "settle_ms": NaN,
+     "wrong_ms": 108,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": -15.1,
+    "off_db": -20.3
+   },
+   "held_spl_db": 81.01,
+   "pm": 11500.0
+  },
+  {
+   "note": "E4",
+   "midi": 64,
+   "vel": 1.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -23.5,
+     "settle_ms": 41.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": -23.4,
+     "settle_ms": 38.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": -23.4,
+     "settle_ms": 38.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    }
+   ],
+   "held": {
+    "cents": -25.4,
+    "off_db": -23.4
+   },
+   "held_spl_db": 81.84,
+   "pm": 13000.0
+  },
+  {
+   "note": "E4",
+   "midi": 64,
+   "vel": 1.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -39.0,
+     "settle_ms": 33.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": -39.0,
+     "settle_ms": 33.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": -39.0,
+     "settle_ms": 33.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    }
+   ],
+   "held": {
+    "cents": -41.6,
+    "off_db": -21.8
+   },
+   "held_spl_db": 82.77,
+   "pm": 15000.0
+  },
+  {
+   "note": "E4",
+   "midi": 64,
+   "vel": 1.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": 177.7,
+    "off_db": 17.8
+   },
+   "held_spl_db": 33.93,
+   "pm": 18000.0
+  },
+  {
+   "note": "E4",
+   "midi": 64,
+   "vel": 1.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": 52.3,
+    "off_db": 15.8
+   },
+   "held_spl_db": 34.36,
+   "pm": 22000.0
+  },
+  {
+   "note": "G5",
+   "midi": 79,
+   "vel": 0.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 802.8,
+     "settle_ms": NaN,
+     "wrong_ms": 224,
+     "result": "wrong"
+    },
+    {
+     "cents": 802.8,
+     "settle_ms": NaN,
+     "wrong_ms": 224,
+     "result": "wrong"
+    },
+    {
+     "cents": 15.2,
+     "settle_ms": 75.0,
+     "wrong_ms": 42,
+     "result": "late"
+    }
+   ],
+   "held": {
+    "cents": 801.7,
+    "off_db": -24.4
+   },
+   "held_spl_db": 75.33,
+   "pm": 6000.0
+  },
+  {
+   "note": "G5",
+   "midi": 79,
+   "vel": 0.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 778.3,
+     "settle_ms": NaN,
+     "wrong_ms": 224,
+     "result": "wrong"
+    },
+    {
+     "cents": 8.1,
+     "settle_ms": 49.0,
+     "wrong_ms": 18,
+     "result": "ok"
+    },
+    {
+     "cents": 8.1,
+     "settle_ms": 41.0,
+     "wrong_ms": 8,
+     "result": "ok"
+    }
+   ],
+   "held": {
+    "cents": 776.0,
+    "off_db": -45.6
+   },
+   "held_spl_db": 76.25,
+   "pm": 8000.0
+  },
+  {
+   "note": "G5",
+   "midi": 79,
+   "vel": 0.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 748.1,
+     "settle_ms": NaN,
+     "wrong_ms": 222,
+     "result": "wrong"
+    },
+    {
+     "cents": 748.0,
+     "settle_ms": NaN,
+     "wrong_ms": 223,
+     "result": "wrong"
+    },
+    {
+     "cents": 748.1,
+     "settle_ms": NaN,
+     "wrong_ms": 220,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": 744.9,
+    "off_db": -17.1
+   },
+   "held_spl_db": 77.57,
+   "pm": 10000.0
+  },
+  {
+   "note": "G5",
+   "midi": 79,
+   "vel": 0.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": -103.6,
+    "off_db": 3.4
+   },
+   "held_spl_db": 75.2,
+   "pm": 11500.0
+  },
+  {
+   "note": "G5",
+   "midi": 79,
+   "vel": 0.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 739.0,
+     "settle_ms": NaN,
+     "wrong_ms": 54,
+     "result": "wrong"
+    },
+    {
+     "cents": 739.2,
+     "settle_ms": NaN,
+     "wrong_ms": 53,
+     "result": "wrong"
+    },
+    {
+     "cents": 739.1,
+     "settle_ms": NaN,
+     "wrong_ms": 53,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": 739.3,
+    "off_db": -27.5
+   },
+   "held_spl_db": 68.02,
+   "pm": 13000.0
+  },
+  {
+   "note": "G5",
+   "midi": 79,
+   "vel": 0.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -1168.0,
+     "settle_ms": NaN,
+     "wrong_ms": 175,
+     "result": "wrong"
+    },
+    {
+     "cents": -1166.2,
+     "settle_ms": NaN,
+     "wrong_ms": 185,
+     "result": "wrong"
+    },
+    {
+     "cents": -1174.5,
+     "settle_ms": NaN,
+     "wrong_ms": 178,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": 575.3,
+    "off_db": 27.3
+   },
+   "held_spl_db": 32.94,
+   "pm": 15000.0
+  },
+  {
+   "note": "G5",
+   "midi": 79,
+   "vel": 0.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": 425.5,
+    "off_db": 26.9
+   },
+   "held_spl_db": 33.13,
+   "pm": 18000.0
+  },
+  {
+   "note": "G5",
+   "midi": 79,
+   "vel": 0.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": 168.2,
+    "off_db": 21.4
+   },
+   "held_spl_db": 33.77,
+   "pm": 22000.0
+  },
+  {
+   "note": "G5",
+   "midi": 79,
+   "vel": 0.3333333333333333,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 805.9,
+     "settle_ms": NaN,
+     "wrong_ms": 226,
+     "result": "wrong"
+    },
+    {
+     "cents": 806.0,
+     "settle_ms": NaN,
+     "wrong_ms": 225,
+     "result": "wrong"
+    },
+    {
+     "cents": 805.9,
+     "settle_ms": NaN,
+     "wrong_ms": 222,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": 804.6,
+    "off_db": -39.0
+   },
+   "held_spl_db": 75.95,
+   "pm": 6000.0
+  },
+  {
+   "note": "G5",
+   "midi": 79,
+   "vel": 0.3333333333333333,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 11.0,
+     "settle_ms": 44.0,
+     "wrong_ms": 13,
+     "result": "ok"
+    },
+    {
+     "cents": 10.9,
+     "settle_ms": 38.0,
+     "wrong_ms": 5,
+     "result": "ok"
+    },
+    {
+     "cents": 10.8,
+     "settle_ms": 36.0,
+     "wrong_ms": 5,
+     "result": "ok"
+    }
+   ],
+   "held": {
+    "cents": 9.9,
+    "off_db": -28.5
+   },
+   "held_spl_db": 80.56,
+   "pm": 8000.0
+  },
+  {
+   "note": "G5",
+   "midi": 79,
+   "vel": 0.3333333333333333,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 755.1,
+     "settle_ms": NaN,
+     "wrong_ms": 223,
+     "result": "wrong"
+    },
+    {
+     "cents": 755.1,
+     "settle_ms": NaN,
+     "wrong_ms": 224,
+     "result": "wrong"
+    },
+    {
+     "cents": -3.4,
+     "settle_ms": 45.0,
+     "wrong_ms": 11,
+     "result": "ok"
+    }
+   ],
+   "held": {
+    "cents": 752.6,
+    "off_db": -20.8
+   },
+   "held_spl_db": 78.31,
+   "pm": 10000.0
+  },
+  {
+   "note": "G5",
+   "midi": 79,
+   "vel": 0.3333333333333333,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 732.9,
+     "settle_ms": NaN,
+     "wrong_ms": 213,
+     "result": "wrong"
+    },
+    {
+     "cents": 733.0,
+     "settle_ms": NaN,
+     "wrong_ms": 213,
+     "result": "wrong"
+    },
+    {
+     "cents": 732.8,
+     "settle_ms": NaN,
+     "wrong_ms": 211,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": 86.4,
+    "off_db": 51.3
+   },
+   "held_spl_db": 75.86,
+   "pm": 11500.0
+  },
+  {
+   "note": "G5",
+   "midi": 79,
+   "vel": 0.3333333333333333,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": -110.5,
+    "off_db": 3.1
+   },
+   "held_spl_db": 76.24,
+   "pm": 13000.0
+  },
+  {
+   "note": "G5",
+   "midi": 79,
+   "vel": 0.3333333333333333,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 734.4,
+     "settle_ms": NaN,
+     "wrong_ms": 209,
+     "result": "wrong"
+    },
+    {
+     "cents": 734.2,
+     "settle_ms": NaN,
+     "wrong_ms": 205,
+     "result": "wrong"
+    },
+    {
+     "cents": 734.4,
+     "settle_ms": NaN,
+     "wrong_ms": 201,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": 736.3,
+    "off_db": -17.3
+   },
+   "held_spl_db": 59.25,
+   "pm": 15000.0
+  },
+  {
+   "note": "G5",
+   "midi": 79,
+   "vel": 0.3333333333333333,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": 514.0,
+    "off_db": 25.0
+   },
+   "held_spl_db": 33.88,
+   "pm": 18000.0
+  },
+  {
+   "note": "G5",
+   "midi": 79,
+   "vel": 0.3333333333333333,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": 260.7,
+    "off_db": 23.7
+   },
+   "held_spl_db": 34.39,
+   "pm": 22000.0
+  },
+  {
+   "note": "G5",
+   "midi": 79,
+   "vel": 0.6666666666666666,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 809.9,
+     "settle_ms": NaN,
+     "wrong_ms": 126,
+     "result": "wrong"
+    },
+    {
+     "cents": 9.3,
+     "settle_ms": 156.0,
+     "wrong_ms": 17,
+     "result": "late"
+    },
+    {
+     "cents": 6.1,
+     "settle_ms": 203.0,
+     "wrong_ms": 68,
+     "result": "late"
+    }
+   ],
+   "held": {
+    "cents": 808.7,
+    "off_db": -42.4
+   },
+   "held_spl_db": 76.66,
+   "pm": 6000.0
+  },
+  {
+   "note": "G5",
+   "midi": 79,
+   "vel": 0.6666666666666666,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 13.6,
+     "settle_ms": 42.0,
+     "wrong_ms": 10,
+     "result": "ok"
+    },
+    {
+     "cents": 13.6,
+     "settle_ms": 38.0,
+     "wrong_ms": 6,
+     "result": "ok"
+    },
+    {
+     "cents": 13.6,
+     "settle_ms": 34.0,
+     "wrong_ms": 3,
+     "result": "ok"
+    }
+   ],
+   "held": {
+    "cents": 13.2,
+    "off_db": -21.4
+   },
+   "held_spl_db": 81.18,
+   "pm": 8000.0
+  },
+  {
+   "note": "G5",
+   "midi": 79,
+   "vel": 0.6666666666666666,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 1.7,
+     "settle_ms": 37.0,
+     "wrong_ms": 5,
+     "result": "ok"
+    },
+    {
+     "cents": 1.8,
+     "settle_ms": 35.0,
+     "wrong_ms": 3,
+     "result": "ok"
+    },
+    {
+     "cents": 1.8,
+     "settle_ms": 33.0,
+     "wrong_ms": 2,
+     "result": "ok"
+    }
+   ],
+   "held": {
+    "cents": 0.7,
+    "off_db": -22.4
+   },
+   "held_spl_db": 82.35,
+   "pm": 10000.0
+  },
+  {
+   "note": "G5",
+   "midi": 79,
+   "vel": 0.6666666666666666,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 744.9,
+     "settle_ms": NaN,
+     "wrong_ms": 221,
+     "result": "wrong"
+    },
+    {
+     "cents": 744.9,
+     "settle_ms": NaN,
+     "wrong_ms": 221,
+     "result": "wrong"
+    },
+    {
+     "cents": -8.9,
+     "settle_ms": 44.0,
+     "wrong_ms": 4,
+     "result": "ok"
+    }
+   ],
+   "held": {
+    "cents": 742.1,
+    "off_db": -31.0
+   },
+   "held_spl_db": 80.27,
+   "pm": 11500.0
+  },
+  {
+   "note": "G5",
+   "midi": 79,
+   "vel": 0.6666666666666666,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 724.4,
+     "settle_ms": NaN,
+     "wrong_ms": 208,
+     "result": "wrong"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": -12.2,
+    "off_db": 56.4
+   },
+   "held_spl_db": 77.13,
+   "pm": 13000.0
+  },
+  {
+   "note": "G5",
+   "midi": 79,
+   "vel": 0.6666666666666666,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": -126.3,
+    "off_db": 3.1
+   },
+   "held_spl_db": 77.57,
+   "pm": 15000.0
+  },
+  {
+   "note": "G5",
+   "midi": 79,
+   "vel": 0.6666666666666666,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 728.4,
+     "settle_ms": NaN,
+     "wrong_ms": 216,
+     "result": "wrong"
+    },
+    {
+     "cents": 728.5,
+     "settle_ms": NaN,
+     "wrong_ms": 216,
+     "result": "wrong"
+    },
+    {
+     "cents": 727.8,
+     "settle_ms": NaN,
+     "wrong_ms": 216,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": 585.2,
+    "off_db": 29.2
+   },
+   "held_spl_db": 35.41,
+   "pm": 18000.0
+  },
+  {
+   "note": "G5",
+   "midi": 79,
+   "vel": 0.6666666666666666,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": 434.9,
+    "off_db": 29.7
+   },
+   "held_spl_db": 35.34,
+   "pm": 22000.0
+  },
+  {
+   "note": "G5",
+   "midi": 79,
+   "vel": 1.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": null,
+   "held_spl_db": -86.02,
+   "pm": 6000.0
+  },
+  {
+   "note": "G5",
+   "midi": 79,
+   "vel": 1.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 796.1,
+     "settle_ms": NaN,
+     "wrong_ms": 223,
+     "result": "wrong"
+    },
+    {
+     "cents": 795.9,
+     "settle_ms": NaN,
+     "wrong_ms": 224,
+     "result": "wrong"
+    },
+    {
+     "cents": 7.0,
+     "settle_ms": 40.0,
+     "wrong_ms": 5,
+     "result": "ok"
+    }
+   ],
+   "held": {
+    "cents": 794.9,
+    "off_db": -18.7
+   },
+   "held_spl_db": 78.84,
+   "pm": 8000.0
+  },
+  {
+   "note": "G5",
+   "midi": 79,
+   "vel": 1.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 7.9,
+     "settle_ms": 32.0,
+     "wrong_ms": 1,
+     "result": "ok"
+    },
+    {
+     "cents": 7.9,
+     "settle_ms": 31.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": 8.0,
+     "settle_ms": 30.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    }
+   ],
+   "held": {
+    "cents": 7.2,
+    "off_db": -22.5
+   },
+   "held_spl_db": 83.44,
+   "pm": 10000.0
+  },
+  {
+   "note": "G5",
+   "midi": 79,
+   "vel": 1.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -0.7,
+     "settle_ms": 32.0,
+     "wrong_ms": 1,
+     "result": "ok"
+    },
+    {
+     "cents": -0.8,
+     "settle_ms": 31.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": -0.8,
+     "settle_ms": 30.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    }
+   ],
+   "held": {
+    "cents": -1.7,
+    "off_db": -21.9
+   },
+   "held_spl_db": 84.06,
+   "pm": 11500.0
+  },
+  {
+   "note": "G5",
+   "midi": 79,
+   "vel": 1.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -10.4,
+     "settle_ms": 36.0,
+     "wrong_ms": 3,
+     "result": "ok"
+    },
+    {
+     "cents": -10.4,
+     "settle_ms": 36.0,
+     "wrong_ms": 2,
+     "result": "ok"
+    },
+    {
+     "cents": -10.3,
+     "settle_ms": 34.0,
+     "wrong_ms": 2,
+     "result": "ok"
+    }
+   ],
+   "held": {
+    "cents": -11.5,
+    "off_db": -27.0
+   },
+   "held_spl_db": 84.17,
+   "pm": 13000.0
+  },
+  {
+   "note": "G5",
+   "midi": 79,
+   "vel": 1.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 718.9,
+     "settle_ms": NaN,
+     "wrong_ms": 208,
+     "result": "wrong"
+    },
+    {
+     "cents": 719.0,
+     "settle_ms": NaN,
+     "wrong_ms": 212,
+     "result": "wrong"
+    },
+    {
+     "cents": 718.9,
+     "settle_ms": NaN,
+     "wrong_ms": 197,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": 716.5,
+    "off_db": -26.1
+   },
+   "held_spl_db": 83.79,
+   "pm": 15000.0
+  },
+  {
+   "note": "G5",
+   "midi": 79,
+   "vel": 1.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": -142.6,
+    "off_db": 3.1
+   },
+   "held_spl_db": 79.62,
+   "pm": 18000.0
+  },
+  {
+   "note": "G5",
+   "midi": 79,
+   "vel": 1.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 716.4,
+     "settle_ms": NaN,
+     "wrong_ms": 216,
+     "result": "wrong"
+    },
+    {
+     "cents": 716.2,
+     "settle_ms": NaN,
+     "wrong_ms": 216,
+     "result": "wrong"
+    },
+    {
+     "cents": 717.1,
+     "settle_ms": NaN,
+     "wrong_ms": 216,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": 579.2,
+    "off_db": 28.9
+   },
+   "held_spl_db": 37.37,
+   "pm": 22000.0
+  },
+  {
+   "note": "G#5",
+   "midi": 80,
+   "vel": 0.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 774.6,
+     "settle_ms": NaN,
+     "wrong_ms": 226,
+     "result": "wrong"
+    },
+    {
+     "cents": 774.6,
+     "settle_ms": NaN,
+     "wrong_ms": 226,
+     "result": "wrong"
+    },
+    {
+     "cents": 774.6,
+     "settle_ms": NaN,
+     "wrong_ms": 223,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": 772.4,
+    "off_db": -37.6
+   },
+   "held_spl_db": 76.65,
+   "pm": 6000.0
+  },
+  {
+   "note": "G#5",
+   "midi": 80,
+   "vel": 0.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 742.7,
+     "settle_ms": NaN,
+     "wrong_ms": 224,
+     "result": "wrong"
+    },
+    {
+     "cents": 742.6,
+     "settle_ms": NaN,
+     "wrong_ms": 225,
+     "result": "wrong"
+    },
+    {
+     "cents": 742.8,
+     "settle_ms": NaN,
+     "wrong_ms": 224,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": 740.1,
+    "off_db": -25.8
+   },
+   "held_spl_db": 77.37,
+   "pm": 8000.0
+  },
+  {
+   "note": "G#5",
+   "midi": 80,
+   "vel": 0.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 707.2,
+     "settle_ms": NaN,
+     "wrong_ms": 224,
+     "result": "wrong"
+    },
+    {
+     "cents": 707.2,
+     "settle_ms": NaN,
+     "wrong_ms": 224,
+     "result": "wrong"
+    },
+    {
+     "cents": 707.1,
+     "settle_ms": NaN,
+     "wrong_ms": 223,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": 703.9,
+    "off_db": -24.5
+   },
+   "held_spl_db": 76.37,
+   "pm": 10000.0
+  },
+  {
+   "note": "G#5",
+   "midi": 80,
+   "vel": 0.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -511.6,
+     "settle_ms": NaN,
+     "wrong_ms": 216,
+     "result": "wrong"
+    },
+    {
+     "cents": -511.8,
+     "settle_ms": NaN,
+     "wrong_ms": 216,
+     "result": "wrong"
+    },
+    {
+     "cents": -511.7,
+     "settle_ms": NaN,
+     "wrong_ms": 216,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": 693.4,
+    "off_db": -6.9
+   },
+   "held_spl_db": 74.44,
+   "pm": 11500.0
+  },
+  {
+   "note": "G#5",
+   "midi": 80,
+   "vel": 0.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 693.0,
+     "settle_ms": NaN,
+     "wrong_ms": 222,
+     "result": "wrong"
+    },
+    {
+     "cents": 692.9,
+     "settle_ms": NaN,
+     "wrong_ms": 222,
+     "result": "wrong"
+    },
+    {
+     "cents": 693.0,
+     "settle_ms": NaN,
+     "wrong_ms": 222,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": 694.5,
+    "off_db": -17.5
+   },
+   "held_spl_db": 68.62,
+   "pm": 13000.0
+  },
+  {
+   "note": "G#5",
+   "midi": 80,
+   "vel": 0.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 695.2,
+     "settle_ms": NaN,
+     "wrong_ms": 180,
+     "result": "wrong"
+    },
+    {
+     "cents": 693.3,
+     "settle_ms": NaN,
+     "wrong_ms": 174,
+     "result": "wrong"
+    },
+    {
+     "cents": 693.7,
+     "settle_ms": NaN,
+     "wrong_ms": 177,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": 605.4,
+    "off_db": 25.1
+   },
+   "held_spl_db": 33.7,
+   "pm": 15000.0
+  },
+  {
+   "note": "G#5",
+   "midi": 80,
+   "vel": 0.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": 401.9,
+    "off_db": 28.6
+   },
+   "held_spl_db": 33.65,
+   "pm": 18000.0
+  },
+  {
+   "note": "G#5",
+   "midi": 80,
+   "vel": 0.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": 170.8,
+    "off_db": 21.8
+   },
+   "held_spl_db": 34.21,
+   "pm": 22000.0
+  },
+  {
+   "note": "G#5",
+   "midi": 80,
+   "vel": 0.3333333333333333,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 779.2,
+     "settle_ms": NaN,
+     "wrong_ms": 228,
+     "result": "wrong"
+    },
+    {
+     "cents": 779.2,
+     "settle_ms": NaN,
+     "wrong_ms": 227,
+     "result": "wrong"
+    },
+    {
+     "cents": 779.2,
+     "settle_ms": NaN,
+     "wrong_ms": 224,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": 777.4,
+    "off_db": -25.8
+   },
+   "held_spl_db": 77.25,
+   "pm": 6000.0
+  },
+  {
+   "note": "G#5",
+   "midi": 80,
+   "vel": 0.3333333333333333,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 748.9,
+     "settle_ms": NaN,
+     "wrong_ms": 224,
+     "result": "wrong"
+    },
+    {
+     "cents": 748.9,
+     "settle_ms": NaN,
+     "wrong_ms": 225,
+     "result": "wrong"
+    },
+    {
+     "cents": 749.2,
+     "settle_ms": NaN,
+     "wrong_ms": 224,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": 747.3,
+    "off_db": -19.5
+   },
+   "held_spl_db": 78.34,
+   "pm": 8000.0
+  },
+  {
+   "note": "G#5",
+   "midi": 80,
+   "vel": 0.3333333333333333,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 716.1,
+     "settle_ms": NaN,
+     "wrong_ms": 224,
+     "result": "wrong"
+    },
+    {
+     "cents": 715.9,
+     "settle_ms": NaN,
+     "wrong_ms": 225,
+     "result": "wrong"
+    },
+    {
+     "cents": 716.2,
+     "settle_ms": NaN,
+     "wrong_ms": 224,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": 713.2,
+    "off_db": -31.9
+   },
+   "held_spl_db": 77.66,
+   "pm": 10000.0
+  },
+  {
+   "note": "G#5",
+   "midi": 80,
+   "vel": 0.3333333333333333,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 689.9,
+     "settle_ms": NaN,
+     "wrong_ms": 223,
+     "result": "wrong"
+    },
+    {
+     "cents": 690.4,
+     "settle_ms": NaN,
+     "wrong_ms": 224,
+     "result": "wrong"
+    },
+    {
+     "cents": 690.0,
+     "settle_ms": NaN,
+     "wrong_ms": 223,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": 693.6,
+    "off_db": -10.5
+   },
+   "held_spl_db": 76.72,
+   "pm": 11500.0
+  },
+  {
+   "note": "G#5",
+   "midi": 80,
+   "vel": 0.3333333333333333,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -522.5,
+     "settle_ms": NaN,
+     "wrong_ms": 207,
+     "result": "wrong"
+    },
+    {
+     "cents": -522.6,
+     "settle_ms": NaN,
+     "wrong_ms": 208,
+     "result": "wrong"
+    },
+    {
+     "cents": -522.4,
+     "settle_ms": NaN,
+     "wrong_ms": 205,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": 685.2,
+    "off_db": -7.3
+   },
+   "held_spl_db": 74.6,
+   "pm": 13000.0
+  },
+  {
+   "note": "G#5",
+   "midi": 80,
+   "vel": 0.3333333333333333,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 687.8,
+     "settle_ms": NaN,
+     "wrong_ms": 217,
+     "result": "wrong"
+    },
+    {
+     "cents": 687.6,
+     "settle_ms": NaN,
+     "wrong_ms": 216,
+     "result": "wrong"
+    },
+    {
+     "cents": 687.8,
+     "settle_ms": NaN,
+     "wrong_ms": 216,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": 689.5,
+    "off_db": -25.3
+   },
+   "held_spl_db": 64.55,
+   "pm": 15000.0
+  },
+  {
+   "note": "G#5",
+   "midi": 80,
+   "vel": 0.3333333333333333,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "cents": -1217.2,
+     "settle_ms": NaN,
+     "wrong_ms": 34,
+     "result": "wrong"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": 497.8,
+    "off_db": 22.5
+   },
+   "held_spl_db": 34.55,
+   "pm": 18000.0
+  },
+  {
+   "note": "G#5",
+   "midi": 80,
+   "vel": 0.3333333333333333,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": 300.0,
+    "off_db": 22.6
+   },
+   "held_spl_db": 34.95,
+   "pm": 22000.0
+  },
+  {
+   "note": "G#5",
+   "midi": 80,
+   "vel": 0.6666666666666666,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 784.5,
+     "settle_ms": NaN,
+     "wrong_ms": 133,
+     "result": "wrong"
+    },
+    {
+     "cents": 784.3,
+     "settle_ms": NaN,
+     "wrong_ms": 138,
+     "result": "wrong"
+    },
+    {
+     "cents": 784.2,
+     "settle_ms": NaN,
+     "wrong_ms": 131,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": 783.1,
+    "off_db": -23.6
+   },
+   "held_spl_db": 77.94,
+   "pm": 6000.0
+  },
+  {
+   "note": "G#5",
+   "midi": 80,
+   "vel": 0.6666666666666666,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 757.6,
+     "settle_ms": NaN,
+     "wrong_ms": 225,
+     "result": "wrong"
+    },
+    {
+     "cents": 757.8,
+     "settle_ms": NaN,
+     "wrong_ms": 226,
+     "result": "wrong"
+    },
+    {
+     "cents": 18.1,
+     "settle_ms": 42.0,
+     "wrong_ms": 12,
+     "result": "ok"
+    }
+   ],
+   "held": {
+    "cents": 755.6,
+    "off_db": -22.4
+   },
+   "held_spl_db": 79.36,
+   "pm": 8000.0
+  },
+  {
+   "note": "G#5",
+   "midi": 80,
+   "vel": 0.6666666666666666,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 725.7,
+     "settle_ms": NaN,
+     "wrong_ms": 224,
+     "result": "wrong"
+    },
+    {
+     "cents": 725.9,
+     "settle_ms": NaN,
+     "wrong_ms": 225,
+     "result": "wrong"
+    },
+    {
+     "cents": 725.8,
+     "settle_ms": NaN,
+     "wrong_ms": 224,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": 723.3,
+    "off_db": -19.4
+   },
+   "held_spl_db": 79.08,
+   "pm": 10000.0
+  },
+  {
+   "note": "G#5",
+   "midi": 80,
+   "vel": 0.6666666666666666,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 702.9,
+     "settle_ms": NaN,
+     "wrong_ms": 224,
+     "result": "wrong"
+    },
+    {
+     "cents": 702.8,
+     "settle_ms": NaN,
+     "wrong_ms": 225,
+     "result": "wrong"
+    },
+    {
+     "cents": 703.2,
+     "settle_ms": NaN,
+     "wrong_ms": 223,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": 700.4,
+    "off_db": -35.8
+   },
+   "held_spl_db": 78.65,
+   "pm": 11500.0
+  },
+  {
+   "note": "G#5",
+   "midi": 80,
+   "vel": 0.6666666666666666,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 678.9,
+     "settle_ms": NaN,
+     "wrong_ms": 223,
+     "result": "wrong"
+    },
+    {
+     "cents": 679.2,
+     "settle_ms": NaN,
+     "wrong_ms": 224,
+     "result": "wrong"
+    },
+    {
+     "cents": 679.3,
+     "settle_ms": NaN,
+     "wrong_ms": 223,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": 685.7,
+    "off_db": -8.1
+   },
+   "held_spl_db": 77.85,
+   "pm": 13000.0
+  },
+  {
+   "note": "G#5",
+   "midi": 80,
+   "vel": 0.6666666666666666,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -532.9,
+     "settle_ms": NaN,
+     "wrong_ms": 141,
+     "result": "wrong"
+    },
+    {
+     "cents": -533.8,
+     "settle_ms": NaN,
+     "wrong_ms": 146,
+     "result": "wrong"
+    },
+    {
+     "cents": -533.7,
+     "settle_ms": NaN,
+     "wrong_ms": 140,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": 676.2,
+    "off_db": -8.0
+   },
+   "held_spl_db": 75.08,
+   "pm": 15000.0
+  },
+  {
+   "note": "G#5",
+   "midi": 80,
+   "vel": 0.6666666666666666,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 681.5,
+     "settle_ms": NaN,
+     "wrong_ms": 214,
+     "result": "wrong"
+    },
+    {
+     "cents": 681.9,
+     "settle_ms": NaN,
+     "wrong_ms": 214,
+     "result": "wrong"
+    },
+    {
+     "cents": 681.6,
+     "settle_ms": NaN,
+     "wrong_ms": 214,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": 581.4,
+    "off_db": 29.7
+   },
+   "held_spl_db": 36.84,
+   "pm": 18000.0
+  },
+  {
+   "note": "G#5",
+   "midi": 80,
+   "vel": 0.6666666666666666,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": 455.1,
+    "off_db": 27.0
+   },
+   "held_spl_db": 35.96,
+   "pm": 22000.0
+  },
+  {
+   "note": "G#5",
+   "midi": 80,
+   "vel": 1.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": null,
+   "held_spl_db": -86.02,
+   "pm": 6000.0
+  },
+  {
+   "note": "G#5",
+   "midi": 80,
+   "vel": 1.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 768.3,
+     "settle_ms": NaN,
+     "wrong_ms": 225,
+     "result": "wrong"
+    },
+    {
+     "cents": 768.2,
+     "settle_ms": NaN,
+     "wrong_ms": 225,
+     "result": "wrong"
+    },
+    {
+     "cents": 768.2,
+     "settle_ms": NaN,
+     "wrong_ms": 223,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": 766.4,
+    "off_db": -18.3
+   },
+   "held_spl_db": 80.51,
+   "pm": 8000.0
+  },
+  {
+   "note": "G#5",
+   "midi": 80,
+   "vel": 1.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 9.6,
+     "settle_ms": 37.0,
+     "wrong_ms": 8,
+     "result": "ok"
+    },
+    {
+     "cents": 9.7,
+     "settle_ms": 36.0,
+     "wrong_ms": 5,
+     "result": "ok"
+    },
+    {
+     "cents": 9.6,
+     "settle_ms": 34.0,
+     "wrong_ms": 4,
+     "result": "ok"
+    }
+   ],
+   "held": {
+    "cents": 8.6,
+    "off_db": -36.7
+   },
+   "held_spl_db": 81.43,
+   "pm": 10000.0
+  },
+  {
+   "note": "G#5",
+   "midi": 80,
+   "vel": 1.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 718.5,
+     "settle_ms": NaN,
+     "wrong_ms": 225,
+     "result": "wrong"
+    },
+    {
+     "cents": 718.5,
+     "settle_ms": NaN,
+     "wrong_ms": 226,
+     "result": "wrong"
+    },
+    {
+     "cents": -1.9,
+     "settle_ms": 44.0,
+     "wrong_ms": 14,
+     "result": "ok"
+    }
+   ],
+   "held": {
+    "cents": 716.6,
+    "off_db": -32.8
+   },
+   "held_spl_db": 80.65,
+   "pm": 11500.0
+  },
+  {
+   "note": "G#5",
+   "midi": 80,
+   "vel": 1.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 698.7,
+     "settle_ms": NaN,
+     "wrong_ms": 223,
+     "result": "wrong"
+    },
+    {
+     "cents": 698.6,
+     "settle_ms": NaN,
+     "wrong_ms": 224,
+     "result": "wrong"
+    },
+    {
+     "cents": 698.7,
+     "settle_ms": NaN,
+     "wrong_ms": 223,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": 696.5,
+    "off_db": -40.9
+   },
+   "held_spl_db": 80.46,
+   "pm": 13000.0
+  },
+  {
+   "note": "G#5",
+   "midi": 80,
+   "vel": 1.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 672.1,
+     "settle_ms": NaN,
+     "wrong_ms": 221,
+     "result": "wrong"
+    },
+    {
+     "cents": 671.8,
+     "settle_ms": NaN,
+     "wrong_ms": 223,
+     "result": "wrong"
+    },
+    {
+     "cents": 671.9,
+     "settle_ms": NaN,
+     "wrong_ms": 221,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": 669.1,
+    "off_db": -23.3
+   },
+   "held_spl_db": 80.12,
+   "pm": 15000.0
+  },
+  {
+   "note": "G#5",
+   "midi": 80,
+   "vel": 1.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -554.4,
+     "settle_ms": NaN,
+     "wrong_ms": 54,
+     "result": "wrong"
+    },
+    {
+     "cents": -554.6,
+     "settle_ms": NaN,
+     "wrong_ms": 60,
+     "result": "wrong"
+    },
+    {
+     "cents": -553.8,
+     "settle_ms": NaN,
+     "wrong_ms": 58,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": 515.0,
+    "off_db": 65.6
+   },
+   "held_spl_db": 77.18,
+   "pm": 18000.0
+  },
+  {
+   "note": "G#5",
+   "midi": 80,
+   "vel": 1.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 669.3,
+     "settle_ms": NaN,
+     "wrong_ms": 214,
+     "result": "wrong"
+    },
+    {
+     "cents": 668.8,
+     "settle_ms": NaN,
+     "wrong_ms": 213,
+     "result": "wrong"
+    },
+    {
+     "cents": 669.1,
+     "settle_ms": NaN,
+     "wrong_ms": 214,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": 576.4,
+    "off_db": 27.7
+   },
+   "held_spl_db": 38.81,
+   "pm": 22000.0
+  },
+  {
+   "note": "F6",
+   "midi": 89,
+   "vel": 0.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -1407.4,
+     "settle_ms": NaN,
+     "wrong_ms": 220,
+     "result": "wrong"
+    },
+    {
+     "cents": -1407.3,
+     "settle_ms": NaN,
+     "wrong_ms": 245,
+     "result": "wrong"
+    },
+    {
+     "cents": -1407.4,
+     "settle_ms": NaN,
+     "wrong_ms": 244,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": -1409.2,
+    "off_db": -24.3
+   },
+   "held_spl_db": 70.56,
+   "pm": 6000.0
+  },
+  {
+   "note": "F6",
+   "midi": 89,
+   "vel": 0.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -1430.5,
+     "settle_ms": NaN,
+     "wrong_ms": 225,
+     "result": "wrong"
+    },
+    {
+     "cents": -1430.5,
+     "settle_ms": NaN,
+     "wrong_ms": 245,
+     "result": "wrong"
+    },
+    {
+     "cents": -1430.5,
+     "settle_ms": NaN,
+     "wrong_ms": 245,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": -1430.1,
+    "off_db": -24.5
+   },
+   "held_spl_db": 74.1,
+   "pm": 8000.0
+  },
+  {
+   "note": "F6",
+   "midi": 89,
+   "vel": 0.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -1425.2,
+     "settle_ms": NaN,
+     "wrong_ms": 226,
+     "result": "wrong"
+    },
+    {
+     "cents": -1425.1,
+     "settle_ms": NaN,
+     "wrong_ms": 245,
+     "result": "wrong"
+    },
+    {
+     "cents": -1425.1,
+     "settle_ms": NaN,
+     "wrong_ms": 244,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": -1424.2,
+    "off_db": -18.6
+   },
+   "held_spl_db": 75.3,
+   "pm": 10000.0
+  },
+  {
+   "note": "F6",
+   "midi": 89,
+   "vel": 0.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -1425.0,
+     "settle_ms": NaN,
+     "wrong_ms": 225,
+     "result": "wrong"
+    },
+    {
+     "cents": -1424.9,
+     "settle_ms": NaN,
+     "wrong_ms": 244,
+     "result": "wrong"
+    },
+    {
+     "cents": -1425.0,
+     "settle_ms": NaN,
+     "wrong_ms": 243,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": -1425.8,
+    "off_db": -23.1
+   },
+   "held_spl_db": 77.16,
+   "pm": 11500.0
+  },
+  {
+   "note": "F6",
+   "midi": 89,
+   "vel": 0.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -1435.6,
+     "settle_ms": NaN,
+     "wrong_ms": 224,
+     "result": "wrong"
+    },
+    {
+     "cents": -1435.4,
+     "settle_ms": NaN,
+     "wrong_ms": 242,
+     "result": "wrong"
+    },
+    {
+     "cents": -1435.8,
+     "settle_ms": NaN,
+     "wrong_ms": 242,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": -1439.7,
+    "off_db": -19.4
+   },
+   "held_spl_db": 77.87,
+   "pm": 13000.0
+  },
+  {
+   "note": "F6",
+   "midi": 89,
+   "vel": 0.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -1442.2,
+     "settle_ms": NaN,
+     "wrong_ms": 215,
+     "result": "wrong"
+    },
+    {
+     "cents": -1442.5,
+     "settle_ms": NaN,
+     "wrong_ms": 233,
+     "result": "wrong"
+    },
+    {
+     "cents": -1442.2,
+     "settle_ms": NaN,
+     "wrong_ms": 233,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": -280.3,
+    "off_db": 30.0
+   },
+   "held_spl_db": 34.68,
+   "pm": 15000.0
+  },
+  {
+   "note": "F6",
+   "midi": 89,
+   "vel": 0.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": -13.6,
+    "off_db": 16.9
+   },
+   "held_spl_db": 33.93,
+   "pm": 18000.0
+  },
+  {
+   "note": "F6",
+   "midi": 89,
+   "vel": 0.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": -50.2,
+    "off_db": 17.9
+   },
+   "held_spl_db": 34.27,
+   "pm": 22000.0
+  },
+  {
+   "note": "F6",
+   "midi": 89,
+   "vel": 0.3333333333333333,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -1402.9,
+     "settle_ms": NaN,
+     "wrong_ms": 220,
+     "result": "wrong"
+    },
+    {
+     "cents": -1402.9,
+     "settle_ms": NaN,
+     "wrong_ms": 241,
+     "result": "wrong"
+    },
+    {
+     "cents": -1402.5,
+     "settle_ms": NaN,
+     "wrong_ms": 243,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": -1404.7,
+    "off_db": -28.4
+   },
+   "held_spl_db": 69.84,
+   "pm": 6000.0
+  },
+  {
+   "note": "F6",
+   "midi": 89,
+   "vel": 0.3333333333333333,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -1430.5,
+     "settle_ms": NaN,
+     "wrong_ms": 225,
+     "result": "wrong"
+    },
+    {
+     "cents": -1430.6,
+     "settle_ms": NaN,
+     "wrong_ms": 246,
+     "result": "wrong"
+    },
+    {
+     "cents": -1430.5,
+     "settle_ms": NaN,
+     "wrong_ms": 245,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": -1430.7,
+    "off_db": -21.7
+   },
+   "held_spl_db": 74.31,
+   "pm": 8000.0
+  },
+  {
+   "note": "F6",
+   "midi": 89,
+   "vel": 0.3333333333333333,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -1428.6,
+     "settle_ms": NaN,
+     "wrong_ms": 226,
+     "result": "wrong"
+    },
+    {
+     "cents": -1428.6,
+     "settle_ms": NaN,
+     "wrong_ms": 245,
+     "result": "wrong"
+    },
+    {
+     "cents": -1428.5,
+     "settle_ms": NaN,
+     "wrong_ms": 244,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": -1427.3,
+    "off_db": -35.8
+   },
+   "held_spl_db": 75.37,
+   "pm": 10000.0
+  },
+  {
+   "note": "F6",
+   "midi": 89,
+   "vel": 0.3333333333333333,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -1424.5,
+     "settle_ms": NaN,
+     "wrong_ms": 226,
+     "result": "wrong"
+    },
+    {
+     "cents": -1424.4,
+     "settle_ms": NaN,
+     "wrong_ms": 245,
+     "result": "wrong"
+    },
+    {
+     "cents": -1424.4,
+     "settle_ms": NaN,
+     "wrong_ms": 244,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": -1424.4,
+    "off_db": -19.5
+   },
+   "held_spl_db": 77.0,
+   "pm": 11500.0
+  },
+  {
+   "note": "F6",
+   "midi": 89,
+   "vel": 0.3333333333333333,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -1430.4,
+     "settle_ms": NaN,
+     "wrong_ms": 224,
+     "result": "wrong"
+    },
+    {
+     "cents": -1430.6,
+     "settle_ms": NaN,
+     "wrong_ms": 244,
+     "result": "wrong"
+    },
+    {
+     "cents": -1430.5,
+     "settle_ms": NaN,
+     "wrong_ms": 243,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": -1432.0,
+    "off_db": -17.6
+   },
+   "held_spl_db": 78.45,
+   "pm": 13000.0
+  },
+  {
+   "note": "F6",
+   "midi": 89,
+   "vel": 0.3333333333333333,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -1447.1,
+     "settle_ms": NaN,
+     "wrong_ms": 221,
+     "result": "wrong"
+    },
+    {
+     "cents": -1447.2,
+     "settle_ms": NaN,
+     "wrong_ms": 239,
+     "result": "wrong"
+    },
+    {
+     "cents": -1446.8,
+     "settle_ms": NaN,
+     "wrong_ms": 239,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": -1445.7,
+    "off_db": -29.0
+   },
+   "held_spl_db": 70.16,
+   "pm": 15000.0
+  },
+  {
+   "note": "F6",
+   "midi": 89,
+   "vel": 0.3333333333333333,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": -41.4,
+    "off_db": 16.5
+   },
+   "held_spl_db": 34.63,
+   "pm": 18000.0
+  },
+  {
+   "note": "F6",
+   "midi": 89,
+   "vel": 0.3333333333333333,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": -27.2,
+    "off_db": 17.1
+   },
+   "held_spl_db": 34.75,
+   "pm": 22000.0
+  },
+  {
+   "note": "F6",
+   "midi": 89,
+   "vel": 0.6666666666666666,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": null,
+   "held_spl_db": -86.02,
+   "pm": 6000.0
+  },
+  {
+   "note": "F6",
+   "midi": 89,
+   "vel": 0.6666666666666666,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -1423.1,
+     "settle_ms": NaN,
+     "wrong_ms": 225,
+     "result": "wrong"
+    },
+    {
+     "cents": -1423.2,
+     "settle_ms": NaN,
+     "wrong_ms": 246,
+     "result": "wrong"
+    },
+    {
+     "cents": -1423.3,
+     "settle_ms": NaN,
+     "wrong_ms": 245,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": -1424.5,
+    "off_db": -19.5
+   },
+   "held_spl_db": 73.85,
+   "pm": 8000.0
+  },
+  {
+   "note": "F6",
+   "midi": 89,
+   "vel": 0.6666666666666666,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -1438.3,
+     "settle_ms": NaN,
+     "wrong_ms": 226,
+     "result": "wrong"
+    },
+    {
+     "cents": -1438.5,
+     "settle_ms": NaN,
+     "wrong_ms": 246,
+     "result": "wrong"
+    },
+    {
+     "cents": -1438.6,
+     "settle_ms": NaN,
+     "wrong_ms": 245,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": -1437.8,
+    "off_db": -27.3
+   },
+   "held_spl_db": 76.11,
+   "pm": 10000.0
+  },
+  {
+   "note": "F6",
+   "midi": 89,
+   "vel": 0.6666666666666666,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -1432.7,
+     "settle_ms": NaN,
+     "wrong_ms": 226,
+     "result": "wrong"
+    },
+    {
+     "cents": -1432.7,
+     "settle_ms": NaN,
+     "wrong_ms": 246,
+     "result": "wrong"
+    },
+    {
+     "cents": -1432.9,
+     "settle_ms": NaN,
+     "wrong_ms": 245,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": -1431.4,
+    "off_db": -19.3
+   },
+   "held_spl_db": 76.82,
+   "pm": 11500.0
+  },
+  {
+   "note": "F6",
+   "midi": 89,
+   "vel": 0.6666666666666666,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -1426.7,
+     "settle_ms": NaN,
+     "wrong_ms": 226,
+     "result": "wrong"
+    },
+    {
+     "cents": -1426.7,
+     "settle_ms": NaN,
+     "wrong_ms": 245,
+     "result": "wrong"
+    },
+    {
+     "cents": -1426.6,
+     "settle_ms": NaN,
+     "wrong_ms": 244,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": -1426.2,
+    "off_db": -25.5
+   },
+   "held_spl_db": 78.23,
+   "pm": 13000.0
+  },
+  {
+   "note": "F6",
+   "midi": 89,
+   "vel": 0.6666666666666666,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -1431.8,
+     "settle_ms": NaN,
+     "wrong_ms": 225,
+     "result": "wrong"
+    },
+    {
+     "cents": -1431.9,
+     "settle_ms": NaN,
+     "wrong_ms": 244,
+     "result": "wrong"
+    },
+    {
+     "cents": -1431.5,
+     "settle_ms": NaN,
+     "wrong_ms": 243,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": -1433.0,
+    "off_db": -20.7
+   },
+   "held_spl_db": 79.98,
+   "pm": 15000.0
+  },
+  {
+   "note": "F6",
+   "midi": 89,
+   "vel": 0.6666666666666666,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -1452.6,
+     "settle_ms": NaN,
+     "wrong_ms": 223,
+     "result": "wrong"
+    },
+    {
+     "cents": -1452.8,
+     "settle_ms": NaN,
+     "wrong_ms": 238,
+     "result": "wrong"
+    },
+    {
+     "cents": -1452.8,
+     "settle_ms": NaN,
+     "wrong_ms": 241,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": -1451.7,
+    "off_db": -28.1
+   },
+   "held_spl_db": 68.44,
+   "pm": 18000.0
+  },
+  {
+   "note": "F6",
+   "midi": 89,
+   "vel": 0.6666666666666666,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": -39.1,
+    "off_db": 17.3
+   },
+   "held_spl_db": 36.34,
+   "pm": 22000.0
+  },
+  {
+   "note": "F6",
+   "midi": 89,
+   "vel": 1.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": null,
+   "held_spl_db": -86.02,
+   "pm": 6000.0
+  },
+  {
+   "note": "F6",
+   "midi": 89,
+   "vel": 1.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -1375.0,
+     "settle_ms": NaN,
+     "wrong_ms": 113,
+     "result": "wrong"
+    },
+    {
+     "cents": -1381.9,
+     "settle_ms": NaN,
+     "wrong_ms": 182,
+     "result": "wrong"
+    },
+    {
+     "cents": -1390.4,
+     "settle_ms": NaN,
+     "wrong_ms": 186,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": -1407.2,
+    "off_db": -17.2
+   },
+   "held_spl_db": 73.12,
+   "pm": 8000.0
+  },
+  {
+   "note": "F6",
+   "midi": 89,
+   "vel": 1.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -1430.2,
+     "settle_ms": NaN,
+     "wrong_ms": 227,
+     "result": "wrong"
+    },
+    {
+     "cents": -1430.2,
+     "settle_ms": NaN,
+     "wrong_ms": 246,
+     "result": "wrong"
+    },
+    {
+     "cents": -1430.5,
+     "settle_ms": NaN,
+     "wrong_ms": 245,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": -1431.5,
+    "off_db": -18.7
+   },
+   "held_spl_db": 75.51,
+   "pm": 10000.0
+  },
+  {
+   "note": "F6",
+   "midi": 89,
+   "vel": 1.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -1446.5,
+     "settle_ms": NaN,
+     "wrong_ms": 225,
+     "result": "wrong"
+    },
+    {
+     "cents": -1446.5,
+     "settle_ms": NaN,
+     "wrong_ms": 246,
+     "result": "wrong"
+    },
+    {
+     "cents": -1446.6,
+     "settle_ms": NaN,
+     "wrong_ms": 246,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": -1446.9,
+    "off_db": -23.3
+   },
+   "held_spl_db": 77.43,
+   "pm": 11500.0
+  },
+  {
+   "note": "F6",
+   "midi": 89,
+   "vel": 1.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -1448.9,
+     "settle_ms": NaN,
+     "wrong_ms": 227,
+     "result": "wrong"
+    },
+    {
+     "cents": -1448.7,
+     "settle_ms": NaN,
+     "wrong_ms": 247,
+     "result": "wrong"
+    },
+    {
+     "cents": -1448.9,
+     "settle_ms": NaN,
+     "wrong_ms": 246,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": -1447.7,
+    "off_db": -20.3
+   },
+   "held_spl_db": 78.26,
+   "pm": 13000.0
+  },
+  {
+   "note": "F6",
+   "midi": 89,
+   "vel": 1.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -1436.5,
+     "settle_ms": NaN,
+     "wrong_ms": 227,
+     "result": "wrong"
+    },
+    {
+     "cents": -1436.6,
+     "settle_ms": NaN,
+     "wrong_ms": 246,
+     "result": "wrong"
+    },
+    {
+     "cents": -1436.2,
+     "settle_ms": NaN,
+     "wrong_ms": 245,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": -1435.1,
+    "off_db": -30.4
+   },
+   "held_spl_db": 79.44,
+   "pm": 15000.0
+  },
+  {
+   "note": "F6",
+   "midi": 89,
+   "vel": 1.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -1428.7,
+     "settle_ms": NaN,
+     "wrong_ms": 226,
+     "result": "wrong"
+    },
+    {
+     "cents": -1428.6,
+     "settle_ms": NaN,
+     "wrong_ms": 245,
+     "result": "wrong"
+    },
+    {
+     "cents": -1428.3,
+     "settle_ms": NaN,
+     "wrong_ms": 244,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": -1429.4,
+    "off_db": -25.9
+   },
+   "held_spl_db": 81.97,
+   "pm": 18000.0
+  },
+  {
+   "note": "F6",
+   "midi": 89,
+   "vel": 1.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -1464.1,
+     "settle_ms": NaN,
+     "wrong_ms": 221,
+     "result": "wrong"
+    },
+    {
+     "cents": -1464.3,
+     "settle_ms": NaN,
+     "wrong_ms": 238,
+     "result": "wrong"
+    },
+    {
+     "cents": -1464.0,
+     "settle_ms": NaN,
+     "wrong_ms": 239,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": -1465.9,
+    "off_db": -18.1
+   },
+   "held_spl_db": 79.62,
+   "pm": 22000.0
+  },
+  {
+   "note": "B3",
+   "midi": 59,
+   "vel": 0.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 1181.7,
+     "settle_ms": NaN,
+     "wrong_ms": 210,
+     "result": "wrong"
+    },
+    {
+     "cents": 1181.8,
+     "settle_ms": 36.0,
+     "wrong_ms": 0,
+     "result": "wrong"
+    },
+    {
+     "cents": 1910.9,
+     "settle_ms": 36.0,
+     "wrong_ms": 0,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": 2252.9,
+    "off_db": 69.4
+   },
+   "held_spl_db": 81.72,
+   "pm": 6000.0
+  },
+  {
+   "note": "B3",
+   "midi": 59,
+   "vel": 0.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 1901.0,
+     "settle_ms": NaN,
+     "wrong_ms": 206,
+     "result": "wrong"
+    },
+    {
+     "cents": 1900.8,
+     "settle_ms": NaN,
+     "wrong_ms": 205,
+     "result": "wrong"
+    },
+    {
+     "cents": 1900.8,
+     "settle_ms": NaN,
+     "wrong_ms": 206,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": 1379.0,
+    "off_db": 70.3
+   },
+   "held_spl_db": 78.9,
+   "pm": 8000.0
+  },
+  {
+   "note": "B3",
+   "midi": 59,
+   "vel": 0.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -16.2,
+     "settle_ms": 62.0,
+     "wrong_ms": 18,
+     "result": "late"
+    },
+    {
+     "cents": 1191.3,
+     "settle_ms": 40.0,
+     "wrong_ms": 0,
+     "result": "wrong"
+    },
+    {
+     "cents": -16.8,
+     "settle_ms": 70.0,
+     "wrong_ms": 45,
+     "result": "late"
+    }
+   ],
+   "held": {
+    "cents": 1100.6,
+    "off_db": 59.4
+   },
+   "held_spl_db": 81.89,
+   "pm": 10000.0
+  },
+  {
+   "note": "B3",
+   "midi": 59,
+   "vel": 0.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -3.7,
+     "settle_ms": 33.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": -3.7,
+     "settle_ms": 29.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": -3.8,
+     "settle_ms": 30.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    }
+   ],
+   "held": {
+    "cents": -5.1,
+    "off_db": -30.0
+   },
+   "held_spl_db": 82.18,
+   "pm": 11500.0
+  },
+  {
+   "note": "B3",
+   "midi": 59,
+   "vel": 0.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -18.6,
+     "settle_ms": 33.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": -2.3,
+     "settle_ms": 33.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": -1.3,
+     "settle_ms": 33.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    }
+   ],
+   "held": {
+    "cents": 671.7,
+    "off_db": 14.5
+   },
+   "held_spl_db": 33.56,
+   "pm": 13000.0
+  },
+  {
+   "note": "B3",
+   "midi": 59,
+   "vel": 0.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": 281.8,
+    "off_db": 18.2
+   },
+   "held_spl_db": 32.97,
+   "pm": 15000.0
+  },
+  {
+   "note": "B3",
+   "midi": 59,
+   "vel": 0.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": 191.4,
+    "off_db": 17.9
+   },
+   "held_spl_db": 33.34,
+   "pm": 18000.0
+  },
+  {
+   "note": "B3",
+   "midi": 59,
+   "vel": 0.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": 179.1,
+    "off_db": 17.2
+   },
+   "held_spl_db": 34.22,
+   "pm": 22000.0
+  },
+  {
+   "note": "B3",
+   "midi": 59,
+   "vel": 0.3333333333333333,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 1178.5,
+     "settle_ms": NaN,
+     "wrong_ms": 202,
+     "result": "wrong"
+    },
+    {
+     "cents": 1910.4,
+     "settle_ms": 36.0,
+     "wrong_ms": 0,
+     "result": "wrong"
+    },
+    {
+     "cents": 1178.5,
+     "settle_ms": 36.0,
+     "wrong_ms": 14,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": 2159.7,
+    "off_db": 75.2
+   },
+   "held_spl_db": 81.04,
+   "pm": 6000.0
+  },
+  {
+   "note": "B3",
+   "midi": 59,
+   "vel": 0.3333333333333333,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 1901.2,
+     "settle_ms": NaN,
+     "wrong_ms": 210,
+     "result": "wrong"
+    },
+    {
+     "cents": 1901.3,
+     "settle_ms": NaN,
+     "wrong_ms": 210,
+     "result": "wrong"
+    },
+    {
+     "cents": 1901.1,
+     "settle_ms": NaN,
+     "wrong_ms": 209,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": -4.6,
+    "off_db": -15.8
+   },
+   "held_spl_db": 79.24,
+   "pm": 8000.0
+  },
+  {
+   "note": "B3",
+   "midi": 59,
+   "vel": 0.3333333333333333,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -0.4,
+     "settle_ms": 42.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": -0.4,
+     "settle_ms": 38.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": -0.4,
+     "settle_ms": 38.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    }
+   ],
+   "held": {
+    "cents": -1.0,
+    "off_db": -21.2
+   },
+   "held_spl_db": 80.53,
+   "pm": 10000.0
+  },
+  {
+   "note": "B3",
+   "midi": 59,
+   "vel": 0.3333333333333333,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -8.2,
+     "settle_ms": 33.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": -7.0,
+     "settle_ms": 33.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": -6.8,
+     "settle_ms": 32.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    }
+   ],
+   "held": {
+    "cents": -7.2,
+    "off_db": -29.3
+   },
+   "held_spl_db": 82.09,
+   "pm": 11500.0
+  },
+  {
+   "note": "B3",
+   "midi": 59,
+   "vel": 0.3333333333333333,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": 346.6,
+    "off_db": 15.7
+   },
+   "held_spl_db": 32.29,
+   "pm": 13000.0
+  },
+  {
+   "note": "B3",
+   "midi": 59,
+   "vel": 0.3333333333333333,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": 237.2,
+    "off_db": 16.7
+   },
+   "held_spl_db": 32.22,
+   "pm": 15000.0
+  },
+  {
+   "note": "B3",
+   "midi": 59,
+   "vel": 0.3333333333333333,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": 179.6,
+    "off_db": 16.8
+   },
+   "held_spl_db": 32.86,
+   "pm": 18000.0
+  },
+  {
+   "note": "B3",
+   "midi": 59,
+   "vel": 0.3333333333333333,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": 155.7,
+    "off_db": 15.7
+   },
+   "held_spl_db": 33.81,
+   "pm": 22000.0
+  },
+  {
+   "note": "B3",
+   "midi": 59,
+   "vel": 0.6666666666666666,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 1182.0,
+     "settle_ms": NaN,
+     "wrong_ms": 210,
+     "result": "wrong"
+    },
+    {
+     "cents": 1182.0,
+     "settle_ms": 36.0,
+     "wrong_ms": 0,
+     "result": "wrong"
+    },
+    {
+     "cents": 1910.9,
+     "settle_ms": 36.0,
+     "wrong_ms": 0,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": 2318.5,
+    "off_db": 68.4
+   },
+   "held_spl_db": 81.78,
+   "pm": 6000.0
+  },
+  {
+   "note": "B3",
+   "midi": 59,
+   "vel": 0.6666666666666666,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 1901.0,
+     "settle_ms": NaN,
+     "wrong_ms": 206,
+     "result": "wrong"
+    },
+    {
+     "cents": 1900.9,
+     "settle_ms": NaN,
+     "wrong_ms": 203,
+     "result": "wrong"
+    },
+    {
+     "cents": 1900.9,
+     "settle_ms": NaN,
+     "wrong_ms": 204,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": 1785.1,
+    "off_db": 66.6
+   },
+   "held_spl_db": 78.92,
+   "pm": 8000.0
+  },
+  {
+   "note": "B3",
+   "midi": 59,
+   "vel": 0.6666666666666666,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -16.0,
+     "settle_ms": 62.0,
+     "wrong_ms": 19,
+     "result": "late"
+    },
+    {
+     "cents": 1191.6,
+     "settle_ms": 40.0,
+     "wrong_ms": 0,
+     "result": "wrong"
+    },
+    {
+     "cents": -17.0,
+     "settle_ms": 66.0,
+     "wrong_ms": 40,
+     "result": "late"
+    }
+   ],
+   "held": {
+    "cents": -16.2,
+    "off_db": -16.0
+   },
+   "held_spl_db": 82.14,
+   "pm": 10000.0
+  },
+  {
+   "note": "B3",
+   "midi": 59,
+   "vel": 0.6666666666666666,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -3.5,
+     "settle_ms": 33.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": -3.5,
+     "settle_ms": 29.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": -3.6,
+     "settle_ms": 29.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    }
+   ],
+   "held": {
+    "cents": -5.0,
+    "off_db": -28.4
+   },
+   "held_spl_db": 82.18,
+   "pm": 11500.0
+  },
+  {
+   "note": "B3",
+   "midi": 59,
+   "vel": 0.6666666666666666,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -11.1,
+     "settle_ms": 33.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": -5.4,
+     "settle_ms": 33.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": -3.0,
+     "settle_ms": 33.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    }
+   ],
+   "held": {
+    "cents": 680.3,
+    "off_db": 16.4
+   },
+   "held_spl_db": 33.7,
+   "pm": 13000.0
+  },
+  {
+   "note": "B3",
+   "midi": 59,
+   "vel": 0.6666666666666666,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": 292.7,
+    "off_db": 16.8
+   },
+   "held_spl_db": 33.05,
+   "pm": 15000.0
+  },
+  {
+   "note": "B3",
+   "midi": 59,
+   "vel": 0.6666666666666666,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": 191.4,
+    "off_db": 17.9
+   },
+   "held_spl_db": 33.39,
+   "pm": 18000.0
+  },
+  {
+   "note": "B3",
+   "midi": 59,
+   "vel": 0.6666666666666666,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": 179.2,
+    "off_db": 17.2
+   },
+   "held_spl_db": 34.26,
+   "pm": 22000.0
+  },
+  {
+   "note": "B3",
+   "midi": 59,
+   "vel": 1.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 1184.6,
+     "settle_ms": NaN,
+     "wrong_ms": 214,
+     "result": "wrong"
+    },
+    {
+     "cents": 1184.5,
+     "settle_ms": NaN,
+     "wrong_ms": 211,
+     "result": "wrong"
+    },
+    {
+     "cents": 1184.6,
+     "settle_ms": 36.0,
+     "wrong_ms": 0,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": 2221.9,
+    "off_db": 73.8
+   },
+   "held_spl_db": 82.38,
+   "pm": 6000.0
+  },
+  {
+   "note": "B3",
+   "midi": 59,
+   "vel": 1.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 1901.2,
+     "settle_ms": 36.0,
+     "wrong_ms": 0,
+     "result": "wrong"
+    },
+    {
+     "cents": 1901.3,
+     "settle_ms": 36.0,
+     "wrong_ms": 6,
+     "result": "wrong"
+    },
+    {
+     "cents": 1901.1,
+     "settle_ms": 36.0,
+     "wrong_ms": 5,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": 1896.7,
+    "off_db": -11.3
+   },
+   "held_spl_db": 79.15,
+   "pm": 8000.0
+  },
+  {
+   "note": "B3",
+   "midi": 59,
+   "vel": 1.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -14.9,
+     "settle_ms": 77.0,
+     "wrong_ms": 38,
+     "result": "late"
+    },
+    {
+     "cents": 1194.5,
+     "settle_ms": 38.0,
+     "wrong_ms": 0,
+     "result": "wrong"
+    },
+    {
+     "cents": -12.8,
+     "settle_ms": 61.0,
+     "wrong_ms": 36,
+     "result": "late"
+    }
+   ],
+   "held": {
+    "cents": -13.7,
+    "off_db": -24.2
+   },
+   "held_spl_db": 81.55,
+   "pm": 10000.0
+  },
+  {
+   "note": "B3",
+   "midi": 59,
+   "vel": 1.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -1.7,
+     "settle_ms": 42.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": -1.7,
+     "settle_ms": 38.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": -1.7,
+     "settle_ms": 38.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    }
+   ],
+   "held": {
+    "cents": -2.9,
+    "off_db": -21.3
+   },
+   "held_spl_db": 82.18,
+   "pm": 11500.0
+  },
+  {
+   "note": "B3",
+   "midi": 59,
+   "vel": 1.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -7.0,
+     "settle_ms": 33.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": -7.0,
+     "settle_ms": 32.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": -7.0,
+     "settle_ms": 33.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    }
+   ],
+   "held": {
+    "cents": -8.0,
+    "off_db": -24.4
+   },
+   "held_spl_db": 83.56,
+   "pm": 13000.0
+  },
+  {
+   "note": "B3",
+   "midi": 59,
+   "vel": 1.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": 367.6,
+    "off_db": 14.1
+   },
+   "held_spl_db": 33.97,
+   "pm": 15000.0
+  },
+  {
+   "note": "B3",
+   "midi": 59,
+   "vel": 1.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": 203.1,
+    "off_db": 15.8
+   },
+   "held_spl_db": 33.92,
+   "pm": 18000.0
+  },
+  {
+   "note": "B3",
+   "midi": 59,
+   "vel": 1.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": 167.8,
+    "off_db": 15.8
+   },
+   "held_spl_db": 34.66,
+   "pm": 22000.0
+  },
+  {
+   "note": "C5",
+   "midi": 72,
+   "vel": 0.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 1175.8,
+     "settle_ms": NaN,
+     "wrong_ms": 228,
+     "result": "wrong"
+    },
+    {
+     "cents": 1175.8,
+     "settle_ms": NaN,
+     "wrong_ms": 229,
+     "result": "wrong"
+    },
+    {
+     "cents": 1175.8,
+     "settle_ms": NaN,
+     "wrong_ms": 227,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": 1174.5,
+    "off_db": -44.1
+   },
+   "held_spl_db": 76.66,
+   "pm": 6000.0
+  },
+  {
+   "note": "C5",
+   "midi": 72,
+   "vel": 0.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 1140.2,
+     "settle_ms": NaN,
+     "wrong_ms": 226,
+     "result": "wrong"
+    },
+    {
+     "cents": 1140.1,
+     "settle_ms": NaN,
+     "wrong_ms": 226,
+     "result": "wrong"
+    },
+    {
+     "cents": 1140.2,
+     "settle_ms": NaN,
+     "wrong_ms": 223,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": 1138.3,
+    "off_db": -21.9
+   },
+   "held_spl_db": 75.6,
+   "pm": 8000.0
+  },
+  {
+   "note": "C5",
+   "midi": 72,
+   "vel": 0.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -13.6,
+     "settle_ms": 36.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": -13.6,
+     "settle_ms": 34.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": -13.5,
+     "settle_ms": 34.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    }
+   ],
+   "held": {
+    "cents": -14.4,
+    "off_db": -26.2
+   },
+   "held_spl_db": 78.66,
+   "pm": 10000.0
+  },
+  {
+   "note": "C5",
+   "midi": 72,
+   "vel": 0.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -26.2,
+     "settle_ms": 36.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": -25.9,
+     "settle_ms": 36.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": -25.9,
+     "settle_ms": 36.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    }
+   ],
+   "held": {
+    "cents": -27.9,
+    "off_db": -20.0
+   },
+   "held_spl_db": 79.0,
+   "pm": 11500.0
+  },
+  {
+   "note": "C5",
+   "midi": 72,
+   "vel": 0.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -40.2,
+     "settle_ms": 42.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": -40.3,
+     "settle_ms": 44.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": -40.2,
+     "settle_ms": 44.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    }
+   ],
+   "held": {
+    "cents": -42.3,
+    "off_db": -21.9
+   },
+   "held_spl_db": 79.04,
+   "pm": 13000.0
+  },
+  {
+   "note": "C5",
+   "midi": 72,
+   "vel": 0.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": 435.6,
+    "off_db": 28.3
+   },
+   "held_spl_db": 31.62,
+   "pm": 15000.0
+  },
+  {
+   "note": "C5",
+   "midi": 72,
+   "vel": 0.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": 172.6,
+    "off_db": 19.1
+   },
+   "held_spl_db": 31.88,
+   "pm": 18000.0
+  },
+  {
+   "note": "C5",
+   "midi": 72,
+   "vel": 0.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": 150.7,
+    "off_db": 15.9
+   },
+   "held_spl_db": 32.66,
+   "pm": 22000.0
+  },
+  {
+   "note": "C5",
+   "midi": 72,
+   "vel": 0.3333333333333333,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 1175.9,
+     "settle_ms": NaN,
+     "wrong_ms": 228,
+     "result": "wrong"
+    },
+    {
+     "cents": 1175.8,
+     "settle_ms": NaN,
+     "wrong_ms": 229,
+     "result": "wrong"
+    },
+    {
+     "cents": 1175.8,
+     "settle_ms": NaN,
+     "wrong_ms": 227,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": 1174.8,
+    "off_db": -38.8
+   },
+   "held_spl_db": 76.71,
+   "pm": 6000.0
+  },
+  {
+   "note": "C5",
+   "midi": 72,
+   "vel": 0.3333333333333333,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 1140.6,
+     "settle_ms": NaN,
+     "wrong_ms": 226,
+     "result": "wrong"
+    },
+    {
+     "cents": 1140.6,
+     "settle_ms": NaN,
+     "wrong_ms": 226,
+     "result": "wrong"
+    },
+    {
+     "cents": 1140.7,
+     "settle_ms": NaN,
+     "wrong_ms": 223,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": 1138.3,
+    "off_db": -24.7
+   },
+   "held_spl_db": 75.69,
+   "pm": 8000.0
+  },
+  {
+   "note": "C5",
+   "midi": 72,
+   "vel": 0.3333333333333333,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -13.4,
+     "settle_ms": 36.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": -13.4,
+     "settle_ms": 34.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": -13.4,
+     "settle_ms": 34.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    }
+   ],
+   "held": {
+    "cents": -14.4,
+    "off_db": -26.3
+   },
+   "held_spl_db": 78.7,
+   "pm": 10000.0
+  },
+  {
+   "note": "C5",
+   "midi": 72,
+   "vel": 0.3333333333333333,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -25.8,
+     "settle_ms": 36.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": -25.6,
+     "settle_ms": 36.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": -25.6,
+     "settle_ms": 36.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    }
+   ],
+   "held": {
+    "cents": -27.5,
+    "off_db": -22.5
+   },
+   "held_spl_db": 79.05,
+   "pm": 11500.0
+  },
+  {
+   "note": "C5",
+   "midi": 72,
+   "vel": 0.3333333333333333,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -39.8,
+     "settle_ms": 42.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": -39.7,
+     "settle_ms": 44.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": -39.8,
+     "settle_ms": 42.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    }
+   ],
+   "held": {
+    "cents": -42.2,
+    "off_db": -21.9
+   },
+   "held_spl_db": 79.1,
+   "pm": 13000.0
+  },
+  {
+   "note": "C5",
+   "midi": 72,
+   "vel": 0.3333333333333333,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": 459.0,
+    "off_db": 25.8
+   },
+   "held_spl_db": 31.69,
+   "pm": 15000.0
+  },
+  {
+   "note": "C5",
+   "midi": 72,
+   "vel": 0.3333333333333333,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": 183.5,
+    "off_db": 19.9
+   },
+   "held_spl_db": 31.93,
+   "pm": 18000.0
+  },
+  {
+   "note": "C5",
+   "midi": 72,
+   "vel": 0.3333333333333333,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": 139.6,
+    "off_db": 15.9
+   },
+   "held_spl_db": 32.7,
+   "pm": 22000.0
+  },
+  {
+   "note": "C5",
+   "midi": 72,
+   "vel": 0.6666666666666666,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 1180.1,
+     "settle_ms": NaN,
+     "wrong_ms": 228,
+     "result": "wrong"
+    },
+    {
+     "cents": 1180.1,
+     "settle_ms": NaN,
+     "wrong_ms": 228,
+     "result": "wrong"
+    },
+    {
+     "cents": 1180.0,
+     "settle_ms": NaN,
+     "wrong_ms": 227,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": 1178.9,
+    "off_db": -33.2
+   },
+   "held_spl_db": 77.58,
+   "pm": 6000.0
+  },
+  {
+   "note": "C5",
+   "midi": 72,
+   "vel": 0.6666666666666666,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 1149.4,
+     "settle_ms": NaN,
+     "wrong_ms": 228,
+     "result": "wrong"
+    },
+    {
+     "cents": 1149.4,
+     "settle_ms": NaN,
+     "wrong_ms": 228,
+     "result": "wrong"
+    },
+    {
+     "cents": 1149.6,
+     "settle_ms": NaN,
+     "wrong_ms": 227,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": 1147.2,
+    "off_db": -16.9
+   },
+   "held_spl_db": 77.26,
+   "pm": 8000.0
+  },
+  {
+   "note": "C5",
+   "midi": 72,
+   "vel": 0.6666666666666666,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -72.9,
+     "settle_ms": NaN,
+     "wrong_ms": 89,
+     "result": "wrong"
+    },
+    {
+     "cents": -72.5,
+     "settle_ms": NaN,
+     "wrong_ms": 83,
+     "result": "wrong"
+    },
+    {
+     "cents": -73.5,
+     "settle_ms": NaN,
+     "wrong_ms": 81,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": -10.9,
+    "off_db": -18.5
+   },
+   "held_spl_db": 79.29,
+   "pm": 10000.0
+  },
+  {
+   "note": "C5",
+   "midi": 72,
+   "vel": 0.6666666666666666,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -20.3,
+     "settle_ms": 32.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": -20.4,
+     "settle_ms": 34.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": -20.4,
+     "settle_ms": 34.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    }
+   ],
+   "held": {
+    "cents": -21.5,
+    "off_db": -21.5
+   },
+   "held_spl_db": 79.95,
+   "pm": 11500.0
+  },
+  {
+   "note": "C5",
+   "midi": 72,
+   "vel": 0.6666666666666666,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -33.2,
+     "settle_ms": 34.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": -33.2,
+     "settle_ms": 34.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": -32.9,
+     "settle_ms": 34.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    }
+   ],
+   "held": {
+    "cents": -34.2,
+    "off_db": -27.7
+   },
+   "held_spl_db": 80.22,
+   "pm": 13000.0
+  },
+  {
+   "note": "C5",
+   "midi": 72,
+   "vel": 0.6666666666666666,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -51.5,
+     "settle_ms": 46.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": -51.5,
+     "settle_ms": 48.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": -51.0,
+     "settle_ms": 48.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    }
+   ],
+   "held": {
+    "cents": -53.0,
+    "off_db": -21.8
+   },
+   "held_spl_db": 80.29,
+   "pm": 15000.0
+  },
+  {
+   "note": "C5",
+   "midi": 72,
+   "vel": 0.6666666666666666,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": 344.1,
+    "off_db": 22.6
+   },
+   "held_spl_db": 32.96,
+   "pm": 18000.0
+  },
+  {
+   "note": "C5",
+   "midi": 72,
+   "vel": 0.6666666666666666,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": 161.7,
+    "off_db": 19.1
+   },
+   "held_spl_db": 33.47,
+   "pm": 22000.0
+  },
+  {
+   "note": "C5",
+   "midi": 72,
+   "vel": 1.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 11.0,
+     "settle_ms": 45.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": 10.9,
+     "settle_ms": 42.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": 11.0,
+     "settle_ms": 41.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    }
+   ],
+   "held": {
+    "cents": 11.4,
+    "off_db": -25.5
+   },
+   "held_spl_db": 72.84,
+   "pm": 6000.0
+  },
+  {
+   "note": "C5",
+   "midi": 72,
+   "vel": 1.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 1159.6,
+     "settle_ms": NaN,
+     "wrong_ms": 228,
+     "result": "wrong"
+    },
+    {
+     "cents": 1159.6,
+     "settle_ms": NaN,
+     "wrong_ms": 229,
+     "result": "wrong"
+    },
+    {
+     "cents": 1159.7,
+     "settle_ms": NaN,
+     "wrong_ms": 228,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": 1157.8,
+    "off_db": -19.6
+   },
+   "held_spl_db": 78.9,
+   "pm": 8000.0
+  },
+  {
+   "note": "C5",
+   "midi": 72,
+   "vel": 1.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 1126.2,
+     "settle_ms": NaN,
+     "wrong_ms": 225,
+     "result": "wrong"
+    },
+    {
+     "cents": 1126.3,
+     "settle_ms": NaN,
+     "wrong_ms": 226,
+     "result": "wrong"
+    },
+    {
+     "cents": 1126.3,
+     "settle_ms": NaN,
+     "wrong_ms": 222,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": 1123.4,
+    "off_db": -24.9
+   },
+   "held_spl_db": 77.72,
+   "pm": 10000.0
+  },
+  {
+   "note": "C5",
+   "midi": 72,
+   "vel": 1.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -15.7,
+     "settle_ms": 177.0,
+     "wrong_ms": 7,
+     "result": "late"
+    },
+    {
+     "cents": -15.6,
+     "settle_ms": 171.0,
+     "wrong_ms": 8,
+     "result": "late"
+    },
+    {
+     "cents": -15.7,
+     "settle_ms": 175.0,
+     "wrong_ms": 9,
+     "result": "late"
+    }
+   ],
+   "held": {
+    "cents": -16.8,
+    "off_db": -30.8
+   },
+   "held_spl_db": 80.72,
+   "pm": 11500.0
+  },
+  {
+   "note": "C5",
+   "midi": 72,
+   "vel": 1.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -25.1,
+     "settle_ms": 32.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": -25.1,
+     "settle_ms": 32.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": -25.0,
+     "settle_ms": 32.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    }
+   ],
+   "held": {
+    "cents": -26.4,
+    "off_db": -29.8
+   },
+   "held_spl_db": 81.34,
+   "pm": 13000.0
+  },
+  {
+   "note": "C5",
+   "midi": 72,
+   "vel": 1.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -40.6,
+     "settle_ms": 34.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": -40.6,
+     "settle_ms": 34.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": -40.7,
+     "settle_ms": 34.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    }
+   ],
+   "held": {
+    "cents": -42.2,
+    "off_db": -21.9
+   },
+   "held_spl_db": 81.69,
+   "pm": 15000.0
+  },
+  {
+   "note": "C5",
+   "midi": 72,
+   "vel": 1.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -67.5,
+     "settle_ms": NaN,
+     "wrong_ms": 0,
+     "result": "wrong"
+    },
+    {
+     "cents": -67.4,
+     "settle_ms": NaN,
+     "wrong_ms": 12,
+     "result": "wrong"
+    },
+    {
+     "cents": -67.4,
+     "settle_ms": NaN,
+     "wrong_ms": 12,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": -69.6,
+    "off_db": -20.5
+   },
+   "held_spl_db": 82.14,
+   "pm": 18000.0
+  },
+  {
+   "note": "C5",
+   "midi": 72,
+   "vel": 1.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": 273.4,
+    "off_db": 23.6
+   },
+   "held_spl_db": 34.67,
+   "pm": 22000.0
+  },
+  {
+   "note": "A5",
+   "midi": 81,
+   "vel": 0.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 48.3,
+     "settle_ms": 26.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": 48.3,
+     "settle_ms": 26.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": 48.3,
+     "settle_ms": 26.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    }
+   ],
+   "held": {
+    "cents": 45.5,
+    "off_db": -20.7
+   },
+   "held_spl_db": 72.75,
+   "pm": 6000.0
+  },
+  {
+   "note": "A5",
+   "midi": 81,
+   "vel": 0.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -1.9,
+     "settle_ms": 25.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": -2.0,
+     "settle_ms": 25.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": -1.9,
+     "settle_ms": 25.0,
+     "wrong_ms": 1,
+     "result": "ok"
+    }
+   ],
+   "held": {
+    "cents": -5.4,
+    "off_db": -19.1
+   },
+   "held_spl_db": 76.81,
+   "pm": 8000.0
+  },
+  {
+   "note": "A5",
+   "midi": 81,
+   "vel": 0.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -38.6,
+     "settle_ms": 25.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": -38.6,
+     "settle_ms": 26.0,
+     "wrong_ms": 19,
+     "result": "ok"
+    },
+    {
+     "cents": -38.6,
+     "settle_ms": 26.0,
+     "wrong_ms": 19,
+     "result": "ok"
+    }
+   ],
+   "held": {
+    "cents": -41.5,
+    "off_db": -22.2
+   },
+   "held_spl_db": 79.24,
+   "pm": 10000.0
+  },
+  {
+   "note": "A5",
+   "midi": 81,
+   "vel": 0.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -58.7,
+     "settle_ms": 26.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": -58.6,
+     "settle_ms": 26.0,
+     "wrong_ms": 13,
+     "result": "ok"
+    },
+    {
+     "cents": -58.8,
+     "settle_ms": 26.0,
+     "wrong_ms": 19,
+     "result": "ok"
+    }
+   ],
+   "held": {
+    "cents": -60.9,
+    "off_db": -44.5
+   },
+   "held_spl_db": 80.03,
+   "pm": 11500.0
+  },
+  {
+   "note": "A5",
+   "midi": 81,
+   "vel": 0.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -75.7,
+     "settle_ms": NaN,
+     "wrong_ms": 0,
+     "result": "wrong"
+    },
+    {
+     "cents": -75.7,
+     "settle_ms": NaN,
+     "wrong_ms": 0,
+     "result": "wrong"
+    },
+    {
+     "cents": -75.8,
+     "settle_ms": NaN,
+     "wrong_ms": 0,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": -79.2,
+    "off_db": -33.7
+   },
+   "held_spl_db": 80.32,
+   "pm": 13000.0
+  },
+  {
+   "note": "A5",
+   "midi": 81,
+   "vel": 0.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -78.3,
+     "settle_ms": 221.0,
+     "wrong_ms": 0,
+     "result": "wrong"
+    },
+    {
+     "cents": -77.8,
+     "settle_ms": 221.0,
+     "wrong_ms": 0,
+     "result": "wrong"
+    },
+    {
+     "cents": -78.6,
+     "settle_ms": 222.0,
+     "wrong_ms": 0,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": 61.4,
+    "off_db": 18.2
+   },
+   "held_spl_db": 34.27,
+   "pm": 15000.0
+  },
+  {
+   "note": "A5",
+   "midi": 81,
+   "vel": 0.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": 102.2,
+    "off_db": 19.9
+   },
+   "held_spl_db": 33.64,
+   "pm": 18000.0
+  },
+  {
+   "note": "A5",
+   "midi": 81,
+   "vel": 0.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": 22.6,
+    "off_db": 15.6
+   },
+   "held_spl_db": 33.84,
+   "pm": 22000.0
+  },
+  {
+   "note": "A5",
+   "midi": 81,
+   "vel": 0.3333333333333333,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 57.4,
+     "settle_ms": 30.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": 57.4,
+     "settle_ms": 29.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": 57.4,
+     "settle_ms": 29.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    }
+   ],
+   "held": {
+    "cents": 55.3,
+    "off_db": -31.0
+   },
+   "held_spl_db": 72.91,
+   "pm": 6000.0
+  },
+  {
+   "note": "A5",
+   "midi": 81,
+   "vel": 0.3333333333333333,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 11.7,
+     "settle_ms": 25.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": 11.7,
+     "settle_ms": 25.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": 11.8,
+     "settle_ms": 25.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    }
+   ],
+   "held": {
+    "cents": 8.4,
+    "off_db": -27.4
+   },
+   "held_spl_db": 76.71,
+   "pm": 8000.0
+  },
+  {
+   "note": "A5",
+   "midi": 81,
+   "vel": 0.3333333333333333,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -27.7,
+     "settle_ms": 25.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": -27.6,
+     "settle_ms": 25.0,
+     "wrong_ms": 19,
+     "result": "ok"
+    },
+    {
+     "cents": -27.6,
+     "settle_ms": 25.0,
+     "wrong_ms": 18,
+     "result": "ok"
+    }
+   ],
+   "held": {
+    "cents": -30.3,
+    "off_db": -26.7
+   },
+   "held_spl_db": 79.63,
+   "pm": 10000.0
+  },
+  {
+   "note": "A5",
+   "midi": 81,
+   "vel": 0.3333333333333333,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -49.0,
+     "settle_ms": 26.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": -49.0,
+     "settle_ms": 26.0,
+     "wrong_ms": 16,
+     "result": "ok"
+    },
+    {
+     "cents": -48.9,
+     "settle_ms": 26.0,
+     "wrong_ms": 19,
+     "result": "ok"
+    }
+   ],
+   "held": {
+    "cents": -51.4,
+    "off_db": -20.1
+   },
+   "held_spl_db": 80.7,
+   "pm": 11500.0
+  },
+  {
+   "note": "A5",
+   "midi": 81,
+   "vel": 0.3333333333333333,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -66.3,
+     "settle_ms": NaN,
+     "wrong_ms": 0,
+     "result": "wrong"
+    },
+    {
+     "cents": -66.4,
+     "settle_ms": NaN,
+     "wrong_ms": 1,
+     "result": "wrong"
+    },
+    {
+     "cents": -66.3,
+     "settle_ms": NaN,
+     "wrong_ms": 0,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": -68.9,
+    "off_db": -22.2
+   },
+   "held_spl_db": 81.29,
+   "pm": 13000.0
+  },
+  {
+   "note": "A5",
+   "midi": 81,
+   "vel": 0.3333333333333333,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -87.6,
+     "settle_ms": NaN,
+     "wrong_ms": 0,
+     "result": "wrong"
+    },
+    {
+     "cents": -87.6,
+     "settle_ms": NaN,
+     "wrong_ms": 0,
+     "result": "wrong"
+    },
+    {
+     "cents": -87.5,
+     "settle_ms": NaN,
+     "wrong_ms": 0,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": -91.1,
+    "off_db": -36.4
+   },
+   "held_spl_db": 81.53,
+   "pm": 15000.0
+  },
+  {
+   "note": "A5",
+   "midi": 81,
+   "vel": 0.3333333333333333,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": 92.2,
+    "off_db": 21.1
+   },
+   "held_spl_db": 35.01,
+   "pm": 18000.0
+  },
+  {
+   "note": "A5",
+   "midi": 81,
+   "vel": 0.3333333333333333,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": 71.5,
+    "off_db": 18.1
+   },
+   "held_spl_db": 34.83,
+   "pm": 22000.0
+  },
+  {
+   "note": "A5",
+   "midi": 81,
+   "vel": 0.6666666666666666,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 65.4,
+     "settle_ms": NaN,
+     "wrong_ms": 24,
+     "result": "wrong"
+    },
+    {
+     "cents": 65.2,
+     "settle_ms": NaN,
+     "wrong_ms": 16,
+     "result": "wrong"
+    },
+    {
+     "cents": 65.4,
+     "settle_ms": NaN,
+     "wrong_ms": 18,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": 64.1,
+    "off_db": -23.5
+   },
+   "held_spl_db": 73.23,
+   "pm": 6000.0
+  },
+  {
+   "note": "A5",
+   "midi": 81,
+   "vel": 0.6666666666666666,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 27.2,
+     "settle_ms": 25.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": 27.3,
+     "settle_ms": 25.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": 27.3,
+     "settle_ms": 25.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    }
+   ],
+   "held": {
+    "cents": 24.5,
+    "off_db": -21.4
+   },
+   "held_spl_db": 76.56,
+   "pm": 8000.0
+  },
+  {
+   "note": "A5",
+   "midi": 81,
+   "vel": 0.6666666666666666,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -13.5,
+     "settle_ms": 25.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": -13.5,
+     "settle_ms": 25.0,
+     "wrong_ms": 6,
+     "result": "ok"
+    },
+    {
+     "cents": -13.4,
+     "settle_ms": 25.0,
+     "wrong_ms": 4,
+     "result": "ok"
+    }
+   ],
+   "held": {
+    "cents": -16.2,
+    "off_db": -19.4
+   },
+   "held_spl_db": 79.8,
+   "pm": 10000.0
+  },
+  {
+   "note": "A5",
+   "midi": 81,
+   "vel": 0.6666666666666666,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -37.0,
+     "settle_ms": 25.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": -37.0,
+     "settle_ms": 25.0,
+     "wrong_ms": 19,
+     "result": "ok"
+    },
+    {
+     "cents": -36.9,
+     "settle_ms": 25.0,
+     "wrong_ms": 19,
+     "result": "ok"
+    }
+   ],
+   "held": {
+    "cents": -39.3,
+    "off_db": -20.9
+   },
+   "held_spl_db": 81.25,
+   "pm": 11500.0
+  },
+  {
+   "note": "A5",
+   "midi": 81,
+   "vel": 0.6666666666666666,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -55.2,
+     "settle_ms": 25.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": -55.4,
+     "settle_ms": 25.0,
+     "wrong_ms": 19,
+     "result": "ok"
+    },
+    {
+     "cents": -55.2,
+     "settle_ms": 25.0,
+     "wrong_ms": 19,
+     "result": "ok"
+    }
+   ],
+   "held": {
+    "cents": -57.4,
+    "off_db": -19.7
+   },
+   "held_spl_db": 82.09,
+   "pm": 13000.0
+  },
+  {
+   "note": "A5",
+   "midi": 81,
+   "vel": 0.6666666666666666,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -76.0,
+     "settle_ms": NaN,
+     "wrong_ms": 0,
+     "result": "wrong"
+    },
+    {
+     "cents": -75.8,
+     "settle_ms": NaN,
+     "wrong_ms": 0,
+     "result": "wrong"
+    },
+    {
+     "cents": -76.0,
+     "settle_ms": NaN,
+     "wrong_ms": 1,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": -78.3,
+    "off_db": -27.1
+   },
+   "held_spl_db": 82.74,
+   "pm": 15000.0
+  },
+  {
+   "note": "A5",
+   "midi": 81,
+   "vel": 0.6666666666666666,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -103.9,
+     "settle_ms": NaN,
+     "wrong_ms": 0,
+     "result": "wrong"
+    },
+    {
+     "cents": -103.9,
+     "settle_ms": NaN,
+     "wrong_ms": 1,
+     "result": "wrong"
+    },
+    {
+     "cents": -103.8,
+     "settle_ms": NaN,
+     "wrong_ms": 0,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": -101.7,
+    "off_db": -23.1
+   },
+   "held_spl_db": 81.42,
+   "pm": 18000.0
+  },
+  {
+   "note": "A5",
+   "midi": 81,
+   "vel": 0.6666666666666666,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": {
+    "cents": 112.4,
+    "off_db": 19.3
+   },
+   "held_spl_db": 36.19,
+   "pm": 22000.0
+  },
+  {
+   "note": "A5",
+   "midi": 81,
+   "vel": 1.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    },
+    {
+     "result": "silent"
+    }
+   ],
+   "held": null,
+   "held_spl_db": -86.02,
+   "pm": 6000.0
+  },
+  {
+   "note": "A5",
+   "midi": 81,
+   "vel": 1.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 47.0,
+     "settle_ms": 27.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": 47.0,
+     "settle_ms": 27.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": 46.9,
+     "settle_ms": 27.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    }
+   ],
+   "held": {
+    "cents": 45.1,
+    "off_db": -22.9
+   },
+   "held_spl_db": 76.52,
+   "pm": 8000.0
+  },
+  {
+   "note": "A5",
+   "midi": 81,
+   "vel": 1.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": 9.7,
+     "settle_ms": 25.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": 9.7,
+     "settle_ms": 25.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": 9.6,
+     "settle_ms": 25.0,
+     "wrong_ms": 1,
+     "result": "ok"
+    }
+   ],
+   "held": {
+    "cents": 6.8,
+    "off_db": -20.3
+   },
+   "held_spl_db": 79.66,
+   "pm": 10000.0
+  },
+  {
+   "note": "A5",
+   "midi": 81,
+   "vel": 1.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -15.9,
+     "settle_ms": 25.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": -15.9,
+     "settle_ms": 25.0,
+     "wrong_ms": 5,
+     "result": "ok"
+    },
+    {
+     "cents": -15.9,
+     "settle_ms": 25.0,
+     "wrong_ms": 11,
+     "result": "ok"
+    }
+   ],
+   "held": {
+    "cents": -18.4,
+    "off_db": -25.1
+   },
+   "held_spl_db": 81.62,
+   "pm": 11500.0
+  },
+  {
+   "note": "A5",
+   "midi": 81,
+   "vel": 1.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -37.2,
+     "settle_ms": 25.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": -37.2,
+     "settle_ms": 25.0,
+     "wrong_ms": 19,
+     "result": "ok"
+    },
+    {
+     "cents": -37.1,
+     "settle_ms": 25.0,
+     "wrong_ms": 19,
+     "result": "ok"
+    }
+   ],
+   "held": {
+    "cents": -39.2,
+    "off_db": -21.4
+   },
+   "held_spl_db": 82.89,
+   "pm": 13000.0
+  },
+  {
+   "note": "A5",
+   "midi": 81,
+   "vel": 1.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -59.0,
+     "settle_ms": 25.0,
+     "wrong_ms": 0,
+     "result": "ok"
+    },
+    {
+     "cents": -59.0,
+     "settle_ms": 25.0,
+     "wrong_ms": 19,
+     "result": "ok"
+    },
+    {
+     "cents": -58.9,
+     "settle_ms": 25.0,
+     "wrong_ms": 19,
+     "result": "ok"
+    }
+   ],
+   "held": {
+    "cents": -60.9,
+    "off_db": -44.4
+   },
+   "held_spl_db": 83.91,
+   "pm": 15000.0
+  },
+  {
+   "note": "A5",
+   "midi": 81,
+   "vel": 1.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -85.5,
+     "settle_ms": NaN,
+     "wrong_ms": 0,
+     "result": "wrong"
+    },
+    {
+     "cents": -85.3,
+     "settle_ms": NaN,
+     "wrong_ms": 0,
+     "result": "wrong"
+    },
+    {
+     "cents": -85.4,
+     "settle_ms": NaN,
+     "wrong_ms": 2,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": -87.5,
+    "off_db": -20.0
+   },
+   "held_spl_db": 84.79,
+   "pm": 18000.0
+  },
+  {
+   "note": "A5",
+   "midi": 81,
+   "vel": 1.0,
+   "seed": 1,
+   "attacks": [
+    {
+     "cents": -112.5,
+     "settle_ms": NaN,
+     "wrong_ms": 0,
+     "result": "wrong"
+    },
+    {
+     "cents": -112.7,
+     "settle_ms": NaN,
+     "wrong_ms": 1,
+     "result": "wrong"
+    },
+    {
+     "cents": -112.9,
+     "settle_ms": NaN,
+     "wrong_ms": 3,
+     "result": "wrong"
+    }
+   ],
+   "held": {
+    "cents": -109.0,
+    "off_db": -16.5
+   },
+   "held_spl_db": 82.81,
+   "pm": 22000.0
+  }
+ ]
+}

@@ -29,8 +29,24 @@ def test_tube_impedance_is_the_designs(oboe):
         m = ob.midi_of(name)
         z0 = od.input_impedance(oboe, f, ob.fingering(m)[None, :])[0]
         z1 = fr.tube_impedance(
-            oboe.bore(), fr.oboe_areas(oboe, m), 2j * np.pi * f, oboe.reed_volume_m3
-        )
+            oboe.bore(), fr.oboe_areas(oboe, m), 2j * np.pi * f, oboe.reed_volume_m3,
+            hole_viscous=dr.HOLE_VISCOUS,
+        )  # fmt: skip
+        assert np.max(np.abs(z1 - z0) / np.abs(z0)) < 1e-9
+
+
+def test_the_designs_impedance_has_the_engines_hole_loss(oboe, monkeypatch):
+    """oboe_design.input_impedance with double_reed.HOLE_VISCOUS set equals the Laplace-domain tube
+    with the loss (the design tool and the engine agree)."""
+    monkeypatch.setattr(dr, "HOLE_VISCOUS", 1.0)
+    f = np.geomspace(170.0, 3400.0, 120)
+    for name in ("G4", "D5", "A5"):
+        m = ob.midi_of(name)
+        z0 = od.input_impedance(oboe, f, ob.fingering(m)[None, :])[0]
+        z1 = fr.tube_impedance(
+            oboe.bore(), fr.oboe_areas(oboe, m), 2j * np.pi * f, oboe.reed_volume_m3,
+            hole_viscous=1.0,
+        )  # fmt: skip
         assert np.max(np.abs(z1 - z0) / np.abs(z0)) < 1e-9
 
 

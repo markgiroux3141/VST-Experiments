@@ -868,68 +868,68 @@
   {
    "take": "k314_b32-47",
    "seconds": 31.483770833333335,
-   "peak_dbfs_dry": -5.553843003078386,
-   "peak_dbfs_plate": -5.1114602294347025
+   "peak_dbfs_dry": -5.895289182676262,
+   "peak_dbfs_plate": -5.515972067422705
   },
   {
    "take": "k314_b32-47_take2",
    "seconds": 31.483770833333335,
-   "peak_dbfs_dry": -5.482409530807926,
-   "peak_dbfs_plate": -5.040016334736941
+   "peak_dbfs_dry": -5.842752718821069,
+   "peak_dbfs_plate": -5.705031429683606
   },
   {
    "take": "k314_b39-47",
    "seconds": 17.483770833333335,
-   "peak_dbfs_dry": -5.600850753494906,
-   "peak_dbfs_plate": -6.031428991771507
+   "peak_dbfs_dry": -6.001145889574594,
+   "peak_dbfs_plate": -6.031133034123161
   },
   {
    "take": "k314_b39-47_take2",
    "seconds": 17.483770833333335,
-   "peak_dbfs_dry": -5.920639910966433,
-   "peak_dbfs_plate": -6.017572772844975
+   "peak_dbfs_dry": -5.919231791382984,
+   "peak_dbfs_plate": -5.317865648931632
   },
   {
    "take": "k314_b82-90",
    "seconds": 18.408979166666665,
-   "peak_dbfs_dry": -5.694623727660063,
-   "peak_dbfs_plate": -5.34266968177215
+   "peak_dbfs_dry": -5.59384284976899,
+   "peak_dbfs_plate": -5.583553518491541
   },
   {
    "take": "k314_b82-90_take2",
    "seconds": 18.408979166666665,
-   "peak_dbfs_dry": -5.710543392449827,
-   "peak_dbfs_plate": -5.617612834539937
+   "peak_dbfs_dry": -5.697302099846089,
+   "peak_dbfs_plate": -5.022760116400543
   },
   {
    "take": "long_notes_vibrato",
    "seconds": 15.9,
-   "peak_dbfs_dry": -11.682727118218434,
-   "peak_dbfs_plate": -9.810517597405058
+   "peak_dbfs_dry": -11.77543474563375,
+   "peak_dbfs_plate": -9.295438401659924
   },
   {
    "take": "k314_b32-47_breath",
    "seconds": 31.483770833333335,
-   "peak_dbfs_dry": -5.551570377434981,
-   "peak_dbfs_plate": -5.112556576398889
+   "peak_dbfs_dry": -5.897060031629328,
+   "peak_dbfs_plate": -5.512927393579483
   },
   {
    "take": "k314_b32-47_flat",
    "seconds": 31.483770833333335,
-   "peak_dbfs_dry": -5.362378424155305,
-   "peak_dbfs_plate": -4.826995628919226
+   "peak_dbfs_dry": -5.659846318501806,
+   "peak_dbfs_plate": -5.22385840278311
   },
   {
    "take": "k314_b82-90_breath",
    "seconds": 18.408979166666665,
-   "peak_dbfs_dry": -5.692710351187702,
-   "peak_dbfs_plate": -5.3614263958547035
+   "peak_dbfs_dry": -5.5925081327595265,
+   "peak_dbfs_plate": -5.606581875469589
   },
   {
    "take": "k314_b82-90_flat",
    "seconds": 18.408979166666665,
-   "peak_dbfs_dry": -5.667499009944387,
-   "peak_dbfs_plate": -5.4415427247273
+   "peak_dbfs_dry": -5.5813397132510465,
+   "peak_dbfs_plate": -5.605260732301605
   }
  ]
 }

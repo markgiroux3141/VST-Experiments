@@ -1,5 +1,10 @@
 # Phrases that test the attacks (2026-12-02)
 
+**Since 2026-12-03 the files are the adopted instruments'**: the clarinet on its damped reed with
+the attack's overshoot, the oboe with its holes' viscous loss (docs/WOODWIND_PLAN.md "The reeds'
+fixes", which has their numbers: the clarinet 447 ok / 0 wrong of 456, the slurs down across the
+break no longer squeak). The "Measured" columns below are the instruments of 2026-12-02.
+
 Short phrases written to expose one way of struggling each, on the main clarinet and the main
 oboe, by `scripts/reed_phrases.py --inst clarinet|oboe` (docs/WOODWIND_PLAN.md, "Phrases that
 test the attacks"). Every file is at -20 LUFS, with a `_plate` version through the EMT 140 and a

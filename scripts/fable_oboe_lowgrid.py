@@ -140,7 +140,7 @@ def cell(job) -> dict:
                 "off_db": round(float(ob.off_harmonic_db(seg, f_h)), 1),
             }
     pt = fr.oboe_point(geo, m, vel, mouth_pa=breath(m, vel))
-    kw = {"hole_viscous": hole_viscous} if hole_viscous else {}
+    kw = {"hole_viscous": hole_viscous}
     area = fr.oboe_areas(geo, m)
     bore = geo.bore()
     mds = fr.modes(
@@ -169,7 +169,7 @@ def main() -> None:
     ap.add_argument("--damp", type=float, nargs="*", default=[9000.0])
     ap.add_argument("--smooth", type=float, nargs="*", default=[0.1])
     ap.add_argument("--volume", type=float, nargs="*", default=[None], help="cm^3")
-    ap.add_argument("--hole-viscous", type=float, nargs="*", default=[0.0])
+    ap.add_argument("--hole-viscous", type=float, nargs="*", default=[dr.HOLE_VISCOUS])
     ap.add_argument("--over", type=float, nargs="*", default=[None])
     ap.add_argument("--breath-scale", type=float, nargs="*", default=[1.0])
     ap.add_argument("--tongue", type=float, nargs="*", default=[None], help="the release, ms")
