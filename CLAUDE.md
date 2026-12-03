@@ -421,6 +421,11 @@ Found: the clarinet squeaks a twelfth on slurs down across the break (the regist
 fingers: a player fix), the oboe's A#3-C4 wobble 65-150 ms after every attack and flip an octave on
 re-attacks. The hard parts are handed to Fable: `docs/fable/HANDOFF_REEDS.md` (results to
 `docs/fable/REEDS_FINDINGS.md`).
+Measuring the user's own clarinet and mouth ([docs/CLARINET_MEASUREMENTS_PLAN.md](docs/CLARINET_MEASUREMENTS_PLAN.md),
+2026-12-03, a plan; nothing measured yet): home protocols (a water manometer, a syringe, taps, a plain tube,
+vowels, a $5 pressure sensor later) for the reed's closing pressure, resonance and damping, the mouthpiece, a
+real reed on a cylinder, the slit's noise, the airway, the lip's contact and the breath as a signal, CM0-CM17
+in sessions A-D; recordings in `real instrument samples/User clarinet/`; open: the user's kit.
 
 **The flute** ([docs/FLUTE_PLAN.md](docs/FLUTE_PLAN.md), started 2026-12-01, the user's ask: research,
 references, a replica, then relax and sweep where it falls short, then every articulation). Offline Python:
