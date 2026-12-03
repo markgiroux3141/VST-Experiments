@@ -7,9 +7,11 @@ on Goff's BWV 1013 at the piece's tempo) -> the flute's player (``varimu.woodwin
 real performances were (``flute_performance_measure.py``'s pipeline) and compared with them.
 
     uv run --extra listen python scripts/flute_play.py --piece sarabande [--bars 1 16]
-        [--emb SEARCHES] [--tempo 0.82] [--seed 1] [--tag _x] [--no-vibrato]
+        [--emb SEARCHES] [--flute PATH] [--tempo 0.82] [--seed 1] [--tag _x] [--no-vibrato]
+        [--set VIB_DRIVE=0.05 ...]
 
-The flute is the main flute (config/woodwind/flute.json) unless ``--emb`` names searches.
+The flute is the main flute (config/woodwind/flute.json) unless ``--emb`` names searches, or
+``--flute PATH`` names a candidate flute's config (``flute_drive_search.py --choose``'s).
 
 Writes reports/woodwind/flute/player/<piece><tag>.wav (dry, 1 m at 45 deg), _plate.wav (the EMT
 140), .png, and <piece><tag>.json (the interpretation and the measured comparison).
@@ -55,6 +57,10 @@ def use_main() -> tuple[fp.Cells, dict]:
     fp.BREATH_FROM_CELLS = main.breath_from_cells
     fp.P_RANGE = main.p_range
     fp.FLOORS = dict(main.floors)
+    fp.BREATH = main.breath
+    if main.vibrato:  # the flute's own vibrato split (else flute_player's defaults)
+        fp.VIB_BREATH = main.vibrato.get("breath", fp.VIB_BREATH)
+        fp.VIB_DRIVE = main.vibrato.get("drive", fp.VIB_DRIVE)
     return fp.Cells(dict(main.cells)), {**main.jet, "turb": main.turb}
 
 
@@ -99,10 +105,15 @@ def load_cells(names: str) -> tuple[fp.Cells, dict]:
 
 
 def _phrase(args) -> tuple[int, np.ndarray]:
-    k, phrase, emb, style, seed, vib = args
+    k, phrase, emb, style, seed, vib, sets = args
     cells, glob = cells_for(emb)
+    for name, value in sets.items():  # ``--set``: the player's constants, ``jet.NAME`` the jet's
+        mod, key = (jet, name[4:]) if name.startswith("jet.") else (fp, name)
+        if not hasattr(mod, key):
+            raise AttributeError(f"--set {name}: no such constant")
+        setattr(mod, key, value)
     main = fl.main_flute()
-    drive = fp.Drive(main.drive) if emb is None and main.drive else None  # the main flute's lever
+    drive = fp.Drive(main.drive, main.drive_line) if emb is None and main.drive else None
     ctl = fp.controls(phrase, cells, style, seed + k, float(glob.get("turb", 0.003)), vib,
                       drive=drive)  # fmt: skip
     return k, jet.simulate(fl.pearl_pf661(), ctl, seed=seed + k)["radiated"]
@@ -117,14 +128,14 @@ def score_notes(piece: str, bars: tuple[int, int] | None) -> list[score.Note]:
     return notes
 
 
-def play(notes, style, emb, seed, vib) -> tuple[np.ndarray, list[rules.Played]]:
+def play(notes, style, emb, seed, vib, sets=None) -> tuple[np.ndarray, list[rules.Played]]:
     played = rules.interpret(notes, style, seed)
     phrases: dict[int, list[rules.Played]] = {}
     for p in played:
         phrases.setdefault(p.phrase, []).append(p)
     keys = sorted(phrases)
     with ProcessPoolExecutor(min(len(keys), fe.WORKERS)) as ex:
-        jobs = [(k, phrases[k], emb, style, seed, vib) for k in keys]
+        jobs = [(k, phrases[k], emb, style, seed, vib, sets or {}) for k in keys]
         out = dict(ex.map(_phrase, jobs))
     end = played[-1].onset_s + played[-1].dur_s + fp.TAIL_S + 0.1
     x = np.zeros(int(end * FS_SIM) + 1)
@@ -169,8 +180,17 @@ def main() -> None:
     ap.add_argument("--tempo", type=float, default=None, help="s per quarter (default Goff's)")
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--tag", default="")
+    ap.add_argument(
+        "--flute", type=Path, default=None, help="a candidate flute config (for the main one's)"
+    )
     ap.add_argument("--no-vibrato", action="store_true")
+    ap.add_argument("--set", nargs="*", default=[], metavar="NAME=VALUE",
+                    help="flute_player constants for this render (VIB_DRIVE=0.05), jet.NAME "
+                         "the jet's (jet.JET_NOISE_STROUHAL=32000)")  # fmt: skip
     a = ap.parse_args()
+    if a.flute:  # pool workers inherit the environment
+        os.environ[fl.CONFIG_ENV] = str(a.flute.resolve())
+        fl.main_flute.cache_clear()
     notes = score_notes(a.piece, tuple(a.bars) if a.bars else None)
     ref = json.loads((fpm.OUT / f"{a.piece}.json").read_text(encoding="utf-8"))
     bar_q = 4 * ref["time_sig"][0] / ref["time_sig"][1]
@@ -180,7 +200,8 @@ def main() -> None:
     if a.blend:
         base = a.base if a.base is not None else PIECE_BASE.get(a.piece, 0.5)
         emb = f"blend:{a.blend[0]}:{a.blend[1]}:{base}"
-    x, played = play(notes, style, emb, a.seed, not a.no_vibrato)
+    sets = {k: float(v) for k, v in (s.split("=", 1) for s in a.set)}
+    x, played = play(notes, style, emb, a.seed, not a.no_vibrato, sets)
     # Goff's same notes (his first time through, the bars asked for).
     ref_rows = [
         r
@@ -193,8 +214,8 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     common.finish("player", name, y, root=OUT.parent)
     res = {
-        "piece": a.piece, "bars": a.bars, "emb": emb or "main (config/woodwind/flute.json)",
-        "seed": a.seed,
+        "piece": a.piece, "bars": a.bars, "emb": emb or f"main ({fl.config_path()})",
+        "seed": a.seed, "set": sets,
         "style": vars(style),
         "breaths_after": [i for i, p in enumerate(played) if p.breath_after],
         "seconds": x.size / FS_SIM, **cmp_,

@@ -169,6 +169,20 @@ TURB_HZ = 2500.0
 JET_NOISE = 0.008
 JET_NOISE_HZ = 1500.0
 JET_NOISE_POLES = 2  # the low-pass's order (one-pole sections at JET_NOISE_HZ)
+# The flux noise's corner follows the jet's Strouhal frequency Uj / h (0 = a fixed corner at
+# JET_NOISE_HZ, before 2026-12-02's drive search): a turbulent jet's velocity spectrum scales with
+# Uj / h at a fixed relative intensity (Strouhal scaling, e.g. Pope, "Turbulent Flows", 2000,
+# s. 5.4: a free shear flow's spectra collapse on the local velocity and width), so the corner is
+# JET_NOISE_HZ x (Uj / h) / JET_NOISE_STROUHAL, Uj = sqrt(2 p / rho) from the mouth's pressure,
+# the noise's variance kept. On the main flute Uj / h runs from 21,000 / s (C4) to 104,000 (D6);
+# JET_NOISE was fitted with one corner on six notes D4-C6, whose median is ~32,000. Clipped to
+# 1 / 4 .. 8 x JET_NOISE_HZ, from the controls smoothed over JET_NOISE_SMOOTH_S, in blocks of
+# JET_NOISE_BLOCK samples (the noise column both engines read: no engine change). 32,000 since
+# 2026-12-02, the user's choice of the drive search's candidate (docs/FLUTE_PLAN.md "The drive
+# search, the noise's corner and the vibrato"); 0 before.
+JET_NOISE_STROUHAL = 32000.0
+JET_NOISE_SMOOTH_S = 0.01
+JET_NOISE_BLOCK = 64
 # The flux noise made where the jet crosses the edge (False = stationary, before 2026-12-02):
 # weighted by sech^2((eta - y0) / b), the share of the jet's profile at the edge, so it pulses
 # once a period with the tone (Chafe, ICASSP 1990, "Pulsed noise in self-sustained
@@ -740,6 +754,38 @@ def _run_rust(v: dict) -> tuple:
     return emb, holes.reshape(n, nh), foot, win, vv, eta, uj, front
 
 
+def _strouhal_noise(white: np.ndarray, ctl: JetControls, rho: float, dt: float) -> np.ndarray:
+    """The flux noise (unit variance) through JET_NOISE_POLES one-pole low-passes whose corner
+    follows the jet's Uj / h (``JET_NOISE_STROUHAL``), block by block with the filters' states
+    carried, each block scaled by its corner's stationary gain (the variance kept)."""
+    n = white.size
+    k = max(int(round(JET_NOISE_SMOOTH_S / dt)), 1)
+    box = np.ones(k) / k
+    p = np.convolve(np.maximum(np.asarray(ctl.mouth_pa, float), 0.0), box, "same")
+    h = np.convolve(np.broadcast_to(np.asarray(ctl.lip_h_m, float), (n,)), box, "same")
+    st = np.sqrt(2 * p / float(np.mean(rho))) / np.maximum(h, 1e-6)
+    fc = JET_NOISE_HZ * st / JET_NOISE_STROUHAL
+    fc = np.clip(fc, JET_NOISE_HZ / 4, min(8 * JET_NOISE_HZ, 0.2 / dt))
+    out = np.empty(n)
+    zi = [np.zeros(1) for _ in range(JET_NOISE_POLES)]
+    for i0 in range(0, n, JET_NOISE_BLOCK):
+        i1 = min(i0 + JET_NOISE_BLOCK, n)
+        a = math.exp(-2 * math.pi * float(np.mean(fc[i0:i1])) * dt)
+        y = white[i0:i1]
+        for s in range(JET_NOISE_POLES):
+            y, zi[s] = signal.lfilter([1 - a], [1, -a], y, zi=zi[s])
+        # White noise's variance through the cascade: one pole (1 - a) / (1 + a); two
+        # (1 - a)^4 (1 + a^2) / (1 - a^2)^3 (sum of (k + 1)^2 a^2k).
+        if JET_NOISE_POLES == 1:
+            var = (1 - a) / (1 + a)
+        elif JET_NOISE_POLES == 2:
+            var = (1 - a) ** 4 * (1 + a * a) / (1 - a * a) ** 3
+        else:
+            raise ValueError("JET_NOISE_STROUHAL takes JET_NOISE_POLES 1 or 2")
+        out[i0:i1] = y / math.sqrt(var)
+    return out
+
+
 def simulate(
     fl: Flute,
     ctl: JetControls,
@@ -841,7 +887,9 @@ def simulate(
         nz[i] = acc
     nz /= max(float(np.std(nz)), 1e-30)
     nf = np.zeros(n)  # the flux's turbulence (JET_NOISE), unit rms
-    if JET_NOISE > 0:
+    if JET_NOISE > 0 and JET_NOISE_STROUHAL > 0:
+        nf = _strouhal_noise(rng(seed, "flute jet flux noise").standard_normal(n), ctl, rho_j, dt)
+    elif JET_NOISE > 0:
         nf = rng(seed, "flute jet flux noise").standard_normal(n)
         a_f = math.exp(-2 * math.pi * JET_NOISE_HZ * dt)
         for _ in range(JET_NOISE_POLES):

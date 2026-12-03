@@ -234,3 +234,68 @@ def test_a_dynamic_blends_the_soft_and_loud_cells():
     pl = rules.interpret(_notes(2), st, seed=1, breaths=[])
     ctl = fp.controls(pl, b, st, 1, 0.003)
     assert np.all(np.isfinite(ctl.mouth_pa)) and ctl.mouth_pa.max() > 0
+
+
+def _drive_row(x0: float = 1.0) -> dict:
+    return {"x": [0.8, 1.2, 1.8, 2.7], "spl_db": [66.0, 70.0, 74.0, 78.0],
+            "cents": [0.0, -2.0, -4.0, -6.0], "cents_per_window": 100.0, "x_ref": x0}  # fmt: skip
+
+
+def test_the_drive_reads_a_line_in_db_and_its_tuned_drive():
+    """A drive search's flute (scripts/flute_drive_search.py): the level line in dB SPL, a row's
+    pitch re the drive its coverage was tuned at."""
+    from varimu.woodwind import flute_player as fp
+
+    d = fp.Drive({72: _drive_row(1.2)}, {"c5_db": 70.0, "slope_db": 5.0})
+    x, k = d.at(72, 0.0)
+    assert x == pytest.approx(1.2) and k == pytest.approx(0.0)  # on the line: the tuned drive
+    x, k = d.at(72, 4.0 / fp.DRIVE_GAIN)  # +4 dB: 1.8, 2 c flat of the tuned drive
+    assert x == pytest.approx(1.8) and k == pytest.approx(0.02)
+    assert d.at(72, 40.0)[0] == pytest.approx(2.7)  # clipped to the holding drives
+    # The main flute's rows (no x_ref, no line) read as before.
+    old = {k: v for k, v in _drive_row().items() if k != "x_ref"}
+    d0 = fp.Drive({72: old})
+    assert d0.at(72, 0.0)[0] == pytest.approx(fp.DRIVE_C5)
+
+
+def test_the_vibrato_swings_the_drive_with_the_breath(monkeypatch):
+    from varimu.woodwind import flute_player as fp
+
+    st = rules.style_for(1.6)
+    pl = rules.interpret(_notes(2), st, seed=1, breaths=[])
+    pl = [rules.Played(p.midi, p.onset_s, 1.2, False, True, False, 0.0, 0) for p in pl[:1]]
+    cell = {"p": 1.0, "w": 1.0, "wh": 7.0, "yh": 0.2, "window_r": 0.004, "face": 1.0}
+    cells = fp.Cells({m: {**cell, "midi": m} for m in range(60, 87)})
+    drive = fp.Drive({m: _drive_row() for m in range(60, 87)}, {"c5_db": 70.0, "slope_db": 0.0})
+    monkeypatch.setattr(fp, "VIB_DRIVE", 0.0)  # the breath alone (the main flute's is 0.12)
+    a = fp.controls(pl, cells, st, 1, 0.003, drive=drive)
+    monkeypatch.setattr(fp, "VIB_DRIVE", 0.1)
+    b = fp.controls(pl, cells, st, 1, 0.003, drive=drive)
+    assert np.array_equal(a.mouth_pa, b.mouth_pa)  # the breath's swing unchanged
+    rel = b.drive / a.drive - 1
+    assert 0.05 < rel.max() <= 0.1 + 1e-12 and rel.min() < -0.05
+    mid = slice(int(0.45 * rel.size), int(0.75 * rel.size))  # inside the note, its vibrato on
+    swing = a.mouth_pa[mid] / np.median(a.mouth_pa[mid]) - 1
+    assert np.corrcoef(rel[mid], swing)[0, 1] > 0.9  # in phase with the breath
+
+
+def test_a_candidate_flute_config_takes_the_main_one_s_place(monkeypatch, tmp_path):
+    import json
+
+    from varimu.woodwind import flute as fl
+
+    cfg = json.loads(fl.MAIN_CONFIG.read_text(encoding="utf-8"))
+    cfg["player"]["breath"] = "median"
+    cfg["drive"]["line"] = {"c5_db": 70.0, "slope_db": 4.0}
+    path = tmp_path / "flute.json"
+    path.write_text(json.dumps(cfg), encoding="utf-8")
+    assert fl.main_flute().breath == "cell" and fl.main_flute().drive_line["c5_db"] == 75.0
+    monkeypatch.setenv(fl.CONFIG_ENV, str(path))
+    fl.main_flute.cache_clear()
+    try:
+        m = fl.main_flute()
+        assert m.breath == "median" and m.drive_line == {"c5_db": 70.0, "slope_db": 4.0}
+    finally:
+        monkeypatch.delenv(fl.CONFIG_ENV)
+        fl.main_flute.cache_clear()
+    assert fl.main_flute().breath == "cell"

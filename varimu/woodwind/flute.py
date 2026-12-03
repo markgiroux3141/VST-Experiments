@@ -25,6 +25,7 @@ from __future__ import annotations
 import itertools
 import json
 import math
+import os
 from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
@@ -336,6 +337,13 @@ def sounding_hz(x: np.ndarray, fs: float, fmax: float = 8000.0) -> float:
 # --- the main flute ---------------------------------------------------------------------------
 
 MAIN_CONFIG = Path(__file__).resolve().parents[2] / "config" / "woodwind" / "flute.json"
+# A candidate flute in its place (a path to a config in the same format), for studies: set by
+# ``flute_play.py --flute``, read by every process (pool workers inherit it).
+CONFIG_ENV = "VARIMU_FLUTE"
+
+
+def config_path() -> Path:
+    return Path(os.environ.get(CONFIG_ENV) or MAIN_CONFIG)
 
 
 @dataclass(frozen=True)
@@ -353,6 +361,13 @@ class MainFlute:
     breath_from_cells: bool
     p_range: tuple[float, float]
     drive: dict | None = None  # MIDI -> the note's level and pitch against the jet's drive
+    # The drive's level line (``{"c5_db", "slope_db"}``; None: C5 at flute_player.DRIVE_C5's level)
+    drive_line: dict | None = None
+    # The line's breath: "median" (the cells' over BREATH_SPAN semitones, raised to the register
+    # floors) or "cell" (each note's own cell's: a drive search's cells, whose drives hold them)
+    breath: str = "median"
+    # The vibrato's split ({"breath": VIB_BREATH, "drive": VIB_DRIVE}, flute_player's; None: theirs)
+    vibrato: dict | None = None
 
     def apply_jet(self) -> None:
         """Sets the jet's module constants to this flute's (``jet.py``'s defaults are the same:
@@ -365,7 +380,7 @@ class MainFlute:
 def main_flute() -> MainFlute:
     """The main flute (since 2026-12-02: Claude Fable 5.2's approved take sarabande_ern_level2,
     docs/fable/FLUTE_TONE_FABLE.md)."""
-    d = json.loads(MAIN_CONFIG.read_text(encoding="utf-8"))
+    d = json.loads(config_path().read_text(encoding="utf-8"))
     cells = {midi_of(n): {**c, "midi": midi_of(n)} for n, c in d["cells"]["notes"].items()}
     floors = {midi_of(n): (v["h"], v["p_floor"]) for n, v in d["floors"]["notes"].items()}
     return MainFlute(
@@ -376,6 +391,9 @@ def main_flute() -> MainFlute:
         breath_from_cells=bool(d["player"]["breath_from_cells"]),
         p_range=tuple(d["player"]["p_range"]),
         drive={midi_of(n): v for n, v in d["drive"]["notes"].items()} if "drive" in d else None,
+        drive_line=d.get("drive", {}).get("line"),
+        breath=d["player"].get("breath", "median"),
+        vibrato=d["player"].get("vibrato"),
     )
 
 

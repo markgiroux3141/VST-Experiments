@@ -624,7 +624,8 @@ and the approved take, whose passage renders were deleted).
 
 **Open:** step 5 (the noise per dynamic, the vibrato's
 per-harmonic swing); the search on the drive axis (step 3's dull quiet top, now that the dynamic
-is the drive); the Bourrée's 28 faint octaves below; note endings (below).
+is the drive); the Bourrée's 28 faint octaves below; note endings (below). **The first three were
+taken up the same evening: "The drive search" below; its candidate is the main flute since.**
 
 **Note endings (the user, 2026-12-02, for later):** "the notes stop pretty abruptly". Flutists end
 notes with the breath, not the tongue: at a breath or a phrase end the air tapers over ~50-200 ms
@@ -632,6 +633,72 @@ notes with the breath, not the tongue: at a breath or a phrase end the air taper
 note's tongue, a soft "d" that barely stops the air. The model ends a phrase over 20 ms and seals
 the tongue fully at every note: both are candidates (a taper before breaths and phrase ends, a
 lighter tongue in legato lines), after the tone.
+
+## The drive search, the noise's corner and the vibrato (2026-12-02, evening)
+
+Step 6's open items, built in one session. **Adopted the same evening: the user preferred the
+candidate to the main flute and to the noise alone.** `config/woodwind/flute.json` is the
+candidate frozen (`scripts/flute_freeze.py --from reports/woodwind/flute/embouchure/flute_d1_cand.json`,
+the default); `jet.JET_NOISE_STROUHAL` 32,000 and `flute_embouchure.GLOBAL`'s are defaults, and
+`flute_player.VIB_BREATH` / `VIB_DRIVE` read the flute's split. `flute_play.py` renders it bit for
+bit as the candidate takes; the old main takes and `_noise` were deleted. The previous main
+flute's cells, floors and drive table are in git history (caf0a87).
+
+**The Bourrée's faint octaves below are E5's** (21 of 28; 6 of the Sarabande's 8). Its cell speaks
+in 162 ms at drive 1 (D5 185 ms), so a short E5 starts on the octave below. Goff's own Bourrée
+flags 68 of 230 notes on the same measure (`sub_db` over -25 dB): a room's reverb of the note
+before reads as an octave below, so the count over-reads. The audible case (held soft high notes,
+"like an oboe") was fixed by the floors.
+
+**The search on the drive axis** (`scripts/flute_drive_search.py`; rows ~2 h). The drive is a
+grid axis (0.8 / 1.2 / 1.8 / 2.7). Each cell is played as the second note of two-note phrases (after
+a fourth; D5 and up also after the octave below), with the octave below read over the note's first
+0.2 s too. Each note's cell is chosen on the level line at three points: soft (line -4 dB, against
+the pp reference), line, and loud (+4 dB, against mf), each at the drive that reaches its level.
+The chosen cells' own rows give the drive table (`x_ref`: the drive the coverage was tuned at;
+`flute_player.Drive` reads a line in dB SPL, `MainFlute.drive_line`).
+- **C4-E5:** cells that reach all three levels, speak in 8-20 periods (D5-E5 28-66; real pp ~50,
+  mf ~30), and keep E5's early octave below at -27 to -33 dB.
+- **F5 and up: no cell leaps up an octave softly** without starting on the octave below. After a
+  fourth, G5 holds down to 54 dB and A5 to 60; after the octave below, only from 76 and 72.5,
+  2-13 dB over the line. The search's top cells then sit at one drive: no dynamic (level sd
+  0.5 dB in the Sarabande, +8.7 dB per octave). A level weight of 3 per dB doesn't change it (the
+  cells that reach the line are 25-28 off pp and ~40 off mf in tone). So the candidate keeps the
+  main flute's cells from F5 up (`--keep-main-from 77`).
+- Its low register can't reach the pp reference's spectrum at any drive. A soft low note in this
+  jet has a hole at h4-h8 and noise standing above 3 kHz, so the soft point there is a ranking
+  among cells, not a match.
+
+**The noise's corner on the jet's Strouhal frequency** (`jet.JET_NOISE_STROUHAL`, 32,000 since its adoption, 0 before;
+`scripts/flute_noise_strouhal.py`). The flux noise's corner is JET_NOISE_HZ x (Uj / h) / 32,000 / s,
+with the variance kept. 32,000 is the median Uj / h of the notes JET_NOISE was fitted on, so
+nothing new is fitted. Uj / h runs 21,000-104,000 / s from C4 to D6. The noise column is built
+before the loop, so neither engine changed. On held main cells the error is 5.3 -> 3.4 dB rms (1-16
+kHz, vs Iowa / TinySOL pp + mf). On the main Sarabande, G5-B5 above 2 kHz goes from 7-8 dB short of
+pp to within 1.5-3.6; C6-D6 now 4-6 dB over above 4 kHz (13 notes).
+
+**The vibrato on the drive too** (`flute_player.VIB_DRIVE`, default 0: the lips' aperture yielding
+to the breath's swing, in phase). On the drive the partials move and the pitch hardly does. The
+candidate plays VIB_BREATH 0.08 and VIB_DRIVE 0.12 (a flute config's `player.vibrato`).
+
+| Sarabande | >3 kHz per register | level / oct | bright / level | tuning sd | octave below | vibrato: c; h1 / h2 / h3 dB |
+|---|---|---|---|---|---|---|
+| Goff | -54 / -48 / -46 / -36 | -0.7 | -0.01 | 9.8 | (room) 37 | 5.3; 0.90 / 1.68 / 1.78 |
+| main | -45 / -47 / -48 / -40 | +4.9 | +0.99 | 4.2 | 8 | 5.9; 0.51 / 1.81 / 1.16 |
+| main + noise | -45 / -46 / -46 / -39 | +4.9 | +0.76 | 4.2 | 8 | |
+| candidate | -43 / -40 / -45 / -38 | +3.8 | +0.98 | 1.7 | 4 | 5.8; 0.82 / 1.90 / 2.05 |
+
+The Bourrée: candidate +4.2 dB per octave (main +5.1), 27 notes with an octave below (28), the E5s'
+at -18 to -25 dB (main -7 to -24), tuning 1.8 c (3.7), vibrato h3 1.81 dB (1.25).
+
+**The candidate's cost:** C5-F#5 is 7 dB brighter above 3 kHz (-40 against the main's -47 and
+Goff's -48): h2 -12 dB (main -18, Goff -16) and h6 and up ~6 dB stronger. That sits between the
+anechoic pp (-44) and mf (-31) references, where a line between those dynamics should, but it's
+brighter than Goff's room recording.
+
+**Open:** the top's soft octave leaps (a slur from the octave below that starts on the new note: the player's
+lips or a register-hole timing, not a cell); C6-D6's noise; the tuning, now steadier than Goff's
+(1.7 c against 9.8); note endings.
 
 ## The mouth, the lips and the aim (the user's question, 2026-12-01)
 

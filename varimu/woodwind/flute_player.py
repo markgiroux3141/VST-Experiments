@@ -62,9 +62,20 @@ TONGUE_SPREAD = 0.25  # each tongue's hold and rise within +- this share (provis
 # The vibrato's breath swing: Fletcher's +-10 % gives the model 2.1 c rms of pitch and 0.2 dB
 # of level in the Sarabande (Goff: 7.2 c, 0.9 dB), so the swing is scaled to the style's pitch
 # depth (design: calibrated to Goff's measured vibrato, the model's p-sensitivity being low).
-VIB_BREATH = 0.10
+VIB_BREATH = 0.10  # the main flute's own split replaces it below (its config's player.vibrato)
 VIB_CENTS_AT = 2.1  # the pitch depth (cents rms) VIB_BREATH gives
 VIB_MAX = 0.35
+# The vibrato on the jet's drive as well (the drive's mode only), in phase with the breath: the
+# lips' aperture yielding to the breath's swing (Fletcher 1975: the lip opening follows the
+# pressure). On the drive the model's partials move with the jet's flux and the pitch hardly does
+# (FLUTE_TONE_FABLE.md 8.2), where the breath alone moves the pitch (the main Sarabande: 5.9 c,
+# h1 / h2 / h3 0.51 / 1.81 / 1.16 dB; Goff 5.3 c, 0.90 / 1.68 / 1.78). 0: the breath alone.
+VIB_DRIVE = 0.0
+# The main flute's split (since 2026-12-02's drive search: breath 0.08, drive 0.12, calibrated on
+# the Sarabande to Goff's: 5.8 c, h1 / h2 / h3 0.82 / 1.90 / 2.05 dB).
+_VIB = fl.main_flute().vibrato or {}
+VIB_BREATH = _VIB.get("breath", VIB_BREATH)
+VIB_DRIVE = _VIB.get("drive", VIB_DRIVE)
 TAIL_S = 0.25
 
 
@@ -163,6 +174,9 @@ class Drive:
     relative change of the uncovered window."""
 
     table: dict[int, dict]
+    # The level line in dB SPL ({"c5_db", "slope_db"}: a drive search's flute); None: C5 at
+    # DRIVE_C5's level in the table, DRIVE_SLOPE_DB per octave.
+    line: dict | None = None
 
     def _row(self, midi: int) -> dict:
         return self.table[min(self.table, key=lambda m: abs(m - midi))]
@@ -172,14 +186,19 @@ class Drive:
         return float(np.interp(math.log(x), np.log(r["x"]), r["spl_db"]))
 
     def at(self, midi: int, dyn_db: float) -> tuple[float, float]:
-        """(drive, relative coverage change) for a note at a dynamic."""
+        """(drive, relative coverage change) for a note at a dynamic. A row's pitch is re its
+        ``x_ref`` (the drive its coverage was tuned at; 1 when absent)."""
         r = self._row(midi)
-        ref = self.level_at(72, DRIVE_C5)
-        want = ref + DRIVE_SLOPE_DB * (midi - 72) / 12 + DRIVE_GAIN * dyn_db
+        if self.line:
+            ref, slope = self.line["c5_db"], self.line["slope_db"]
+        else:
+            ref, slope = self.level_at(72, DRIVE_C5), DRIVE_SLOPE_DB
+        want = ref + slope * (midi - 72) / 12 + DRIVE_GAIN * dyn_db
         lv, xs = np.asarray(r["spl_db"]), np.log(r["x"])
         order = np.argsort(lv)
         x = float(np.exp(np.interp(want, lv[order], xs[order])))  # clipped to the table's range
-        off = float(np.interp(math.log(x), xs, r["cents"]) - np.interp(0.0, xs, r["cents"]))
+        x0 = math.log(r.get("x_ref", 1.0))
+        off = float(np.interp(math.log(x), xs, r["cents"]) - np.interp(x0, xs, r["cents"]))
         k = -off / r["cents_per_window"] if r.get("cents_per_window") else 0.0
         return x, k
 
@@ -217,6 +236,9 @@ def _load_floors(path: Path) -> dict[int, tuple[list[float], list[float]]]:
 
 
 FLOORS = dict(fl.main_flute().floors)
+# The line's breath in the drive's mode: "median" (``Cells.breath`` raised to the register floors)
+# or "cell" (each note's own cell's breath; a drive search's flute, ``MainFlute.breath``).
+BREATH = fl.main_flute().breath
 
 
 def use_floors(path: Path) -> None:
@@ -274,7 +296,10 @@ def controls(phrase: list[Played], cells: Cells | Blend, style: Style, seed: int
             (c, ps), hs = cells.at(p.midi, p.dyn_db), 1.0
         elif drive is not None:  # the cell's breath (over its floor) and lips; the drive below
             c, hs = cells.of(p.midi), 1.0
-            ps = note_scales(p.midi, 0.0, cells.breath(p.midi))[0]
+            if BREATH == "cell":
+                ps = float(c["p"])
+            else:
+                ps = note_scales(p.midi, 0.0, cells.breath(p.midi))[0]
         else:
             ps, hs = note_scales(p.midi, p.dyn_db, cells.breath(p.midi))
             c = cells.of(p.midi)
@@ -304,6 +329,7 @@ def controls(phrase: list[Played], cells: Cells | Blend, style: Style, seed: int
     breath = np.where(t > end - 0.02, breath * rel, breath)
     pressure = emb[:, 0] * breath
     tongue = breath.copy()  # the tongue's (and the phrase end's) envelope, before the vibrato
+    wave = None  # the vibrato's swing per sample (envelope x oscillator), -1 .. 1
     if vibrato:
         v = vb.Vibrato(
             rate_hz=style.vibrato_hz,
@@ -312,9 +338,9 @@ def controls(phrase: list[Played], cells: Cells | Blend, style: Style, seed: int
         )
         spans = [(p.onset_s - t0, p.onset_s - t0 + p.dur_s) for p in phrase if p.vibrato]
         if spans:
-            pressure = pressure * (
-                1 + v.breath * vb.envelope(n, spans, v) * vb.oscillator(n, v, seed)
-            )
+            env, osc = vb.envelope(n, spans, v), vb.oscillator(n, v, seed)
+            pressure = pressure * (1 + v.breath * env * osc)  # (as before: bit for bit)
+            wave = env * osc
     window = emb[:, 4]
     jd = None
     if drive is not None:
@@ -323,6 +349,8 @@ def controls(phrase: list[Played], cells: Cells | Blend, style: Style, seed: int
         a_lag = math.exp(-1.0 / (DRIVE_LAG_S * FS_SIM))
         lagged = signal.lfilter([1 - a_lag], [1, -a_lag], tongue, zi=[a_lag * tongue[0]])[0]
         jd = 1.0 + (both[:, 0] - 1.0) * np.minimum(lagged, tongue)
+        if wave is not None and VIB_DRIVE:
+            jd = jd * (1 + VIB_DRIVE * wave)
         lo, hi = (fl.WINDOW_R_M * v for v in COVERAGE_LIMITS)
         window = np.clip(window * (1 + both[:, 1]), lo, hi)
     return jet.JetControls(

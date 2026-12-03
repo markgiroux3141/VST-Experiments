@@ -1,5 +1,30 @@
 # The flute played by the measured player (2026-12-02)
 
+## Now (2026-12-02, evening): the drive search's flute is the main flute
+
+You preferred the candidate to the main flute and to the noise change alone, so it is now the
+main flute (`config/woodwind/flute.json`, frozen by `scripts/flute_freeze.py` from
+`../embouchure/flute_d1_cand.json`). `sarabande*.wav` and `bouree*.wav` are rendered by plain
+`flute_play.py` and equal the candidate takes bit for bit. The old main takes, the candidate
+copies and the `_noise` takes are deleted.
+
+What it changed against the flute before:
+- **The noise.** The breath's hiss follows how fast and thin the jet is (`jet.JET_NOISE_STROUHAL`).
+  G5-B5 have the hiss of real soft flutes above 2 kHz (they were 7-8 dB too dry). C6-D6 may be a
+  little too breathy (4-6 dB over).
+- **New embouchures from C4 to E5**, from a search that plays each one softly and loudly. Notes
+  speak faster and tuning is steadier (1.7 cents spread, was 4.2). In the Sarabande, 4 notes have
+  a faint octave below (was 8). The second octave is brighter: 7 dB more above 3 kHz, between
+  real soft and mf flutes.
+- **The vibrato** moves the jet's drive as well as the breath. The tone pulses like Goff's:
+  h1 / h2 / h3 0.82 / 1.90 / 2.05 dB against his 0.90 / 1.68 / 1.78.
+- F5 and up keep the previous flute's embouchures.
+
+Numbers: docs/FLUTE_PLAN.md "The drive search, the noise's corner and the vibrato".
+
+## Earlier (2026-12-02)
+
+
 **Now (2026-12-02, latest): the main flute is Claude Fable 5.2's approved take.** `sarabande.wav`
 / `sarabande_plate.wav` are bit for bit `../../fable/flute_tone/sarabande_ern_level2*.wav`, rendered
 by plain `flute_play.py --piece sarabande` from `config/woodwind/flute.json` (the jet's measured

@@ -129,6 +129,7 @@ CONSTS = (
     "JET_NOISE_HZ",
     "JET_NOISE_POLES",
     "JET_NOISE_PULSED",
+    "JET_NOISE_STROUHAL",
     "ETA_SAT",
     "ALPHA_VC_RATIO",
 )
@@ -494,7 +495,8 @@ def summarize(rows: list[dict], ref_mf: dict, levers: list[str]) -> None:
 # the measured growth (ALPHA_I_H 0.195, DELTA_D_SCALE 2.25), B_OVER_H 0.75, no saturation, the
 # pulsed flux noise 0.008 at 1.5 kHz, and the position turbulence 0.0005 b (was 0.003 b: the flux
 # noise now carries the breath's sound). The same values as jet.py's defaults and
-# config/woodwind/flute.json's.
+# config/woodwind/flute.json's. Since the drive search (later the same day) the flux noise's
+# corner follows the jet's Uj / h (JET_NOISE_STROUHAL 32,000).
 GLOBAL = {
     "TAU_JITTER": 0.0,
     "EDGE_AVERAGE": 1.0,
@@ -508,6 +510,7 @@ GLOBAL = {
     "JET_NOISE": 0.008,
     "JET_NOISE_HZ": 1500.0,
     "JET_NOISE_PULSED": True,
+    "JET_NOISE_STROUHAL": 32000.0,
     "ETA_SAT": 0.0,
 }
 

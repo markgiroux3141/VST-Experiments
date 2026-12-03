@@ -98,7 +98,10 @@ def test_the_main_flute_is_the_jet_s_defaults_and_the_search_s():
     for k, v in fe.GLOBAL.items():
         assert (main.turb if k == "turb" else main.jet[k]) == v, k
     assert set(main.cells) == set(range(60, 87))  # C4-D6
-    assert all(m in main.floors for m in range(74, 87))  # the second octave's floors
+    # Since the drive search (2026-12-02): each note's drive rows hold it, no floors; each cell's
+    # own breath; the line in dB SPL; the vibrato's split.
+    assert not main.floors and main.breath == "cell" and main.drive_line
+    assert set(main.drive) == set(main.cells) and main.vibrato["drive"] > 0
 
 
 def test_g4_speaks_in_its_first_register():

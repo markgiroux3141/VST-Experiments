@@ -1,8 +1,9 @@
 {
  "piece": "sarabande",
  "bars": null,
- "emb": "main (config/woodwind/flute.json)",
+ "emb": "main (D:\\Claude Code Projects\\VST Experiments\\config\\woodwind\\flute.json)",
  "seed": 1,
+ "set": {},
  "style": {
   "s_per_quarter": 0.8248172632427049,
   "tempo_arch": 0.28,
@@ -35,32 +36,32 @@
  "seconds": 134.55940625,
  "model": {
   "notes": 301,
-  "s_per_quarter": 0.8805005487557024,
-  "tempo_wander_pct": 11.51092253581866,
-  "tempo_arch_pct": 17.685531340444516,
-  "tempo_end_vs_start_pct": 13.905475046980332,
-  "final_ritard_pct": 27.824690843344683,
-  "note_timing_rms_pct": 13.95093758252229,
-  "note_timing_robust_pct": 13.783354566386475,
-  "note_timing_lag1": -0.4305346612216688,
+  "s_per_quarter": 0.8779770594666421,
+  "tempo_wander_pct": 11.551463974227008,
+  "tempo_arch_pct": 18.18060479380274,
+  "tempo_end_vs_start_pct": 14.450309988134308,
+  "final_ritard_pct": 28.050491892646022,
+  "note_timing_rms_pct": 14.217840859267978,
+  "note_timing_robust_pct": 13.716571808124812,
+  "note_timing_lag1": -0.4532417324845485,
   "timing_by_beat_fraction_pct": {
-   "0": 0.1,
-   "0.25": -1.1,
-   "0.5": 1.1,
-   "0.75": -1.3
+   "0": -0.8,
+   "0.25": -0.3,
+   "0.5": 1.7,
+   "0.75": -0.4
   },
   "timing_by_written_length_pct": {
-   "0.25": 0.1,
+   "0.25": 0.0,
    "0.5": 0.4
   },
   "slips": 5,
   "breaths": 11,
-  "breath_taken_s_median": 0.6653413911214314,
-  "breath_gap_s_median": 0.5800000000000001,
-  "phrase_s_median": 9.04,
+  "breath_taken_s_median": 0.6503122931847845,
+  "breath_gap_s_median": 0.5800000000000018,
+  "phrase_s_median": 9.03,
   "phrase_s_range": [
    6.694999999999993,
-   11.935000000000016
+   11.939999999999984
   ],
   "breath_at_beat": [
    0.0,
@@ -75,27 +76,27 @@
    0.0,
    1.5
   ],
-  "level_rel_pitch_rms_db": 1.9953280447515969,
-  "level_contour_rms_db": 0.4591744139559497,
-  "level_note_rms_db": 1.804092489600596,
-  "level_arch_db": 3.856467623371545,
-  "level_end_vs_start_db": -0.4026755139855913,
+  "level_rel_pitch_rms_db": 1.9107038077596725,
+  "level_contour_rms_db": 0.407019930046077,
+  "level_note_rms_db": 1.7474574196544344,
+  "level_arch_db": 3.621124866835466,
+  "level_end_vs_start_db": -0.5584284574481222,
   "level_by_beat_db": {
-   "0": -0.23,
-   "0.5": -0.01,
-   "0.75": 0.95,
-   "1": -0.33,
-   "1.5": -0.22,
-   "1.75": 0.07,
-   "2": 0.31,
-   "2.25": -0.68,
-   "2.5": 0.37,
-   "2.75": -1.03
+   "0": -0.16,
+   "0.5": -0.04,
+   "0.75": 1.15,
+   "1": -0.41,
+   "1.5": -0.27,
+   "1.75": 0.36,
+   "2": 0.3,
+   "2.25": -0.77,
+   "2.5": 0.17,
+   "2.75": -0.56
   },
-  "vibrato_notes": 178,
-  "vibrato_cents_rms": 7.901657956923535,
-  "vibrato_hz": 5.615234375,
-  "vibrato_level_db_rms": 0.6940426150921821
+  "vibrato_notes": 181,
+  "vibrato_cents_rms": 6.828893945976395,
+  "vibrato_hz": 5.517578125,
+  "vibrato_level_db_rms": 0.9848425732615119
  },
  "reference": {
   "notes": 301,

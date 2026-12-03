@@ -503,7 +503,7 @@ Open:
 - The user: the tone round made the tone **worse** "in a lot of places" (the playing "quite good").
   Handed to Claude Fable 5.2 for discovery (`docs/fable/FLUTE_TONE_FABLE.md`): the soft notes'
   reedy tone was the jet driven hardest on soft notes (ALPHA_I_H 0.4 against a measured ~0.2).
-- **The main flute since 2026-12-02 is Fable's approved take `sarabande_ern_level2`**
+- **The main flute from 2026-12-02 was Fable's approved take `sarabande_ern_level2`** (since that evening the drive search's, below)
   (`docs/fable/HANDOFF_FLUTE_ADOPT.md`; FLUTE_PLAN.md "Status (2026-12-02): the measured jet growth
   adopted"): `jet.py`'s defaults ALPHA_I_H 0.195 / DELTA_D_SCALE 2.25 (Ernoult 2016), B_OVER_H 0.75,
   ETA_SAT off, flux noise 0.008 at 1.5 kHz; cells, floors and constants frozen in
@@ -526,6 +526,18 @@ Open:
   pitch; the drive follows the tongue's envelope, `DRIVE_LAG_S`, or tongued low notes clicked).
   The main Sarabande: level +4.9 dB per octave, brightness +0.99 dB per dB, tuning 4.2 c sd,
   8 faint octaves below (was 14), no clicks; the loud-brighter guard passes on G4 / D5 / A5.
+- **The drive search (same evening; FLUTE_PLAN.md "The drive search, the noise's corner and the
+  vibrato"); its candidate is the main flute since (the user's call over the noise alone;
+  `flute_freeze.py` freezes it from `flute_d1_cand.json`):** `scripts/flute_drive_search.py` (the drive a grid axis,
+  cells chosen at the line's soft / loud points against pp / mf; a candidate flute config,
+  `reports/woodwind/flute/embouchure/flute_d1_cand.json`, played by `flute_play.py --flute PATH`,
+  `$VARIMU_FLUTE`; `--set` sets player / `jet.` constants), the flux noise's corner on the jet's
+  Uj / h (`jet.JET_NOISE_STROUHAL`, 32,000 since; `scripts/flute_noise_strouhal.py`), the vibrato
+  on the drive too (`flute_player.VIB_DRIVE`, the flute config's split); `tests/test_flute_drive.py`. Found: from
+  F5 up no cell leaps up an octave softly without starting on the octave below (the candidate keeps
+  the main's F5-D6). The main flute now: C5-F#5 7 dB brighter above 3 kHz, vibrato h1-h3 at
+  Goff's, the top's hiss within ~2 dB of pp, tuning 1.7 c sd. `JET_NOISE_STROUHAL` 32,000 is
+  `jet.py`'s default. Open: the top's soft octave leaps, C6-D6's hiss, note endings.
 
 **The human voice** ([docs/VOICE_PLAN.md](docs/VOICE_PLAN.md), 2026-11-29/30, the user's ask after
 the woodwinds; **parked by the user 2026-11-30**: "a good experiment", still far from a real voice).
