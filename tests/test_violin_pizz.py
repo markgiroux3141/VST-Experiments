@@ -161,7 +161,9 @@ def test_a_left_hand_pizz_plucks_an_open_string_near_the_nut():
     the right hand."""
     ev = [Event(0.1, 69, True, 0.5), Event(0.3, 69, False)]
     ev += [Event(0.35, 71, True, 0.5), Event(0.55, 71, False)]
-    ev += [Event(0.6, 75, True, 0.5), Event(0.8, 75, False)]
+    # B5 on the E string, the fourth finger's own note in first position (on the lower strings its
+    # place is the next open string's unison, played open; D#5 was the fourth's until session 22)
+    ev += [Event(0.6, 83, True, 0.5), Event(0.8, 83, False)]
     ctl = vn.perform(ev, 0.95, seed=1, natural=False, vibrato=False, lh_pizz=[(0.0, 1.0)])
     i = int(0.09 * FS)
     assert ctl.pluck_string[i, 2] == 2 and ctl.pluck_string[i, 0] == -1
@@ -174,8 +176,8 @@ def test_a_left_hand_pizz_plucks_an_open_string_near_the_nut():
     down = (ctl.finger_string[j] == 2) & (ctl.finger_press[j] > 0.5)
     assert float(ctl.finger_x_m[j][down].min()) == pytest.approx(x_stop)
     assert ctl.pluck_x_m[j, 2] == pytest.approx(x_want) and ctl.pluck_x_m[j, 2] < x_stop
-    k = int(0.599 * FS)  # D#5, the fourth finger's own note: the right hand
-    assert ctl.pluck_string[k, 0] == 2 and ctl.pluck_x_m[k, 0] == pytest.approx(player.PIZZ_X_M)
+    k = int(0.599 * FS)  # B5, the fourth finger's own note: the right hand
+    assert ctl.pluck_string[k, 0] == 3 and ctl.pluck_x_m[k, 0] == pytest.approx(player.PIZZ_X_M)
     out = vn.simulate(ctl)
     assert sorted(out["pluck_release"][:, 1].tolist()) == [0, 2, 2]
 

@@ -299,11 +299,19 @@ def matrix(f: dict, names=FEATURES) -> np.ndarray:
 
 
 def predict(f: dict, weights: dict) -> np.ndarray:
+    """The weighted sum of the features; where a note has both the score's rall. and the final
+    ritardando, the larger of the two (they are one written slowing at the piece's end: summed, the
+    Méditation's bar 20 C#4 was x 6 its length against Elman's x 1.7; the larger holds out his bars
+    15-21 at 0.317 log rms, the sum 0.371, docs/VIOLIN_PLAN.md "Bar 20's double ending")."""
     n = len(next(iter(f.values())))
     out = np.zeros(n)
     for k, w in weights.items():
-        out = out + w * f[k]
-    return out
+        if k not in ("rall", "final"):
+            out = out + w * f[k]
+    r = weights.get("rall", 0.0) * f["rall"] if "rall" in weights else np.zeros(n)
+    fin = weights.get("final", 0.0) * f["final"] if "final" in weights else np.zeros(n)
+    both = (r != 0) & (fin != 0)
+    return out + np.where(both, np.where(np.abs(r) >= np.abs(fin), r, fin), r + fin)
 
 
 def fit(f: dict, d: np.ndarray, names, ridge: float = 0.0) -> dict:

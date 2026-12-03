@@ -77,10 +77,11 @@ def test_a_trill_hammers_the_auxiliarys_finger_at_the_trills_rate():
 
 
 def test_a_trilled_note_is_placed_where_its_auxiliary_has_a_finger():
-    """D#5 with E#5: first position puts D#5 under the fourth finger of the A string, so the
-    hand plays it where a finger is left above (the third finger, a position up)."""
+    """D#5 with E#5: first position puts D#5 under the high third finger of the A string and E#5
+    past the fourth's reach, so the hand plays it where a finger is left above (a position up).
+    Until session 22 the table put D#5 under the fourth."""
     p = player.choose(75, 1)
-    assert p.finger == 4 and player.trill_finger(p, 77) is None
+    assert p.finger == 3 and player.trill_finger(p, 77) is None
     q = player.choose_trill(75, 77, 1)
     assert q is not None and player.trill_finger(q, 77) is not None
 

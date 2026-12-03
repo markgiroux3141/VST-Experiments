@@ -23,6 +23,9 @@ A ``Piece``'s ``score`` is ``[(bar, [(pitch, beats, stroke, flags), ...]), ...]`
   (``player.ricochet_bow``).
 - ``sul:G`` (``D``, ``A``, ``E``) a string indication: the note on that string (the articulation
   kind ``sul_G``; a bariolage's moving voice on the string under the open one).
+- ``port`` a portamento: the note is reached by an expressive slide from the note before (the
+  fingering made a shift on one string there if the hand can: ``varimu.violin.fingering``);
+  ``noport`` none (a shift there is a plain one). A passage's default is ``Piece.slides``.
 A pitch ``"Bb5/Db6"`` (low to high, up to four) is a double stop or chord
 (``player.perform(chords=)``: adjacent strings, tuned pure, three or four notes rolled); the
 schedule's note carries its top note.
@@ -103,6 +106,11 @@ class Piece:
     # a recording's own vibrato: {(bar, index): (rate_hz, half swing cents, rise_s)} and
     # {"default": (...)} for the notes not measured (``player.perform(vibrato_notes=)``)
     vibrato: dict | None = None
+    # passages' expressive slides: (first bar, last bar, "on" | "off"): "on" slides at every shift
+    # on one string between connected notes a leap apart (``fingering.LEAP_SEMITONES``), "off" at
+    # none; a note's ``port`` / ``noport`` mark wins over its passage, a passage over the fingering
+    # style's own rule
+    slides: tuple = ()
 
 
 @dataclass
@@ -116,6 +124,9 @@ class Schedule:
     articulations: list = field(default_factory=list)  # (t0, t1, "staccato" | ...)
     chords: list = field(default_factory=list)  # (t0, t1, (midi, ...) low to high)
     vibrato: list = field(default_factory=list)  # (t0, rate_hz, cents, rise_s, t1) per note
+    # per note, its slide mark: True (``port``), False (``noport``, or an "off" passage), "auto" (an
+    # "on" passage), None (the fingering style's rule)
+    slides: list = field(default_factory=list)
 
 
 def velocity(piece: Piece, bar: int, beat: float) -> float:
@@ -195,6 +206,17 @@ def schedule(piece: Piece, bars: tuple[int, int], lead_s: float = 0.4) -> Schedu
             aux = midi(tr[0]) if tr else m + default
             rate = float(tr[1]) * per_beat if len(tr) > 1 else None
             trills.append((a, b, aux, rate, piece.trill_start))
+    slide_of = []
+    for _a, _b, _m, bar, _beat, _st, flags in notes:
+        mk = None
+        for b0, b1, how in piece.slides:
+            if b0 <= bar <= b1:
+                mk = {"on": "auto", "off": False}[how]
+        if mark(flags, "port") is not None:
+            mk = True
+        elif mark(flags, "noport") is not None:
+            mk = False
+        slide_of.append(mk)
     arts = []
     for a, b, *_rest, flags in notes:
         for name, kind in MARK_KINDS:
@@ -213,7 +235,26 @@ def schedule(piece: Piece, bars: tuple[int, int], lead_s: float = 0.4) -> Schedu
         arts,
         chords,
         vib,
+        slide_of,
     )
+
+
+def with_marks(piece: Piece, marks: dict) -> Piece:
+    """A copy of ``piece`` with ``marks`` added: {(bar, n): "port" | ...}, n the note's place in its
+    bar counted from 1 (a slide picked by ear, ``--slide BAR:N``)."""
+    import copy
+
+    out = copy.deepcopy(piece)
+    for (bar, k), m in marks.items():
+        for i, (b, content) in enumerate(out.score):
+            if b == bar:
+                name, beats, stroke, flags = content[k - 1]
+                content[k - 1] = (name, beats, stroke, (flags + " " + m).strip())
+                out.score[i] = (b, content)
+                break
+        else:
+            raise ValueError(f"no bar {bar}")
+    return out
 
 
 def dynamic_curve(piece: Piece, notes, n: int, fs: float) -> np.ndarray:

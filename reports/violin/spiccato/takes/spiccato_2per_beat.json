@@ -2,12 +2,12 @@
  "take": "take",
  "seconds": 7.95,
  "playback": "0 dBFS = 2.0 Pa peak at 1 m (fixed for every take)",
- "spl_db_rms": 63.97749005441277,
- "spl_db_peak": 83.20893861192022,
- "spl_db_0p4s_max": 71.73128176321401,
- "spl_db_0p4s_median": 61.79137147330499,
- "peak_dbfs_dry": -16.79106138807978,
- "peak_dbfs_plate": -16.31326070121266,
+ "spl_db_rms": 64.05928784512454,
+ "spl_db_peak": 83.25966330368468,
+ "spl_db_0p4s_max": 71.20040526699673,
+ "spl_db_0p4s_median": 61.83132493831221,
+ "peak_dbfs_dry": -16.740336696315318,
+ "peak_dbfs_plate": -16.682754216463543,
  "bars": [
   1,
   4
@@ -23,6 +23,18 @@
  "bow_change_dip_db": [],
  "tremolo": [],
  "trills": [],
+ "vibrato_rules": {
+  "style": "elman_1919",
+  "depth": 0.69,
+  "level_c": 26.94765619116943,
+  "stopped_open": []
+ },
+ "fingering": null,
+ "bow_dirs": null,
+ "divided_slurs": [],
+ "slides_started": {},
+ "slides": [],
+ "slide_marks": {},
  "notes": [
   {
    "bar": 1,
@@ -31,7 +43,7 @@
    "string": "D",
    "finger": 0,
    "stroke": 0,
-   "motion": "raucous",
+   "motion": "multiple",
    "settle_s": NaN
   },
   {
@@ -41,7 +53,7 @@
    "string": "D",
    "finger": 2,
    "stroke": 1,
-   "motion": "raucous",
+   "motion": "helmholtz",
    "settle_s": NaN
   },
   {
@@ -51,7 +63,7 @@
    "string": "A",
    "finger": 0,
    "stroke": 2,
-   "motion": "helmholtz",
+   "motion": "raucous",
    "settle_s": NaN
   },
   {
@@ -81,7 +93,7 @@
    "string": "E",
    "finger": 0,
    "stroke": 5,
-   "motion": "raucous",
+   "motion": "helmholtz",
    "settle_s": NaN
   },
   {
@@ -111,7 +123,7 @@
    "string": "A",
    "finger": 1,
    "stroke": 8,
-   "motion": "raucous",
+   "motion": "multiple",
    "settle_s": NaN
   },
   {
@@ -131,7 +143,7 @@
    "string": "D",
    "finger": 3,
    "stroke": 10,
-   "motion": "multiple",
+   "motion": "raucous",
    "settle_s": NaN
   },
   {
@@ -171,7 +183,7 @@
    "string": "D",
    "finger": 1,
    "stroke": 14,
-   "motion": "helmholtz",
+   "motion": "multiple",
    "settle_s": NaN
   },
   {
@@ -181,7 +193,7 @@
    "string": "D",
    "finger": 2,
    "stroke": 15,
-   "motion": "multiple",
+   "motion": "raucous",
    "settle_s": NaN
   },
   {
@@ -201,7 +213,7 @@
    "string": "A",
    "finger": 0,
    "stroke": 17,
-   "motion": "helmholtz",
+   "motion": "raucous",
    "settle_s": NaN
   },
   {
@@ -221,7 +233,7 @@
    "string": "A",
    "finger": 2,
    "stroke": 19,
-   "motion": "multiple",
+   "motion": "helmholtz",
    "settle_s": NaN
   },
   {
@@ -231,7 +243,7 @@
    "string": "A",
    "finger": 3,
    "stroke": 20,
-   "motion": "helmholtz",
+   "motion": "multiple",
    "settle_s": NaN
   },
   {
@@ -281,7 +293,7 @@
    "string": "D",
    "finger": 2,
    "stroke": 25,
-   "motion": "multiple",
+   "motion": "helmholtz",
    "settle_s": NaN
   },
   {

@@ -3,12 +3,12 @@
   "take": "phrase_pizz",
   "seconds": 5.45,
   "playback": "0 dBFS = 2.0 Pa peak at 1 m (fixed for every take)",
-  "spl_db_rms": 59.80490042466329,
-  "spl_db_peak": 79.92834694251944,
-  "spl_db_0p4s_max": 65.23016757893495,
-  "spl_db_0p4s_median": 57.36154121912962,
-  "peak_dbfs_dry": -20.071653057480564,
-  "peak_dbfs_plate": -20.033729490755544,
+  "spl_db_rms": 59.67684425320197,
+  "spl_db_peak": 79.81069911901572,
+  "spl_db_0p4s_max": 65.19945163973142,
+  "spl_db_0p4s_median": 57.22825907857262,
+  "peak_dbfs_dry": -20.189300880984273,
+  "peak_dbfs_plate": -20.12485425792104,
   "releases_s": [
    0.1991,
    0.649,
@@ -21,40 +21,40 @@
    3.9456,
    4.3951
   ],
-  "pa_rms_first_0p5s": 0.03594296754609729
+  "pa_rms_first_0p5s": 0.03577171010601882
  },
  {
   "take": "open_strings",
   "seconds": 11.8,
   "playback": "0 dBFS = 2.0 Pa peak at 1 m (fixed for every take)",
-  "spl_db_rms": 59.70932623068567,
-  "spl_db_peak": 79.84952472324217,
-  "spl_db_0p4s_max": 67.24056484027872,
-  "spl_db_0p4s_median": 55.869875093131746,
-  "peak_dbfs_dry": -20.150475276757835,
-  "peak_dbfs_plate": -20.0940987697126,
+  "spl_db_rms": 59.64459195849894,
+  "spl_db_peak": 79.79641127104234,
+  "spl_db_0p4s_max": 67.03684725897244,
+  "spl_db_0p4s_median": 56.30275521804837,
+  "peak_dbfs_dry": -20.203588728957648,
+  "peak_dbfs_plate": -20.14767015802334,
   "releases_s": [
    0.299,
-   1.699,
+   1.6991,
    3.0991,
-   4.499,
+   4.4991,
    5.8992,
-   7.299,
+   7.2991,
    8.6991,
-   10.0991
+   10.0994
   ],
-  "pa_rms_first_0p5s": 0.05379901098344885
+  "pa_rms_first_0p5s": 0.05268115478791328
  },
  {
   "take": "scale_dynamics",
   "seconds": 14.4,
   "playback": "0 dBFS = 2.0 Pa peak at 1 m (fixed for every take)",
-  "spl_db_rms": 62.203203721692546,
-  "spl_db_peak": 88.80268301611949,
-  "spl_db_0p4s_max": 73.53785158653271,
-  "spl_db_0p4s_median": 44.26284743704893,
-  "peak_dbfs_dry": -11.197316983880508,
-  "peak_dbfs_plate": -11.133732704883638,
+  "spl_db_rms": 62.114169677042064,
+  "spl_db_peak": 88.75444042151963,
+  "spl_db_0p4s_max": 73.50775734508733,
+  "spl_db_0p4s_median": 44.098607113943366,
+  "peak_dbfs_dry": -11.245559578480366,
+  "peak_dbfs_plate": -11.181050187332414,
   "releases_s": [
    0.2991,
    0.7959,
@@ -81,18 +81,18 @@
    12.5137,
    13.014
   ],
-  "pa_rms_first_0p5s": 0.011845287834962687
+  "pa_rms_first_0p5s": 0.0118032196573749
  },
  {
   "take": "arco_pizz",
   "seconds": 8.9,
   "playback": "0 dBFS = 2.0 Pa peak at 1 m (fixed for every take)",
-  "spl_db_rms": 62.128097487468466,
-  "spl_db_peak": 84.11872424917534,
-  "spl_db_0p4s_max": 68.52663781041517,
-  "spl_db_0p4s_median": 58.39477571183128,
-  "peak_dbfs_dry": -15.881275750824653,
-  "peak_dbfs_plate": -15.721238794608643,
+  "spl_db_rms": 62.05905347454174,
+  "spl_db_peak": 84.03709536380319,
+  "spl_db_0p4s_max": 68.49552262834555,
+  "spl_db_0p4s_median": 58.18843049552302,
+  "peak_dbfs_dry": -15.962904636196813,
+  "peak_dbfs_plate": -15.801580024396609,
   "releases_s": [
    2.2489,
    2.7244,
@@ -103,114 +103,114 @@
    7.0491,
    7.5116
   ],
-  "pa_rms_first_0p5s": 0.01989169126980141
+  "pa_rms_first_0p5s": 0.019118954188422802
  },
  {
   "take": "note_D_62",
   "seconds": 3.6,
   "playback": "0 dBFS = 2.0 Pa peak at 1 m (fixed for every take)",
-  "spl_db_rms": 56.05681531483605,
-  "spl_db_peak": 79.85892228420381,
-  "spl_db_0p4s_max": 64.59465959762461,
-  "spl_db_0p4s_median": 35.85088719756043,
-  "peak_dbfs_dry": -20.141077715796175,
-  "peak_dbfs_plate": -20.077564508777186,
+  "spl_db_rms": 56.025520937083144,
+  "spl_db_peak": 79.81069911901572,
+  "spl_db_0p4s_max": 64.5645694899232,
+  "spl_db_0p4s_median": 35.827502000777926,
+  "peak_dbfs_dry": -20.189300880984273,
+  "peak_dbfs_plate": -20.12485425792104,
   "releases_s": [
    0.2991
   ],
-  "pa_rms_first_0p5s": 0.033377565635292844
+  "pa_rms_first_0p5s": 0.03325731877802414
  },
  {
   "take": "note_D_64",
   "seconds": 3.6,
   "playback": "0 dBFS = 2.0 Pa peak at 1 m (fixed for every take)",
-  "spl_db_rms": 47.72768873227385,
-  "spl_db_peak": 76.15070874554137,
-  "spl_db_0p4s_max": 55.94123625112001,
-  "spl_db_0p4s_median": 9.015844690658296,
-  "peak_dbfs_dry": -23.84929125445863,
-  "peak_dbfs_plate": -23.7608509739872,
+  "spl_db_rms": 47.584746730260775,
+  "spl_db_peak": 76.05254424668169,
+  "spl_db_0p4s_max": 55.80755655442665,
+  "spl_db_0p4s_median": 8.778993074611476,
+  "peak_dbfs_dry": -23.9474557533183,
+  "peak_dbfs_plate": -23.857759786230986,
   "releases_s": [
    0.2991
   ],
-  "pa_rms_first_0p5s": 0.01302522613184846
+  "pa_rms_first_0p5s": 0.012813007777773854
  },
  {
   "take": "note_A_71",
   "seconds": 3.6,
   "playback": "0 dBFS = 2.0 Pa peak at 1 m (fixed for every take)",
-  "spl_db_rms": 51.3147722693681,
-  "spl_db_peak": 79.55530951912061,
-  "spl_db_0p4s_max": 60.1487214458257,
-  "spl_db_0p4s_median": 6.763785511666386,
-  "peak_dbfs_dry": -20.444690480879395,
-  "peak_dbfs_plate": -20.484654458666324,
+  "spl_db_rms": 51.199177520038575,
+  "spl_db_peak": 79.47351346611845,
+  "spl_db_0p4s_max": 60.036177708037854,
+  "spl_db_0p4s_median": 6.5488269488076,
+  "peak_dbfs_dry": -20.526486533881545,
+  "peak_dbfs_plate": -20.565509181409357,
   "releases_s": [
    0.2992
   ],
-  "pa_rms_first_0p5s": 0.01973462230589996
+  "pa_rms_first_0p5s": 0.019473770358250722
  },
  {
   "take": "note_E_81",
   "seconds": 3.6,
   "playback": "0 dBFS = 2.0 Pa peak at 1 m (fixed for every take)",
-  "spl_db_rms": 52.47272349400611,
-  "spl_db_peak": 78.57978878349996,
-  "spl_db_0p4s_max": 61.56035595059655,
-  "spl_db_0p4s_median": 9.248289541802635,
-  "peak_dbfs_dry": -21.420211216500036,
-  "peak_dbfs_plate": -21.492771583504652,
+  "spl_db_rms": 52.32405690540236,
+  "spl_db_peak": 78.46059783180297,
+  "spl_db_0p4s_max": 61.42301759775656,
+  "spl_db_0p4s_median": 8.952093069036122,
+  "peak_dbfs_dry": -21.53940216819702,
+  "peak_dbfs_plate": -21.611785533627383,
   "releases_s": [
    0.2991
   ],
-  "pa_rms_first_0p5s": 0.022524226447929348
+  "pa_rms_first_0p5s": 0.022143152306026637
  },
  {
   "take": "iowa_D_62",
   "seconds": 3.3,
   "playback": "0 dBFS = 2.0 Pa peak at 1 m (fixed for every take)",
-  "spl_db_rms": 56.92128190941417,
-  "spl_db_peak": 78.02347245075981,
-  "spl_db_0p4s_max": 65.45364134856081,
-  "spl_db_0p4s_median": 41.824497040959386,
-  "peak_dbfs_dry": -21.976527549240185,
-  "peak_dbfs_plate": -22.027809392347887,
-  "matched_to_model_pa_rms": 0.033377565635292844
+  "spl_db_rms": 56.88993340256248,
+  "spl_db_peak": 77.99212394391058,
+  "spl_db_0p4s_max": 65.42229284170912,
+  "spl_db_0p4s_median": 41.7931485341077,
+  "peak_dbfs_dry": -22.007876056089415,
+  "peak_dbfs_plate": -22.059157899197107,
+  "matched_to_model_pa_rms": 0.03325731877802414
  },
  {
   "take": "iowa_D_64",
   "seconds": 3.3,
   "playback": "0 dBFS = 2.0 Pa peak at 1 m (fixed for every take)",
-  "spl_db_rms": 48.94710879813725,
-  "spl_db_peak": 76.3493599010847,
-  "spl_db_0p4s_max": 57.824612241318874,
-  "spl_db_0p4s_median": 18.900816694729613,
-  "peak_dbfs_dry": -23.65064009891531,
-  "peak_dbfs_plate": -23.691556070231186,
-  "matched_to_model_pa_rms": 0.01302522613184846
+  "spl_db_rms": 48.80442515652333,
+  "spl_db_peak": 76.20667625946906,
+  "spl_db_0p4s_max": 57.681928599704946,
+  "spl_db_0p4s_median": 18.758133053115724,
+  "peak_dbfs_dry": -23.79332374053093,
+  "peak_dbfs_plate": -23.834239711846816,
+  "matched_to_model_pa_rms": 0.012813007777773854
  },
  {
   "take": "iowa_A_71",
   "seconds": 3.3,
   "playback": "0 dBFS = 2.0 Pa peak at 1 m (fixed for every take)",
-  "spl_db_rms": 52.26496689102242,
-  "spl_db_peak": 79.10578683881126,
-  "spl_db_0p4s_max": 61.414765136323275,
-  "spl_db_0p4s_median": 11.8752116780324,
-  "peak_dbfs_dry": -20.894213161188745,
-  "peak_dbfs_plate": -20.921797205385847,
-  "matched_to_model_pa_rms": 0.01973462230589996
+  "spl_db_rms": 52.149391397888735,
+  "spl_db_peak": 78.99021134567761,
+  "spl_db_0p4s_max": 61.2991896431896,
+  "spl_db_0p4s_median": 11.759636184898628,
+  "peak_dbfs_dry": -21.009788654322396,
+  "peak_dbfs_plate": -21.037372698519498,
+  "matched_to_model_pa_rms": 0.019473770358250722
  },
  {
   "take": "iowa_E_81",
   "seconds": 3.3,
   "playback": "0 dBFS = 2.0 Pa peak at 1 m (fixed for every take)",
-  "spl_db_rms": 53.04067846608773,
-  "spl_db_peak": 83.08122018097991,
-  "spl_db_0p4s_max": 62.205081825281624,
-  "spl_db_0p4s_median": 9.999335291839563,
-  "peak_dbfs_dry": -16.91877981902008,
-  "peak_dbfs_plate": -17.03222898401897,
-  "matched_to_model_pa_rms": 0.022524226447929348
+  "spl_db_rms": 52.89246971325931,
+  "spl_db_peak": 82.93301142815154,
+  "spl_db_0p4s_max": 62.0568730724532,
+  "spl_db_0p4s_median": 9.851126539011261,
+  "peak_dbfs_dry": -17.06698857184844,
+  "peak_dbfs_plate": -17.180437736847335,
+  "matched_to_model_pa_rms": 0.022143152306026637
  }
 ]

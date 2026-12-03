@@ -2,12 +2,12 @@
  "take": "take",
  "seconds": 26.427270833333335,
  "playback": "0 dBFS = 2.0 Pa peak at 1 m (fixed for every take)",
- "spl_db_rms": 60.86690290257888,
- "spl_db_peak": 75.76626752960009,
- "spl_db_0p4s_max": 64.84213669533419,
- "spl_db_0p4s_median": 60.08625197266504,
- "peak_dbfs_dry": -24.233732470399904,
- "peak_dbfs_plate": -23.90250807690624,
+ "spl_db_rms": 60.70528582929802,
+ "spl_db_peak": 76.31700024909131,
+ "spl_db_0p4s_max": 64.90922253017524,
+ "spl_db_0p4s_median": 59.749551667738196,
+ "peak_dbfs_dry": -23.6829997509087,
+ "peak_dbfs_plate": -23.903693380894357,
  "piece": "Vivaldi, Winter (Op. 8 No. 4) I, solo violin bars 47-56",
  "source": "mutopiaproject.org VivaldiA/O8/winter (CC BY-SA 3.0), its MIDI's pitches",
  "set": [],
@@ -24,28 +24,28 @@
  "rubato": 0.0,
  "swell_vel": 0.0,
  "bow_change_dip_db": [
-  -8.64,
-  -2.53,
-  -6.6,
-  -8.48,
-  -9.79,
-  -7.15,
+  -9.33,
+  -2.81,
+  -9.25,
+  -7.05,
+  -12.12,
   -6.39,
-  -6.36,
-  -9.47,
-  -6.79,
-  -13.11,
-  -11.98,
-  -11.71,
-  -9.45,
-  -8.95,
-  -4.53,
-  -9.9,
-  -11.29,
-  -11.84,
-  -13.88,
-  -6.9,
-  -5.17
+  -3.68,
+  -5.8,
+  -10.99,
+  -6.35,
+  -11.41,
+  -12.82,
+  -13.32,
+  -9.34,
+  -9.66,
+  -3.36,
+  -9.44,
+  -12.07,
+  -11.91,
+  -12.76,
+  -6.43,
+  -9.29
  ],
  "tremolo": [
   [
@@ -165,6 +165,18 @@
   ]
  ],
  "trills": [],
+ "vibrato_rules": {
+  "style": "elman_1919",
+  "depth": 0.69,
+  "level_c": 26.94765619116943,
+  "stopped_open": []
+ },
+ "fingering": null,
+ "bow_dirs": null,
+ "divided_slurs": [],
+ "slides_started": {},
+ "slides": [],
+ "slide_marks": {},
  "notes": [
   {
    "bar": 47,
@@ -181,10 +193,10 @@
    "beat": 2.0,
    "midi": 86,
    "string": "E",
-   "finger": 4,
+   "finger": 3,
    "stroke": 2,
    "motion": "helmholtz",
-   "settle_s": 1.27
+   "settle_s": 1.28
   },
   {
    "bar": 48,
@@ -194,7 +206,7 @@
    "finger": 3,
    "stroke": 3,
    "motion": "helmholtz",
-   "settle_s": 1.29
+   "settle_s": 1.28
   },
   {
    "bar": 48,
@@ -224,7 +236,7 @@
    "finger": 3,
    "stroke": 6,
    "motion": "helmholtz",
-   "settle_s": 1.28
+   "settle_s": 1.29
   },
   {
    "bar": 50,
@@ -254,7 +266,7 @@
    "finger": 1,
    "stroke": 9,
    "motion": "helmholtz",
-   "settle_s": 1.27
+   "settle_s": 1.28
   },
   {
    "bar": 51,
@@ -264,7 +276,7 @@
    "finger": 4,
    "stroke": 10,
    "motion": "helmholtz",
-   "settle_s": 1.19
+   "settle_s": 1.28
   },
   {
    "bar": 52,
@@ -274,7 +286,7 @@
    "finger": 3,
    "stroke": 11,
    "motion": "helmholtz",
-   "settle_s": 1.2
+   "settle_s": 1.28
   },
   {
    "bar": 52,
@@ -304,14 +316,14 @@
    "finger": 4,
    "stroke": 14,
    "motion": "helmholtz",
-   "settle_s": 1.28
+   "settle_s": 1.29
   },
   {
    "bar": 54,
    "beat": 0.0,
    "midi": 76,
    "string": "D",
-   "finger": 4,
+   "finger": 3,
    "stroke": 15,
    "motion": "helmholtz",
    "settle_s": 0.54
@@ -334,7 +346,7 @@
    "finger": 1,
    "stroke": 17,
    "motion": "helmholtz",
-   "settle_s": 0.61
+   "settle_s": 0.6
   },
   {
    "bar": 54,
@@ -344,7 +356,7 @@
    "finger": 2,
    "stroke": 18,
    "motion": "helmholtz",
-   "settle_s": 0.6
+   "settle_s": NaN
   },
   {
    "bar": 55,
@@ -354,7 +366,7 @@
    "finger": 3,
    "stroke": 19,
    "motion": "helmholtz",
-   "settle_s": 0.61
+   "settle_s": 0.54
   },
   {
    "bar": 55,
@@ -364,7 +376,7 @@
    "finger": 2,
    "stroke": 20,
    "motion": "helmholtz",
-   "settle_s": 0.62
+   "settle_s": 0.61
   },
   {
    "bar": 55,
@@ -374,7 +386,7 @@
    "finger": 1,
    "stroke": 21,
    "motion": "helmholtz",
-   "settle_s": 0.59
+   "settle_s": NaN
   },
   {
    "bar": 55,
@@ -384,14 +396,14 @@
    "finger": 4,
    "stroke": 22,
    "motion": "helmholtz",
-   "settle_s": 0.62
+   "settle_s": 0.55
   },
   {
    "bar": 56,
    "beat": 0.0,
    "midi": 76,
    "string": "D",
-   "finger": 4,
+   "finger": 3,
    "stroke": 23,
    "motion": "helmholtz",
    "settle_s": 0.59
@@ -561,6 +573,6 @@
   }
  ],
  "section_spl_db": {
-  "all": 61.05332843752595
+  "all": 60.89769639650121
  }
 }

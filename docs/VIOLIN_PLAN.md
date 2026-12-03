@@ -89,9 +89,19 @@ Monophonic, last-note priority, as the woodwinds' `perform`:
     out better than the arch; the Air in four versions for the user's A/B; the default takes keep the arch until then;
   - **VN5c fingering and expressive slides:** the player's own fingering choice with expressive shifts where a violinist
     would slide (Elman's five slides as the check), the score's fingerings read where given;
+    **built 2026-12-02 (session 22, "The finger table", "Fingering", "Expressive slides"):** the finger table a
+    violinist's, a phrase planner fitted on the CNSM soloist's strings from his motion capture (held out 0.81 against
+    the note-by-note player's 0.67), Elman's slide shape at the plan's same-string shifts (the takes' slides read
+    69 / 83 ms median, his 69-93); where Elman slides isn't predicted; an option (`--fingering`); since session 23
+    the score says where (`port` / `noport` marks, passages: "Slides from the score"), picked by ear;
   - **VN5d bowing:** up / down bow planning (a downbeat on a down-bow), the bow's distribution over a phrase;
+    **built 2026-12-02 (session 22, "Bowing"):** a direction plan (downbeats down, hooks), 0.92 of the soloist's Bach
+    (today's start-down 0.06), inaudible while the bow's place on the stick is fixed; the distribution: `BOW_PLAN`
+    0.85 confirmed, no speed law transfers between his two excerpts; an option (`--bowing plan`); since session 23 a
+    slur longer than the bow divided at a downbeat and downbeats inside slurs counted (his Tchaikovsky 0.54 -> 0.72);
   - **done when** a piece neither reference recorded (the Méditation's bars 15-21 against Elman, then the Bach Air with no
     reference) plays with rules alone, with no per-note data, and the user hears it as played, not copied.
+    **Met 2026-12-02** (the user on session 22's Air takes: "good"); the rules stay options, the defaults the user's call.
 - **VN6 live play:** a keyboard plays the violin in real time (the per-sample loop to circuitsim as a keyed medium, MIDI CC
   for bow force, speed and position), its own plan first (`docs/VIOLIN_LIVE_PLAN.md`).
   **Parked (the user, 2026-12-02):** no Rust port until the user chooses; the orchestral work may be ported to another
@@ -2561,6 +2571,416 @@ take's (0.133 against 0.110 log rms: the same 0.08 random part, white adding to 
 1/f partly cancels it), so "more natural" may be the size as much as the correlation: a later A/B at equal schedule rms, and
 on more pieces, would separate them. Nothing in the defaults changed.
 
+## The finger table (VN5c, 2026-12-02, twenty-second session)
+
+`player.finger_of` sent a note a major third above the first finger (base + 5) to the 4th finger. In first position
+that is D#5 on the A string (a low 4th, arguable); in third position it is F#5 on the A and B4 on the D, where a
+violinist uses the 3rd: bar 5's quintuplet F#5 G5 F#5 E5 F#5 was 4 4 4 2 4, the 4th finger sliding a semitone back
+and forth (session 19 heard it). The hand's frame itself was right (base + 1 the first finger: a whole tone above the
+nut in first position, a fourth in third, as the `position` docstring says): only that entry was a finger high. Now
+1 at base / base + 1, 2 at + 2 / + 3, 3 at + 4 / + 5, 4 at + 6. `TETRA` (the resting fingers' places, used by a
+shift's guiding finger, the fingers behind a note and the left-hand pizz) put each finger a semitone under
+`finger_of`'s; now {1: 1, 2: 3, 3: 4, 4: 6} (first position's B C# D E on the A, provisional). Test
+`test_the_finger_table_is_a_violinists_in_first_and_third_position`.
+
+**The radiation refit** (the rule: a finger change touches the finger's contact): fitted twice into study folders,
+on the committed player (`reports/violin/radiation/s22_base/`: the adopted law to every digit, x 6.633 ^0.748, held-out
+Iowa 4.92 -> 4.93 dB) and on the new one (`s22_fingers/`: x 6.374 ^0.731, fit 2.98 dB rms (was 2.90), held-out Iowa
+4.88 -> 4.87 dB). It moved more than a resting finger was expected to: 24 of the 35 scale notes' bridge forces changed by
+0.1-7 dB rms per harmonic (C5 on the A 7.4, the G and D strings' stopped notes 2-5; the E string's high notes under 1),
+all still Helmholtz. The cause is the finger behind the playing one: with the old frame the first finger rested a
+semitone flat (Bb4 under a C5 on the 2nd finger, a violinist's rests on B4), and the short length of string between
+the two fingers (2-4 cm, its resonances ~3-7 kHz) colours the harmonics near them. The new places are a violinist's
+and the held-out Iowa is a little closer: **adopted** (`config/violin/radiation/stoppani.json`).
+**S08's limits:** rechecked, open and stopped at 1.032 (`reports/violin/schelleng/s22_open/`, `s22_stopped/`): identical
+to session 13's `s13_open` / `s13_stopped` (S08's protocol places its own stop on the D: no finger behind it).
+
+**A shift down one string ran into the fingers behind it** (found by the planned takes, which diverged: 1.7e7 of
+full scale): `left_hand` left the fingers behind the guiding finger pressed until the hand landed, so a shift toward the
+nut (bar 7's G5 3rd finger in 6th position -> D#5 3rd finger in 1st) slid the guide through them (two pressed contacts
+within 2 mm, 568-5549 samples). The note-by-note fingering hardly ever shifted down a string with fingers behind. Now
+the other fingers lift as the shift starts and land with the hand; no two pressed fingers come within 2 mm in any of the
+three fingerings' controls.
+
+## Fingering: the player's string choice (VN5c, 2026-12-02, twenty-second session)
+
+`player.choose` keeps the hand where it is and takes the lowest string that has the note. A violinist plans the phrase.
+
+**The reference: the CNSM soloist's strings, note by note** (`scripts/violin_fingering.py cnsm` ->
+`reports/violin/fingering/cnsm_strings.json`). His motion capture's bow inclination about the strings
+(`violin_multislip.inclination`) sits at four angles ~15-18 degrees apart (the lifted bow at 40-85 degrees between
+phrases); four equally spaced strings are fitted to the notes' own inclinations (the G / D / A / E labels from the
+notes' pitches: a note can't sound below its open string) and each note takes the string nearest its median
+inclination over its middle half. **The audio and the markers don't share a start:** the audio's level follows the bow's
+speed best 0.15-0.21 s late in all 18 takes (median 0.18-0.19 s), and on that lag the bow's string crossings fall
+-22 / -4 ms from the onsets of the notes that change string (an independent check). The 9 takes agree on 98 %
+(Bach) / 91 % (Tchaikovsky) of the notes. What he does: one string through a figure, shifting rather than crossing
+(the Tchaikovsky's arpeggio three notes a string: A3 C#4 E4 on the G, G4 A4 C#5 on the D, E5 G5 on the A, A5 C#6 E6
+on the E); almost no open strings (D4 on the G, the Bach's final A4 on the D, E4 on the G); high on the lower
+strings (C#5 on the D, A4 on the G).
+
+**The planner** (`varimu/violin/fingering.py`): a Viterbi path over each note's places (string, hand position 1-16,
+finger by `finger_of`) under costs per note (position height `pos`, an open string `open`, the low first finger
+`ext`, a long note on a thinner string `thin`) and per change (a shift `shift` + `shift_dist` per semitone, cheaper
+when the hand is free: an open string or a rest `shift_free`; a crossing `cross` per string). The kind follows
+Sayegh 1989 (guitar) and Maezawa 2012 / Nagata 2014 (violin, an HMM); their tables not read.
+
+| string agreement with the soloist | Bach | Tchaikovsky |
+|---|---|---|
+| the note-by-note player (`player.choose`) | 0.67 | 0.67 |
+| the planner, provisional weights (unfitted) | 0.83 | 0.67 |
+| nine weights, a random search (fitted on Bach / held out) | 0.94 | 0.54 |
+| four weights (cross, open, thin, pos), fitted on Bach / held out | 0.90 | 0.67 |
+| four weights, fitted on Tchaikovsky / held out | 0.73 | 0.91 |
+| **four weights, shifts bounded, fitted on Tchaikovsky (adopted, `cnsm_soloist`)** / held out | **0.81** | **0.86** |
+| the same bound, fitted on Bach / held out Tchaikovsky | 0.90 | 0.81 |
+
+Fifty notes an excerpt can't hold many weights: nine overfit (0.54 held out), and the four-weight optimum is sharp (two
+grid points within one note of the best). The extra bound uses what the strings imply: on his strings the hand must
+shift at least 7 (Bach) / 19 (Tchaikovsky) times; weights shifting more than twice that + 2 are out (the best-scoring
+corner, thin 4 / pos 0.4, shifted on 39 of 42 Tchaikovsky notes). With it, fitted on either excerpt the other holds
+out 0.81. The Bach-fitted weights (thin 4, pos 0.4) put the Méditation's slow notes high on the lower strings (B5 on
+the D string in 15th position: the per-second `thin` term extrapolates past the excerpts' note lengths), so the style
+is the Tchaikovsky-fitted one: **cross 1, open 2, pos 0.02, thin 0** (a crossing costs a shift; open strings avoided),
+`config/violin/fingering.json`. On the Méditation: 8 shifts, every long or slurred E5 stopped from the A string as
+Elman plays them, bar 5's quintuplet 3 4 3 2 3 in third position, bar 3's A4 on the D string; on the Air 9 shifts, one
+open string (a sixteenth's A4), positions to 8th.
+**Built:** `player.perform(fingering=)` (a planned place per note, `choose` elsewhere), `violin_meditation.py` /
+`violin_air.py --fingering STYLE` (an option: the default takes keep `choose`), the take's JSON the plan.
+Tests `test_the_planned_fingering_plays_bar_5s_quintuplet_with_neighbouring_fingers`,
+`test_the_planner_holds_out_the_soloists_strings_better_than_the_note_by_note_player`.
+
+## Expressive slides (VN5c, 2026-12-02, twenty-second session)
+
+**Elman's changes, bars 3-21** (`violin_elman.py slides`, now through bar 21; octaves unreadable, left out): bars 3-14
+the five slides of session 19 (69-90 ms 25-75 %) and 16 clean changes (3 ms, one frame); bars 15-21, held out,
+F#6 -> D#6 75 ms, D4 -> A3 105, F#4 -> B3 152, and quicker audible shifts E5 -> B4 42, E4 -> D5 27, B3 -> E4 45; the
+other 14 clean. Bar 5's A5 -> A4 now reads 93 ms (an octave: not counted). A slide is a fingering's consequence: a
+change slides where the hand shifts on one string between connected notes (F#5 -> B5, a crossing, is clean; A5 -> C6, a
+shift on the E, slides; D5 -> A4 needs both on the D string).
+
+**Where he slides isn't predicted:** fitting the planner's weights to his slides (bars 3-14) gave an absurd fingering
+(the whole piece in 13th-16th position) and held out 0.75, no better than the soloist's style (0.75) or "never
+slides" (0.70); a romantic preference for taking leaps by a shift (`leap_slide`, a bonus for a same-string shift at a
+third or more) catches his slides only once it slides nearly everywhere (at -1.25: 4 of 5 hit, 12 of 16 clean
+changes slid). Five slides on one recording can't say which leaps a player slides.
+
+**Built:** the slide itself, as Elman's: `player.perform(slides=)` (the onsets reached by an expressive slide): the
+guiding finger slides the whole way as a raised cosine over `SLIDE_S` 0.24 s (a raised cosine's 25-75 % is a third:
+80 ms, his 69-90), its pressure eased, its middle at the onset (`SLIDE_LEAD` 0.5 of it before; at most 0.6 of the
+note it leaves), no vibrato from its start to its arrival; `fingering.for_schedule`: a style with `"slides": true` slides at
+every same-string shift of its plan between connected notes a third or more apart (`fingering.is_slide`). Style
+`elman_1919` = the soloist's fingering + Elman's slides: on the Méditation it slides 5 times, 2 at Elman's (bars 15,
+19), 3 where he doesn't (bars 5, 7, 16). Test `test_a_planned_fingering_is_played_and_an_expressive_slide_arrives_at_the_note`.
+**Checked by one measure on both** (`violin_fingering.py slides --take` -> `reports/violin/fingering/slides.json`:
+`violin_elman._glides` at every change of a third or more, split by what the plan did there), the Méditation on
+Elman's timing rules, seeds 1 / 2 (the final takes, after the fixes below: the shift that slid into the fingers behind,
+bar 11's dynamic-frame burst):
+
+| change | `elman_1919` (slides) seed 1 / 2 | `cnsm_soloist` (plain shifts) |
+|---|---|---|
+| bar 5 F#5 -> A5 (from a quintuplet sixteenth: the slide starts 0.6 of it early) | 40 / 45 ms | 32 |
+| bar 7 G5 -> D#5 (3rd finger down five positions, at a bow change) | 67 / 75 | 19 |
+| bar 15 F#6 -> D#6 (the 4th guides to its place, the 3rd falls) | 131 / 123 | 56 |
+| bar 16 G5 -> E5 | 88 / 77 | 21 |
+| bar 19 B3 -> E4 | 72 / 72 | 40 |
+| median | **72 / 75** (Elman 69-93, bars 3-14; 75-152 in 15-21) | 32 |
+
+Every other change reads one frame (3 ms) as his clean ones, on all the takes. Bar 15's slide runs long where the guide
+finger covers two thirds of the interval before the next falls; bar 5's short one leaves a sixteenth (before the fixes,
+bar 7's seed 1 read no glide: 3 ms). The takes (`SLIDE_LEAD` 0.5): 98 / 94 % Helmholtz, 90 / 89 % settled within 90 ms; the soloist's
+fingering with plain shifts 96 / 92 %, the note-by-note fingering 93 / 88 % (session 21's take on the same timing: 97 /
+89 %); ticks (`violin_ticks.py`, +6 dB) 10 / 12 / 12 / 12, none above +7 dB (before the bar-11 fix the strongest in all
+four was its F#5, +9-11 dB).
+
+## Bowing (VN5d, 2026-12-02, twenty-second session)
+
+**The reference: the soloist's bow, note by note** (`scripts/violin_bowing.py cnsm` -> `reports/violin/bowing/cnsm.json`;
+the bow's direction the sign of the contact's speed along the hair, + toward the tip a down-bow; the same 0.18 s lag):
+the 9 takes bow nearly every note alike (9 of 9); within a slur one direction (97 % / 95 % of slurred pairs), a new
+slur the other way (98 % / 86 %); downbeats down-bow (Bach 4 of 4, its pickup up-bow; Tchaikovsky 5 of 6); his breaks
+of alternation: one hook (Tchaikovsky bar 25: A5 | G#5 A5 A#5 both down, so bar 26's downbeat is down) and the long
+slur over bars 23-24 divided at bar 24's downbeat.
+
+**The plan** (`varimu/violin/bowing.py`): strokes are the slurs; a two-state Viterbi pays `DOWNBEAT_UP` 1.0 for a
+downbeat up-bow and `HOOK` 0.6 for two strokes the same way (0.1 after a rest), provisional and unfitted. Against the
+soloist: Bach 0.92 of notes (today's player, which starts every take down and alternates: 0.06, its pickup down),
+Tchaikovsky 0.54 (0.51: his divided slur isn't planned). On the Méditation 2 hooks leave 1 downbeat up-bow (alternation
+from down: 9), on the Air 4 hooks leave 2 (9). **In the model the bow's place along the stick is fixed at its middle,
+so a direction isn't heard**; the plan is recorded and followed (`player.perform(bow_dirs=)`, `--bowing plan`), ready for
+when the bow's place is modelled. Tests `test_the_bowing_plan_takes_the_soloists_bach_as_he_bows_it`,
+`test_the_player_follows_the_bowing_plans_directions`.
+
+**The bow's distribution:** the soloist's whole strokes take 0.85 of the bow in the scales (CNSM Scale, 381 strokes of
+1.24 s) and 0.80 in the Tchaikovsky's long strokes: `player.BOW_PLAN` 0.85 (provisional until now) stands. A speed law
+by stroke length doesn't transfer: per stroke, the Bach's speed falls as T^-0.35 (r -0.38), the Tchaikovsky's rises
+as T^0.11 (r 0.13: its long strokes are its loud arpeggios). Not built: the player's plan (the dynamic's speed, slowed
+only where a stroke would need more than 0.85 of the bow) is what both excerpts allow.
+
+**A slide's burst in the Air** (the full take with slides, +10.5 dB at 27.10 s, bar 5's A5 -> D5: the 4th finger sliding
+down to its place in 3rd position, the 2nd falling on D5): found on bars 4-6 alone (+8.6 dB, 4-16 ms before the onset,
+the old stroke still at 0.22 m/s, 0.16 s into the slide). Not the sliding finger's press (0.35, 0.6 and 1.0 all +8.2-8.6
+dB, the glide 85 ms in each); with the slide's middle at the onset (`SLIDE_LEAD` 0.7 -> 0.5) it is gone: at 0.7 the
+slide crossed G5 with the bow at full speed before its turn, at 0.5 it crosses it after. `SLIDE_LEAD` 0.5 adopted (as
+provisional as 0.7 was); studies in `reports/violin/fingering/study/`. **The cause is G5 itself:** the Air's bar-8 slide
+(A5 -> C5, the 4th finger down five positions) then burst +10.3 dB at 40.94 s, and at both bursts the sliding stop is at
+MIDI 78.65-78.74 (G5 nominal 79; the bowed pitch sits a little flat), the bow at full speed: G5 is the open G's 4th
+harmonic, so all of the slid note's partials meet the G string's as it passes. Whether a real violin flares there is
+unchecked (a recording of a slide through G5 on the A string would say); the Méditation's slides don't pass G5 at full
+bow and read nothing above +7 dB. Left as found, for the user's ear (the Air with slides, 40.94 s).
+
+## Bar 11's first F#5 (2026-12-02, twenty-second session; fixed)
+
+The defect backlog's burst (+12-14 dB 6-8 ms after the onset, every take since session 17; +9-11 dB at 34.70 s on
+this session's timing), read sample by sample on the controls: at the F#5's bow change the force went 0.10 -> 0.83 N
+within 2 ms and back to 0.11 N by 20 ms, the bow still moving the old way (and 40 % faster). The tracks are in each
+note's own frame: `dynamic` scales them by the dynamics at the curve over the dynamics the note started at
+(`_dynamic_ratios`). Bar 10's F5 starts f (0.7: raw force 0.93 N) and the score's diminuendo carries it to pp (its
+sounding force ~0.10); bar 11 starts pp (0.2). At the onset the ratio switched to the pp note's (~1) while the raw
+force ramped down from the f note's 0.93 N: 8x for 10 ms. The same mechanism moved the speed, and on its 1 ms grid the
+ratio's step was spread across the onset. **Fixed:** at a note whose starting velocity differs from the last's, the raw
+tracks' value at the onset is carried into the new note's frame (x the new over the old note's dynamics), so the
+ramps start where the sound is; the note's part of the ratio steps exactly at the onset (`_dynamic_ratios`). On the
+controls: bar 11's peak 0.86 -> 0.11 N, bar 9's onset overshoot (1.9x) gone; the largest left (bars 17 and 20, 2-4x by
+"the first 20 ms over the note's force") are a score's f -> p at a barline with the force falling straight to the new
+note's, no spike. Only takes with a dynamic curve change: the radiation fit's notes and S08 have none.
+
+## Takes (2026-12-02, twenty-second session)
+
+At the fixed playback level, on the session-22 instrument (the finger table, the radiation refit, the two fixes), in
+`reports/violin/fingering/takes/`; all on Elman's timing rules (`--timing-rules elman_1919`, the Méditation without a random
+part as session 21's `meditation_trules`, the Air with white jitter as the `air_rules_white` the user preferred), the bowing
+plan on:
+- `meditation_vn5_greedy.wav`: the player's note-by-note fingering (the reference: what changed is only the fixes);
+- `meditation_vn5_clean.wav`: the planned fingering, the soloist's style (bar 5's quintuplet on neighbouring fingers in third
+  position, bar 3's A4 on the D string, every long E5 stopped on the A; shifts plain, ~30 ms);
+- `meditation_vn5_slides.wav` / `_take2.wav` (seeds 1 / 2): the same fingering with Elman's slides at its five same-string
+  shifts (bars 5, 7, 15, 16, 19; Elman's own are bars 3, 7, 11, 13, 14, 15, 17, 19: two shared);
+- `air_vn5.wav`: the Air on rules alone (VN5's done-when), the soloist's fingering (9 shifts, one open string);
+- `air_vn5_slides.wav`: the same with Elman's slides (bars 5, 8, 12 x 2, 17: slides in Bach are a 1919 habit, here to hear
+  them); its bar-8 slide flares at 40.94 s (the G5 coincidence above).
+Against session 21's `reports/violin/rubato/takes/meditation_trules.wav` (bar 11's burst at its first F#5 is gone) and
+`reports/violin/air/air_rules_white.wav` (the old fingering). Listen for: bar 5's quintuplet (no semitone slide back and
+forth), the slides' speed and where they fall, whether the Air's fingering sounds like a player's.
+
+## The user's verdict on session 22 (2026-12-02)
+
+The user likes the note-by-note fingering (`meditation_vn5_greedy.wav`) and the planned fingering with Elman's slides
+(`meditation_vn5_slides.wav`): "they should definitely be options that we can use going forward". Both stay options of
+`violin_meditation.py` / `violin_air.py`: `--fingering greedy` (the default; `none` the same) and `--fingering elman_1919`
+(`cnsm_soloist`, the planned fingering with plain shifts, stays too). The defaults are unchanged.
+The Air takes (`air_vn5.wav`, rules alone; `air_vn5_slides.wav`) "are good as well": **VN5's done-when is met** (a piece no
+reference recorded, played with rules alone, heard as played). On the slides: "there's times where things like slides ...
+sound awkward, so this is why it will be good to be able to have it as an option" (a next step: say per note or per
+passage where a slide may go, a score mark, rather than all of a style's or none).
+
+## Slides from the score (VN5c, 2026-12-02, twenty-third session)
+
+The user's ask after session 22 ("there's times where things like slides ... sound awkward"): say per note or per passage
+where a slide may go, so the good slides stay and the awkward ones go.
+
+**The marks** (`score.py`): a note's `port` (a portamento: it is reached by an expressive slide from the note before) and
+`noport` (it isn't: a shift there is a plain one); a passage's default `Piece.slides = ((first bar, last bar, "on" | "off"),
+...)`: "on" slides at every shift on one string between connected notes a leap apart (a third or more), "off" at none. A
+note's mark wins over its passage, a passage over the fingering style's own rule. The schedule carries one mark per note
+(`Schedule.slides`: True, False, "auto", None).
+
+**The decision** (`fingering.wants_slide`): `--slides none` never; `noport` never; `port` wherever the hand shifts on one
+string, any interval; otherwise at a leap in an "on" passage, in `--slides all`, or when the style slides (`elman_1919`).
+A slide is heard only where the hand moves the interval's way (`can_slide`: a shift against the interval glides away from the
+note before the new finger falls; none of the planned styles' slides did, checked on the Méditation's five and the Air's
+five, so they are unchanged).
+
+**A `port` note is reached by a slide if the hand can:**
+- the planned fingering pays `FORCE_SLIDE` (1e3) for any other way into it, and `PORT_TRAVEL` (0.3 per semitone,
+  provisional) for the hand's travel short of the interval (a finger sliding one position for a fourth is hardly heard:
+  the first dry run's bar 3 D5 -> A4 did that);
+- the note-by-note fingering (the default, `player.choose`) is read from a first pass of `player.perform` (10 s for the
+  Méditation; `fingering.greedy`), and the earliest `port` note it doesn't reach on one string is repaired: it and the note
+  before placed by `fingering.repair` (the soloist's costs plus the travel term), the notes after left to `choose` from
+  there, the controls played again, until every mark slides or can't. Repairs stay at or under `REPAIR_MAX_BASE` (10;
+  above only when no lower place slides): `choose` keeps the hand where a repair leaves it, and an unbounded repair (B5 in
+  14th position) ran the Air's bars 12-16 up the D string at 14th position.
+
+Elman's eight measured places as marks (`--slide elman`: bars 3:3, 7:3, 11:3, 13:1, 14:1, 15:2, 17:5, 19:3; bar 5's A5
+-> A4 octave left out, as in "Expressive slides": no string has both notes stopped under 13th position) on the
+note-by-note fingering: all eight slide, six by a repair (bars 14 and 17 the fingering's own shifts), each repair the same
+finger the whole way (bar 3 D5 -> A4 the 4th down five semitones on the D string, bar 7 E5 -> G5 the 2nd up three on the
+A, bar 11 as bar 3 on the 3rd, bar 13 D6 -> F#5 the 1st down eight on the E, bar 15 F#6 -> D#6 the 4th down three on the
+E, bar 19 F#4 -> B3 the 2nd down seven on the G). On the soloist's planned fingering the planner reaches all eight itself.
+
+**Options:** `violin_meditation.py` / `violin_air.py --slides style | all | none`, `--slide BAR:N ... | elman`, `--no-slide
+BAR:N ...` (n the note's place in its bar from 1), each take's JSON `slides` (bar, n, from, to, when the slide starts and
+arrives) and the log's `slide bar B:N ...` lines; without marks and in mode "style" every take is as before (the
+pre-pass runs only with marks or `--slides all`). Tests
+`test_score_marks_forbid_and_force_slides_and_passages_set_their_default`,
+`test_a_marked_slide_repairs_the_note_by_note_fingering_and_slides_the_interval`.
+
+## Bar 20's double ending (VN5b, 2026-12-02, twenty-third session; fixed)
+
+Session 21's held-out Méditation read further from Elman than the fit predicted (0.379 against 0.311) at bar 20, where the
+score's rall. (Elman's fitted weight 1.0) and Friberg & Sundberg's final ritardando (weight 1, v_end 0.4) both apply. Read
+on the rules' own prediction against Elman's log IOIs (no take needed): one note has both, bar 20's C#4, and the sum made it
+x 6.0 its nominal length (+1.79 log) where Elman holds it x 1.7 (+0.53). The two are one written slowing at the piece's end,
+so the larger counts (`timing_rules.predict`): that note x 2.8 (+1.04).
+
+| | held out bars 15-21 | bars 20-21 | bars 3-14 (training) |
+|---|---|---|---|
+| the sum (sessions 21-22) | 0.371 | 0.533 | 0.275 |
+| **the larger (adopted)** | **0.317** (the fit predicted 0.311) | **0.184** | 0.275 |
+
+No training note has both, so the fit is unchanged; the Air's takes on the rules clear the score's rall. and are unchanged.
+It moves only `--timing-rules` takes of pieces ending in a rall. Test
+`test_the_scores_rall_and_the_final_ritardando_slow_the_end_once`.
+
+## The divided slur (VN5d, 2026-12-02, twenty-third session)
+
+Session 22's bowing plan took 0.54 of the soloist's Tchaikovsky directions: his long slur over bars 23-24 is divided at bar
+24's downbeat (9 of 9 takes), and from bar 25 the plan ran in anti-phase. **Measured** (his bow's place per note, the motion
+capture, medians over 9 takes): his undivided slurs take up to 0.90 of the bow (Tchaikovsky's stroke 3; the Bach's at most
+0.68), the divided one would take 1.33 (min 1.11): he changes where a slur needs more than the bow. In the model a stroke
+never runs out (`BOW_PLAN` slows it to fit 0.85).
+
+**Built** (`bowing.py`, with `--bowing plan`):
+- `divide_slurs`: a slur that would need more than `DIVIDE_NEED` 1.0 bow (between 0.90 and 1.11, provisional) at its
+  notes' dynamics (`player.dynamics`' speed x each note's length / `BOW_LENGTH_M`) is divided at the downbeat inside it
+  that best halves the need (again while a part needs more); a slur with no downbeat inside stays whole (the player slows
+  it). On the soloist's Tchaikovsky at mf the model's speed map gives that slur 1.22 bows (at f 1.30, at p 0.91: not
+  divided), every other slur 0.65 or less: the one cut is bar 24's downbeat, his;
+- `INNER_DOWNBEAT` 1.0: a downbeat inside a stroke (a slur over the barline) taken up-bow costs as a stroke's downbeat
+  does. The rule is the bar's first beat's, slurred or not: his hook at bar 25 (A5 | G#5 A5 A#5 both down) brings bar
+  26's C#5, inside the slur A5 G#5 | C#5, on a down-bow.
+
+| the soloist's Tchaikovsky directions | whole slurs | divided |
+|---|---|---|
+| session 22's plan (downbeats where a stroke starts) | 0.54 | 0.56 |
+| with the downbeats inside strokes | 0.65 | **0.72** |
+
+What is left: bar 27's second hook (A4 | G4 both down) and bar 28's downbeat F#4 he takes up-bow before a long down-bow
+F#4. The Bach Allemanda's 0.92 is unchanged (no slur there crosses a barline or needs the bow). The Méditation and the Air
+are unchanged too (no slur over a barline, none over the bow at their dynamics: same 45 / 123 strokes, 2 / 4 hooks): their
+takes stand. The take's JSON lists `divided_slurs`. Test
+`test_a_slur_longer_than_the_bow_is_divided_at_a_downbeat_as_the_soloist_divides_it`.
+
+## The G5 slide flare (2026-12-02, twenty-third session; measured, nothing changed)
+
+Session 22 left a burst for the ear: the Air with Elman's slides, bar 8's A5 -> C5 at 40.94 s, +10.3 dB in
+`violin_ticks.py`' measure (the sound above 3 kHz per 2 ms over its ±50 ms median), the sliding stop at G5, the open G's
+4th harmonic. The handoff's rule: a real violin's slide through G5 first.
+
+**The reference** (`scripts/violin_glide_flare.py reference` -> `reports/violin/glide_flare/reference.json`): the
+Philharmonia violinist's 21 arco glissandi, one measure on both (YIN pitch per 10 ms; the same HF excess, read along
+every frame whose pitch moves faster than 4 st/s). Seven glides cross G5; the 23 gliding frames within ±30 c of it read
+at most +2.9 dB, none over 6; each glide's largest anywhere 3.7-6.6 dB (all frames: p90 3.0, max 7.3). His glides are
+slow (4-8 st/s at G5). His ordinary frames are noisier than the model's (p90 3.0 vs 1.8 dB), so the room and the mp3
+don't hide bursts.
+
+**The model** (same measure, `take`): its held G5s on the A string swing through 783 Hz with vibrato hundreds of times
+without a burst (max 4.9 dB, the Air without slides); the flare is a slide's. **Probes** (`probe`: one slide on the A
+string, 1 s notes at mp, seeds 1 / 2, slurred or a bow change at the arrival, with and without the slide; `probes*.json`):
+
+| what varied | slides' largest burst | plain shifts' |
+|---|---|---|
+| A5 -> C5 through G5 / F5 -> C5 under it / C6 -> A5 above it / A5 -> D5 | 5.8-8.7 / 3.8-6.0 / 6.2-8.6 / 3.9-8.6 dB | 2.8-7.0 |
+| the finger's width 8 / 12 / 16 mm (its spreading vector's wobble ±14 / ±1 / ±0.6 % per node) | 7.2-10.0 dB at every width | 2.8-5.0 |
+| `SLIDE_LEAD` 0.3 / 0.5 / 0.7 (the slide's middle 48 ms after / at / 48 ms before the onset) | 3.5-5.8 / 5.8-8.7 / 4.6-6.4 dB, the peak with the slide's middle | |
+| `SLIDE_S` 0.48 (half Elman's speed) | 3.4-6.3 dB | |
+| `BOW_X_GLIDE_S` 0.15 / 0.25 (the bow's place following the sliding stop) | unchanged | |
+
+So it isn't G5 (C6 -> A5 bursts as much; the bursts sit wherever the slide is fastest, at the nearest open-string
+harmonic only by chance: 775 Hz, 965 Hz), nor the grid (the width), nor the bow's place, nor the press (session 22: 0.35
+to 1.0 alike). It is the stop's own speed, worst when the new note's onset lands on the slide's fastest point: at Elman's
+measured speed (25-75 % in 80 ms, ~45-60 st/s at the peak) a slide bursts 6-9 dB, at half of it 3.4-6.3 dB, about the
+real glissandi's largest at their 4-8 st/s. Whether a real fast portamento bursts so is unmeasured: no recording here
+has one with its top octaves (Elman's 78 keeps little above 4 kHz). Session 22's +10.3 dB was the planned fingering's
+slide (the 4th finger guiding down five positions, the 2nd falling); the same slide on the note-by-note fingering's
+repair (the 2nd the whole way, this session's Air audition) reads under +7 dB, and no slide in this session's takes reads
+over +7.4. **Nothing changed.** Options (the user's): a slower slide (`SLIDE_S`, off Elman's measured speed); the
+slide's middle off the onset (`SLIDE_LEAD` 0.3 or 0.7, -2 to -3 dB, but the slide then arrives early or late of
+Elman's reading); a real fast portamento with its top octaves first (the CNSM soloist's Glazunov or Sibelius takes, his
+motion capture saying where he slides; FAU's Kreisler 1916 Méditation is another 78).
+
+## Mozart K. 219 bars 40-45 (VN5b, 2026-12-02, twenty-third session; waiting for the scan)
+
+The CNSM soloist's third excerpt with a public-domain score, for a timing rule in a piece without slurred runs and a test of
+the fingering planner and bowing plan. **The source:** IMSLP #00873, Mozarts Werke Serie XII Bd. 1 No. 5 (ed. Ernst
+Rudorff, Breitkopf & Härtel 1877, pp. 113-44, public domain), the full score; the download sits behind IMSLP's disclaimer
+page, which this session couldn't pass (the user fetches it). Not usable: the Toronto print collection (a catalogue entry),
+the BSB's copy of the same volume (behind a bot check from the DDB), the DME / NMA scans (not public domain). **Ready:** the
+soloist's 9 takes are tracked note by note (`reports/violin/vibrato_rules/notes.json`, excerpt "Mozart"): the Adagio entry,
+G#5 A5 ... the held C#6 and E6, a G5 / F#5 trill, the long E5, the cadence to A4; `violin_rubato_cnsm.py`'s `EXCERPTS`
+takes the typed score as its Bach and Tchaikovsky do, then `align`, `analyse`, `violin_fingering.py cnsm`,
+`violin_bowing.py cnsm`.
+
+## Winter's tremolo burst (2026-12-02, twenty-third session; closed)
+
+The backlog's mid-stroke burst at 21.28 s (`articulations/takes/winter_tremolo`, +13.0 dB; also +10.9 at 21.12 s,
++10.4 at 21.35 s): a held G5 on the A string (1st finger, 9th position) in a measured tremolo at 11.7 strokes a second,
+the bow at its stroke's peak speed (-0.35 m/s). The controls read sample by sample are smooth there: the force 0.47-0.48 N,
+the speed a sine, the finger's vibrato ±1.7 mm about 185.5 mm (grid node 60 of the A string is at 185.6 mm), nothing
+starting or stopping. The bursts come 0.16 s apart, one vibrato cycle. The same G5 held with vibrato at legato speeds (the
+Air) never bursts, and the finger-width probes rule the node out for slides. **Re-rendered on today's instrument**
+(`articulations/takes/winter_tremolo`, session 18's in `before_s23/`): Helmholtz 100 %, the largest +11.5 dB (was 13.0),
+now at four places (2.35, 19.5, 20.9, 21.2 s), all mid-stroke. **Against the real violinist's tremolo**, the same
+measure on the Philharmonia's 42 arco tremolo phrases (the frames within 40 dB of each file's loudest): 99th percentile
+4.5-8.6 dB, largest 5.2-18.5 dB (his G5 ff 7.9 / 10.1); the model's Winter 8.1 / 13.6. **Closed:** a tremolo's strokes
+burst so on a real violin too.
+
+## The user's slide picks (VN5c, 2026-12-02, twenty-fourth session)
+
+The user's pick from `reports/violin/slides/` (session 23's candidates): **Elman's eight places only** in the Méditation
+(bars 3:3, 7:3, 11:3, 13:1, 14:1, 15:2, 17:5, 19:3), none of the seven others, **none of the Air's six**. Written into the
+score as `PORTS` in `violin_meditation.py` (as the Air writes its `TRILLS`: `piece()` adds them with `score.with_marks`;
+a `--slide` / `--no-slide` on the same note wins, `--slides none` plays none; `piece(ports=False)` the bare score, which
+`violin_fingering.py`'s planner checks and session 23's mark test read); the take's JSON lists `score_ports`. The Air's
+score is unchanged (no marks: its takes stand).
+
+**Checked:** the Méditation rendered with the score's marks on session 23's settings (the note-by-note fingering, Elman's
+timing rules without the random part, the bowing plan) is **bit for bit `meditation_slides_elman.wav`** (max |diff| 0), the
+take the user picked from, so it was not kept twice. The 42.26 s burst (bar 12's B5 crossing, +9.3 dB) is gone: it came
+only with the "others" take's bar 7:4 repair; `violin_ticks.py` on the Elman take reads nothing over +6.7 dB there
+(44.23 s, -43 dB). **The user's call: marked slides are the default** (`--slides style`, as before, now plays the score's
+eight). Tests `test_the_meditations_score_marks_the_users_picked_slides`.
+
+## The slide's burst against a real violinist (2026-12-02, twenty-fourth session; closed, the user's call)
+
+"The G5 slide flare" left one question: does a real fast portamento burst above 3 kHz as the model's (6-9 dB at Elman's
+speed)? **The reference:** the CNSM soloist's Phase 1 takes of the Glazunov (9: three violins x 3) and the Sibelius (12),
+checked first: 44.1 kHz, the sound on one channel (the other silent), the top octaves there (8-16 kHz at -19 dB re 1-2 kHz),
+background 34-48 dB under the loudest 0.1 s.
+
+**The measure** (`violin_glide_flare.py portamento [--takes STEM ...]` -> `reports/violin/glide_flare/
+portamento_{reference,takes}.json`), one on both: at each change between connected notes (the soloist's tracked notes,
+`reports/violin/vibrato_rules/notes.json`; a take's `note_times`) two semitones or more apart, the pitch by the harmonic
+sum (`align.glide_track`, the tracker Elman's slides were read with) and its 25-75 % glide time; a slide takes 60 ms or more
+(Elman's criterion), a plain change less; the HF excess (`violin_ticks`' measure) over a slide's 25-75 %, and within ±20 ms
+of a plain change's onset. A first try with YIN frames was dropped: YIN loses the model's slides at their fast end (NaN or
+an octave up for ~80 ms after the arrival). Checked on the model: no slide on `meditation_noslides` (its floor), 7 of the
+eight on `meditation_slides_elman` (bar 14's +3 not), 4 of the Air's six, glides 72-91 ms (session 22's reading 69-83);
+test `test_the_portamento_measure_tells_a_glide_from_a_jump` (a synthetic glide and jump).
+
+| | slides | their speed over 25-75 % | HF excess over the slide | plain changes' excess |
+|---|---|---|---|---|
+| the soloist, Glazunov | 17 (of 158 leaps) | median 13 st/s, max 22 | median 7.2, p90 11.2, max 14.1 dB | median 4.4, p90 8.6 |
+| the soloist, Sibelius | 12 (of 327) | median 12.5, max 22 | median 4.5, max 7.3 dB | median 2.4, p90 4.9 |
+| the model, the Méditation (Elman's eight) | 7 | 30-60 | median 3.8, max 6.3 dB | median 2.5, p90 3.7 |
+| the model, the Air's candidates | 4 | 40-60 | median 5.8, max 7.0 dB | median 2.3, p90 4.1 |
+
+**Found:** the soloist slides only over seconds and thirds (all 29 slides 2-3 semitones); every leap of four or more (142
+read) is a clean shift, 3-26 ms. So no recording here has a fast romantic portamento with its top octaves (Elman's and
+Kreisler's 78s keep little above 4 kHz). But a real violinist's slides burst above 3 kHz as much as the model's or more,
+2-3 dB over his own plain changes (the model's 1.3-3.5), at a third of the model's speed. **Closed, nothing changed** (the
+user's call): the model's slide burst is within a real violin's.
+
+## Mozart K. 219 and Kreisler's Méditation (2026-12-02, twenty-fourth session; waiting)
+
+**K. 219:** IMSLP #00873 wasn't in `cache/violin/sources/cnsm_scores/` (nor in main's cache or Downloads); skipped this
+session (the user's call). **Kreisler 1916** (FAU rsa.fau.edu/album/5383, Victor 74182, one track): the album page names
+the player's track list `sites/all/modules/rsa_player/json_tracks.php?rsa_id=5383&rsa_type=album`; fetching it by script
+was refused here (the site's player is for listening in a browser), so the user fetches the audio. Then: `violin_elman.py
+align` on it as on Elman (the transfer's speed from its tuning), `slides`, and the two players' places compared before any
+rule.
+
 ## Gaps (2026-11-30)
 
 **Playing techniques not modelled:**
@@ -2616,18 +3036,68 @@ on more pieces, would separate them. Nothing in the defaults changed.
 - Vibrato: rules since session 20 (VN5a, "Vibrato rules": one level per style, shaped by the hand, Elman's dynamic, open-pitch
   notes stopped where a violinist would); open: the phrase-end bloom and the period factor rest on one player each, notes
   under 0.24 s can't be read (the passagework rule is provisional), the expressive "white" note (Elman's bar 17 D5) has no rule.
-- The player's finger table is one finger high in first position (B4 on the A string with the 2nd finger, D5 with the 4th:
-  a violinist's 1st and 3rd), the source of bar 5's back-and-forth fourth finger: VN5c.
+- Fingering (VN5c, session 22): the table fixed, a planner fitted on one modern soloist (two excerpts), Elman's slide
+  shape at its shifts; since session 23 the score's `port` / `noport` marks place slides by ear; open: where a
+  romantic player slides (five slides on one recording can't say: Kreisler's 1916 record is a second, "The G5 slide
+  flare"), the score's fingerings (none of the sources print any), the Tchaikovsky's 86 % ceiling (G-string colour);
+  a real violinist's slides burst above 3 kHz as the model's do ("The slide's burst against a real violinist"), but no
+  recording here has a fast romantic portamento with its top octaves.
 - From MIDI only velocity; no controls for bow force, speed or position, vibrato depth / rate per
   note, or aftertouch; slurs only from a score script (MIDI has none).
 - Rubato and phrasing: since session 21 timing rules (VN5b, "Timing rules": a slurred run's landing, rall., louder is
   faster, the final ritardando, a measured random part), an option until the user's A/B; open: the rules move few notes of
   a piece without slurred runs (the Air), bar 20's double ending (rall. + final), the phrase level beyond the rall. (Elman's
   fast climax is only "louder is faster"), breaths at group ends (neither player's groups show one).
-- Up / down bow planning (a downbeat on a down-bow) and the bow's distribution beyond a cap.
+- Bowing (VN5d, session 22): directions planned and followed, but the bow's place along the stick is fixed at its middle,
+  so frog and tip, a down-bow's natural decay and a hook's stop aren't heard; a slur longer than the bow is divided
+  at a downbeat since session 23 ("The divided slur"; one division to fit on), the soloist's second hook and his up-bow
+  downbeat in bar 28 aren't planned.
 
 **Speed:** ~5x slower than real time in Python: offline only; playing it live needs the
 circuitsim port the other keyed instruments have (a keyed medium).
+
+## Takes (2026-12-02, twenty-third session)
+
+In `reports/violin/slides/` (README the listening guide with every slide's bar:n and times; `slides.md` by
+`scripts/violin_slide_guide.py`), at the fixed playback level, Elman's timing rules, the bowing plan, the note-by-note
+fingering:
+
+| take | slides | Helmholtz / settled 90 ms | largest burst above 3 kHz |
+|---|---|---|---|
+| `meditation_noslides` | none (bar 20's C#4 5.6 s, was 11.0) | 99 / 93 % | +8.0 dB (the last note's lift, -53 dB) |
+| `meditation_slides_elman` | Elman's eight places (`--slide elman`) | 96 / 87 % | +7.3 dB (bar 15's slide) |
+| `meditation_slides_others` | the seven other candidates | 96 / 91 % | +9.3 dB at 42.26 s: bar 12's B5 crossing (not a slide; the fingering bar 7's repair left) |
+| `air_slides_candidates` | the Air's six | 94 / 91 % | +7.2 dB |
+
+Every slide reads +2.0 to +7.3 dB within itself (session 22's Air flare +10.3). `before_fix/` holds the first renders
+(bar 20 summed, bar 16:3 lost to the next repair); `articulations/takes/winter_tremolo` re-rendered (session 18's in
+`before_s23/`). Listen for: which slides to keep (the user's pick becomes `port` marks), the 42.26 s crossing, the new
+bar 20.
+
+## Takes (2026-12-02, twenty-fourth session)
+
+The Méditation with the score's slides is `reports/violin/slides/meditation_slides_elman.wav` (bit for bit the render from the
+score's `PORTS`). The handoff's stale takes (session 17's instrument) re-rendered on today's, at the fixed playback level, each
+folder's old takes in `before_s24/`:
+
+| takes | before (session 17) | now |
+|---|---|---|
+| `doublestops/takes/cadence` | Helmholtz 100 %, settled 90 ms 14 % | 100 %, **57 %** |
+| `doublestops/takes/winter_tremolo_double` | voices' strokes Helmholtz 0.968 | 0.918 (seed 2: 0.919) |
+| `spiccato/takes/*` (7) | staccato 2 a beat 37 % / 63 % settled | **59 % / 85 %**; the others as before (the whole-note judge reads off-the-string strokes as not Helmholtz: they are judged by the odd / even dip, "Off-the-string strokes") |
+| `pizz/listen/*` | | single notes 0.4-1.4 dB rms of Iowa's same notes |
+
+**Winter's double-stop tremolo, the -5 points** (two seeds agree): its E voices read 0.86-0.87 (session 17: 0.96). One change at a
+time, every string pressed as the A (`STRING_FORCE` before session 18; `reports/violin/doublestops/s24_force1_seed{1,2}/`):
+the E voices 0.92-0.93, but the D voices (a chord now fingered on D / A since session 22's finger table: the C5 / F5 at 24.26 s, on A / E before)
+0.58-0.67, the total 0.90-0.92 alike. So session 18's per-string force trades the E's share for the D's; neither gives back
+0.968, the rest is the new fingering. Nothing changed (no reference for a double-stop tremolo's per-stroke share; Winter's
+tremolo bursts were closed against the Philharmonia violinist's in session 23).
+
+Listen for: the cadence's chords (attacks settle faster now), the spiccato and staccato sets against `before_s24/`, the pizz
+phrase and open strings (unchanged physics since session 17's pluck fixes: a check that nothing drifted).
+
+**The user's verdict (2026-12-02):** the double stops, spiccato and staccato "all sound better".
 
 ## Status
 
@@ -2766,3 +3236,38 @@ his random part is ~8 % per note, near white in the IOIs and 1/f in the onsets; 
 body), his unslurred groups don't. The Méditation on Elman's rules: held out 0.379 / r 0.58 against the arch take's 0.432 /
 0.02. The Air in four versions (arch, rules, rules + measured variation, rules + white jitter). Tests 131
 (`test_violin_timing_rules.py`). Takes: "Takes (2026-12-02, twenty-first session)". Not reached: VN5c-d.
+
+Session 22 (2026-12-02): VN5c and VN5d ("The finger table", "Fingering", "Expressive slides", "Bowing", "Bar 11's first
+F#5"). The finger table was a finger high for a major third above the first finger (bar 5's back-and-forth fourth): fixed,
+with the radiation refit it needs (the resting finger's place moves the bridge force 0.1-7 dB; x 6.374 ^0.731, held-out Iowa
+4.87 dB, adopted); S08 identical. The CNSM motion capture gives the soloist's string and bow direction per note (its audio
+0.18 s behind its markers); a phrase fingering planner fitted on his Tchaikovsky holds out 0.81 of his Bach's strings (the
+note-by-note player 0.67). Elman's slides built as a shape at the plan's same-string shifts (the takes read 72 / 75 ms median,
+his 69-93), but no weight predicts where he slides. A bowing plan takes 0.92 of the soloist's Bach directions (start down and
+alternate 0.06), inaudible while the bow's place on the stick is fixed; no speed law by stroke length transfers between his
+two excerpts; `BOW_PLAN` 0.85 confirmed. Two old bugs fixed in every take: a shift down a string slid the guide into fingers
+left pressed (the planned takes diverged), and a softer note ramped from the louder note's raw level (bar 11's burst). Found,
+left for the ear: a slide through G5 at full bow flares (the open G's 4th harmonic). Tests 137 (`test_violin_fingering.py`).
+Takes: "Takes (2026-12-02, twenty-second session)". Options, the user's call: `--fingering`, `--bowing plan`, and VN5b's
+`--timing-rules` as defaults.
+
+Session 23 (2026-12-02, the user away, every call this session's): **slides from the score** ("Slides from the score": a
+note's `port` / `noport`, a passage's `Piece.slides`, `--slides style | all | none`, `--slide BAR:N | elman`, `--no-slide`;
+a `port` note reached by a shift on one string, the note-by-note fingering repaired around it, the hand moving the
+interval's way and most of it); **the G5 slide flare** measured ("The G5 slide flare": not G5 but the stop's speed, the
+real glissandi too slow to compare; nothing changed, options listed); **bar 20's double ending** fixed (the rall. and the
+final ritardando one slowing: held out 0.371 -> 0.317); **the divided slur** and downbeats inside slurs in the bowing plan
+(the soloist's Tchaikovsky 0.54 -> 0.72; the Méditation and the Air unchanged); Winter's tremolo burst closed
+(re-rendered, within the Philharmonia violinist's tremolo); **Mozart K. 219** waiting for IMSLP #00873 (the user fetches it). Tests 141
+(`test_violin_fingering.py` 9, `test_violin_timing_rules.py` 8). Takes: "Takes (2026-12-02, twenty-third session)".
+
+Session 24 (2026-12-02): the user's slide picks first: **Elman's eight slides only**, written as the Méditation's `PORTS` (the
+render from the score bit for bit `meditation_slides_elman.wav`; the 42.26 s crossing gone with the other candidates' repair),
+**the score's marks the default** (the user's call); the Air keeps none ("The user's slide picks"). **The slide's burst** measured
+on the CNSM soloist's Glazunov and Sibelius takes with one harmonic-sum measure on both (`violin_glide_flare.py portamento`): he
+slides only over seconds and thirds, slower than the model, and his slides burst above 3 kHz as much or more (median 4.5-7.2 dB,
+up to 14), so the model's is within a real violin's: **closed, nothing changed** (the user's call; "The slide's burst against a
+real violinist"). K. 219 skipped (the scan wasn't there, the user's call); Kreisler's audio can't be fetched by script here (the
+user fetches it: "Mozart K. 219 and Kreisler's Méditation"). The stale double stops', spiccato and pizz takes re-rendered; Winter's
+double-stop tremolo's E voices -10 points traced to session 18's per-string force against session 22's fingering, nothing changed
+("Takes (2026-12-02, twenty-fourth session)"). Tests 143 (2 in `test_violin_fingering.py`).

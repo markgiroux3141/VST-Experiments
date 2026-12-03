@@ -66,6 +66,17 @@ FINGER_SPEED_SPREAD = 0.15
 FINGER_HOLD_S = 0.15  # after the bow leaves, the finger stays down this long
 SHIFT_S = 0.09  # a shift's slide: provisional
 SHIFT_PRESS = 0.35  # the sliding finger's press (eased: it still damps, it no longer clamps)
+# An expressive slide (``perform(slides=)``, docs/VIOLIN_PLAN.md "Expressive slides"): the guiding
+# finger slides the whole way as a raised cosine over SLIDE_S, its pressure eased, and arrives at
+# the note: Elman's five slides read 69-90 ms from 25 % to 75 % of the interval (~0.2-0.27 s whole,
+# "Elman's slides"), and a raised cosine's 25-75 % is a third of it. SLIDE_LEAD: the share of the
+# slide before the note's onset (its middle at the onset, where the aligner's comb changes notes:
+# provisional; at 0.7 the Air's bar-5 slide crossed G5 with the old stroke still at full speed and
+# burst +8-10 dB just before the turn), at most SLIDE_MAX_PREV of the note it leaves
+SLIDE_S = 0.24
+SLIDE_LEAD = 0.5
+SLIDE_MAX_PREV = 0.6
+SLIDE_PRESS = SHIFT_PRESS  # the sliding finger's press through an expressive slide
 # -- the bow: provisional, model knowledge
 BOW_LENGTH_M = 0.65
 # A string crossing's tilt: the CNSM motion capture's slurred crossings take 92 ms 20-80 % (a
@@ -393,10 +404,15 @@ class Place:
 
 
 def finger_of(offset: int, base: int) -> int | None:
-    """The finger for ``offset`` semitones with the first finger ``base`` semitones up:
-    1 at base / base + 1, 2 at base + 2 / + 3, 3 at base + 4, 4 at base + 5 / + 6."""
+    """The finger for ``offset`` semitones with the hand at position ``base`` (its first finger at
+    base + 1: a whole tone above the nut in first position, a fourth in third): 1 at base (the low
+    first) / base + 1, 2 a minor or major second above the first (base + 2 / + 3), 3 a minor or
+    major third above it (base + 4 / + 5), 4 a fourth above it (base + 6). Until session 22 a major
+    third went to the 4th finger (base + 5): in third position F#5 and G5 on the A string were both
+    the 4th (the Méditation's bar 5, a semitone's slide back and forth) and B4 on the D string the
+    4th, where a violinist uses the 3rd (docs/VIOLIN_PLAN.md "The finger table")."""
     d = offset - base
-    table = {0: 1, 1: 1, 2: 2, 3: 2, 4: 3, 5: 4, 6: 4}
+    table = {0: 1, 1: 1, 2: 2, 3: 2, 4: 3, 5: 3, 6: 4}
     return table.get(d)
 
 
@@ -627,12 +643,14 @@ def _dynamic_ratios(dyn: np.ndarray, note_vel: np.ndarray, step: int = 96):
         last = np.maximum.accumulate(np.where(nz, np.arange(dyn.size), -1))
         dyn = np.where(nz | (last < 0), dyn, dyn[np.maximum(last, 0)])
     idx = np.arange(0, n, step)
+    # the note's own velocity steps at its onset: its part of the ratio taken per sample (until
+    # session 22 interpolated across the 1 ms grid with the rest, a step's half spread over it)
+    vals, inv = np.unique(note_vel, return_inverse=True)
     out = []
     for j in range(3):
-        a = np.array([dynamics(float(v))[j] for v in dyn[idx]])
-        b = np.array([dynamics(float(v))[j] if v > 0 else 1.0 for v in note_vel[idx]])
-        r = np.where(note_vel[idx] > 0, a / b, 1.0)
-        out.append(np.interp(np.arange(n), idx, r))
+        a = np.interp(np.arange(n), idx, [dynamics(float(v))[j] for v in dyn[idx]])
+        b = np.array([dynamics(float(v))[j] if v > 0 else 1.0 for v in vals])[inv]
+        out.append(np.where(note_vel > 0, a / b, 1.0))
     return out
 
 
@@ -691,6 +709,7 @@ class Plan:
     notes: list
     chords: list = field(default_factory=list)
     bounces: list = field(default_factory=list)  # each ricochet throw's figures (``ricochet_bow``)
+    slides: dict = field(default_factory=dict)  # onset -> an expressive slide's start (``slides``)
 
 
 def perform(
@@ -716,6 +735,9 @@ def perform(
     articulations: list[tuple[float, float, str]] | None = None,
     chords: list[tuple[float, float, tuple[int, ...]]] | None = None,
     vibrato_notes: list[tuple[float, float, float, float]] | None = None,
+    fingering: list[tuple[float, int, Place]] | None = None,
+    slides: list[float] | None = None,
+    bow_dirs: list[tuple[float, int]] | None = None,
 ) -> tuple[Controls, Plan]:
     """The controls for the key events (monophonic, last-note priority). ``ideal``: fingers
     move at once (0.3 ms) and the bow crosses in 1 ms (the control). ``stops``: (string,
@@ -756,7 +778,17 @@ def perform(
     "upper": the Baroque trill, from the auxiliary]): a
     note starting at t0 is trilled by the left hand, the auxiliary's finger hammered on and pulled
     off above the stopping one on the same string (a fingered tremolo when it is a third or more
-    away), the vibrato off while it trills."""
+    away), the vibrato off while it trills.
+    ``fingering``: (onset, midi, place) per note, a planned fingering (``varimu.violin.fingering``:
+    string, position and finger chosen over the phrase) used in place of ``choose`` where a note's
+    onset and pitch match. ``slides``: the onsets of notes reached by an expressive slide (a shift
+    on one string from the note before, ``SLIDE_*``: it arrives at the onset). ``bow_dirs``: (a
+    stroke's start, +1 down / -1 up) from a bowing plan (``varimu.violin.bowing``): a stroke starts
+    that way (a stroke the same way as the one before is hooked: the bow slows through the change
+    and goes on); without it a take starts down and alternates."""
+    planned = {(round(t, 6), m): q for t, m, q in fingering or ()}
+    dir_at = {round(t, 6): float(d) for t, d in bow_dirs or ()}
+    slide_at = {round(t, 6) for t in slides or ()}
     n = int(round(seconds * FS_SIM))
     g = rng(seed, "violin fingers")
     bias = g.uniform(0.0, FINGER_BIAS_S, N_FINGERS)
@@ -884,7 +916,14 @@ def perform(
     touching: set[int] = set()  # fingers resting lightly (a harmonic's touch), not stopping
 
     def put(
-        t: float, k: int, s: int, x: float, shift: bool, sounding: bool = True, press: float = 1.0
+        t: float,
+        k: int,
+        s: int,
+        x: float,
+        shift: bool,
+        sounding: bool = True,
+        press: float = 1.0,
+        slide_s: float | None = None,
     ) -> None:
         s0, x0, down = finger_at[k]
         if press < 1.0:
@@ -892,7 +931,12 @@ def perform(
         else:
             touching.discard(k)
         d, dur = timing(k, True)
-        if shift and down and s0 == s:
+        if shift and down and s0 == s and slide_s is not None:
+            # an expressive slide: eased, the whole way as a raised cosine, pressed at the end
+            f_press[k].ramp(t, 0.15 * slide_s, SLIDE_PRESS)
+            f_x[k].ramp(t, slide_s, x)
+            f_press[k].ramp(t + 0.9 * slide_s, 0.1 * slide_s, 1.0, "press")
+        elif shift and down and s0 == s:
             # slide: ease the pressure, slide, press again
             sd = 0.3 * SHIFT_S if ideal else SHIFT_S
             f_press[k].ramp(t, 0.25 * sd, SHIFT_PRESS)
@@ -917,11 +961,18 @@ def perform(
             f_press[k].ramp(t + d, dur, press, "press")
         finger_at[k] = (s, x, True)
 
+    def slide_start(t: float) -> float | None:
+        """When an expressive slide into the note at ``t`` starts (``slides``), or None."""
+        if round(t, 6) not in slide_at or last_on["t"] is None or ideal:
+            return None
+        return t - min(SLIDE_LEAD * SLIDE_S, SLIDE_MAX_PREV * (t - last_on["t"]))
+
     def left_hand(t: float, p: Place, prev: Place | None) -> None:
         """Fingers 1..p.finger down on p's string (the ones behind at their places in the
         hand's frame), the rest lifted. A change of position on the same string is a shift
         guided by the last note's finger (it slides to its place in the new frame, then the
-        new finger falls); on another string the hand moves with the fingers up."""
+        new finger falls); on another string the hand moves with the fingers up. An expressive
+        slide (``slides``) starts before the note and slides the whole way (``SLIDE_*``)."""
         if n_slots > N_FINGERS:  # a chord's flat finger off
             lift(t, N_FINGERS, gentle=finger_at[N_FINGERS][0] != p.string)
         moved = prev is not None and prev.position != p.position
@@ -929,11 +980,24 @@ def perform(
         t_land = t
         if moved:
             t_land = t + (0.3 if ideal else 1.0) * SHIFT_S * (0.85 if guide else 1.0)
+        sl = slide_start(t) if guide else None
+        if sl is not None:
+            t_land = sl + 0.85 * SLIDE_S
+            slid[round(t, 6)] = sl
         if guide:
             k = prev.finger - 1
+            # the other fingers leave the string as the hand moves (they land with it): left
+            # pressed, a shift down the string slid its guide into them (session 22: two contacts
+            # within 2 mm, the take diverged; the note-by-note fingering rarely shifted down)
+            for j in range(N_FINGERS):
+                if j != k:
+                    lift(t if sl is None else sl, j)
             off = p.offset if prev.finger == p.finger else p.position + TETRA[prev.finger]
             xg = x_of(Place(p.string, prev.finger, off, p.position), prev.finger == p.finger)
-            put(t, k, p.string, xg, True)
+            if sl is not None:
+                put(sl, k, p.string, xg, True, slide_s=SLIDE_S)
+            else:
+                put(t, k, p.string, xg, True)
         for k in range(N_FINGERS):
             f = k + 1
             if guide and f == prev.finger:
@@ -1083,16 +1147,21 @@ def perform(
             vib_cents.set_from(t0, cents)
             vib_end[round(t0, 4)] = end[0] if end else None
     last_place: dict = {"p": None}
+    last_on: dict = {"t": None}  # the last note's onset (an expressive slide takes from it)
+    slid: dict[float, float] = {}  # onset -> the expressive slide's start (for the plan)
 
     def _hand_vibrato(t: float, t_end: float | None, p: Place) -> None:
         prev = last_place["p"]
         moved = prev is not None and prev.position != p.position
         guide = moved and prev.finger > 0 and prev.string == p.string
-        t_arrive = t
+        t_arrive = t_still = t
         if moved:  # the hand lands as ``left_hand`` lands it
             t_arrive = t + (0.3 if ideal else 1.0) * SHIFT_S * (0.85 if guide else 1.0)
+        sl = slide_start(t) if guide and p.finger else None
+        if sl is not None:  # an expressive slide: no vibrato from its start to its arrival
+            t_still, t_arrive = sl, sl + SLIDE_S
         a = vib_env.a
-        i0 = min(max(int(round(t * FS_SIM)), 0), a.size)
+        i0 = min(max(int(round(t_still * FS_SIM)), 0), a.size)
         ia = min(max(int(round(t_arrive * FS_SIM)), 0), a.size)
         a[i0:ia] = 0.0
         tau = np.arange(a.size - ia) / FS_SIM
@@ -1165,6 +1234,16 @@ def perform(
         return False, 1.0
 
     def bow_to(t: float, vel: float, string: int, legato: bool) -> None:
+        i_on = min(max(int(round(t * FS_SIM)), 0), n - 1)
+        v_prev = float(vel_track.a[i_on - 1]) if i_on > 0 else 0.0
+        if dynamic is not None and v_prev > 0 and abs(v_prev - vel) > 1e-9:
+            # the tracks are in each note's own frame (``dynamic`` scales them by its dynamics over
+            # the note's start's): the last note's level carried into this note's frame, so a ramp
+            # from it starts where the sound is (until session 22 a note starting softer than the
+            # one before ramped from the louder note's raw level under the new note's ratio: a bow
+            # change after bar 10's diminuendo pressed 8x for 10 ms, bar 11's first F#5 burst)
+            for tr, a, b in zip((speed, force, beta), dynamics(v_prev), dynamics(vel), strict=True):
+                tr.a[i_on] *= b / a
         vel_track.set_from(t, vel)
         sp, fo, be = dynamics(vel)
         fo *= FORCE_COMPENSATION * state.get("chord_force", 1.0)
@@ -1240,7 +1319,7 @@ def perform(
                 start(t + CHANGE_S / 2, fo, sp, max(acc, CHANGE_ACCEL), bite_now or BITE)
                 tilt.ramp(t, min(cross, CHANGE_S), string)
             else:
-                state["dir"], state["used"] = 1.0, 0.0
+                state["dir"], state["used"] = dir_at.get(round(t, 6), 1.0), 0.0
                 tilt.set_from(t, string)
                 start(t, fo, sp, acc, bite_now or BITE)
         share = MARTELE_SHARE if "martele" in kinds else STACCATO_SHARE
@@ -1312,7 +1391,8 @@ def perform(
             force.ramp(t + ATTACK_S, BITE_EASE_S, fo)
 
     def bow_change(t: float) -> None:
-        state["dir"] = -state["dir"]
+        # the plan's direction (a hook when it's the same way), else the other way
+        state["dir"] = dir_at.get(round(t, 6), -state["dir"])
         state["used"] = 0.0
         speed.ramp(t, CHANGE_S / 2, 0.0)
 
@@ -1362,7 +1442,10 @@ def perform(
             for k in articulation_at(e.t_s)[0]:  # the score's string indication (``sul_G``)
                 if k.startswith("sul_"):
                     only = "GDAE".index(k[4])
-            if aux:
+            p = planned.get((round(e.t_s, 6), e.midi))
+            if p is not None:
+                pass  # the planned fingering's place (``fingering``)
+            elif aux:
                 p = choose_trill(e.midi, aux[0], state["base"], only)
             else:
                 p = choose(e.midi, state["base"], only)
@@ -1400,6 +1483,7 @@ def perform(
                 sounding = True
                 continue
             left_hand(e.t_s, p, prev)
+            last_on["t"] = e.t_s
             bow_to(e.t_s, e.vel, p.string, legato=sounding)
             kinds_now, t_end_now = articulation_at(e.t_s)
             if "spiccato" in kinds_now and t_end_now is not None:
@@ -1573,6 +1657,7 @@ def perform(
         ctl.pluck_y_m = np.stack([tr.a for tr in pk_y], axis=1)
         ctl.pluck_press = np.stack([tr.a for tr in pk_press], axis=1)
         ctl.pluck_release_n = np.stack([tr.a for tr in pk_release], axis=1)
+    plan.slides = dict(slid)
     return ctl, plan
 
 
@@ -2177,4 +2262,9 @@ def _vibrato(
     return (2.0 ** (swing / 1200 * np.sin(phase)) - 1.0) * -1.0
 
 
-TETRA = {1: 0, 2: 2, 3: 4, 4: 5}  # a finger's place above the first finger, in semitones
+# a finger's resting place in the hand's frame, semitones above the position ``base`` (the first
+# finger at base + 1 as ``finger_of``; then a whole tone, a semitone, a whole tone: first
+# position's pattern on the A string, B C# D E; provisional, model knowledge). Until session 22
+# each finger sat a semitone under ``finger_of``'s ({1: 0, 2: 2, 3: 4, 4: 5}), so a shift's guiding
+# finger landed a semitone short
+TETRA = {1: 1, 2: 3, 3: 4, 4: 6}

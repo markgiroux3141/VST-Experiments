@@ -1,7 +1,7 @@
 {
  "summary": {
   "chords": 29,
-  "voices_helmholtz_mean": 0.968
+  "voices_helmholtz_mean": 0.918
  },
  "rows": [
   {
@@ -14,12 +14,12 @@
     {
      "midi": 84,
      "string": "A",
-     "helmholtz_strokes": 0.9230769230769231
+     "helmholtz_strokes": 1.0
     },
     {
      "midi": 87,
      "string": "E",
-     "helmholtz_strokes": 1.0
+     "helmholtz_strokes": 0.9230769230769231
     }
    ]
   },
@@ -38,7 +38,7 @@
     {
      "midi": 86,
      "string": "E",
-     "helmholtz_strokes": 1.0
+     "helmholtz_strokes": 0.9230769230769231
     }
    ]
   },
@@ -52,12 +52,12 @@
     {
      "midi": 82,
      "string": "A",
-     "helmholtz_strokes": 1.0
+     "helmholtz_strokes": 0.9230769230769231
     },
     {
      "midi": 85,
      "string": "E",
-     "helmholtz_strokes": 1.0
+     "helmholtz_strokes": 0.8461538461538461
     }
    ]
   },
@@ -128,7 +128,7 @@
     {
      "midi": 79,
      "string": "A",
-     "helmholtz_strokes": 0.9230769230769231
+     "helmholtz_strokes": 0.8461538461538461
     },
     {
      "midi": 89,
@@ -152,7 +152,7 @@
     {
      "midi": 87,
      "string": "E",
-     "helmholtz_strokes": 1.0
+     "helmholtz_strokes": 0.9230769230769231
     }
    ]
   },
@@ -185,12 +185,12 @@
     {
      "midi": 82,
      "string": "A",
-     "helmholtz_strokes": 1.0
+     "helmholtz_strokes": 0.8571428571428571
     },
     {
      "midi": 85,
      "string": "E",
-     "helmholtz_strokes": 1.0
+     "helmholtz_strokes": 0.8571428571428571
     }
    ]
   },
@@ -209,7 +209,7 @@
     {
      "midi": 84,
      "string": "E",
-     "helmholtz_strokes": 1.0
+     "helmholtz_strokes": 0.4
     }
    ]
   },
@@ -223,7 +223,7 @@
     {
      "midi": 80,
      "string": "A",
-     "helmholtz_strokes": 0.8571428571428571
+     "helmholtz_strokes": 1.0
     },
     {
      "midi": 84,
@@ -247,7 +247,7 @@
     {
      "midi": 82,
      "string": "E",
-     "helmholtz_strokes": 1.0
+     "helmholtz_strokes": 0.8
     }
    ]
   },
@@ -266,7 +266,7 @@
     {
      "midi": 82,
      "string": "E",
-     "helmholtz_strokes": 1.0
+     "helmholtz_strokes": 0.8571428571428571
     }
    ]
   },
@@ -285,7 +285,7 @@
     {
      "midi": 80,
      "string": "E",
-     "helmholtz_strokes": 0.5714285714285714
+     "helmholtz_strokes": 0.7142857142857143
     }
    ]
   },
@@ -323,7 +323,7 @@
     {
      "midi": 79,
      "string": "E",
-     "helmholtz_strokes": 1.0
+     "helmholtz_strokes": 0.5714285714285714
     }
    ]
   },
@@ -342,7 +342,7 @@
     {
      "midi": 79,
      "string": "E",
-     "helmholtz_strokes": 1.0
+     "helmholtz_strokes": 0.8
     }
    ]
   },
@@ -380,7 +380,7 @@
     {
      "midi": 77,
      "string": "E",
-     "helmholtz_strokes": 1.0
+     "helmholtz_strokes": 0.8
     }
    ]
   },
@@ -394,7 +394,7 @@
     {
      "midi": 72,
      "string": "A",
-     "helmholtz_strokes": 1.0
+     "helmholtz_strokes": 0.8571428571428571
     },
     {
      "midi": 76,
@@ -432,7 +432,7 @@
     {
      "midi": 72,
      "string": "A",
-     "helmholtz_strokes": 0.5714285714285714
+     "helmholtz_strokes": 0.8571428571428571
     },
     {
      "midi": 79,
@@ -450,12 +450,12 @@
    "voices": [
     {
      "midi": 72,
-     "string": "A",
+     "string": "D",
      "helmholtz_strokes": 1.0
     },
     {
      "midi": 80,
-     "string": "E",
+     "string": "A",
      "helmholtz_strokes": 1.0
     }
    ]
@@ -469,13 +469,13 @@
    "voices": [
     {
      "midi": 72,
-     "string": "A",
+     "string": "D",
      "helmholtz_strokes": 1.0
     },
     {
      "midi": 82,
-     "string": "E",
-     "helmholtz_strokes": 0.8571428571428571
+     "string": "A",
+     "helmholtz_strokes": 1.0
     }
    ]
   },
@@ -488,12 +488,12 @@
    "voices": [
     {
      "midi": 72,
-     "string": "A",
-     "helmholtz_strokes": 1.0
+     "string": "D",
+     "helmholtz_strokes": 0.8571428571428571
     },
     {
      "midi": 80,
-     "string": "E",
+     "string": "A",
      "helmholtz_strokes": 0.8571428571428571
     }
    ]
@@ -507,12 +507,12 @@
    "voices": [
     {
      "midi": 72,
-     "string": "A",
+     "string": "D",
      "helmholtz_strokes": 1.0
     },
     {
      "midi": 79,
-     "string": "E",
+     "string": "A",
      "helmholtz_strokes": 1.0
     }
    ]
@@ -526,13 +526,13 @@
    "voices": [
     {
      "midi": 72,
-     "string": "A",
-     "helmholtz_strokes": 1.0
+     "string": "D",
+     "helmholtz_strokes": 0.7142857142857143
     },
     {
      "midi": 77,
-     "string": "E",
-     "helmholtz_strokes": 1.0
+     "string": "A",
+     "helmholtz_strokes": 0.7142857142857143
     }
    ]
   },
@@ -545,13 +545,13 @@
    "voices": [
     {
      "midi": 72,
-     "string": "A",
+     "string": "D",
      "helmholtz_strokes": 1.0
     },
     {
      "midi": 76,
-     "string": "E",
-     "helmholtz_strokes": 1.0
+     "string": "A",
+     "helmholtz_strokes": 0.8
     }
    ]
   }

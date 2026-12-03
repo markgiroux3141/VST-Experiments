@@ -215,6 +215,32 @@ VIBRATO_DEPTH = 1.0  # a recording's vibrato's swing x this (``--vibrato-depth``
 # the old sine (``player``'s VIBRATO_HZ / VIBRATO_CENTS, grown in over 0.3 s, through shifts).
 VIBRATO_RULES = "elman_1919"
 RULES_DEPTH: float | None = None
+# VN5c: the fingering planned over each phrase in this style (``varimu.violin.fingering``,
+# ``config/violin/fingering.json``: "cnsm_soloist" the soloist's strings, "elman_1919" the same
+# with Elman's expressive slides at its shifts); None: the player's note-by-note choice
+# (``player.choose``)
+FINGERING: str | None = None
+# VN5d: each stroke's direction from the bowing plan (``varimu.violin.bowing``: downbeats down-bow,
+# hooks where alternation would take one up); False: a take starts down and alternates
+BOWING = False
+# Expressive slides from the score (docs/VIOLIN_PLAN.md "Slides from the score"): ``--slides``
+# "style" (the fingering style's rule under the score's ``port`` / ``noport`` marks and
+# passages), "all" (every shift on one string between connected notes a leap apart: every
+# candidate, to pick by ear), "none"; SLIDE_MARKS {(bar, n): "port" | "noport"} added to the
+# score (``--slide BAR:N``, ``--no-slide BAR:N``, n the note's place in its bar from 1)
+SLIDES = "style"
+SLIDE_MARKS: dict = {}
+# named sets of slides for ``--slide``: "elman" the eight places Elman slides in his 1919 record
+# (``violin_elman.py slides``: 60 ms and over from 25 % to 75 % of the interval, bars 3-21; bar 5's
+# A5 -> A4 octave left out, as there: no string has both notes stopped below 13th position)
+SLIDE_SETS = {
+    "elman": [(3, 3), (7, 3), (11, 3), (13, 1), (14, 1), (15, 2), (17, 5), (19, 3)],
+}
+# The score's own slide marks (session 24, the user's pick by ear from reports/violin/slides/:
+# "Elman's eight only"): each note reached by an expressive slide (``port``), written into the
+# score by ``piece`` as the Air writes its TRILLS; a ``--slide`` / ``--no-slide`` on the same note
+# wins, ``--slides none`` plays none
+PORTS = {bk: "port" for bk in SLIDE_SETS["elman"]}
 SWELL_MIN_S = 0.9
 # the passage's tonic per bar for the timing rules' melodic charge (provisional: read from the
 # violin's arpeggios; the piano's harmony isn't transcribed): D major to bar 14, B (V of E minor)
@@ -242,11 +268,12 @@ def rules_timing(pc, bars, style: str, amount=None, noise="style", seed=1, keys=
     }
 
 
-def piece(timing: str | None = None, vibrato: str | None = None):
+def piece(timing: str | None = None, vibrato: str | None = None, ports: bool = True):
     """The excerpt as a ``score.Piece`` (the module's constants as they are now); ``timing``: a
     recording's own timing by name (``config/violin/timing/<name>.json``, e.g. "elman_1919" from
     ``scripts/violin_elman.py``) in place of the tempo, rall. and rubato; ``vibrato``: a
-    recording's vibrato per note by name (``config/violin/vibrato/<name>.json``)."""
+    recording's vibrato per note by name (``config/violin/vibrato/<name>.json``); ``ports``: the
+    score's own slide marks (PORTS; False: the bare score, as the fingering studies read it)."""
     from varimu.violin import score
 
     pc = score.Piece(
@@ -256,7 +283,8 @@ def piece(timing: str | None = None, vibrato: str | None = None):
         pc.timing = load_timing(timing)
     if vibrato:
         pc.vibrato = load_vibrato(vibrato)
-    return pc
+    ports = {bk: m for bk, m in PORTS.items() if bk not in SLIDE_MARKS} if ports else {}
+    return score.with_marks(pc, ports) if ports else pc
 
 
 def load_vibrato(name: str) -> dict:
@@ -419,10 +447,18 @@ def play(
 
     from varimu.invented import common
     from varimu.violin import engine as en
+    from varimu.violin import fingering as fg
     from varimu.violin import playback, player, score
     from varimu.violin import violin as vn
 
+    if SLIDE_MARKS:
+        pc = score.with_marks(pc, SLIDE_MARKS)
     sch = score.schedule(pc, bars)
+    divided = []
+    if BOWING:  # a slur longer than the bow divided at a downbeat (``bowing.divide_slurs``)
+        from varimu.violin import bowing as bw
+
+        sch, divided = bw.divide_slurs(sch)
     events, strokes, notes = sch.events, sch.strokes, sch.notes
     dur = notes[-1][1] + 0.8
     pizz, lh_pizz = score.pizz_spans(notes)
@@ -463,18 +499,55 @@ def play(
             "level_c": style.level_c,
             "stopped_open": [(round(a, 3), k) for a, _b, k in stops],
         }
-    ctl, plan = player.perform(
-        events,
-        dur,
-        (vn.LENGTH_M,) * 4,
-        seed=seed,
-        natural=True,
-        vibrato=True,
-        strokes=strokes,
+    bow_info = None
+    if BOWING:
+        from varimu.violin import bowing as bw
+
+        bstrokes, _of_note = bw.schedule_strokes(sch)
+        dirs = bw.plan(bstrokes)
+        ornaments["bow_dirs"] = [(s.t0, d) for s, d in zip(bstrokes, dirs, strict=True)]
+        bow_info = [[round(s.t0, 4), d] for s, d in zip(bstrokes, dirs, strict=True)]
+    perform_kw = {
+        "seed": seed,
+        "natural": True,
+        "vibrato": True,
+        "strokes": strokes,
         **({"pizz": pizz, "lh_pizz": lh_pizz} if pizz or lh_pizz else {}),
-        dynamic=dyn,
-        **ornaments,
-    )
+        "dynamic": dyn,
+    }
+
+    def places_of(pl) -> list:
+        at = {round(t, 6): q for t, _m, q, _l in pl.notes}
+        return [at.get(round(a, 6)) for a, *_rest in notes]
+
+    fing_info = None
+    if FINGERING:
+        fing, slides, places = fg.for_schedule(sch, FINGERING, SLIDES)
+        ornaments["fingering"] = fing
+        if slides:
+            ornaments["slides"] = slides
+        fing_info = {"style": FINGERING, "slides_mode": SLIDES}
+    elif SLIDES == "all" or any(m is True or m == "auto" for m in sch.slides):
+        # the note-by-note fingering read from a first pass of the controls (``player.perform``
+        # takes seconds), repaired where a ``port`` note needs a shift on one string
+
+        def run(fixed: list) -> list:
+            kw = dict(ornaments, **({"fingering": fixed} if fixed else {}))
+            return places_of(player.perform(events, dur, (vn.LENGTH_M,) * 4, **perform_kw, **kw)[1])
+
+        fixed, slides, places, repaired = fg.greedy(sch, run, SLIDES)
+        if fixed:
+            ornaments["fingering"] = fixed
+        if slides:
+            ornaments["slides"] = slides
+        fing_info = {"style": "greedy", "slides_mode": SLIDES, "repaired": repaired}
+    if fing_info is not None:
+        fing_info["slides"] = [round(t, 4) for t in ornaments.get("slides", [])]
+        fing_info["places"] = [
+            None if q is None else [q.string, q.finger, q.offset, q.position] for q in places
+        ]
+    ctl, plan = player.perform(events, dur, (vn.LENGTH_M,) * 4, **perform_kw, **ornaments)
+    slide_rows = fg.slide_table(sch, ornaments.get("slides", []), plan.slides)
     out = vn.simulate(ctl, mute_kg=mute_kg)
     fs = en.FS_SIM
     motions = []
@@ -586,6 +659,14 @@ def play(
         "tremolo": sch.tremolo,
         "trills": sch.trills,
         "vibrato_rules": rules,
+        "fingering": fing_info,
+        "bow_dirs": bow_info,
+        "divided_slurs": [list(k) for k in divided],
+        "slides_started": {str(round(k, 4)): round(v, 4) for k, v in plan.slides.items()},
+        # each expressive slide for the listener (``fingering.slide_table``): the note it reaches
+        # (bar, n from 1, as ``--slide`` / ``--no-slide BAR:N`` take it), when it starts and lands
+        "slides": slide_rows,
+        "slide_marks": {f"{b}:{k}": m for (b, k), m in SLIDE_MARKS.items()},
         "notes": motions,
         # each note's time and place, for scripts/violin_soft.py's comparison with Iowa
         "note_times": [
@@ -620,7 +701,37 @@ def play(
         round(summary["settled_10ms_share"], 2),
     )
     print(" ".join(f"{n['bar']}:{n['motion'][:1].upper()}" for n in motions))
+    for r in slide_rows:
+        print(
+            f"slide bar {r['bar']}:{r['n']} {r['from']} -> {r['to']} ({r['semitones']:+d})"
+            f" from {r.get('start_s', '?')} s, arrives {r['onset_s']} s"
+        )
     return {**summary, "_out": out, "_ctl": ctl, "_plan": plan, "_schedule": sch}
+
+
+def add_slide_args(ap) -> None:
+    ap.add_argument(
+        "--slides",
+        default=SLIDES,
+        choices=("style", "all", "none"),
+        help="style (the fingering style's slides under the score's marks) | all (every shift on "
+        "one string between connected notes a leap apart: the candidates) | none",
+    )
+    ap.add_argument(
+        "--slide", nargs="*", default=[], help="BAR:N ... (or a set: elman) reached by a slide"
+    )
+    ap.add_argument(
+        "--no-slide", nargs="*", default=[], help="BAR:N ... notes reached without (a 'noport')"
+    )
+
+
+def apply_slide_args(args) -> None:
+    marks = {}
+    for how, items in (("port", args.slide), ("noport", args.no_slide)):
+        for it in items:
+            for b, k in SLIDE_SETS.get(it) or [it.split(":")]:
+                marks[(int(b), int(k))] = how
+    globals().update(SLIDES=args.slides, SLIDE_MARKS=marks)
 
 
 def main() -> None:
@@ -661,8 +772,19 @@ def main() -> None:
         help="a recording's per-note swing x this (default 1); with the rules, the style's level x "
         "this (default its own: Elman's 0.69)",
     )
+    ap.add_argument(
+        "--fingering",
+        default=FINGERING,
+        help="VN5c: greedy (the note-by-note fingering, the default) | cnsm_soloist (the "
+        "planned fingering) | elman_1919 (planned, with Elman's slides)",
+    )
+    ap.add_argument(
+        "--bowing", default="none", help="VN5d: plan (the bowing plan's directions) | none"
+    )
+    add_slide_args(ap)
     ap.add_argument("--out", default=str(OUT))
     args = ap.parse_args()
+    apply_slide_args(args)
     per_note = args.vibrato not in ("rules", "sine")
     globals().update(
         RUBATO=args.rubato,
@@ -670,6 +792,8 @@ def main() -> None:
         VIBRATO_DEPTH=1.0 if args.vibrato_depth is None or not per_note else args.vibrato_depth,
         VIBRATO_RULES={"rules": args.style, "sine": ""}.get(args.vibrato, ""),
         RULES_DEPTH=args.vibrato_depth if args.vibrato == "rules" else None,
+        FINGERING=None if args.fingering in (None, "none", "greedy") else args.fingering,
+        BOWING=args.bowing == "plan",
     )
     for kv in args.set:
         k, v = kv.split("=")
@@ -707,6 +831,7 @@ def main() -> None:
             "timing_rules": trules,
             "vibrato": args.vibrato,
             "vibrato_depth": args.vibrato_depth,
+            "score_ports": {f"{b}:{k}": m for (b, k), m in PORTS.items()},
         },
     )
 

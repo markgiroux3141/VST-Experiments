@@ -2,12 +2,12 @@
  "take": "take",
  "seconds": 3.7,
  "playback": "0 dBFS = 2.0 Pa peak at 1 m (fixed for every take)",
- "spl_db_rms": 59.67680370703427,
- "spl_db_peak": 77.70313872845564,
- "spl_db_0p4s_max": 63.12830485599878,
- "spl_db_0p4s_median": 58.79259906577228,
- "peak_dbfs_dry": -22.29686127154436,
- "peak_dbfs_plate": -22.155879421011072,
+ "spl_db_rms": 61.52335591491468,
+ "spl_db_peak": 78.59161730060218,
+ "spl_db_0p4s_max": 65.72805528909063,
+ "spl_db_0p4s_median": 61.86708392885975,
+ "peak_dbfs_dry": -21.408382699397816,
+ "peak_dbfs_plate": -21.47527214939452,
  "bars": [
   1,
   2
@@ -21,13 +21,25 @@
  "rubato": 0.0,
  "swell_vel": 0.0,
  "bow_change_dip_db": [
-  -5.04,
-  -8.81,
-  -6.01,
-  -10.07
+  -5.22,
+  -8.78,
+  -8.29,
+  -12.35
  ],
  "tremolo": [],
  "trills": [],
+ "vibrato_rules": {
+  "style": "elman_1919",
+  "depth": 0.69,
+  "level_c": 26.94765619116943,
+  "stopped_open": []
+ },
+ "fingering": null,
+ "bow_dirs": null,
+ "divided_slurs": [],
+ "slides_started": {},
+ "slides": [],
+ "slide_marks": {},
  "notes": [
   {
    "bar": 1,
@@ -46,7 +58,7 @@
    "string": "D",
    "finger": 0,
    "stroke": 0,
-   "motion": "multiple",
+   "motion": "raucous",
    "settle_s": NaN
   },
   {

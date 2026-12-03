@@ -127,7 +127,20 @@ def main() -> None:
     )
     ap.add_argument("--rubato-amount", type=float, default=None, help="the rules' amount")
     ap.add_argument("--timing-noise", default="style", help="style | white | none")
+    ap.add_argument(
+        "--fingering",
+        default=None,
+        help="VN5c: greedy (the note-by-note fingering, the default) | cnsm_soloist (the "
+        "planned fingering) | elman_1919 (planned, with Elman's slides)",
+    )
+    ap.add_argument(
+        "--bowing", default="none", help="VN5d: plan (the bowing plan's directions) | none"
+    )
+    vm.add_slide_args(ap)
     args = ap.parse_args()
+    vm.apply_slide_args(args)
+    vm.FINGERING = None if args.fingering in (None, "none", "greedy") else args.fingering
+    vm.BOWING = args.bowing == "plan"
     cfg = json.loads((ROOT / vr.RULES_FILE).read_bytes())
     bach = cfg["excerpt_factor_cnsm"]["Bach"]
     depth = args.vibrato_depth

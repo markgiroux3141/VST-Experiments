@@ -123,6 +123,30 @@ def test_elmans_rules_predict_his_held_out_bars():
     assert np.corrcoef(d[test], pred[test])[0, 1] > 0.5
 
 
+def test_the_scores_rall_and_the_final_ritardando_slow_the_end_once():
+    """Bar 20 has the score's rall. and F&S's final ritardando: they are one slowing, the larger
+    taken (summed, its C#4 ran x 6 its length against Elman's x 1.7); held out on bars 15-21 the
+    rules with both now meet the fit's prediction (0.311) within 0.01."""
+    import violin_meditation as vm
+    import violin_rubato as vr
+
+    from varimu.violin import timing_rules as tr
+
+    notes, d, tempo = vr.elman()
+    st = tr.load_style("elman_1919")
+    f = tr.features(notes, tempo, vm.RALL, st.final_v_end)
+    pred = tr.predict(f, st.weights)
+    both = (f["rall"] != 0) & (f["final"] != 0)
+    assert [(n.bar, n.index) for n, b in zip(notes, both, strict=True) if b] == [(20, 1)]
+    k = int(np.flatnonzero(both)[0])
+    larger = max(st.weights["rall"] * f["rall"][k], st.weights["final"] * f["final"][k])
+    rest = pred[k] - larger
+    assert pred[k] == pytest.approx(rest + larger)
+    assert pred[k] < np.log(3.0)  # not the sum's x 6
+    bars = np.array([n.bar for n in notes])
+    assert tr.residual_rms(d[bars >= 15], pred[bars >= 15]) < 0.325
+
+
 def test_the_duration_prior_aligns_the_soloists_bach_as_the_tracker_reads_it():
     """On a CNSM soloist's Bach take where the plain aligner squeezed bar 2's low sixteenths (Klimke
     take 2), ``align.align_durations`` puts more onsets within 50 ms of the note tracker's (an
