@@ -70,6 +70,6 @@ def test_a_note_at_known_times_shows_the_octave_below():
 
 def test_jet_constants_come_back_after_an_experiment():
     before = (jet.ALPHA_I_H, jet.DELTA_D_SCALE)
-    with jetx.consts(ALPHA_I_H=0.195, DELTA_D_SCALE=2.25):
-        assert (jet.ALPHA_I_H, jet.DELTA_D_SCALE) == (0.195, 2.25)
+    with jetx.consts(ALPHA_I_H=0.4, DELTA_D_SCALE=1.0):
+        assert (jet.ALPHA_I_H, jet.DELTA_D_SCALE) == (0.4, 1.0)
     assert (jet.ALPHA_I_H, jet.DELTA_D_SCALE) == before

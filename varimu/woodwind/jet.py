@@ -74,16 +74,22 @@ P_ATM = 101325.0
 # (0.3: Auvray citing de la Cuadra and Blanc; 0.4: Terrien eq. 1.4).
 GAMMA = 0.4  # the jet's perturbations convect at GAMMA Uj
 # 0.4 since 2026-12-02 (the user chose search v4a's flute by ear: faster speech in a passage;
-# FL1 had 0.3).
-ALPHA_I_H = 0.4  # their spatial growth rate alpha_i = ALPHA_I_H / h
+# FL1 had 0.3). 0.195 since 2026-12-02, later (the user approved Fable's take
+# sarabande_ern_level2: docs/fable/FLUTE_TONE_FABLE.md): Ernoult's thesis 2016, s. 7.2.2 and
+# Fig. 7.3, this jet-drive model fitted to a recorder's measured amplitudes (provisional for a
+# flute's lips); de la Cuadra's thesis 2005, Figs 2.17b and 4.11, measured 0.20-0.25 at the
+# flute's Strouhal number. At 0.4 the jet was driven hardest on the soft notes: their reedy,
+# nasal tone (the diagnosis, FLUTE_TONE_FABLE.md "The answer").
+ALPHA_I_H = 0.195  # their spatial growth rate alpha_i = ALPHA_I_H / h
 # The jet's half-width at the edge over the lips' opening: Bickley's 0.4 (b = 2 h / 5, the
 # momentum of a Poiseuille exit) or a sharper lip-jet profile's ~0.75 (de la Cuadra saw
 # top-hat-like lip jets; the same momentum argument): 0.75 beat 0.4 in FL1's search
 # (FLUTE_PLAN.md "FL1"). design: chosen by the search (provisional between the two). 1.3 since
 # 2026-12-02 (``flute_h2_study.py --grid profile``, ``search_v7x``): with the aim to ~1 h it gives
 # the notes their octave harmonic and speaks 2-3x faster than 1.0; wider (1.6-2.0) purifies the
-# tone and loses it again.
-B_OVER_H = 1.3
+# tone and loses it again. 0.75 again since 2026-12-02, later (Fable's approved take, on the
+# measured growth above: 1.3 was a fix for the over-driven jet's missing octave harmonic).
+B_OVER_H = 0.75
 ALPHA_VC = 0.6  # the vena contracta of the flow separating at the edge
 # The window's flow separates differently by direction (opt-in, 1 = symmetric, as before): for
 # the flow of one sign (ue < 0) the vena contracta is ALPHA_VC x ALPHA_VC_RATIO. Air leaving the
@@ -98,8 +104,10 @@ ALPHA_VC_RATIO = 1.0
 # normal regime) only for -1; +1 oscillates at tau ~ 3 T / 4 (docs/FLUTE_PLAN.md, "The jet").
 JET_SIGN = -1.0
 # delta_d as a multiple of Verge's (4 / pi) sqrt(2 h W); Ernoult's thesis (2016) s. 7.2.2
-# fitted 2.25 (with GAMMA 0.498, ALPHA_I_H 0.195) to a recorder's measured regimes.
-DELTA_D_SCALE = 1.0
+# fitted 2.25 (with GAMMA 0.498, ALPHA_I_H 0.195) to a recorder's measured regimes (s. 7.2.2,
+# Fig. 7.3; provisional for a flute's lips). 1.0 (Verge's) until 2026-12-02; 2.25 since, with
+# ALPHA_I_H 0.195 (Fable's approved take, docs/fable/FLUTE_TONE_FABLE.md).
+DELTA_D_SCALE = 2.25
 # de la Cuadra's spread psi (thesis eq. 4.27): the jet's profile at the edge is psi times
 # wider than at the lips (a real-time control there; 1: Verge's Bickley jet unchanged).
 JET_SPREAD = 1.0
@@ -154,9 +162,12 @@ TURB_HZ = 2500.0
 # Without it the model's noise between the harmonics sat 18-22 dB under the reference flutes'
 # at 1.5-4 kHz (the user: "nasal", "almost synth"). 0 = off (before 2026-12-02); the level and
 # corner are fitted to the reference median's noise floors (design: fitted, the replica can't
-# reach them; ``scripts/flute_breath_noise.py``).
-JET_NOISE = 0.06
-JET_NOISE_HZ = 700.0
+# reach them; ``scripts/flute_breath_noise.py``). 0.008 at 1500 Hz since 2026-12-02, later
+# (design: fitted on the measured jet growth to the median of Iowa and TinySOL at pp and mf,
+# ``scripts/fable_flute_noise.py --grid flux_fine``: 4.4 dB rms over six notes; was 0.06 at
+# 700 Hz on the over-driven jet).
+JET_NOISE = 0.008
+JET_NOISE_HZ = 1500.0
 JET_NOISE_POLES = 2  # the low-pass's order (one-pole sections at JET_NOISE_HZ)
 # The flux noise made where the jet crosses the edge (False = stationary, before 2026-12-02):
 # weighted by sech^2((eta - y0) / b), the share of the jet's profile at the edge, so it pulses
@@ -171,7 +182,10 @@ JET_NOISE_PULSED = True
 # steepness makes a flat h4-h6 plateau over a weak h2 (the user's "nasal", "almost synth"); a
 # real jet's lateral excursion saturates as it rolls into vortices (provisional: model
 # knowledge; the scale is fitted, ``scripts/flute_jet_shape.py``).
-ETA_SAT = 1.5  # since 2026-12-02: the low register's h2-h6 2.6 -> 1.4 dB rms re the reference
+# 1.5 for part of 2026-12-02 (the low register's h2-h6 2.6 -> 1.4 dB rms re the reference); off
+# again since Fable's approved take: it clipped a symptom of too much growth (don't bring it back,
+# docs/fable/HANDOFF_FLUTE_ADOPT.md).
+ETA_SAT = 0.0
 # Fitted 2026-12-02 (``flute_breath_noise.py --grid two_pole``, ten notes C4-D6 on search_v7x):
 # the noise between the harmonics within 0.4-1.0 dB of the reference median in every band (was
 # 8-21 dB under), all notes speaking, h2-h4 re h1 moved <= 0.1 dB. One pole overshot 4-16 kHz

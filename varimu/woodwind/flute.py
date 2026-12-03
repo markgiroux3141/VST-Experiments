@@ -23,9 +23,11 @@ measured but not played.
 from __future__ import annotations
 
 import itertools
+import json
 import math
 from dataclasses import dataclass
 from functools import lru_cache
+from pathlib import Path
 
 import numpy as np
 
@@ -331,4 +333,58 @@ def sounding_hz(x: np.ndarray, fs: float, fmax: float = 8000.0) -> float:
     return float(k * fs / (1 << 17))
 
 
-__all__ = ["CHART", "CONTROLS", "HOLES", "fingering", "hz", "keywork", "midi_of", "pearl_pf661"]
+# --- the main flute ---------------------------------------------------------------------------
+
+MAIN_CONFIG = Path(__file__).resolve().parents[2] / "config" / "woodwind" / "flute.json"
+
+
+@dataclass(frozen=True)
+class MainFlute:
+    """The main flute as frozen in ``config/woodwind/flute.json`` (``scripts/flute_freeze.py``):
+    the jet's constants, the position turbulence (x b), each note's embouchure cell (by MIDI
+    note), the second octave's register floors (MIDI -> (lip openings, breath floors)) and the
+    player's breath line."""
+
+    jet: dict
+    turb: float
+    cells: dict
+    floors: dict
+    breath_from_cells: bool
+    p_range: tuple[float, float]
+
+    def apply_jet(self) -> None:
+        """Sets the jet's module constants to this flute's (``jet.py``'s defaults are the same:
+        this undoes an experiment's changes in a process)."""
+        for k, v in self.jet.items():
+            setattr(jet, k, v)
+
+
+@lru_cache(maxsize=1)
+def main_flute() -> MainFlute:
+    """The main flute (since 2026-12-02: Claude Fable 5.2's approved take sarabande_ern_level2,
+    docs/fable/FLUTE_TONE_FABLE.md)."""
+    d = json.loads(MAIN_CONFIG.read_text(encoding="utf-8"))
+    cells = {midi_of(n): {**c, "midi": midi_of(n)} for n, c in d["cells"]["notes"].items()}
+    floors = {midi_of(n): (v["h"], v["p_floor"]) for n, v in d["floors"]["notes"].items()}
+    return MainFlute(
+        jet=dict(d["jet"]["constants"]),
+        turb=float(d["turb"]["value"]),
+        cells=cells,
+        floors=floors,
+        breath_from_cells=bool(d["player"]["breath_from_cells"]),
+        p_range=tuple(d["player"]["p_range"]),
+    )
+
+
+__all__ = [
+    "CHART",
+    "CONTROLS",
+    "HOLES",
+    "MainFlute",
+    "fingering",
+    "hz",
+    "keywork",
+    "main_flute",
+    "midi_of",
+    "pearl_pf661",
+]

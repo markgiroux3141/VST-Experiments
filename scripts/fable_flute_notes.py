@@ -104,8 +104,7 @@ def main() -> None:
     ap.add_argument("--at", type=float, nargs=2, default=None)
     a = ap.parse_args()
     takes = dict(t.split("=", 1) for t in a.take) if a.take else {
-        "now": str(sv.PLAYER / f"{a.piece}.wav"),
-        **({"b": str(sv.PLAYER / "sarabande_b.wav")} if a.piece == "sarabande" else {}),
+        "main": str(sv.PLAYER / f"{a.piece}.wav"),
     }  # fmt: skip
     played = timeline(a.piece, a.seed)
     res = {"goff": goff_notes(a.piece)}

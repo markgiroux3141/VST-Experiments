@@ -43,9 +43,8 @@ def _midi(name: str, octave: int) -> int:
 
 # Passages and scale files: every steady frame pooled per note.
 PASSAGES = {
-    "model_now_sarabande": PLAYER / "sarabande.wav",
-    "model_b_sarabande": PLAYER / "sarabande_b.wav",
-    "model_now_bouree": PLAYER / "bouree.wav",
+    "model_sarabande": PLAYER / "sarabande.wav",
+    "model_bouree": PLAYER / "bouree.wav",
     "goff_sarabande": COMMONS / "Bach - Partita For Solo Flute - Modern Flute - 3. Sarabande.ogg",
     "goff_bouree": COMMONS / "Bach - Partita For Solo Flute - Modern Flute - 4. Bouree.ogg",
     "goff_allemande": COMMONS / "Bach - Partita For Solo Flute - Modern Flute - 1. Allemande.ogg",

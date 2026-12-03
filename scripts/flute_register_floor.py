@@ -11,10 +11,12 @@ fourth below), over a grid of breath x lip opening. A note holds when its pitch 
 within half a semitone of the note on >= 85 % of its frames. The floor per lip opening is the
 least breath from which every higher breath on the grid holds after every predecessor.
 
-    uv run --extra fast --extra listen python scripts/flute_register_floor.py [--tone now|b]
+    uv run --extra fast --extra listen python scripts/flute_register_floor.py [--emb SEARCHES]
 
-Writes the tone profile's floors (``flute_play.TONES``: register_floor.json for "now",
-register_floor_b.json for "b"; read by ``varimu.woodwind.flute_player.note_scales``).
+Measures the main flute's floors (or a search's cells, ``--emb``) into
+reports/woodwind/flute/player/register_floor.json. The player reads the main flute's frozen floors
+(config/woodwind/flute.json, ``varimu.woodwind.flute_player.note_scales``): freeze a new
+measurement with ``scripts/flute_freeze.py --floors``.
 """
 
 from __future__ import annotations
@@ -49,12 +51,8 @@ HOLD_SHARE = 0.85
 
 
 def run(args) -> dict:
-    midi, prev, p, h, emb, tone = args
-    cells, glob = fpl.load_cells(emb)
-    for c in fe.CONSTS:
-        if c in glob:
-            setattr(jet, c, glob[c])
-    fpl.apply_tone(tone)
+    midi, prev, p, h, emb = args
+    cells, glob = fpl.cells_for(emb)
     style = rules.STYLES["slow"]
     pm = min(max(midi + prev, 60), 86)
     phrase = [
@@ -76,22 +74,17 @@ def run(args) -> dict:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--tone", default="now", choices=sorted(fpl.TONES))
     ap.add_argument("--emb", default=None)
     ap.add_argument("--notes", type=int, nargs="*", default=list(NOTES))
     a = ap.parse_args()
-    emb = a.emb or fpl.TONES[a.tone]["emb"]
+    emb = a.emb
     jobs = [
-        (m, d, p, h, emb, a.tone)
-        for m in a.notes
-        for d in PREDECESSORS
-        for p in P_GRID
-        for h in H_GRID
+        (m, d, p, h, emb) for m in a.notes for d in PREDECESSORS for p in P_GRID for h in H_GRID
     ]
     print(f"{len(jobs)} phrases")
     with ProcessPoolExecutor(fe.WORKERS) as ex:
         rows = list(ex.map(run, jobs, chunksize=2))
-    out = {"emb": emb, "tone": a.tone, "predecessors": PREDECESSORS, "p_grid": P_GRID,
+    out = {"emb": emb or "main", "predecessors": PREDECESSORS, "p_grid": P_GRID,
            "h_grid": H_GRID, "hold_share": HOLD_SHARE, "notes": {}, "rows": rows}  # fmt: skip
     for m in a.notes:
         floors = []
@@ -111,7 +104,7 @@ def main() -> None:
         print(f"{fl.name_of(m):4s} floor (breath x median) per lip opening "
               + "  ".join(f"h{h}: {f}" for h, f in zip(H_GRID, floors, strict=True))
               + f"   worst octave-below share {low:.2f}")  # fmt: skip
-    path = fpl.FLOORS_DIR / fpl.TONES[a.tone]["floors"]
+    path = fpl.OUT / "register_floor.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(out, indent=0), encoding="utf-8")
     print(f"wrote {path}")

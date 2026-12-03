@@ -490,15 +490,25 @@ def summarize(rows: list[dict], ref_mf: dict, levers: list[str]) -> None:
 # Since search v4 the jet's front arrives (jet.FRONT; FLUTE_PLAN.md "The jet front's arrival");
 # ``--set K=V`` changes a constant for one search (its JSON's "global" keeps them, and the
 # passage plays a search's notes with its own globals).
+# Since 2026-12-02 (Fable's approved take, docs/fable/FLUTE_TONE_FABLE.md) the jet that is played:
+# the measured growth (ALPHA_I_H 0.195, DELTA_D_SCALE 2.25), B_OVER_H 0.75, no saturation, the
+# pulsed flux noise 0.008 at 1.5 kHz, and the position turbulence 0.0005 b (was 0.003 b: the flux
+# noise now carries the breath's sound). The same values as jet.py's defaults and
+# config/woodwind/flute.json's.
 GLOBAL = {
     "TAU_JITTER": 0.0,
     "EDGE_AVERAGE": 1.0,
-    "B_OVER_H": 1.3,
-    "turb": 0.003,
+    "B_OVER_H": 0.75,
+    "turb": 0.0005,
     "TURB_HZ": 2500.0,
     "FRONT": True,
-    "ALPHA_I_H": 0.4,
+    "ALPHA_I_H": 0.195,
+    "DELTA_D_SCALE": 2.25,
     "CHANNEL_STOP": True,
+    "JET_NOISE": 0.008,
+    "JET_NOISE_HZ": 1500.0,
+    "JET_NOISE_PULSED": True,
+    "ETA_SAT": 0.0,
 }
 
 

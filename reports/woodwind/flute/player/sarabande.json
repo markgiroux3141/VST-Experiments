@@ -1,8 +1,7 @@
 {
  "piece": "sarabande",
  "bars": null,
- "emb": "search_v8",
- "tone": "now",
+ "emb": "main (config/woodwind/flute.json)",
  "seed": 1,
  "style": {
   "s_per_quarter": 0.8248172632427049,
@@ -36,32 +35,32 @@
  "seconds": 134.55940625,
  "model": {
   "notes": 301,
-  "s_per_quarter": 0.8789133027839601,
-  "tempo_wander_pct": 11.485559560057123,
-  "tempo_arch_pct": 17.571054980863757,
-  "tempo_end_vs_start_pct": 14.097212099913051,
-  "final_ritard_pct": 28.07257801915212,
-  "note_timing_rms_pct": 13.840155400811744,
-  "note_timing_robust_pct": 12.846885096339351,
-  "note_timing_lag1": -0.4542708073254899,
+  "s_per_quarter": 0.8832766260602226,
+  "tempo_wander_pct": 11.499729771832206,
+  "tempo_arch_pct": 17.683174965603826,
+  "tempo_end_vs_start_pct": 12.942996400909873,
+  "final_ritard_pct": 27.568131390504874,
+  "note_timing_rms_pct": 14.573734740841559,
+  "note_timing_robust_pct": 14.356862680410853,
+  "note_timing_lag1": -0.4545426160501049,
   "timing_by_beat_fraction_pct": {
-   "0": -0.6,
-   "0.25": -0.3,
-   "0.5": 1.8,
-   "0.75": -1.6
+   "0": -0.4,
+   "0.25": 0.3,
+   "0.5": 1.3,
+   "0.75": -0.9
   },
   "timing_by_written_length_pct": {
-   "0.25": -0.0,
+   "0.25": 0.1,
    "0.5": 0.4
   },
   "slips": 6,
   "breaths": 11,
-  "breath_taken_s_median": 0.6795925151133826,
-  "breath_gap_s_median": 0.5900000000000034,
-  "phrase_s_median": 9.019999999999998,
+  "breath_taken_s_median": 0.6722011853579186,
+  "breath_gap_s_median": 0.5799999999999983,
+  "phrase_s_median": 9.034999999999998,
   "phrase_s_range": [
-   6.684999999999988,
-   11.924999999999997
+   6.694999999999993,
+   11.935000000000016
   ],
   "breath_at_beat": [
    0.0,
@@ -76,27 +75,27 @@
    0.0,
    1.5
   ],
-  "level_rel_pitch_rms_db": 0.8962805099712259,
-  "level_contour_rms_db": 0.2013556077848601,
-  "level_note_rms_db": 0.8143344054714463,
-  "level_arch_db": 1.695630601877436,
-  "level_end_vs_start_db": -0.30420355226913065,
+  "level_rel_pitch_rms_db": 1.4750131433967406,
+  "level_contour_rms_db": 0.2874551379246043,
+  "level_note_rms_db": 1.3676970659645742,
+  "level_arch_db": 2.209600299181747,
+  "level_end_vs_start_db": -0.06403202786915596,
   "level_by_beat_db": {
-   "0": -0.08,
-   "0.5": -0.02,
-   "0.75": 0.32,
-   "1": -0.19,
-   "1.5": -0.07,
-   "1.75": -0.04,
-   "2": 0.2,
-   "2.25": -0.33,
-   "2.5": 0.06,
-   "2.75": -0.28
+   "0": -0.0,
+   "0.5": -0.11,
+   "0.75": 0.53,
+   "1": -0.2,
+   "1.5": -0.22,
+   "1.75": 0.21,
+   "2": 0.1,
+   "2.25": -0.45,
+   "2.5": 0.39,
+   "2.75": -0.93
   },
-  "vibrato_notes": 178,
-  "vibrato_cents_rms": 7.263348312923239,
+  "vibrato_notes": 174,
+  "vibrato_cents_rms": 6.409876028513633,
   "vibrato_hz": 5.5908203125,
-  "vibrato_level_db_rms": 0.5954932997513367
+  "vibrato_level_db_rms": 0.7419724283341671
  },
  "reference": {
   "notes": 301,

@@ -1,5 +1,13 @@
 # The flute played by the measured player (2026-12-02)
 
+**Now (2026-12-02, latest): the main flute is Claude Fable 5.2's approved take.** `sarabande.wav`
+/ `sarabande_plate.wav` are bit for bit `../../fable/flute_tone/sarabande_ern_level2*.wav`, rendered
+by plain `flute_play.py --piece sarabande` from `config/woodwind/flute.json` (the jet's measured
+growth, ALPHA_I_H 0.195 and DELTA_D_SCALE 2.25; its cells and floors; docs/fable/FLUTE_TONE_FABLE.md).
+`bouree*.wav` are on the same flute. The tone round's flute ("now") and the one before it ("b") and
+their renders are gone. The sections below are this folder's history; their tables describe those
+older flutes.
+
 `uv run --extra listen python scripts/flute_play.py --piece sarabande [--bars 1 16]` (and
 `--piece bouree`), ~2-4 min each. FLUTE_PLAN.md "FL2: the measured player" has the design.
 

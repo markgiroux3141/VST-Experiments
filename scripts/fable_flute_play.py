@@ -2,9 +2,10 @@
 "Experiments": the lips' inverted colour).
 
     uv run --extra fast --extra listen python scripts/fable_flute_play.py --piece sarabande
-        --tone b --rule lips1 [--bars 1 16] [--emb SEARCHES] [--tag _x]
+        --rule player [--bars 1 16] [--emb SEARCHES] [--tag _x]
 
-``flute_play.py``'s pipeline (the same score, interpretation, seed and cells), but each note's
+``flute_play.py``'s pipeline (the same score, interpretation, seed and cells: the main flute
+unless ``--emb`` names searches), but each note's
 (breath, lip opening) follows ``--rule``:
 
 - ``player``: ``flute_player.note_scales`` (the renders as they are: a dynamic of D dB scales
@@ -112,14 +113,10 @@ def width_controls(phrase: list[rules.Played], ctl: jet.JetControls, opts: dict)
 
 
 def _phrase(args) -> tuple[int, np.ndarray]:
-    k, phrase, emb, style, seed, vib, tone, rule, extra, emb_dir, floors, player = args
+    k, phrase, emb, style, seed, vib, rule, extra, emb_dir, floors, player = args
     if emb_dir:
         fe.OUT = Path(emb_dir)
-    cells, glob = fplay.load_cells(emb)
-    for c in fe.CONSTS:
-        if c in glob:
-            setattr(jet, c, glob[c])
-    fplay.apply_tone(tone)
+    cells, glob = fplay.cells_for(emb)
     for key, v in extra.items():
         setattr(jet, key, v)
     if "breath_from_cells" in player:
@@ -145,7 +142,7 @@ def _phrase(args) -> tuple[int, np.ndarray]:
 
 
 def play(
-    notes, style, emb, seed, vib, tone, rule, extra, emb_dir=None, floors=None, player=None
+    notes, style, emb, seed, vib, rule, extra, emb_dir=None, floors=None, player=None
 ) -> np.ndarray:
     played = rules.interpret(notes, style, seed)
     phrases: dict[int, list[rules.Played]] = {}
@@ -154,7 +151,7 @@ def play(
     keys = sorted(phrases)
     with ProcessPoolExecutor(min(len(keys), 6)) as ex:
         jobs = [
-            (k, phrases[k], emb, style, seed, vib, tone, rule, extra, emb_dir, floors, player or {})
+            (k, phrases[k], emb, style, seed, vib, rule, extra, emb_dir, floors, player or {})
             for k in keys
         ]
         out = dict(ex.map(_phrase, jobs))
@@ -175,13 +172,12 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--piece", default="sarabande", choices=list(fpm.PIECES))
     ap.add_argument("--bars", type=int, nargs=2, default=None)
-    ap.add_argument("--tone", default="b", choices=sorted(fplay.TONES))
-    ap.add_argument("--rule", default="lips1", choices=RULES)
+    ap.add_argument("--rule", default="player", choices=RULES)
     ap.add_argument("--emb", default=None)
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--tag", default="")
     ap.add_argument("--no-vibrato", action="store_true")
-    ap.add_argument("--set", nargs="*", default=[], help="jet constants over the tone's, K=V")
+    ap.add_argument("--set", nargs="*", default=[], help="jet constants over the flute's, K=V")
     ap.add_argument(
         "--emb-dir", default=None, help="where --emb's searches are (default: the flute's)"
     )
@@ -190,7 +186,7 @@ def main() -> None:
     ap.add_argument(
         "--breath-from-cells",
         action="store_true",
-        help="the line's breath from the cells' (the tone 'now' way), up to 2.2 x",
+        help="the line's breath from the cells' (the main flute's default), up to 2.2 x",
     )
     ap.add_argument("--vib-scale", type=float, default=None, help="the vibrato's breath swing x")
     ap.add_argument("--width-base", type=float, default=None, help="the width rule's base drive")
@@ -200,8 +196,7 @@ def main() -> None:
     ref = json.loads((fpm.OUT / f"{a.piece}.json").read_text(encoding="utf-8"))
     bar_q = 4 * ref["time_sig"][0] / ref["time_sig"][1]
     style = rules.style_for(analysis.analyse(ref["notes"], bar_q)["s_per_quarter"])
-    emb = a.emb or fplay.apply_tone(a.tone)
-    fplay.apply_tone(a.tone)
+    emb = a.emb
     player = {}
     if a.breath_from_cells:
         player.update(breath_from_cells=True, p_max=2.2)
@@ -217,7 +212,6 @@ def main() -> None:
         emb,
         a.seed,
         not a.no_vibrato,
-        a.tone,
         a.rule,
         fe.parse_set(a.set),
         a.emb_dir,
@@ -225,7 +219,7 @@ def main() -> None:
         player,
     )
     name = a.name or (a.piece + (f"_bars{a.bars[0]}-{a.bars[1]}" if a.bars else "")
-                      + f"_{a.tone}_{a.rule}{a.tag}")  # fmt: skip
+                      + f"_{a.rule}{a.tag}")  # fmt: skip
     y = signal.resample_poly(x, common.FS, int(FS_SIM))
     OUT.mkdir(parents=True, exist_ok=True)
     common.finish("flute_tone", name, y, root=OUT.parent)

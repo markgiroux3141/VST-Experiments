@@ -109,25 +109,19 @@ def dynamic_scales(dyn_db: float, base: float = BASE_P) -> tuple[float, float]:
 # Each second-octave note's register floor (``scripts/flute_register_floor.py``): the least breath
 # (x Fletcher's median) at which it holds its register when started over the note before, per lip
 # opening (x the cell's), vibrato on. Without it soft phrase ends (breath 0.8, lips 0.7) let G#5 /
-# A5 fall to the octave below (the Sarabande at 75.6 s, the user: "like an oboe").
-FLOORS_PATH = (
-    Path(__file__).resolve().parents[2] / "reports/woodwind/flute/player/register_floor.json"
-)
-
-
-def _load_floors(path: Path | None = None) -> dict[int, tuple[list[float], list[float]]]:
-    try:
-        d = json.loads((path or FLOORS_PATH).read_text(encoding="utf-8"))
-    except FileNotFoundError:
-        return {}
+# A5 fall to the octave below (the Sarabande at 75.6 s, the user: "like an oboe"). The main
+# flute's are frozen in config/woodwind/flute.json (``flute.main_flute``).
+def _load_floors(path: Path) -> dict[int, tuple[list[float], list[float]]]:
+    d = json.loads(path.read_text(encoding="utf-8"))
     return {int(m): (v["h"], v["p_floor"]) for m, v in d["notes"].items()}
 
 
-FLOORS = _load_floors()
+FLOORS = dict(fl.main_flute().floors)
 
 
 def use_floors(path: Path) -> None:
-    """The register floors from another file (a tone profile's: ``flute_play.TONES``)."""
+    """The register floors from a measurement's file (``flute_register_floor.py``'s), for
+    studies."""
     global FLOORS
     FLOORS = _load_floors(path)
 

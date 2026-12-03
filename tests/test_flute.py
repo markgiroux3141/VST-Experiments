@@ -85,6 +85,22 @@ def test_the_time_domain_tube_admits_as_the_frequency_domain_one():
         assert abs(1200 * math.log2(f[k] / fm)) < 30.0
 
 
+def test_the_main_flute_is_the_jet_s_defaults_and_the_search_s():
+    """config/woodwind/flute.json (scripts/flute_freeze.py) freezes the jet that is played: its
+    constants are jet.py's defaults and flute_embouchure.GLOBAL's, so searches run on it."""
+    spec = importlib.util.spec_from_file_location("fe", ROOT / "scripts" / "flute_embouchure.py")
+    fe = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(fe)
+    main = fl.main_flute()
+    assert set(main.jet) == set(fe.CONSTS)
+    for k, v in main.jet.items():
+        assert getattr(jet, k) == v, k
+    for k, v in fe.GLOBAL.items():
+        assert (main.turb if k == "turb" else main.jet[k]) == v, k
+    assert set(main.cells) == set(range(60, 87))  # C4-D6
+    assert all(m in main.floors for m in range(74, 87))  # the second octave's floors
+
+
 def test_g4_speaks_in_its_first_register():
     flute = fl.pearl_pf661()
     x = jet.simulate(flute, fl.held_note(67, 0.4))["radiated"][int(0.25 * FS_SIM) :]

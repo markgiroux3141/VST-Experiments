@@ -1,7 +1,7 @@
 """Register floors for cells kept in the discovery folder (docs/fable/FLUTE_TONE_FABLE.md).
 
     uv run --extra fast --extra listen python scripts/fable_flute_floor.py --emb search_ern_mf
-        [--tone b] [--out floors_ern_mf.json]
+        [--out floors_ern_mf.json]
 
 ``flute_register_floor.py``'s measurement (each of D5-D6 after four predecessors, with the
 player's tongue and vibrato, over breath x lip opening), on cells read from
@@ -55,13 +55,12 @@ def run(args) -> dict:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--emb", required=True)
-    ap.add_argument("--tone", default="b")
     ap.add_argument("--out", default=None)
     ap.add_argument("--notes", type=int, nargs="*", default=list(frf.NOTES))
     ap.add_argument("--reuse", action="store_true", help="the floors again from the saved rows")
     a = ap.parse_args()
     jobs = [
-        (m, d, p, h, a.emb, a.tone)
+        (m, d, p, h, a.emb)
         for m in a.notes
         for d in frf.PREDECESSORS
         for p in P_GRID
@@ -76,7 +75,6 @@ def main() -> None:
             rows = list(ex.map(run, jobs, chunksize=2))
     out = {
         "emb": a.emb,
-        "tone": a.tone,
         "predecessors": frf.PREDECESSORS,
         "p_grid": P_GRID,
         "h_grid": frf.H_GRID,
