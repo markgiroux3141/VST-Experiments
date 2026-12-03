@@ -43,6 +43,13 @@ class LipListener:
     limits: tuple[float, float] = (0.75, 1.4)
     max_rate: float = 1.5  # |d factor / dt|, 1/s
     periodic: float = 0.8
+    # an upper regime when periodic at a fraction of the period within this of the note's own: 0.06
+    # hears the octave on 98 % of the frames whose odd harmonics are under the audit's -15 dB, with
+    # 0.13 % false calls on Iowa / URMP's low notes (was 0.02: 78 %)
+    upper_margin: float = 0.06
+    upper_margin_high: float = (
+        0.02  # above A4 (the audit's LOW_TOP_MIDI): 0.06 false-called real E5s
+    )
     log: list = field(default_factory=list)
     _base: np.ndarray | None = None
     _factor: float = 1.0
@@ -106,7 +113,9 @@ class LipListener:
         # twelfth, the double octave), which is periodic at the note's period too
         for k_up, name in ((2, "octave"), (3, "twelfth"), (4, "octave")):
             r_up = max(r(period / k_up * 2 ** (c / 1200)) for c in (-60, -30, 0, 30, 60))
-            if r_up > self.periodic and r_up >= r_note - 0.02:
+            if r_up > self.periodic and r_up >= r_note - (
+                self.upper_margin if self.midi <= 69 else self.upper_margin_high
+            ):
                 return name, None
         if r_note > self.periodic:
             cents = 1200 * np.log2(period / lags[k])  # a shorter period is sharp

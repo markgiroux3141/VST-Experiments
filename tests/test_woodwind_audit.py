@@ -98,3 +98,25 @@ def test_a_quasi_periodic_comb_is_aperiodic_and_a_vibrato_is_not():
     ph = 2 * np.pi * np.cumsum(f * 2 ** (20 * np.sin(2 * np.pi * 5 * t) / 1200)) / FS
     vib = sum(a_ * np.sin((k + 1) * ph) for k, a_ in enumerate(D4_AMPS))
     assert audit.audit(vib, FS, [(M, 0.0, 1.0)])[0]["aperiodic_db"] < -15
+
+
+def test_weak_odd_harmonics_are_heard_as_the_octave():
+    # the user's label (low_held_f_reedlaw's D4: "completely flips to a higher octave") had its odd
+    # harmonics 18-28 dB under the series, not gone
+    f = audit.hz(M)
+    even = [0.0, 0.3, 0.0, 1.0, 0.0, 0.3, 0.0, 0.1]
+    for odd_db, name in ((-18.0, "octave"), (-8.0, "note")):
+        g = 10 ** (odd_db / 20) * np.sqrt(sum(a * a for a in even) / 4)
+        amps = [g if k % 2 == 0 else a for k, a in enumerate(even)]
+        tr = audit.track(_series(f, 0.5, amps), FS, M)
+        assert (tr.label[2:-2] == name).all(), (odd_db, set(tr.label))
+
+
+def test_a_start_a_semitone_low_is_a_wrong_start():
+    # the user's label (the same file's A#3: "starts a semitone lower ... then hits the note")
+    f = audit.hz(M)
+    x = np.concatenate([_series(f * 2 ** (-75 / 1200), 0.3, D4_AMPS), _series(f, 0.9, D4_AMPS)])
+    r = _one(x)
+    assert r["breaks"] == 0 and 0.15 < r["wrong_start_s"] < 0.3
+    assert "wrong_start" in audit.faults(r)
+    assert "wrong_start" not in audit.faults(_one(_series(f, 1.2, D4_AMPS)))

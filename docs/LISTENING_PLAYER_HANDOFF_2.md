@@ -50,9 +50,12 @@ For the next session. Read this, then docs/WOODWIND_PLAN.md "A player who listen
    3 % matches Iowa pp's floor but doubles C4's octave starts: needs the listening player); (c) an airway.
 5. **Rust**: the player into `crates/circuitsim/src/woodwind.rs` only once the user wants it in renders.
 
-Owed by the user (ask): whether the audit's events in `reports/woodwind/phrases/oboe/low_held_f_reedlaw.wav`
-(A#3 rough and ~75 c flat at 0.2-0.6 s; D4 nearly on its octave ~0.3 s at 5.87 s) are the "breaks and
-squeaks" that were heard.
+**Step 0, before the steps above:** the user labelled `low_held_f_reedlaw.wav` note by note and the
+audit and the ear were recalibrated on it the same day (docs/WOODWIND_PLAN.md, "The user's verdict and
+labels": the octave heard at -15 dB of odd harmonics up to A4, a `wrong_start` fault, the ear's margin
+0.06). The player study's numbers (open / players / listen) predate that: rerun them and update the
+plan's table before building on them. These recalibration edits were left uncommitted (another session
+was running in the repo): commit them first if the user says so.
 
 ## The user's rules
 

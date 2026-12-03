@@ -51,7 +51,14 @@ HOP_S = 0.01
 SEARCH_C = 200.0
 SEARCH_STEP_C = 2.0
 F_MAX_HZ = 10_000.0
-ABSENT_DB = -25.0
+# A subset of the series is absent under this, as the ear hears it (the user's labels, 2026-12-03:
+# law6's D4 in low_held_f_reedlaw heard as "completely flips to a higher octave" with its odd
+# harmonics 18-28 dB under the series; real low notes: 0.07 % of 11,656 frames under -15). Up to
+# LOW_TOP_MIDI (A4) only, where the labels are: above it the real oboe's odd harmonics are weaker
+# (URMP's E5 / A5 read 22 false breaks at -15); there the earlier -25, unlabelled.
+ABSENT_DB = -15.0
+ABSENT_HIGH_DB = -25.0
+LOW_TOP_MIDI = 69
 # lost: off the series within LOST_DB of on it (the model's warble read +3-4; Iowa's pp frames 1 %
 # over -5, its mf / ff none)
 LOST_DB = -5.0
@@ -67,13 +74,19 @@ SLOW_S = 0.15
 # A note's faults (``faults``): outside what the real oboe's low notes do on this audit (Iowa pp /
 # mf / ff and URMP's four takes, A#3-G4, 2026-12-03: the odd harmonics' share at worst -15.2 dB, the
 # non-multiples of 3 -4.5, the pitch's range at most 21 c, 43 at Iowa's pp; no break of 50 ms)
-NEAR_OCTAVE_DB = -18.0
+NEAR_OCTAVE_DB = -15.5  # real low notes' 5th percentile at worst -14.8 (URMP's F#4 / G4)
+NEAR_OCTAVE_HIGH_DB = -18.0  # above LOW_TOP_MIDI, as before
 NEAR_TWELFTH_DB = -8.0
 RANGE_C = 30.0
+# a wrong start: the body's first frames this far off the note's own pitch for WRONG_START_S (the
+# user, the same file: A#3 "starts a semitone lower than it should and then hits the note": ~-75 c
+# for ~250 ms)
+WRONG_START_C = 50.0
+WRONG_START_S = 0.1
 APERIODIC_DB = (
     -12.0
 )  # the body's energy off the harmonics: real low notes at worst -13.7 (URMP's room)
-FAULTS = ("break", "near_octave", "near_twelfth", "range", "aperiodic")
+FAULTS = ("break", "near_octave", "near_twelfth", "range", "wrong_start", "aperiodic")
 LABELS = ("note", "octave", "double", "twelfth", "below", "lost")
 
 
@@ -171,11 +184,12 @@ def track(x: np.ndarray, fs: float, midi: int, t0: float = 0.0, t1: float | None
         share = 2 * half / max(f0 - 4 * half, 2 * half)  # the halves' width re the rest between
         tonal = float(e_mid.sum()) > TONAL * share * e_noise
         out_below[k] = 10 * np.log10(max(float(e_mid.sum()), 1e-300) / e_ser) if tonal else -300.0
+        absent = ABSENT_DB if midi <= LOW_TOP_MIDI else ABSENT_HIGH_DB
         if out_off[k] >= LOST_DB:
             out_label[k] = "lost"
-        elif out_abs[k, 0] < ABSENT_DB:
-            out_label[k] = "double" if out_abs[k, 2] < ABSENT_DB else "octave"
-        elif out_abs[k, 1] < ABSENT_DB:
+        elif out_abs[k, 0] < absent:
+            out_label[k] = "double" if out_abs[k, 2] < absent else "octave"
+        elif out_abs[k, 1] < absent:
             out_label[k] = "twelfth"
         elif out_below[k] > BELOW_DB:
             out_label[k] = "below"
@@ -255,6 +269,10 @@ def audit_note(tr: Track, t0: float, t1: float) -> dict:
             "pulse_db": round(float(np.std(lvo - _running(lvo, slow, np.mean))), 2),
             "range_c": round(float(np.percentile(cc, 95) - np.percentile(cc, 5)), 1),
         }
+        # how long the body starts off its own pitch (a scoop from a semitone away)
+        first = np.abs(np.nan_to_num(c - np.median(cc), nan=1e9)) > WRONG_START_C
+        k = int(np.argmin(first)) if not first.all() else first.size
+        res["wrong_start_s"] = round(k * HOP_S, 3)
         # how near the note comes to its upper regimes while still on it: the odd harmonics' and
         # the non-multiples of 3's share of the series (5th percentile over the note's frames; an
         # upper regime has them absent, under ABSENT_DB)
@@ -273,12 +291,15 @@ def faults(row: dict) -> list[str]:
     out = []
     if row.get("breaks"):
         out.append("break")
-    if row.get("odd_db_p5") is not None and row["odd_db_p5"] < NEAR_OCTAVE_DB:
+    near = NEAR_OCTAVE_DB if row.get("midi", 0) <= LOW_TOP_MIDI else NEAR_OCTAVE_HIGH_DB
+    if row.get("odd_db_p5") is not None and row["odd_db_p5"] < near:
         out.append("near_octave")
     if row.get("non3_db_p5") is not None and row["non3_db_p5"] < NEAR_TWELFTH_DB:
         out.append("near_twelfth")
     if row.get("range_c") is not None and row["range_c"] > RANGE_C:
         out.append("range")
+    if row.get("wrong_start_s") is not None and row["wrong_start_s"] >= WRONG_START_S:
+        out.append("wrong_start")
     if row.get("aperiodic_db") is not None and row["aperiodic_db"] > APERIODIC_DB:
         out.append("aperiodic")
     return out
