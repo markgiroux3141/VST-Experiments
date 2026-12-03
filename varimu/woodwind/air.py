@@ -67,6 +67,20 @@ CURL_START = 0.0  # the reed starts curling onto the lay below this opening, x H
 # friction takes over as the slit closes, so the flow fades out instead of a corner.
 AIR_VISCOSITY = 1.8e-5  # Pa s
 REED_CHANNEL_M = 0.0  # L, the channel's length (0: Bernoulli alone); provisional
+# The reed rolling onto the lay (2026-12-03; docs/CLARINET_DEPTH_PLAN.md, the order's step 3):
+# measured, a real reed's opening is linear in the pressure difference only to ~40 mbar, then bends
+# and never shuts at p_M ("the closing is never total"; the stiffness grows "as a result of a
+# reduction of the free reed length due to contact with the lay": Dalmont, Gilbert & Ollivier, JASA
+# 114, 2003, Sec. 4.3, Fig. 8). With REED_ROLL, below the opening h_c = ROLL_START x H0 the lay adds
+# a pressure p_M ROLL_GAIN ((h_c - h) / H0)^2 against closing; both fitted to their Fig. 8's
+# opening, rms 0.9 mbar over 0-80 mbar
+# (scripts/digitize_dalmont_2003.py; data/datasheets/dalmont_2003_fig8.csv): h_c 0.263 mm and 631
+# mbar/mm^2 at H0 0.635 mm, p_M 72 mbar. One embouchure was measured; scaling with H0 and p_M is an
+# assumption. Statically the reed then shuts at (1 + ROLL_GAIN ROLL_START^2) p_M = 1.61 p_M, leaving
+# 19 % of H0 open at p_M. Off (False, the default): the engine as before, bit for bit.
+REED_ROLL = False
+ROLL_START = 0.415
+ROLL_GAIN = 3.52
 
 # Tone holes: provisional, model knowledge (Keefe JASA 72, 1982; Dalmont et al. 2002).
 HOLE_INNER_CORR = 0.7  # x b: the inner end correction
@@ -282,6 +296,8 @@ def simulate(bore: Bore, ctl: Controls, tract=None) -> dict[str, np.ndarray]:
     gflow = REED_WIDTH_M * math.sqrt(2 / RHO)
     kp0 = float(kp[0])
     h_curl = CURL_START * REED_OPENING_M
+    h_roll = ROLL_START * REED_OPENING_M
+    roll = w2 * REED_OPENING_M * ROLL_GAIN  # p_M ROLL_GAIN / mu
     visc = 12 * AIR_VISCOSITY * REED_CHANNEL_M / REED_WIDTH_M
     if tract is not None:  # the airway: the bore's scheme on the tract's areas
         from .tract import wall_area_m2, wall_constants
@@ -381,6 +397,9 @@ def simulate(bore: Bore, ctl: Controls, tract=None) -> dict[str, np.ndarray]:
             d = (h_curl - shut) / h_curl
             force += w2_lay * h_curl * d * d * d / 3
             g += g_lay * d
+        if REED_ROLL and shut < h_roll:  # rolling onto the lay (Dalmont et al. 2003, Fig. 8)
+            d = (h_roll - shut) / REED_OPENING_M
+            force += roll * d * d
         if tg > 0:
             force -= tg * w2_lay * shut
             g += tg * g_lay

@@ -172,6 +172,8 @@ def simulate_single(bore, ctl, tract=None) -> dict[str, np.ndarray]:
         "gflow": A.REED_WIDTH_M * math.sqrt(2 / A.RHO), "h_curl": A.CURL_START * A.REED_OPENING_M,
         "visc": 12 * A.AIR_VISCOSITY * A.REED_CHANNEL_M / A.REED_WIDTH_M,
         "swept_m2": A.REED_SWEPT_M2,
+        "h_roll": A.ROLL_START * A.REED_OPENING_M if A.REED_ROLL else 0.0,
+        "roll": w2 * A.REED_OPENING_M * A.ROLL_GAIN if A.REED_ROLL else 0.0,
         "tract": None,
     }  # fmt: skip
     if tract is not None:

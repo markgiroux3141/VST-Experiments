@@ -1,0 +1,60 @@
+[
+ {
+  "file": "measured_legato_60_p.wav",
+  "order": [
+   "pv",
+   "pv_dalmont_mid"
+  ],
+  "lufs_in": [
+   -21.5,
+   -21.5
+  ]
+ },
+ {
+  "file": "measured_staccato_60_f.wav",
+  "order": [
+   "pv",
+   "pv_dalmont_mid"
+  ],
+  "lufs_in": [
+   -22.3,
+   -21.5
+  ]
+ },
+ {
+  "file": "measured_portato_120_f.wav",
+  "order": [
+   "pv",
+   "pv_dalmont_mid"
+  ],
+  "lufs_in": [
+   -33.0,
+   -20.1
+  ],
+  "silent": [
+   "pv"
+  ]
+ },
+ {
+  "file": "ours_portato_120_p.wav",
+  "order": [
+   "pv",
+   "pv_dalmont_mid"
+  ],
+  "lufs_in": [
+   -20.0,
+   -20.1
+  ]
+ },
+ {
+  "file": "ours_legato_60_f.wav",
+  "order": [
+   "pv",
+   "pv_dalmont_mid"
+  ],
+  "lufs_in": [
+   -21.6,
+   -21.3
+  ]
+ }
+]

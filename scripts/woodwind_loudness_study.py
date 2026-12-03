@@ -150,20 +150,21 @@ def run_clarinet(name: str, s: dict) -> dict:
     midi = _concert(name)
     seconds = ON_S + 2 * RAMP_S + TAIL_S
     ev = [air.Event(ON_S, midi, True, 0.5), air.Event(seconds, midi, False)]
-    ctl = cl.perform(ev, seconds + 0.05, ideal=True)
+    ctl = cl.perform(ev, seconds + 0.05, ideal=True, law="linear")
     k = ramp_curve(ctl.mouth_pa.size, s["lo"], s["hi"])
-    keep = air.REED_OPENING_M, air.REED_CLOSING_PA, air.REED_DAMPING_S, air.REED_F_HZ
+    # the clarinet's own reed (clarinet.air_reed sets it on air for its runs)
+    keep = cl.REED_H0_M, cl.REED_P_M_PA, cl.REED_DAMPING_S, cl.REED_F_HZ
     h = s.get("h", 1.0)
     pm = keep[1] * h
     mouth = np.where(np.arange(k.size) < int(ON_S * air.FS_SIM), ctl.mouth_pa * h, pm * k)
     ctl = replace(ctl, mouth_pa=mouth)
-    air.REED_OPENING_M, air.REED_CLOSING_PA = keep[0] * h, pm
-    air.REED_DAMPING_S = s.get("damp", keep[2])
-    air.REED_F_HZ = s.get("rf", keep[3])
+    cl.REED_H0_M, cl.REED_P_M_PA = keep[0] * h, pm
+    cl.REED_DAMPING_S = s.get("damp", keep[2])
+    cl.REED_F_HZ = s.get("rf", keep[3])
     try:
         out = cl.simulate(geo, ctl)
     finally:
-        air.REED_OPENING_M, air.REED_CLOSING_PA, air.REED_DAMPING_S, air.REED_F_HZ = keep
+        cl.REED_H0_M, cl.REED_P_M_PA, cl.REED_DAMPING_S, cl.REED_F_HZ = keep
     return measure(out, midi, k, "gamma")
 
 
@@ -260,15 +261,17 @@ def steady(args) -> dict:
         geo = cl.tune(verbose=False)
         midi = _concert(name)
         ev = [air.Event(0.02, midi, True, 0.5), air.Event(STEADY_S, midi, False)]
-        ctl = cl.perform(ev, STEADY_S + 0.05, ideal=True)
+        # the law the scale below assumes (clarinet.perform's default is the players' since
+        # 2026-12-03); the clarinet's own reed (clarinet.air_reed sets it on air for its runs)
+        ctl = cl.perform(ev, STEADY_S + 0.05, ideal=True, law="linear")
         lo, hi = air.BREATH_GAMMA
-        keep = air.REED_OPENING_M, air.REED_CLOSING_PA
-        air.REED_OPENING_M, air.REED_CLOSING_PA = keep[0] * vel, keep[1] * vel
+        keep = cl.REED_H0_M, cl.REED_P_M_PA
+        cl.REED_H0_M, cl.REED_P_M_PA = keep[0] * vel, keep[1] * vel
         try:
             scale = vel * k / (lo + 0.5 * (hi - lo))
             out = cl.simulate(geo, replace(ctl, mouth_pa=ctl.mouth_pa * scale))
         finally:
-            air.REED_OPENING_M, air.REED_CLOSING_PA = keep
+            cl.REED_H0_M, cl.REED_P_M_PA = keep
     i0, i1 = int(0.45 * fs), int((STEADY_S - 0.02) * fs)
     rad = out["radiated"][i0:i1]
     spl = float(20 * np.log10(max(np.sqrt(np.mean(rad**2)), 1e-9) / 2e-5))
@@ -279,6 +282,14 @@ def steady(args) -> dict:
         row["cents"] = round(1200 * math.log2(f / air.hz(midi)), 1)
         t = ref.tone(rad, fs, f)
         row["centroid_h"] = round(t.centroid_h, 2)
+    if (
+        inst == "clarinet"
+    ):  # the whole-note audit: a note barely holding on is in tune but not clean
+        from varimu.woodwind import audit
+
+        a = audit.audit(out["radiated"], fs, [(midi, 0.02, STEADY_S)])[0]
+        row["faults"] = audit.faults(a)
+        row["clean"] = row["ok"] and not row["faults"]
     return row
 
 
@@ -317,7 +328,11 @@ def kicked(args) -> dict:
             "bump_db": round(float(head.max() - sus), 1), "rise_ms": rise}  # fmt: skip
 
 
-CLARINET_GRID = tuple(round(0.36 + 0.01 * i, 2) for i in range(19))  # 0.36 .. 0.54
+# 0.36 .. 0.60 by 0.01, then to 1.25 by 0.05 (since 2026-12-03: the players' pressures reach
+# ~1.2 x p_M)
+CLARINET_GRID = tuple(round(0.36 + 0.01 * i, 2) for i in range(25)) + tuple(
+    round(0.65 + 0.05 * i, 2) for i in range(13)
+)
 
 
 def write_clarinet_table(workers: int) -> None:
@@ -331,8 +346,9 @@ def write_clarinet_table(workers: int) -> None:
     notes = {}
     for n in names:
         rs = sorted((r for r in rows if r["note"] == n), key=lambda r: r["k"])
-        ok = [r["ok"] for r in rs]
-        # From the lowest gamma above which every grid point speaks.
+        ok = [r["ok"] and r.get("clean", True) for r in rs]
+        # From the lowest gamma above which every grid point speaks, cleanly by the whole-note audit
+        # (since 2026-12-03: at Dalmont's embouchure a note in tune at its threshold was aperiodic).
         first = next((i for i in range(len(rs)) if all(ok[i:])), None)
         if first is None:
             continue
@@ -347,7 +363,8 @@ def write_clarinet_table(workers: int) -> None:
     out = {
         "source": "design: measured on the model (scripts/woodwind_loudness_study.py table): "
         "each note tongued from silence at a fixed gamma (x p_M), 1.1 s, its radiated rms "
-        "0.45 s .. the end; a note's grid starts where it speaks at every gamma above",
+        "0.45 s .. the end; a note's grid starts where it speaks, in tune and with no fault of "
+        "the whole-note audit (varimu/woodwind/audit.py), at every gamma above",
         "reed": [cl.REED_F_HZ, cl.REED_DAMPING_S],
         "grid": list(CLARINET_GRID),
         "notes": notes,

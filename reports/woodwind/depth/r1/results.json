@@ -1,0 +1,40 @@
+{
+ "embouchure": {
+  "h0_mm": 0.635,
+  "p_m_pa": 7210.0,
+  "width_mm": 13.04
+ },
+ "channel_m_fitted": 0.0003309877658034314,
+ "off": {
+  "h_rms_mm": 0.0501,
+  "h_rms_mm_above_40mbar": 0.0698,
+  "u_rms_cm3_s": 63.7,
+  "u_rms_cm3_s_above_40mbar": 89.3,
+  "h_at_p_m_mm": 0.0008,
+  "u_at_p_m_over_max": 0.004,
+  "u_max_cm3_s": 349.3
+ },
+ "roll": {
+  "h_rms_mm": 0.0072,
+  "h_rms_mm_above_40mbar": 0.0046,
+  "u_rms_cm3_s": 14.2,
+  "u_rms_cm3_s_above_40mbar": 19.2,
+  "h_at_p_m_mm": 0.1178,
+  "u_at_p_m_over_max": 0.483,
+  "u_max_cm3_s": 349.3
+ },
+ "roll_friction": {
+  "h_rms_mm": 0.0072,
+  "h_rms_mm_above_40mbar": 0.0046,
+  "u_rms_cm3_s": 14.0,
+  "u_rms_cm3_s_above_40mbar": 18.5,
+  "h_at_p_m_mm": 0.1178,
+  "u_at_p_m_over_max": 0.467,
+  "u_max_cm3_s": 347.4
+ },
+ "measured": {
+  "h_at_p_m_mm": 0.117,
+  "u_at_p_m_over_max": 0.418,
+  "u_max_cm3_s": 349.3
+ }
+}

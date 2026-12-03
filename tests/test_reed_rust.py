@@ -46,6 +46,15 @@ def test_the_clarinet_runs_alike_in_both_engines():
     _close(cl.simulate(geo, ctl, engine="rust"), cl.simulate(geo, ctl, engine="python"))
 
 
+@pytest.mark.parametrize("breath", [1.0, 2.2])
+def test_the_reed_rolling_onto_the_lay_runs_alike(monkeypatch, breath):
+    """air.REED_ROLL (docs/CLARINET_DEPTH_PLAN.md step 3), at the phrase's breath and past p_M."""
+    monkeypatch.setattr(air, "REED_ROLL", True)
+    geo, ctl = _clarinet_phrase()
+    ctl = air.Controls(ctl.mouth_pa * breath, ctl.tongue, ctl.hole_area_m2)
+    _close(cl.simulate(geo, ctl, engine="rust"), cl.simulate(geo, ctl, engine="python"))
+
+
 @pytest.mark.parametrize("radiation,viscous", [(True, 0.0), (False, 1.0), (False, 0.0)])
 def test_the_single_reeds_hole_variants_run_alike(monkeypatch, radiation, viscous):
     monkeypatch.setattr(air, "HOLE_RADIATION", radiation)

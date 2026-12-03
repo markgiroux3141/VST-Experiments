@@ -471,9 +471,44 @@ WOODWIND_PLAN.md "The reeds' fixes"), **adopted by the user the same day**:
   `low_held_f_reedlaw` are what was heard; step 4's options (a coupled lip, slit turbulence, an airway)
   are the user's.
 - The clarinet taken apart and put back together ([docs/CLARINET_DEPTH_PLAN.md](docs/CLARINET_DEPTH_PLAN.md),
-  2026-12-03, the user's idea; nothing built): each part (bore, reed static and dynamic, mouthpiece,
+  2026-12-03, the user's idea): each part (bore, reed static and dynamic, mouthpiece,
   slit turbulence, airway, lips, the player's gestures) tested alone against its own reference, then on
-  a plain cylinder whose answer is known, then reassembled; milestones D0-D8, then the oboe.
+  a plain cylinder whose answer is known, then reassembled; milestones D0-D8, then the oboe. **D0-D3
+  built the same day** (`varimu/woodwind/depth/`: `theory` the iterated map and published thresholds,
+  `reed` the reed alone, `measures` D0; `scripts/clarinet_depth.py d0|d1|d2|d3` ->
+  `reports/woodwind/depth/` (README: numbers, listening guide); `tests/test_clarinet_depth.py`; nothing
+  in the instrument changed, experiments set `air`'s constants in context managers): on a plain
+  cylinder the reed matches the theory (threshold 0.3832 vs 0.3829, direct onset, the exact map within
+  1 % with idealized walls), so the coupling isn't the trouble; the model's p_M puts the threshold at
+  1.53 kPa, under players' 2.1-2.9 (a measured reed's: 2.37). The user's ear: the main reed on the cylinder
+  "very natural", the massless reed the most synthetic. Dalmont et al. 2003 and Pàmies-Vilà et al. 2018 are
+  in `cache/woodwind/sources/clarinet/`. **The agreed order's steps 1-2 done (second session, same day;
+  the plan's "Status (2026-12-03, second session)", numbers in the reports README):** step 1,
+  `depth/articulation.py` (Pàmies-Vilà's melody, 12 conditions read with their definitions; `clarinet_depth.py
+  pv`): at players' fast forte the main clarinet is silent (4.1 kPa > p_M), our law 40-45 % under players',
+  the mouthpiece swing ~1 x the mouth pressure (theirs 0.64), portato attacks 2-3 x fast, the sound outlasting
+  the tongue 2 x; step 2, `depth/embouchure.py` (`DALMONT_MID`: H0 0.6 mm, p_M 6 kPa, w 13.3 mm, its own tuning
+  cache; `pv --reed dalmont_mid`, `ab`, `tone`): speaks at every players' pressure, the cylinder from 2.23 kPa,
+  a dynamic brighter per velocity, the swing still ~1 x (the elementary characteristic's: step 3's leak should
+  lower it). The user's ear: "barely a difference" (also our breath against players', matched pairs in
+  `listen_breath/`): the clarinet stays as it is, `DALMONT_MID` an option. **Step 3 built, off by default:
+  `air.REED_ROLL`** (`ROLL_START` 0.415, `ROLL_GAIN` 3.52: below 0.415 H0 the lay adds p_M 3.52 ((h_c - h) /
+  H0)^2, the reed rolling onto it; in `air.py` and `woodwind.rs`, off bit for bit, Rust within 1e-9 of the
+  reference) fitted to Dalmont 2003's Fig. 8 (`scripts/digitize_dalmont_2003.py` -> `data/datasheets/dalmont_2003_fig8.csv`;
+  `clarinet_depth.py r1`): the reed alone opens as measured, the cylinder's threshold is unchanged, and the
+  players' pressures now span Iowa's dynamics (2.8 kPa 6.45 dB from Iowa mf, 4.0 kPa 4.28 from ff; off 12.5 / 8.9).
+  The user's ear: roll on "much better although darker", its f a little soft (our law's breath). **Folded
+  in (the clarinet's since 2026-12-03; the plan's "Folding the roll in"):** `clarinet.EMBOUCHURE` (Dalmont's,
+  p_M 6 kPa) + `REED_ROLL`, set on `air` for the clarinet's runs and player by `clarinet.air_reed` (the chalumeau
+  keeps air.py's reed); `clarinet.perform`'s law "players" (`loudness.PLAYERS_KPA`, mf 3.3 / f 4.0 / ff 4.6 kPa;
+  below mf each note's level curve; "level" the old law); the loudness table re-measured, its floor clean by the
+  whole-note audit (`woodwind_loudness_study.py`'s `steady` / `ramp` now pin `law="linear"` and set `cl.REED_*`);
+  other reeds' tunings and tables by `clarinet.reed_tag`. Checks: every note pp-ff 1 of 165 faulted (written B4 pp),
+  pp at 2.37 kPa and p at 2.60 (players' 2.1-2.9 / 2.7), mf - pp 10.7 dB, the bench 446 ok / 9 late / 1 wrong, tone
+  5.54 dB from Iowa mf (was 7.41). The user: "miles ahead ... sounds really good" (one squeak, the E4): adopted.
+  Next: the E4 squeak and the B4 pp break, then step 4 (D7); K. 622 not re-rendered yet. **The next
+  session starts from [docs/CLARINET_DEPTH_HANDOFF.md](docs/CLARINET_DEPTH_HANDOFF.md).**
+  Editing `air.py` re-keys the oboe design's caches (some re-fit on next use).
 URMP's clarinet and oboe parts (separately recorded players in pieces, note annotations) are in
 `real instrument samples/URMP_woodwinds/` (README; from `DataDryad/Dataset.tar.gz`).
 Measuring the user's own clarinet and mouth ([docs/CLARINET_MEASUREMENTS_PLAN.md](docs/CLARINET_MEASUREMENTS_PLAN.md),

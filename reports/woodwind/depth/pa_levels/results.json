@@ -1,0 +1,2385 @@
+{
+ "grid_pa": [
+  1400,
+  1600,
+  1800,
+  2000,
+  2200,
+  2400,
+  2600,
+  2800,
+  3000,
+  3200,
+  3400,
+  3600,
+  3800,
+  4000,
+  4200,
+  4400,
+  4600,
+  4800,
+  5000
+ ],
+ "rows": [
+  {
+   "reed": "clarinet",
+   "note": "E3",
+   "pa": 1400,
+   "spl_db": 35.72,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "E3",
+   "pa": 1600,
+   "spl_db": 61.5,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "E3",
+   "pa": 1800,
+   "spl_db": 66.64,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "E3",
+   "pa": 2000,
+   "spl_db": 69.32,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "E3",
+   "pa": 2200,
+   "spl_db": 71.21,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "E3",
+   "pa": 2400,
+   "spl_db": 72.73,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "E3",
+   "pa": 2600,
+   "spl_db": 74.05,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "E3",
+   "pa": 2800,
+   "spl_db": 75.25,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "E3",
+   "pa": 3000,
+   "spl_db": 76.38,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "E3",
+   "pa": 3200,
+   "spl_db": 77.3,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "E3",
+   "pa": 3400,
+   "spl_db": 77.98,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "E3",
+   "pa": 3600,
+   "spl_db": 78.54,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "E3",
+   "pa": 3800,
+   "spl_db": 78.92,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "E3",
+   "pa": 4000,
+   "spl_db": 79.21,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "E3",
+   "pa": 4200,
+   "spl_db": 79.43,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "E3",
+   "pa": 4400,
+   "spl_db": 79.59,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "E3",
+   "pa": 4600,
+   "spl_db": 79.69,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "E3",
+   "pa": 4800,
+   "spl_db": 79.72,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "E3",
+   "pa": 5000,
+   "spl_db": 79.72,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "A3",
+   "pa": 1400,
+   "spl_db": 33.69,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "A3",
+   "pa": 1600,
+   "spl_db": 63.5,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "A3",
+   "pa": 1800,
+   "spl_db": 69.45,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "A3",
+   "pa": 2000,
+   "spl_db": 72.06,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "A3",
+   "pa": 2200,
+   "spl_db": 73.8,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "A3",
+   "pa": 2400,
+   "spl_db": 75.19,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "A3",
+   "pa": 2600,
+   "spl_db": 76.33,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "A3",
+   "pa": 2800,
+   "spl_db": 77.33,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "A3",
+   "pa": 3000,
+   "spl_db": 78.2,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "A3",
+   "pa": 3200,
+   "spl_db": 78.98,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "A3",
+   "pa": 3400,
+   "spl_db": 79.67,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "A3",
+   "pa": 3600,
+   "spl_db": 80.26,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "A3",
+   "pa": 3800,
+   "spl_db": 80.65,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "A3",
+   "pa": 4000,
+   "spl_db": 80.87,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "A3",
+   "pa": 4200,
+   "spl_db": 80.96,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "A3",
+   "pa": 4400,
+   "spl_db": 80.95,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "A3",
+   "pa": 4600,
+   "spl_db": 80.85,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "A3",
+   "pa": 4800,
+   "spl_db": 80.64,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "A3",
+   "pa": 5000,
+   "spl_db": 80.32,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "D4",
+   "pa": 1400,
+   "spl_db": 34.05,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "D4",
+   "pa": 1600,
+   "spl_db": 66.23,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "D4",
+   "pa": 1800,
+   "spl_db": 71.16,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "D4",
+   "pa": 2000,
+   "spl_db": 73.7,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "D4",
+   "pa": 2200,
+   "spl_db": 75.41,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "D4",
+   "pa": 2400,
+   "spl_db": 76.76,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "D4",
+   "pa": 2600,
+   "spl_db": 77.87,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "D4",
+   "pa": 2800,
+   "spl_db": 78.82,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "D4",
+   "pa": 3000,
+   "spl_db": 79.66,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "D4",
+   "pa": 3200,
+   "spl_db": 80.41,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "D4",
+   "pa": 3400,
+   "spl_db": 81.06,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "D4",
+   "pa": 3600,
+   "spl_db": 81.64,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "D4",
+   "pa": 3800,
+   "spl_db": 82.04,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "D4",
+   "pa": 4000,
+   "spl_db": 82.23,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "D4",
+   "pa": 4200,
+   "spl_db": 82.27,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "D4",
+   "pa": 4400,
+   "spl_db": 82.18,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "D4",
+   "pa": 4600,
+   "spl_db": 81.97,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "D4",
+   "pa": 4800,
+   "spl_db": 81.63,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "D4",
+   "pa": 5000,
+   "spl_db": 81.14,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "G4",
+   "pa": 1400,
+   "spl_db": 34.54,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "G4",
+   "pa": 1600,
+   "spl_db": 69.59,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "G4",
+   "pa": 1800,
+   "spl_db": 73.51,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "G4",
+   "pa": 2000,
+   "spl_db": 75.99,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "G4",
+   "pa": 2200,
+   "spl_db": 77.86,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "G4",
+   "pa": 2400,
+   "spl_db": 79.36,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "G4",
+   "pa": 2600,
+   "spl_db": 80.6,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "G4",
+   "pa": 2800,
+   "spl_db": 81.67,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "G4",
+   "pa": 3000,
+   "spl_db": 82.6,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "G4",
+   "pa": 3200,
+   "spl_db": 83.33,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "G4",
+   "pa": 3400,
+   "spl_db": 83.95,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "G4",
+   "pa": 3600,
+   "spl_db": 84.46,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "G4",
+   "pa": 3800,
+   "spl_db": 84.84,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "G4",
+   "pa": 4000,
+   "spl_db": 85.07,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "G4",
+   "pa": 4200,
+   "spl_db": 85.19,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "G4",
+   "pa": 4400,
+   "spl_db": 85.21,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "G4",
+   "pa": 4600,
+   "spl_db": 85.14,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "G4",
+   "pa": 4800,
+   "spl_db": 84.98,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "G4",
+   "pa": 5000,
+   "spl_db": 84.71,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "B4",
+   "pa": 1400,
+   "spl_db": 35.53,
+   "ok": false
+  },
+  {
+   "reed": "clarinet",
+   "note": "B4",
+   "pa": 1600,
+   "spl_db": 36.56,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "B4",
+   "pa": 1800,
+   "spl_db": 51.16,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "B4",
+   "pa": 2000,
+   "spl_db": 62.18,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "B4",
+   "pa": 2200,
+   "spl_db": 64.7,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "B4",
+   "pa": 2400,
+   "spl_db": 65.47,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "B4",
+   "pa": 2600,
+   "spl_db": 64.97,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "B4",
+   "pa": 2800,
+   "spl_db": 61.52,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "B4",
+   "pa": 3000,
+   "spl_db": 58.48,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "B4",
+   "pa": 3200,
+   "spl_db": 57.26,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "B4",
+   "pa": 3400,
+   "spl_db": 56.62,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "B4",
+   "pa": 3600,
+   "spl_db": 56.38,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "B4",
+   "pa": 3800,
+   "spl_db": 56.33,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "B4",
+   "pa": 4000,
+   "spl_db": 56.41,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "B4",
+   "pa": 4200,
+   "spl_db": 56.58,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "B4",
+   "pa": 4400,
+   "spl_db": 56.78,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "B4",
+   "pa": 4600,
+   "spl_db": 57.0,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "B4",
+   "pa": 4800,
+   "spl_db": 57.24,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "B4",
+   "pa": 5000,
+   "spl_db": 57.49,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "D5",
+   "pa": 1400,
+   "spl_db": 33.32,
+   "ok": false
+  },
+  {
+   "reed": "clarinet",
+   "note": "D5",
+   "pa": 1600,
+   "spl_db": 34.24,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "D5",
+   "pa": 1800,
+   "spl_db": 71.17,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "D5",
+   "pa": 2000,
+   "spl_db": 74.44,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "D5",
+   "pa": 2200,
+   "spl_db": 76.3,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "D5",
+   "pa": 2400,
+   "spl_db": 77.72,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "D5",
+   "pa": 2600,
+   "spl_db": 78.89,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "D5",
+   "pa": 2800,
+   "spl_db": 79.9,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "D5",
+   "pa": 3000,
+   "spl_db": 80.79,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "D5",
+   "pa": 3200,
+   "spl_db": 81.59,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "D5",
+   "pa": 3400,
+   "spl_db": 82.32,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "D5",
+   "pa": 3600,
+   "spl_db": 82.95,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "D5",
+   "pa": 3800,
+   "spl_db": 83.37,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "D5",
+   "pa": 4000,
+   "spl_db": 83.54,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "D5",
+   "pa": 4200,
+   "spl_db": 83.51,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "D5",
+   "pa": 4400,
+   "spl_db": 83.2,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "D5",
+   "pa": 4600,
+   "spl_db": 82.41,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "D5",
+   "pa": 4800,
+   "spl_db": 81.03,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "D5",
+   "pa": 5000,
+   "spl_db": 80.14,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "G5",
+   "pa": 1400,
+   "spl_db": 33.15,
+   "ok": false
+  },
+  {
+   "reed": "clarinet",
+   "note": "G5",
+   "pa": 1600,
+   "spl_db": 34.1,
+   "ok": false
+  },
+  {
+   "reed": "clarinet",
+   "note": "G5",
+   "pa": 1800,
+   "spl_db": 70.84,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "G5",
+   "pa": 2000,
+   "spl_db": 74.9,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "G5",
+   "pa": 2200,
+   "spl_db": 76.82,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "G5",
+   "pa": 2400,
+   "spl_db": 78.25,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "G5",
+   "pa": 2600,
+   "spl_db": 79.43,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "G5",
+   "pa": 2800,
+   "spl_db": 80.44,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "G5",
+   "pa": 3000,
+   "spl_db": 81.29,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "G5",
+   "pa": 3200,
+   "spl_db": 82.0,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "G5",
+   "pa": 3400,
+   "spl_db": 82.56,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "G5",
+   "pa": 3600,
+   "spl_db": 82.96,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "G5",
+   "pa": 3800,
+   "spl_db": 83.11,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "G5",
+   "pa": 4000,
+   "spl_db": 82.46,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "G5",
+   "pa": 4200,
+   "spl_db": 80.26,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "G5",
+   "pa": 4400,
+   "spl_db": 79.76,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "G5",
+   "pa": 4600,
+   "spl_db": 79.67,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "G5",
+   "pa": 4800,
+   "spl_db": 79.79,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "G5",
+   "pa": 5000,
+   "spl_db": 79.52,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "A5",
+   "pa": 1400,
+   "spl_db": 33.88,
+   "ok": false
+  },
+  {
+   "reed": "clarinet",
+   "note": "A5",
+   "pa": 1600,
+   "spl_db": 35.12,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "A5",
+   "pa": 1800,
+   "spl_db": 74.97,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "A5",
+   "pa": 2000,
+   "spl_db": 78.25,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "A5",
+   "pa": 2200,
+   "spl_db": 80.0,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "A5",
+   "pa": 2400,
+   "spl_db": 81.34,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "A5",
+   "pa": 2600,
+   "spl_db": 82.47,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "A5",
+   "pa": 2800,
+   "spl_db": 83.43,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "A5",
+   "pa": 3000,
+   "spl_db": 84.26,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "A5",
+   "pa": 3200,
+   "spl_db": 84.97,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "A5",
+   "pa": 3400,
+   "spl_db": 85.57,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "A5",
+   "pa": 3600,
+   "spl_db": 85.96,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "A5",
+   "pa": 3800,
+   "spl_db": 86.29,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "A5",
+   "pa": 4000,
+   "spl_db": 86.49,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "A5",
+   "pa": 4200,
+   "spl_db": 86.4,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "A5",
+   "pa": 4400,
+   "spl_db": 86.06,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "A5",
+   "pa": 4600,
+   "spl_db": 85.43,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "A5",
+   "pa": 4800,
+   "spl_db": 84.61,
+   "ok": true
+  },
+  {
+   "reed": "clarinet",
+   "note": "A5",
+   "pa": 5000,
+   "spl_db": 83.89,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "E3",
+   "pa": 1400,
+   "spl_db": 38.62,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "E3",
+   "pa": 1600,
+   "spl_db": 39.31,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "E3",
+   "pa": 1800,
+   "spl_db": 39.99,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "E3",
+   "pa": 2000,
+   "spl_db": 40.69,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "E3",
+   "pa": 2200,
+   "spl_db": 49.76,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "E3",
+   "pa": 2400,
+   "spl_db": 67.35,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "E3",
+   "pa": 2600,
+   "spl_db": 71.14,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "E3",
+   "pa": 2800,
+   "spl_db": 73.34,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "E3",
+   "pa": 3000,
+   "spl_db": 74.9,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "E3",
+   "pa": 3200,
+   "spl_db": 76.2,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "E3",
+   "pa": 3400,
+   "spl_db": 77.32,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "E3",
+   "pa": 3600,
+   "spl_db": 78.34,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "E3",
+   "pa": 3800,
+   "spl_db": 79.31,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "E3",
+   "pa": 4000,
+   "spl_db": 80.23,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "E3",
+   "pa": 4200,
+   "spl_db": 81.05,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "E3",
+   "pa": 4400,
+   "spl_db": 81.78,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "E3",
+   "pa": 4600,
+   "spl_db": 82.44,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "E3",
+   "pa": 4800,
+   "spl_db": 82.98,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "E3",
+   "pa": 5000,
+   "spl_db": 83.39,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "A3",
+   "pa": 1400,
+   "spl_db": 36.56,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "A3",
+   "pa": 1600,
+   "spl_db": 37.26,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "A3",
+   "pa": 1800,
+   "spl_db": 37.93,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "A3",
+   "pa": 2000,
+   "spl_db": 38.63,
+   "ok": false
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "A3",
+   "pa": 2200,
+   "spl_db": 44.36,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "A3",
+   "pa": 2400,
+   "spl_db": 69.44,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "A3",
+   "pa": 2600,
+   "spl_db": 73.48,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "A3",
+   "pa": 2800,
+   "spl_db": 75.62,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "A3",
+   "pa": 3000,
+   "spl_db": 77.12,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "A3",
+   "pa": 3200,
+   "spl_db": 78.31,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "A3",
+   "pa": 3400,
+   "spl_db": 79.33,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "A3",
+   "pa": 3600,
+   "spl_db": 80.21,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "A3",
+   "pa": 3800,
+   "spl_db": 81.0,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "A3",
+   "pa": 4000,
+   "spl_db": 81.7,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "A3",
+   "pa": 4200,
+   "spl_db": 82.35,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "A3",
+   "pa": 4400,
+   "spl_db": 82.94,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "A3",
+   "pa": 4600,
+   "spl_db": 83.49,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "A3",
+   "pa": 4800,
+   "spl_db": 84.0,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "A3",
+   "pa": 5000,
+   "spl_db": 84.45,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "D4",
+   "pa": 1400,
+   "spl_db": 36.94,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "D4",
+   "pa": 1600,
+   "spl_db": 37.65,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "D4",
+   "pa": 1800,
+   "spl_db": 38.34,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "D4",
+   "pa": 2000,
+   "spl_db": 39.05,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "D4",
+   "pa": 2200,
+   "spl_db": 47.06,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "D4",
+   "pa": 2400,
+   "spl_db": 71.34,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "D4",
+   "pa": 2600,
+   "spl_db": 75.0,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "D4",
+   "pa": 2800,
+   "spl_db": 77.09,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "D4",
+   "pa": 3000,
+   "spl_db": 78.54,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "D4",
+   "pa": 3200,
+   "spl_db": 79.71,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "D4",
+   "pa": 3400,
+   "spl_db": 80.71,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "D4",
+   "pa": 3600,
+   "spl_db": 81.59,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "D4",
+   "pa": 3800,
+   "spl_db": 82.36,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "D4",
+   "pa": 4000,
+   "spl_db": 83.05,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "D4",
+   "pa": 4200,
+   "spl_db": 83.67,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "D4",
+   "pa": 4400,
+   "spl_db": 84.25,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "D4",
+   "pa": 4600,
+   "spl_db": 84.78,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "D4",
+   "pa": 4800,
+   "spl_db": 85.27,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "D4",
+   "pa": 5000,
+   "spl_db": 85.71,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "G4",
+   "pa": 1400,
+   "spl_db": 37.26,
+   "ok": false
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "G4",
+   "pa": 1600,
+   "spl_db": 38.01,
+   "ok": false
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "G4",
+   "pa": 1800,
+   "spl_db": 38.72,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "G4",
+   "pa": 2000,
+   "spl_db": 39.44,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "G4",
+   "pa": 2200,
+   "spl_db": 55.71,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "G4",
+   "pa": 2400,
+   "spl_db": 74.22,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "G4",
+   "pa": 2600,
+   "spl_db": 77.06,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "G4",
+   "pa": 2800,
+   "spl_db": 79.11,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "G4",
+   "pa": 3000,
+   "spl_db": 80.72,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "G4",
+   "pa": 3200,
+   "spl_db": 82.07,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "G4",
+   "pa": 3400,
+   "spl_db": 83.21,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "G4",
+   "pa": 3600,
+   "spl_db": 84.22,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "G4",
+   "pa": 3800,
+   "spl_db": 85.09,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "G4",
+   "pa": 4000,
+   "spl_db": 85.88,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "G4",
+   "pa": 4200,
+   "spl_db": 86.59,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "G4",
+   "pa": 4400,
+   "spl_db": 87.19,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "G4",
+   "pa": 4600,
+   "spl_db": 87.64,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "G4",
+   "pa": 4800,
+   "spl_db": 88.05,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "G4",
+   "pa": 5000,
+   "spl_db": 88.44,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "B4",
+   "pa": 1400,
+   "spl_db": 38.44,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "B4",
+   "pa": 1600,
+   "spl_db": 39.14,
+   "ok": false
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "B4",
+   "pa": 1800,
+   "spl_db": 39.81,
+   "ok": false
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "B4",
+   "pa": 2000,
+   "spl_db": 40.48,
+   "ok": false
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "B4",
+   "pa": 2200,
+   "spl_db": 41.17,
+   "ok": false
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "B4",
+   "pa": 2400,
+   "spl_db": 41.88,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "B4",
+   "pa": 2600,
+   "spl_db": 54.98,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "B4",
+   "pa": 2800,
+   "spl_db": 66.05,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "B4",
+   "pa": 3000,
+   "spl_db": 70.53,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "B4",
+   "pa": 3200,
+   "spl_db": 72.5,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "B4",
+   "pa": 3400,
+   "spl_db": 73.82,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "B4",
+   "pa": 3600,
+   "spl_db": 74.79,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "B4",
+   "pa": 3800,
+   "spl_db": 75.51,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "B4",
+   "pa": 4000,
+   "spl_db": 75.98,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "B4",
+   "pa": 4200,
+   "spl_db": 76.12,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "B4",
+   "pa": 4400,
+   "spl_db": 75.0,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "B4",
+   "pa": 4600,
+   "spl_db": 67.68,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "B4",
+   "pa": 4800,
+   "spl_db": 66.02,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "B4",
+   "pa": 5000,
+   "spl_db": 65.25,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "D5",
+   "pa": 1400,
+   "spl_db": 36.44,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "D5",
+   "pa": 1600,
+   "spl_db": 37.1,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "D5",
+   "pa": 1800,
+   "spl_db": 37.71,
+   "ok": false
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "D5",
+   "pa": 2000,
+   "spl_db": 38.29,
+   "ok": false
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "D5",
+   "pa": 2200,
+   "spl_db": 38.88,
+   "ok": false
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "D5",
+   "pa": 2400,
+   "spl_db": 50.59,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "D5",
+   "pa": 2600,
+   "spl_db": 75.92,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "D5",
+   "pa": 2800,
+   "spl_db": 78.3,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "D5",
+   "pa": 3000,
+   "spl_db": 79.86,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "D5",
+   "pa": 3200,
+   "spl_db": 81.09,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "D5",
+   "pa": 3400,
+   "spl_db": 82.13,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "D5",
+   "pa": 3600,
+   "spl_db": 83.04,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "D5",
+   "pa": 3800,
+   "spl_db": 83.86,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "D5",
+   "pa": 4000,
+   "spl_db": 84.59,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "D5",
+   "pa": 4200,
+   "spl_db": 85.27,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "D5",
+   "pa": 4400,
+   "spl_db": 85.89,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "D5",
+   "pa": 4600,
+   "spl_db": 86.47,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "D5",
+   "pa": 4800,
+   "spl_db": 87.02,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "D5",
+   "pa": 5000,
+   "spl_db": 87.52,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "G5",
+   "pa": 1400,
+   "spl_db": 36.41,
+   "ok": false
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "G5",
+   "pa": 1600,
+   "spl_db": 37.07,
+   "ok": false
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "G5",
+   "pa": 1800,
+   "spl_db": 37.68,
+   "ok": false
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "G5",
+   "pa": 2000,
+   "spl_db": 38.27,
+   "ok": false
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "G5",
+   "pa": 2200,
+   "spl_db": 38.87,
+   "ok": false
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "G5",
+   "pa": 2400,
+   "spl_db": 42.52,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "G5",
+   "pa": 2600,
+   "spl_db": 75.47,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "G5",
+   "pa": 2800,
+   "spl_db": 79.05,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "G5",
+   "pa": 3000,
+   "spl_db": 80.88,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "G5",
+   "pa": 3200,
+   "spl_db": 82.26,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "G5",
+   "pa": 3400,
+   "spl_db": 83.42,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "G5",
+   "pa": 3600,
+   "spl_db": 84.45,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "G5",
+   "pa": 3800,
+   "spl_db": 85.39,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "G5",
+   "pa": 4000,
+   "spl_db": 86.24,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "G5",
+   "pa": 4200,
+   "spl_db": 87.03,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "G5",
+   "pa": 4400,
+   "spl_db": 87.75,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "G5",
+   "pa": 4600,
+   "spl_db": 88.41,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "G5",
+   "pa": 4800,
+   "spl_db": 88.99,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "G5",
+   "pa": 5000,
+   "spl_db": 89.41,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "A5",
+   "pa": 1400,
+   "spl_db": 36.84,
+   "ok": false
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "A5",
+   "pa": 1600,
+   "spl_db": 37.54,
+   "ok": false
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "A5",
+   "pa": 1800,
+   "spl_db": 38.21,
+   "ok": false
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "A5",
+   "pa": 2000,
+   "spl_db": 38.88,
+   "ok": false
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "A5",
+   "pa": 2200,
+   "spl_db": 39.62,
+   "ok": false
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "A5",
+   "pa": 2400,
+   "spl_db": 45.65,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "A5",
+   "pa": 2600,
+   "spl_db": 79.07,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "A5",
+   "pa": 2800,
+   "spl_db": 81.71,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "A5",
+   "pa": 3000,
+   "spl_db": 83.23,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "A5",
+   "pa": 3200,
+   "spl_db": 84.39,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "A5",
+   "pa": 3400,
+   "spl_db": 85.37,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "A5",
+   "pa": 3600,
+   "spl_db": 86.23,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "A5",
+   "pa": 3800,
+   "spl_db": 87.02,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "A5",
+   "pa": 4000,
+   "spl_db": 87.73,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "A5",
+   "pa": 4200,
+   "spl_db": 88.38,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "A5",
+   "pa": 4400,
+   "spl_db": 88.98,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "A5",
+   "pa": 4600,
+   "spl_db": 89.52,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "A5",
+   "pa": 4800,
+   "spl_db": 89.96,
+   "ok": true
+  },
+  {
+   "reed": "dalmont_mid_roll",
+   "note": "A5",
+   "pa": 5000,
+   "spl_db": 90.34,
+   "ok": true
+  }
+ ],
+ "players_kpa": [
+  [
+   0.0,
+   2.2
+  ],
+  [
+   0.12,
+   2.7
+  ],
+  [
+   0.25,
+   3.3
+  ],
+  [
+   0.6,
+   4.0
+  ],
+  [
+   0.85,
+   4.6
+  ],
+  [
+   1.0,
+   5.0
+  ]
+ ],
+ "reeds": {
+  "clarinet": {
+   "notes": {
+    "E3": {
+     "speaks_from_pa": 1400.0,
+     "pp": 71.21,
+     "p": 74.65,
+     "mf": 77.64,
+     "f": 79.21,
+     "ff": 79.69,
+     "mf-pp": 6.43,
+     "ff-mf": 2.05,
+     "iowa_mf-pp": 32.05,
+     "iowa_ff-mf": 6.87
+    },
+    "A3": {
+     "speaks_from_pa": 1400.0,
+     "pp": 73.8,
+     "p": 76.83,
+     "mf": 79.33,
+     "f": 80.87,
+     "ff": 80.85,
+     "mf-pp": 5.53,
+     "ff-mf": 1.52,
+     "iowa_mf-pp": 16.23,
+     "iowa_ff-mf": 1.75
+    },
+    "D4": {
+     "speaks_from_pa": 1400.0,
+     "pp": 75.41,
+     "p": 78.34,
+     "mf": 80.73,
+     "f": 82.23,
+     "ff": 81.97,
+     "mf-pp": 5.32,
+     "ff-mf": 1.24,
+     "iowa_mf-pp": 12.55,
+     "iowa_ff-mf": 1.45
+    },
+    "G4": {
+     "speaks_from_pa": 1400.0,
+     "pp": 77.86,
+     "p": 81.13,
+     "mf": 83.64,
+     "f": 85.07,
+     "ff": 85.14,
+     "mf-pp": 5.78,
+     "ff-mf": 1.5,
+     "iowa_mf-pp": 8.56,
+     "iowa_ff-mf": 2.47
+    },
+    "B4": {
+     "speaks_from_pa": 1600.0,
+     "pp": 64.7,
+     "p": 63.25,
+     "mf": 56.94,
+     "f": 56.41,
+     "ff": 57.0,
+     "mf-pp": -7.76,
+     "ff-mf": 0.06,
+     "iowa_mf-pp": 15.09,
+     "iowa_ff-mf": -0.8
+    },
+    "D5": {
+     "speaks_from_pa": 1600.0,
+     "pp": 76.3,
+     "p": 79.4,
+     "mf": 81.95,
+     "f": 83.54,
+     "ff": 82.41,
+     "mf-pp": 5.65,
+     "ff-mf": 0.46,
+     "iowa_mf-pp": 10.89,
+     "iowa_ff-mf": 1.07
+    },
+    "G5": {
+     "speaks_from_pa": 1800.0,
+     "pp": 76.82,
+     "p": 79.94,
+     "mf": 82.28,
+     "f": 82.46,
+     "ff": 79.67,
+     "mf-pp": 5.46,
+     "ff-mf": -2.61,
+     "iowa_mf-pp": 10.09,
+     "iowa_ff-mf": 5.36
+    },
+    "A5": {
+     "speaks_from_pa": 1600.0,
+     "pp": 80.0,
+     "p": 82.95,
+     "mf": 85.27,
+     "f": 86.49,
+     "ff": 85.43,
+     "mf-pp": 5.27,
+     "ff-mf": 0.16,
+     "iowa_mf-pp": 5.35,
+     "iowa_ff-mf": 4.62
+    }
+   },
+   "median": {
+    "mf-pp": 5.5,
+    "ff-mf": 0.85
+   }
+  },
+  "dalmont_mid_roll": {
+   "notes": {
+    "E3": {
+     "speaks_from_pa": 1400.0,
+     "pp": 49.76,
+     "p": 72.24,
+     "mf": 76.76,
+     "f": 80.23,
+     "ff": 82.44,
+     "mf-pp": 27.0,
+     "ff-mf": 5.68,
+     "iowa_mf-pp": 32.05,
+     "iowa_ff-mf": 6.87
+    },
+    "A3": {
+     "speaks_from_pa": 1400.0,
+     "pp": 44.36,
+     "p": 74.55,
+     "mf": 78.82,
+     "f": 81.7,
+     "ff": 83.49,
+     "mf-pp": 34.46,
+     "ff-mf": 4.67,
+     "iowa_mf-pp": 16.23,
+     "iowa_ff-mf": 1.75
+    },
+    "D4": {
+     "speaks_from_pa": 1400.0,
+     "pp": 47.06,
+     "p": 76.05,
+     "mf": 80.21,
+     "f": 83.05,
+     "ff": 84.78,
+     "mf-pp": 33.15,
+     "ff-mf": 4.57,
+     "iowa_mf-pp": 12.55,
+     "iowa_ff-mf": 1.45
+    },
+    "G4": {
+     "speaks_from_pa": 1800.0,
+     "pp": 55.71,
+     "p": 78.09,
+     "mf": 82.64,
+     "f": 85.88,
+     "ff": 87.64,
+     "mf-pp": 26.93,
+     "ff-mf": 5.0,
+     "iowa_mf-pp": 8.56,
+     "iowa_ff-mf": 2.47
+    },
+    "B4": {
+     "speaks_from_pa": 1400.0,
+     "pp": null,
+     "p": 60.52,
+     "mf": 73.16,
+     "f": 75.98,
+     "ff": 67.68,
+     "ff-mf": -5.48,
+     "iowa_mf-pp": 15.09,
+     "iowa_ff-mf": -0.8
+    },
+    "D5": {
+     "speaks_from_pa": 1400.0,
+     "pp": null,
+     "p": 77.11,
+     "mf": 81.61,
+     "f": 84.59,
+     "ff": 86.47,
+     "ff-mf": 4.86,
+     "iowa_mf-pp": 10.89,
+     "iowa_ff-mf": 1.07
+    },
+    "G5": {
+     "speaks_from_pa": 2400.0,
+     "pp": null,
+     "p": 77.26,
+     "mf": 82.84,
+     "f": 86.24,
+     "ff": 88.41,
+     "ff-mf": 5.57,
+     "iowa_mf-pp": 10.09,
+     "iowa_ff-mf": 5.36
+    },
+    "A5": {
+     "speaks_from_pa": 2400.0,
+     "pp": null,
+     "p": 80.39,
+     "mf": 84.88,
+     "f": 87.73,
+     "ff": 89.52,
+     "ff-mf": 4.64,
+     "iowa_mf-pp": 5.35,
+     "iowa_ff-mf": 4.62
+    }
+   },
+   "median": {
+    "mf-pp": 30.07,
+    "ff-mf": 4.77
+   }
+  }
+ }
+}

@@ -33,10 +33,10 @@ NOTES = (50, 55, 60, 64, 67, 69, 72, 76, 79)  # concert: written E3 A3 D4 F#4 A4
 H = 12
 
 
-def model_tones(geo: cl.Geometry, vel: float) -> dict[int, ref.Tone]:
+def model_tones(geo: cl.Geometry, vel: float, law: str = "players") -> dict[int, ref.Tone]:
     out = {}
     for m in NOTES:
-        o = cl.blow(geo, m, seconds=0.6, vel=vel)
+        o = cl.blow(geo, m, seconds=0.6, vel=vel, law=law)
         y = o["radiated"][int(0.3 * air.FS_SIM) :]
         out[m] = ref.tone(y, air.FS_SIM, air.hz(m))
     return out
@@ -80,11 +80,13 @@ def main() -> None:
     for kv in args.set:
         k, v = kv.split("=")
         setattr(air, k, type(getattr(air, k))(float(v)))
-    if args.gamma is not None:
+    law = "players"
+    if args.gamma is not None:  # air.perform's own law at that gamma
         air.BREATH_GAMMA = (args.gamma, args.gamma)
+        law = "linear"
     geo = cl.tune(verbose=False)
     real = ref.reference_tones(args.dyn)
-    s = score(model_tones(geo, args.vel), real, not args.quiet)
+    s = score(model_tones(geo, args.vel, law), real, not args.quiet)
     print(json.dumps({"set": args.set, "gamma": args.gamma, "dyn": args.dyn} | s))
     if args.ab:
         write_ab(geo, args.dyn, args.vel)

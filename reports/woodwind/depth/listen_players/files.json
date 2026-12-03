@@ -1,0 +1,87 @@
+[
+ {
+  "file": "ours_legato_60_p.wav",
+  "order": [
+   [
+    "pv",
+    "ours_legato_60_p"
+   ],
+   [
+    "pv_now",
+    "ours_legato_60_p"
+   ]
+  ],
+  "lufs_in": [
+   -21.7,
+   -21.6
+  ]
+ },
+ {
+  "file": "ours_legato_60_f.wav",
+  "order": [
+   [
+    "pv",
+    "ours_legato_60_f"
+   ],
+   [
+    "pv_now",
+    "ours_legato_60_f"
+   ]
+  ],
+  "lufs_in": [
+   -21.6,
+   -21.6
+  ]
+ },
+ {
+  "file": "ours_portato_120_p.wav",
+  "order": [
+   [
+    "pv",
+    "ours_portato_120_p"
+   ],
+   [
+    "pv_now",
+    "ours_portato_120_p"
+   ]
+  ],
+  "lufs_in": [
+   -20.0,
+   -20.2
+  ]
+ },
+ {
+  "file": "ours_portato_120_f.wav",
+  "order": [
+   [
+    "pv",
+    "ours_portato_120_f"
+   ],
+   [
+    "pv_now",
+    "ours_portato_120_f"
+   ]
+  ],
+  "lufs_in": [
+   -20.1,
+   -20.2
+  ]
+ },
+ {
+  "file": "ours_staccato_60_p.wav",
+  "order": [
+   [
+    "pv",
+    "ours_staccato_60_p"
+   ],
+   [
+    "pv_now",
+    "ours_staccato_60_p"
+   ]
+  ],
+  "lufs_in": [
+   -22.1,
+   -21.9
+  ]
+ }
+]

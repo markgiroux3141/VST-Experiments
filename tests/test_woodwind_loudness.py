@@ -42,16 +42,33 @@ def test_a_low_notes_pp_is_about_eleven_db_under_its_mf_in_the_table():
 
 def test_the_breath_is_reshaped_only_where_the_laws_differ():
     ev = [air.Event(0.02, 60, True, 0.5), air.Event(0.3, 60, False)]
-    a = cl.perform(ev, 0.4, ideal=True)
+    a = cl.perform(ev, 0.4, ideal=True, law="level")
     b = cl.perform(ev, 0.4, ideal=True, law="linear")
     assert np.array_equal(a.mouth_pa, b.mouth_pa)
     ev = [air.Event(0.02, 60, True, 0.0), air.Event(0.3, 60, False)]
-    a = cl.perform(ev, 0.4, ideal=True)
+    a = cl.perform(ev, 0.4, ideal=True, law="level")
     b = cl.perform(ev, 0.4, ideal=True, law="linear")
     i = int(0.2 * air.FS_SIM)
     want = loudness.clarinet_gamma(60, 0.0) / loudness.linear_gamma(0.0)
     assert math.isclose(a.mouth_pa[i] / b.mouth_pa[i], want, rel_tol=1e-9)
     assert np.array_equal(a.tongue, b.tongue)
+
+
+def test_the_clarinets_law_blows_the_players_pascals_from_mf_up():
+    """clarinet.perform's default law (2026-12-03): loudness.PLAYERS_KPA from mf up, in pascals,
+    whatever the reed's p_M; below mf each note's level curve, which puts pp inside the players'
+    measured softest (2.1-2.9 kPa) and p near Pamies-Vila's 2.7 kPa."""
+    v, kpa = zip(*loudness.PLAYERS_KPA, strict=True)
+    for vel in (0.25, 0.6, 0.85):
+        ev = [air.Event(0.02, 60, True, vel), air.Event(0.3, 60, False)]
+        ctl = cl.perform(ev, 0.4, ideal=True, attack=False)
+        i = int(0.2 * air.FS_SIM)
+        assert abs(ctl.mouth_pa[i] / 1e3 - float(np.interp(vel, v, kpa))) < 0.02 * kpa[-1]
+    with cl.air_reed():
+        pp = [loudness.clarinet_players_gamma(m, 0.0) * cl.REED_P_M_PA for m in notes_in_table()]
+        p = [loudness.clarinet_players_gamma(m, 0.12) * cl.REED_P_M_PA for m in notes_in_table()]
+    assert 2100 < np.median(pp) < 2900
+    assert 2400 < np.median(p) < 3300
 
 
 def test_a_clarinet_pp_sounds_about_eleven_db_under_its_mf():

@@ -1,0 +1,42 @@
+{
+ "main": {
+  "p_m_pa": 4000.0,
+  "h0_mm": 0.4,
+  "flow_max_l_s": 0.1508576907055406,
+  "dp_at_max_over_p_m": 0.33334733801159033,
+  "shut_at_over_p_m": 1.0000375001302089,
+  "h_at_p_m_over_h0": 3.643358446934653e-05,
+  "flow_at_p_m_over_max": 9.465205064962916e-05,
+  "max_dev_from_closed_form": 9.465190839336495e-05
+ },
+ "measured_pm": {
+  "p_m_pa": 6030.0,
+  "h0_mm": 0.41,
+  "flow_max_l_s": 0.18985410032913613,
+  "dp_at_max_over_p_m": 0.33334733801159033,
+  "shut_at_over_p_m": 1.0000375001302089,
+  "h_at_p_m_over_h0": 3.643358447087356e-05,
+  "flow_at_p_m_over_max": 9.465205065359662e-05,
+  "max_dev_from_closed_form": 9.465190839690685e-05
+ },
+ "channel_8mm": {
+  "p_m_pa": 4000.0,
+  "h0_mm": 0.4,
+  "flow_max_l_s": 0.10093221189694676,
+  "dp_at_max_over_p_m": 0.28218674370397123,
+  "shut_at_over_p_m": 1.0000375001302089,
+  "h_at_p_m_over_h0": 3.643358446934653e-05,
+  "flow_at_p_m_over_max": 8.603191582036024e-13,
+  "max_dev_from_closed_form": 0.00011604497651941282
+ },
+ "curl_0.5": {
+  "p_m_pa": 4000.0,
+  "h0_mm": 0.4,
+  "flow_max_l_s": 0.1508576907055406,
+  "dp_at_max_over_p_m": 0.33334733801159033,
+  "shut_at_over_p_m": null,
+  "h_at_p_m_over_h0": 0.2808204714336886,
+  "flow_at_p_m_over_max": 0.7295531157841036,
+  "max_dev_from_closed_form": 0.7295528773773997
+ }
+}

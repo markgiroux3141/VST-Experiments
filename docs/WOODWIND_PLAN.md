@@ -1831,6 +1831,68 @@ breaks, each `open` / `fluct` / `rescue`, loudness-matched (`oboe_player_study.p
 - **(d) The player in the Rust loop** (renders; the Python reference is ~4 x slower than real time),
   only once the user has heard whether a listening player is worth it.
 
+**The user's verdict and labels (2026-12-03, after the listening set):** "the other ones will flip
+octave and stay there on the second note, but the rescue notices the flip and corrects the note. Very
+cool." And `low_held_f_reedlaw.wav` labelled note by note: A#3 "starts a semitone lower than it should
+and then hits the note"; C#4 (~4 s) "sounds like it's about to flip but then it stays in the correct
+register, but it's harsh"; D4 "completely flips to a higher octave"; the others fine. Set against the
+audit, and the audit recalibrated on them (`audit.py`'s constants say why):
+- **The ear hears the octave long before the odd harmonics are gone**: D4's sat 18-28 dB under the series
+  for its back half (the audit had needed -25: 60 ms "octave"). `ABSENT_DB` -25 -> **-15** up to A4
+  (`LOW_TOP_MIDI`; real low notes: 0.07 % of 11,656 frames under -15); above A4 the real oboe's odd
+  harmonics are weaker (URMP's E5 / A5 read 22 false breaks at -15), so -25 stays there (unlabelled).
+  Near-octave -15.5 low (real low notes' worst 5th percentile -14.8), -18 above. Now D4 reads 0.55 s on
+  its octave.
+- **A wrong start** is a fault of its own (`wrong_start`: the body's first frames over 50 c off the note's
+  own pitch for 100 ms or more): A#3 reads 0.16 s.
+- **"Harsh" is the tone, not the regime**: `law6`'s C#4 at f has its 6th and 8th harmonics (1.7 / 2.2
+  kHz) strongest, the 1.5-4 kHz band at -2.4 dB of the total against Iowa ff's -7.6 and the main oboe's
+  -7 (its 2.2 kHz reed); the odd harmonics dip only briefly to -12 ("about to flip"). Left to the tone
+  measure (`reference.tone`), not the audit.
+- **The player's ear** recalibrated to match (`LipListener.upper_margin` 0.02 -> 0.06 up to A4: hears the
+  octave on 98 % of frames under -15 dB, 0.13 % false calls on real low notes; 0.02 above A4).
+- After it (`oboe_audit_check.py`): Iowa 6 of 77 notes faulted, URMP 17 of 604 (one break each), the main
+  oboe's phrase renders 61 of 284, `law6`'s 36. **The player study's numbers above were measured with the
+  old thresholds and the old ear: rerun them first** (`oboe_player_study.py open`, `players`, `listen`).
+
+## The clarinet taken apart (2026-12-03, the user's idea: docs/CLARINET_DEPTH_PLAN.md)
+
+D0-D3 built (`varimu/woodwind/depth/`, `scripts/clarinet_depth.py`, `reports/woodwind/depth/README.md`,
+`tests/test_clarinet_depth.py`; nothing in the instrument changed). The reed alone is the elementary
+model exactly (its flow curve to 1e-4, its dynamics the 2nd-order oscillator within 0.2 dB, linear to the
+lay). **On a plain cylinder the reed does what the theory says**: the threshold at gamma 0.3832 against
+Taillard & Kergomard's 0.3829, a direct onset (as their criterion predicts here), the first register for
+damped reeds and a squeal for a bare one (Silva et al. 2008), the exact map's amplitude within 1 % once
+the walls' losses are made frequency-independent. So the coupling and the numerics aren't where the
+instrument goes wrong. Two findings: the model's p_M (4 kPa, 1.5 x a measured reed's) puts the
+threshold at 1.53 kPa, under real players' softest 2.1-2.9 kPa (a measured reed: 2.37); and the old
+reed (q_r 0.38) squeaks on the cylinder once its harmonics are less damped, the break's squeak with no
+holes or keys. On the clarinet (D0) the chalumeau starts at gamma 0.384, the clarion at 0.43-0.44, all
+direct. The user's ear: the main reed on the cylinder "very natural", the massless reed the most
+synthetic, the squeaks real. Open: Dalmont 2003 / Dalmont & Frappé 2007 (fetched into
+`cache/woodwind/sources/clarinet/`), then the measured p_M as an option.
+
+Second session (same day; CLARINET_DEPTH_PLAN.md "Status (2026-12-03, second session)"): step 1, Pàmies-Vilà
+et al. 2018's melody played and read as they read real players (`depth/articulation.py`, `clarinet_depth.py
+pv`): at players' fast forte (4.1-4.2 kPa) the main clarinet is silent (past p_M 4 kPa), our breath law is
+40-45 % under players', the mouthpiece swings ~1 x the mouth pressure against their 0.64, portato attacks are
+2-3 x fast, the sound outlasts the tongue's touch 2 x. Step 2, Dalmont 2003's middle embouchure as an option
+(`depth/embouchure.py`: H0 0.6 mm, p_M 6 kPa): everything speaks at players' pressures, the cylinder starts at
+2.23 kPa (players' softest), the tone a dynamic brighter per velocity; the swing stays ~1 x (the elementary
+characteristic's). The user's ear: the embouchure and the breath (matched pairs) "barely a difference"; the
+clarinet stays as it is. Step 3, **the reed rolling onto the lay** (`air.REED_ROLL`, off by default, in `air.py` and
+`woodwind.rs`; fitted to Dalmont 2003's Fig. 8, digitized from the PDF's paths): the reed alone opens as measured
+(0.118 mm at p_M against 0.117; the flow through it an independent match), the cylinder's threshold unchanged with
+beating postponed to gamma ~0.85, and on the clarinet the players' pressures now span Iowa's dynamics (2.8 kPa 6.45
+dB from Iowa mf, 4.0 kPa 4.28 from Iowa ff; off, 12.5 / 8.9: saturated bright). Waiting for the user's ear
+(`reports/woodwind/depth/listen_step3/`). The user: "much better although darker", its f soft. **Folded in, the
+clarinet's since 2026-12-03** (CLARINET_DEPTH_PLAN.md "Folding the roll in"): Dalmont's embouchure
+(`clarinet.EMBOUCHURE`, p_M 6 kPa) with the roll, and the breath in players' pascals (`clarinet.perform`'s law
+"players", `loudness.PLAYERS_KPA`: mf 3.3, f 4.0, ff 4.6 kPa; below mf each note's level curve, its floor clean by the
+audit); `config/woodwind/clarinet_loudness.json` re-measured. Every note pp-ff: 1 of 165 faulted (written B4 pp);
+pp lands at 2.37 kPa and p at 2.60, inside the players' measurements; the bench 446 / 9 / 1; tone 5.54 dB from Iowa mf
+(7.41 before). The user: "miles ahead ... sounds really good", one squeak (the E4): adopted.
+
 ## Queued (the user's, 2026-11-29)
 
 The flute is its own plan since 2026-12-01: [FLUTE_PLAN.md](FLUTE_PLAN.md) (`jet.py`, `flute.py`).

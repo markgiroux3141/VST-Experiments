@@ -61,6 +61,12 @@ pub struct SingleReed {
     pub damping: f64,
     pub gflow: f64,
     pub h_curl: f64,
+    /// The reed rolling onto the lay (`air.REED_ROLL`): below the opening `h_roll` (m) an extra
+    /// acceleration `roll` ((h_roll - h) / opening_m)^2; absent or 0: off.
+    #[serde(default)]
+    pub h_roll: f64,
+    #[serde(default)]
+    pub roll: f64,
     pub visc: f64,
     pub swept_m2: f64,
     pub tract: Option<TractModel>,
@@ -357,6 +363,10 @@ pub fn run_single(r: &SingleReed, mouth: &[f64], tongue: &[f64], area: &[f64]) -
             let d = (r.h_curl - shut) / r.h_curl;
             force += r.w2_lay * r.h_curl * d * d * d / 3.0;
             g += r.g_lay * d;
+        }
+        if r.h_roll > 0.0 && shut < r.h_roll {
+            let d = (r.h_roll - shut) / r.opening_m;
+            force += r.roll * d * d;
         }
         if tg > 0.0 {
             force -= tg * r.w2_lay * shut;

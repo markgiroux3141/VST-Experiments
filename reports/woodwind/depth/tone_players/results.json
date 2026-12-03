@@ -1,0 +1,146 @@
+{
+ "main_g0.7": {
+  "gamma": 0.7,
+  "mouth_pa": 2800,
+  "mf": {
+   "harmonics_rms_db": 15.14,
+   "bands_rms_db": 12.53,
+   "bands_mean_diff_db": [
+    -0.2,
+    6.4,
+    17.1,
+    15.9
+   ]
+  },
+  "ff": {
+   "harmonics_rms_db": 10.81,
+   "bands_rms_db": 8.46,
+   "bands_mean_diff_db": [
+    -0.1,
+    1.5,
+    10.9,
+    11.2
+   ]
+  }
+ },
+ "main_g0.85": {
+  "gamma": 0.85,
+  "mouth_pa": 3400,
+  "mf": {
+   "harmonics_rms_db": 15.24,
+   "bands_rms_db": 12.88,
+   "bands_mean_diff_db": [
+    -0.1,
+    5.5,
+    17.8,
+    16.7
+   ]
+  },
+  "ff": {
+   "harmonics_rms_db": 10.78,
+   "bands_rms_db": 8.85,
+   "bands_mean_diff_db": [
+    -0.0,
+    0.6,
+    11.6,
+    12.0
+   ]
+  }
+ },
+ "main_g1.0": {
+  "gamma": 1.0,
+  "mouth_pa": 4000,
+  "mf": {
+   "harmonics_rms_db": 14.79,
+   "bands_rms_db": 12.74,
+   "bands_mean_diff_db": [
+    -0.1,
+    4.5,
+    17.7,
+    16.5
+   ]
+  },
+  "ff": {
+   "harmonics_rms_db": 10.68,
+   "bands_rms_db": 8.85,
+   "bands_mean_diff_db": [
+    0.0,
+    -0.4,
+    11.5,
+    11.8
+   ]
+  }
+ },
+ "main_roll_g0.7": {
+  "gamma": 0.7,
+  "mouth_pa": 2800,
+  "mf": {
+   "harmonics_rms_db": 8.42,
+   "bands_rms_db": 6.45,
+   "bands_mean_diff_db": [
+    -0.0,
+    3.0,
+    1.7,
+    -7.8
+   ]
+  },
+  "ff": {
+   "harmonics_rms_db": 8.97,
+   "bands_rms_db": 7.92,
+   "bands_mean_diff_db": [
+    0.1,
+    -1.9,
+    -4.5,
+    -12.5
+   ]
+  }
+ },
+ "main_roll_g0.85": {
+  "gamma": 0.85,
+  "mouth_pa": 3400,
+  "mf": {
+   "harmonics_rms_db": 9.8,
+   "bands_rms_db": 7.13,
+   "bands_mean_diff_db": [
+    -0.1,
+    4.7,
+    7.1,
+    -2.7
+   ]
+  },
+  "ff": {
+   "harmonics_rms_db": 8.43,
+   "bands_rms_db": 6.5,
+   "bands_mean_diff_db": [
+    0.0,
+    -0.2,
+    0.9,
+    -7.3
+   ]
+  }
+ },
+ "main_roll_g1.0": {
+  "gamma": 1.0,
+  "mouth_pa": 4000,
+  "mf": {
+   "harmonics_rms_db": 11.64,
+   "bands_rms_db": 7.71,
+   "bands_mean_diff_db": [
+    -0.1,
+    5.0,
+    10.4,
+    4.4
+   ]
+  },
+  "ff": {
+   "harmonics_rms_db": 8.36,
+   "bands_rms_db": 4.28,
+   "bands_mean_diff_db": [
+    0.0,
+    0.1,
+    4.2,
+    -0.3
+   ]
+  }
+ }
+}

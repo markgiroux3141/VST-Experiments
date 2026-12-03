@@ -1,0 +1,19 @@
+device: "clarinet reed on a Vandoren B40 mouthpiece (Plasticover No. 3, H0 0.6 mm)"
+curve: "Fig. 8: (a) volume flow U, (b) reed opening H, against the pressure difference dP"
+document: "Nonlinear characteristics of single-reed instruments: quasistatic volume flow and reed
+  opening measurements (J. Acoust. Soc. Am. 114(4), 2253-2262, 2003; HAL hal-00474990,
+  author version)"
+publisher: "Dalmont, Gilbert, Ollivier (Laboratoire d'Acoustique de l'Universite du Maine)"
+date: 2003
+figure: "Fig. 8 (author version p. 39)"
+scan_source: "web: https://hal.science/hal-00474990 (fetched by the user; local copy
+  cache/woodwind/sources/clarinet/, sha256 096459e52097ad1c517654cc981f4a93c901dfea95ff6bf2588e3e1d6052b7f3)"
+digitized_with: "scripts/digitize_dalmont_2003.py (the PDF's vector paths, pymupdf)"
+digitized_by: "Claude (Opus 5.5)"
+digitized_on: 2026-12-03
+axis_calibration: "tick-label centres, a straight-line fit per axis"
+estimated_error: "the paths are the plotted data: ~0.1 mbar, ~1 cm^3/s, ~0.003 mm (label centring)"
+files: [dalmont_2003_fig8.csv]
+notes: "branch a: the curve the paper's dashed elementary model (P_M 73 mbar) follows to ~40 mbar;
+  b: the other (rising / falling pressure, unlabelled). Columns: branch, quantity (U m^3/s, H m),
+  dp_pa, value_si; 1 mbar steps, the median of each path's points within +-0.5 mbar."
