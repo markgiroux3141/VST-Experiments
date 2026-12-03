@@ -2972,6 +2972,62 @@ Kreisler's 78s keep little above 4 kHz). But a real violinist's slides burst abo
 2-3 dB over his own plain changes (the model's 1.3-3.5), at a third of the model's speed. **Closed, nothing changed** (the
 user's call): the model's slide burst is within a real violin's.
 
+## The bow's place along the stick (2026-12-02, twenty-fourth session; measured, nothing to build)
+
+The handoff's guess was that the bow's place (frog to tip) is what makes a bowing plan's directions audible. **Measured
+first.** Schoonderwaldt's thesis (2009, kth.diva-portal.org diva2:133385, now cached in
+`cache/violin/sources/schoonderwaldt/`), its Fig. 2.19 read from the page: in full-bow whole notes at f / mf / pp the bow
+force stays nearly constant along the stroke (f ~0.6-0.9 N, no fade toward the tip): the player compensates for the bow's
+weight; his tilt rises toward the frog (and at pp). **The CNSM soloist** (`scripts/violin_bow_place.py cnsm` ->
+`reports/violin/bow_place/cnsm.json`; Phase 1 takes, his place on the hair per 120 Hz frame, the audio 0.18 s behind the
+markers as session 22 found: per take that lag runs to its search's ends on long notes): within held stretches of a note
+(each note's mean removed, bow speed and bow-bridge distance regressed out), level and brightness (above 2 kHz re 0.4-1.25
+kHz) against place: the slopes disagree in sign between excerpts (level per unit place +0.6 / -10.5 / -1.3 / +2.3 / -5.1 /
++2.1 dB, Scale / Bach / Tchaikovsky / Mozart / Glazunov / Sibelius; brightness +6.6 / -11.1 / -5.0 / -4.0 / -3.5 / +0.7),
+over the ±0.15-0.27 of the hair a note spans. Split by the bow's direction they mostly flip sign (down-bows quieter and darker
+toward the tip, up-bows toward the frog): a taper over each stroke's time (~0.5-1.5 dB over a note), not the place. His bow
+changes at the frog and at the tip dip alike (-4.6 to -9.3 dB at both ends) and burst above 3 kHz within 1.5 dB.
+
+**Nothing built:** a good player's sound doesn't change with the bow's place (he compensates the weight, tilts at the frog),
+and the model, its contact fixed at the middle (`HAIR_PLACE_M`, the hair's stiffness E A (1 / x + 1 / (L - x)) there),
+already sounds so; building the place's physics without the compensation would add a brightness change the player doesn't
+have. Left as a note: the stroke's taper (a playing habit, small).
+
+## The weak-tone noise, probed again (2026-12-02, twenty-fourth session; nothing adopted)
+
+The user's ask: iron out the small timbre details if they will go. The real violinist's ponticello and harmonics are noisier
+between their harmonics than his ordinary notes ("The bow's noise"); the model's are not. **Today's gap**
+(`violin_articulations.py notes --kinds normal ponticello natural --seeds 1 2`, `violin_bownoise.py dirs`; the noise between
+the harmonics re the same player's ordinary notes, per octave, medians over the pairs; `reports/violin/bownoise/s24_*.json`):
+
+| | 250 | 500 | 1k | 2k | 4k Hz |
+|---|---|---|---|---|---|
+| ponticello, the violinist | +21.2 | +17.2 | +14.1 | +13.7 | +6.5 dB |
+| ponticello, the model | +9.5 | +1.7 | -2.1 | -5.1 | -9.9 |
+| with torsion (`violin.TORSION_ON`) | +8.5 | +1.9 | -1.3 | -4.2 | -7.0 |
+| with the second polarization (`violin.VERTICAL_C` 0.2) | +9.2 | +1.8 | -2.3 | -4.9 | -9.7 |
+| harmonics, the violinist | | | +11.7 | +12.2 | +2.6 |
+| harmonics, the model | | -2.7 | +2.9 | +5.0 | +1.9 |
+| with torsion | | -4.9 | -5.5 | -0.2 | -7.7 (12 of 24 pairs) |
+| with the second polarization | | -3.0 | +2.8 | +5.4 | +1.9 |
+
+The ribbon at 8 contact points (`violin.RIBBON_POINTS`) came out identical to 4: the string's grid already caps the 10 mm
+ribbon below 4 points (`engine`: `min(max_points, width / (2 h) + 1)`), so a finer contact needs a finer string grid. None
+of the three closes a 10-20 dB gap; with the bounce, the stick's and the hair's modes and the rosin's hiss ruled out before,
+what remains is new physics (a finer grid with the hairs slipping apart, Pitteroff & Woodhouse's partial slipping), not
+detail work. `RIBBON_POINTS` and `VERTICAL_C` stay as study options, off (every take bit for bit). **The tremolo's darkness**
+lost its last lead (no tip effect in the soloist's sound, "The bow's place along the stick"); **spiccato's landing** stays
+parked (the user's, session 18). All three go to the last pass.
+
+## The command line's defaults (2026-12-02, twenty-fourth session; the user's)
+
+`violin_meditation.py` and `violin_air.py` now default to what the takes the user liked used: Elman's timing rules
+(`--timing-rules elman_1919`; the Méditation without the random part, `--timing-noise none`; the Air with white jitter, as
+`air_rules_white`), the bowing plan (`--bowing plan`), the note-by-note fingering and the score's slides (as before); the
+Méditation's default bars 3-21 (was 3-15). `--timing-rules none` is the phrase arch, `--bowing none` start down and
+alternate. The module's `BOWING` stays False: the other pieces' scripts (Bach, Vivaldi, the double stops) calling `play`
+keep their own bowing.
+
 ## Mozart K. 219 and Kreisler's Méditation (2026-12-02, twenty-fourth session; waiting)
 
 **K. 219:** IMSLP #00873 wasn't in `cache/violin/sources/cnsm_scores/` (nor in main's cache or Downloads); skipped this
@@ -3049,7 +3105,8 @@ rule.
   a piece without slurred runs (the Air), bar 20's double ending (rall. + final), the phrase level beyond the rall. (Elman's
   fast climax is only "louder is faster"), breaths at group ends (neither player's groups show one).
 - Bowing (VN5d, session 22): directions planned and followed, but the bow's place along the stick is fixed at its middle,
-  so frog and tip, a down-bow's natural decay and a hook's stop aren't heard; a slur longer than the bow is divided
+  so frog and tip, a down-bow's natural decay and a hook's stop aren't heard (session 24: a good player's sound doesn't
+  change with the place either, "The bow's place along the stick"); a slur longer than the bow is divided
   at a downbeat since session 23 ("The divided slur"; one division to fit on), the soloist's second hook and his up-bow
   downbeat in bar 28 aren't planned.
 
@@ -3098,6 +3155,11 @@ Listen for: the cadence's chords (attacks settle faster now), the spiccato and s
 phrase and open strings (unchanged physics since session 17's pluck fixes: a check that nothing drifted).
 
 **The user's verdict (2026-12-02):** the double stops, spiccato and staccato "all sound better".
+
+After the commit (`e0e8abb`): the Air on the new defaults, `reports/violin/air/air_defaults.wav` (Elman's timing rules with
+white jitter, the bowing plan, the note-by-note fingering, no slides): 96 % Helmholtz, 92 % settled within 90 ms, nothing over
++6.7 dB above 3 kHz; A/B with `air_rules_white.wav` (session 21's, alternating bows, an older instrument). The Méditation on its
+defaults is `reports/violin/slides/meditation_slides_elman.wav` (the same settings).
 
 ## Status
 
@@ -3271,3 +3333,9 @@ real violinist"). K. 219 skipped (the scan wasn't there, the user's call); Kreis
 user fetches it: "Mozart K. 219 and Kreisler's Méditation"). The stale double stops', spiccato and pizz takes re-rendered; Winter's
 double-stop tremolo's E voices -10 points traced to session 18's per-string force against session 22's fingering, nothing changed
 ("Takes (2026-12-02, twenty-fourth session)"). Tests 143 (2 in `test_violin_fingering.py`).
+After the commit (`e0e8abb`, the user's OK), the user's last round: **the bow's place** measured on Schoonderwaldt's force
+traces and the CNSM soloist's sound: no place effect a good player lets through (a stroke's taper in time instead), nothing to
+build ("The bow's place along the stick"); **the weak-tone noise** probed with torsion, the second polarization and a finer
+ribbon: none closes its 10-20 dB ("The weak-tone noise, probed again"); **the defaults** set to the user's ("The command
+line's defaults"). The user's verdict: the violin is complete enough; the rest is a last pass once more instruments are done.
+The merge into main waits for the user's word.

@@ -52,7 +52,11 @@ twenty-fourth (the user's slide picks, the slide's burst closed, stale takes re-
   `scripts/violin_glide_flare.py portamento [--takes STEM ...]` (`changes`: at each leap between connected notes the
   harmonic-sum glide, a slide >= 60 ms 25-75 %, the HF excess over it; the CNSM soloist's Glazunov / Sibelius by default) ->
   `reports/violin/glide_flare/portamento_{reference,takes}.json`. The double stops', spiccato and pizz takes re-rendered (old in
-  each folder's `before_s24/`). Tests 2 more in `tests/test_violin_fingering.py`.
+  each folder's `before_s24/`). Tests 2 more in `tests/test_violin_fingering.py`. After the commit: `scripts/violin_bow_place.py
+  cnsm` (the soloist's level / brightness against his place on the hair, his bow changes at frog and tip) ->
+  `reports/violin/bow_place/cnsm.json`; `violin.RIBBON_POINTS` / `VERTICAL_C` (study options, off); `violin_meditation.py` /
+  `violin_air.py` defaults: `--timing-rules elman_1919`, `--bowing plan` (`TIMING_RULES`, `TIMING_NOISE`, `BOWING_PLAN`;
+  the Méditation's bars 3-21); Schoonderwaldt's thesis cached in `cache/violin/sources/schoonderwaldt/`.
 - **Session 23 (slides from the score, the G5 flare, bar 20, the divided slur):** the score's `port` / `noport` marks and
   `Piece.slides` passages (`score.with_marks`, `Schedule.slides`); `fingering.wants_slide` / `can_slide` (the hand moving
   the interval's way) / `repair` / `greedy` (the note-by-note fingering read from a first pass of `perform` and repaired
@@ -433,31 +437,31 @@ fixed in every take (a shift down a string sliding into the fingers behind; bar 
 divided slur", "Mozart K. 219 bars 40-45", "Winter's tremolo burst"): score marks for slides built and auditioned; the G5
 flare is the slide's speed, not G5; bar 20's double count fixed; the bowing plan divides a slur longer than the bow.
 
-**Session 24** (docs/VIOLIN_PLAN.md "The user's slide picks", "The slide's burst against a real violinist", "Mozart K. 219
-and Kreisler's Méditation"): the user kept Elman's eight slides (the Méditation's default now, the Air none); a real
-violinist's slides burst above 3 kHz as much as the model's (closed, nothing changed); the stale takes re-rendered.
+**Session 24** (docs/VIOLIN_PLAN.md "The user's slide picks", "The slide's burst against a real violinist", "The bow's
+place along the stick", "The weak-tone noise, probed again", "The command line's defaults", "Mozart K. 219 and Kreisler's
+Méditation"): the user kept Elman's eight slides (the Méditation's default, the Air none); a real violinist's slides burst
+above 3 kHz as much as the model's (closed); the stale takes re-rendered ("all sound better", the user); committed
+`e0e8abb`; then the bow's place measured (a good player's sound doesn't change with it: nothing to build), the weak-tone
+noise probed with torsion, the second polarization and a finer ribbon (none closes its 10-20 dB), the scripts' defaults set
+to the user's (Elman's timing rules, the bowing plan). **The user's verdict: the violin is complete enough; the rest is a
+last pass once more instruments are done.**
 
-1. **Mozart K. 219 bars 40-45** (VN5b item 5): waits for IMSLP #00873 (Mozarts Werke Serie XII, Rudorff 1877) in
-   `cache/violin/sources/cnsm_scores/` (the user fetches it; it wasn't there in session 24). Then type bars 40-45 of the solo
-   from it (render, crop, read heads; check against the soloist's tracked notes, `reports/violin/vibrato_rules/notes.json`,
-   excerpt "Mozart"), add it to `violin_rubato_cnsm.py`'s `EXCERPTS`, align his 9 takes (`align`, checked against the
-   tracker), `analyse`, fit a rule for pieces without slurred runs (held out on the Bach or the Tchaikovsky), then
-   `violin_fingering.py cnsm` / `violin_bowing.py cnsm` on it (the planner 0.81 / 0.86 on the others; the bowing plan with
-   `divide_slurs` and `INNER_DOWNBEAT`).
-2. **Where a romantic player slides** (VN5c): Kreisler's Méditation (Victor 74182, 1916-01-14, FAU rsa.fau.edu/album/5383;
-   1910 take album/4820). Fetching the player's track list by script was refused in session 24: the user saves the audio into
-   `real instrument samples/Kreisler 1916 Meditation/`. Then align it as Elman's (`violin_elman.py align`, the transfer's
-   speed from its tuning), read his slides (`slides`), compare the two players' places, and only then write a rule (the score
-   now carries Elman's eight as `PORTS`).
-3. **The last note's lift** (bursts at -71 to -83 dB after the bow leaves): for the user's ear first. (The re-rendered
-   double stops, spiccato and staccato "all sound better", the user, session 24.)
-4. **VN5d, the bowing plan's leftovers:** the soloist's second hook (Tchaikovsky bar 27) and his up-bow downbeat before a
-   long down-bow (bar 28); the bow's place along the stick (frog / tip) is what makes directions audible (a physics item,
-   the user's call).
-5. **Repertoire:** the rest of the Preludio (bars 29-138); more of the Méditation (bars 22 on); more of Winter; Paganini's
-   Caprice 24, variation 9. A new piece's slides: render `--slides all` as candidates, the user picks, write `PORTS`.
-6. **Radiation and room:** docs/VIOLIN_PLAN.md "The listener" (L1-L3); build only on the user's go.
-7. **Live play: parked (the user, 2026-12-02).** No Rust port until the user chooses.
+1. **Merge into main: waits for the user's word** (docs/ORCHESTRA_REPO_PLAN.md OS0: "merge the violin"); with the session on
+   main paused, the ~796 line-ending files left out.
+2. **The last pass** (after more instruments; nothing here is essential):
+   - Mozart K. 219 bars 40-45 (IMSLP #00873 into `cache/violin/sources/cnsm_scores/`, the user fetches it): type the solo,
+     check it on the soloist's tracked notes, align his 9 takes, a timing rule for pieces without slurred runs (held out on
+     the Bach or the Tchaikovsky), the fingering planner and the bowing plan tested on it;
+   - Kreisler's 1916 Méditation (FAU album/5383; the user saves the audio into `real instrument samples/Kreisler 1916
+     Meditation/`): align as Elman's, compare the two players' slides before any rule;
+   - the weak-tone noise (ponticello, harmonics 10-20 dB too clean: a finer string grid with the hairs slipping apart is
+     what's left), the tremolo's darkness, spiccato's landing (parked);
+   - the stroke's taper over its time (~0.5-1.5 dB, the soloist's), the last note's lift (for the ear), the bowing plan's
+     two Tchaikovsky leftovers;
+   - repertoire (the Preludio's rest, the Méditation from bar 22, Winter, Paganini 24 var. 9; a new piece's slides:
+     `--slides all` candidates, the user picks, `PORTS`);
+   - the listener in a room (docs/VIOLIN_PLAN.md "The listener"), with the other instruments, in the shared room engine.
+3. **Live play: parked** (the user, 2026-12-02). No Rust port until the user chooses.
 
 Options still open (not blocking; ask when they matter): the timing rules, the bowing plan and `--fingering` as defaults
 (the README takes used `--timing-rules elman_1919 --bowing plan`; the script's defaults are still the arch and alternation), the vibrato style's default depth (0.69 of Elman), Elman's widening

@@ -109,6 +109,11 @@ BOW_WIDTH_M = 0.0
 # The bow's contact (VN4, docs/VIOLIN_PLAN.md; ``engine.BowModel``): the ribbon across S08's
 # 10 mm, the hair's stiffness along the bowing direction, thermal friction.
 RIBBON_WIDTH_M = 0.010  # S08
+# Study options for the weak-tone bow noise (session 24, docs/VIOLIN_PLAN.md "The weak-tone noise,
+# probed again"), off: the ribbon's contact points (``engine.BowModel.max_points``, 4 the default)
+# and the second polarization's coupling c (``engine.simulate(vertical=)``, None: one polarization)
+RIBBON_POINTS = 4
+VERTICAL_C: float | None = None
 # The ribbon's longitudinal stiffness at the bow's middle, E A (1 / L1 + 1 / L2): provisional,
 # model knowledge (~160 horse hairs of ~0.18 mm, E ~5 GPa, 0.65 m of hair: E A ~2e4 N; halves
 # of 0.325 m), the stick's flexibility in the bowing direction neglected.
@@ -192,6 +197,7 @@ def bow_model(kind: str = "point", speed_m_s: float | None = None) -> en.BowMode
             rosin_slip_exp=ROSIN_SLIP_EXP,
             hair_waves=hair_waves() if HAIR_WAVES else None,
             flight_cool=FLIGHT_COOL,
+            max_points=int(RIBBON_POINTS),
         )
     raise ValueError(kind)
 
@@ -385,6 +391,7 @@ def simulate(
         bow_model=bow_model(BOW if bow is None else bow, bowing_speed(ctl)),
         pluck=PLUCK if ctl.pluck_string is not None else None,
         stick=en.Stick(STICK_MODES_HZ, STICK_Q, STICK_GAIN_PER_N) if STICK_GAIN_PER_N else None,
+        **({} if VERTICAL_C is None else {"vertical": VERTICAL_C}),
     )
 
 

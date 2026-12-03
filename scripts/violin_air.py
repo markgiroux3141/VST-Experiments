@@ -121,12 +121,12 @@ def main() -> None:
     ap.add_argument("--out", default=str(OUT))
     ap.add_argument(
         "--timing-rules",
-        default=None,
+        default="elman_1919",
         help="VN5b: the timing rules in this style (elman_1919, kth_defaults) in place of the arch "
         "and the last bar's ritardando (the rules' final ritardando instead)",
     )
     ap.add_argument("--rubato-amount", type=float, default=None, help="the rules' amount")
-    ap.add_argument("--timing-noise", default="style", help="style | white | none")
+    ap.add_argument("--timing-noise", default="white", help="style | white (the default) | none")
     ap.add_argument(
         "--fingering",
         default=None,
@@ -134,7 +134,7 @@ def main() -> None:
         "planned fingering) | elman_1919 (planned, with Elman's slides)",
     )
     ap.add_argument(
-        "--bowing", default="none", help="VN5d: plan (the bowing plan's directions) | none"
+        "--bowing", default="plan", help="VN5d: plan (the bowing plan's directions) | none"
     )
     vm.add_slide_args(ap)
     args = ap.parse_args()
@@ -159,7 +159,7 @@ def main() -> None:
         {"a": (1, 6), "b": (8, 19)},
     )
     trules = None
-    if args.timing_rules:
+    if args.timing_rules and args.timing_rules != "none":
         pc.rall = {}  # the edition marks none: the rules' final ritardando ends the piece
         trules = vm.rules_timing(
             pc,

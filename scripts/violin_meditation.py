@@ -241,6 +241,12 @@ SLIDE_SETS = {
 # score by ``piece`` as the Air writes its TRILLS; a ``--slide`` / ``--no-slide`` on the same note
 # wins, ``--slides none`` plays none
 PORTS = {bk: "port" for bk in SLIDE_SETS["elman"]}
+# The command line's defaults (session 24, the user's: what the takes they liked used): Elman's
+# timing rules without a random part (the Méditation's takes since session 23), the bowing plan's
+# directions (the module's BOWING stays False, so other pieces calling ``play`` keep alternating)
+TIMING_RULES = "elman_1919"
+TIMING_NOISE = "none"
+BOWING_PLAN = True
 SWELL_MIN_S = 0.9
 # the passage's tonic per bar for the timing rules' melodic charge (provisional: read from the
 # violin's arpeggios; the piano's harmony isn't transcribed): D major to bar 14, B (V of E minor)
@@ -740,7 +746,7 @@ def main() -> None:
 
     ap = argparse.ArgumentParser()
     ap.add_argument("--seed", type=int, default=1)
-    ap.add_argument("--bars", type=int, nargs=2, default=(3, 15))
+    ap.add_argument("--bars", type=int, nargs=2, default=(3, 21))
     ap.add_argument("--name", default="meditation")
     ap.add_argument("--finger-k", type=float, default=0.0, help="the stop's stiffness (a study)")
     ap.add_argument("--set", nargs="*", default=[], help="player constants NAME=VALUE (a study)")
@@ -750,11 +756,12 @@ def main() -> None:
     ap.add_argument("--timing", default=None, help="a recording's timing (elman_1919)")
     ap.add_argument(
         "--timing-rules",
-        default=None,
-        help="VN5b: the timing rules in this style (elman_1919, kth_defaults) in place of the arch",
+        default=TIMING_RULES,
+        help="VN5b: the timing rules in this style (elman_1919, the default; kth_defaults), or "
+        "none (the phrase arch)",
     )
     ap.add_argument("--rubato-amount", type=float, default=None, help="the rules' amount")
-    ap.add_argument("--timing-noise", default="style", help="style | white | none")
+    ap.add_argument("--timing-noise", default=TIMING_NOISE, help="style | white | none")
     ap.add_argument(
         "--vibrato",
         default="rules",
@@ -779,7 +786,10 @@ def main() -> None:
         "planned fingering) | elman_1919 (planned, with Elman's slides)",
     )
     ap.add_argument(
-        "--bowing", default="none", help="VN5d: plan (the bowing plan's directions) | none"
+        "--bowing",
+        default="plan" if BOWING_PLAN else "none",
+        help="VN5d: plan (the bowing plan's directions, the default) | none (start down, "
+        "alternate)",
     )
     add_slide_args(ap)
     ap.add_argument("--out", default=str(OUT))
@@ -805,7 +815,7 @@ def main() -> None:
         vn.FINGER = dataclasses.replace(vn.FINGER, k_n_m=args.finger_k)
     pc = piece(args.timing, args.vibrato if per_note else None)
     trules = None
-    if args.timing_rules:
+    if args.timing_rules and args.timing_rules != "none":
         trules = rules_timing(
             pc,
             tuple(args.bars),
