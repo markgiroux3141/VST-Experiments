@@ -3338,4 +3338,4 @@ traces and the CNSM soloist's sound: no place effect a good player lets through 
 build ("The bow's place along the stick"); **the weak-tone noise** probed with torsion, the second polarization and a finer
 ribbon: none closes its 10-20 dB ("The weak-tone noise, probed again"); **the defaults** set to the user's ("The command
 line's defaults"). The user's verdict: the violin is complete enough; the rest is a last pass once more instruments are done.
-The merge into main waits for the user's word.
+Merged into main the same day (`193d7d9`, the user's word); the worktree and its branch removed.

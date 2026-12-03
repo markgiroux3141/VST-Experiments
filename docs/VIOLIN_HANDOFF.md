@@ -6,12 +6,11 @@ twenty-fourth (the user's slide picks, the slide's burst closed, stale takes re-
 
 ## Where things are
 
-- **Worktree:** `d:\Claude Code Projects\VST-Experiments-violin`, branch `violin`. A separate
-  session works on `main` in `d:\Claude Code Projects\VST Experiments`: don't touch it.
-- **Nothing from sessions 2-5 is committed.** About 796 files in the worktree differ from git
-  only by line endings (an earlier CRLF fix); never commit those. Commit only the violin files
-  (`varimu/violin/`, `scripts/violin_*.py`, `tests/test_violin*.py`, `docs/VIOLIN_PLAN.md`,
-  `docs/VIOLIN_HANDOFF.md`, `config/violin/`), and only after asking the user.
+- **Where:** on `main` since 2026-12-02 (the merge `193d7d9`); the worktree `VST-Experiments-violin` and its branch
+  `violin` are removed, their ignored takes (`reports/violin/**/*.wav`, `*.npz`) and `cache/violin/` copied into main.
+  Other sessions work on `main` too: commit only the violin files (`varimu/violin/`, `scripts/violin_*.py`,
+  `tests/test_violin*.py`, `docs/VIOLIN_PLAN.md`, `docs/VIOLIN_HANDOFF.md`, `config/violin/`, `reports/violin/`), and only
+  after asking the user.
 - **Code:** offline Python, `varimu/violin/` (outside the render cache key):
   - `fd.py`: Bilbao FD stiff strings (`DECAY_NEPERS` 3 ln 10 since the eighth session: the T60s
     were half their sources' before);
@@ -446,8 +445,7 @@ noise probed with torsion, the second polarization and a finer ribbon (none clos
 to the user's (Elman's timing rules, the bowing plan). **The user's verdict: the violin is complete enough; the rest is a
 last pass once more instruments are done.**
 
-1. **Merge into main: waits for the user's word** (docs/ORCHESTRA_REPO_PLAN.md OS0: "merge the violin"); with the session on
-   main paused, the ~796 line-ending files left out.
+1. **Merged into main** (2026-12-02, `193d7d9`; docs/ORCHESTRA_REPO_PLAN.md OS0's "merge the violin"); the worktree removed.
 2. **The last pass** (after more instruments; nothing here is essential):
    - Mozart K. 219 bars 40-45 (IMSLP #00873 into `cache/violin/sources/cnsm_scores/`, the user fetches it): type the solo,
      check it on the soloist's tracked notes, align his 9 takes, a timing rule for pieces without slurred runs (held out on
