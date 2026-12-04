@@ -553,6 +553,11 @@ WOODWIND_PLAN.md "The reeds' fixes"), **adopted by the user the same day**:
   Editing `air.py` re-keys the oboe design's caches (some re-fit on next use).
 URMP's clarinet and oboe parts (separately recorded players in pieces, note annotations) are in
 `real instrument samples/URMP_woodwinds/` (README; from `DataDryad/Dataset.tar.gz`).
+Tuning on regimes, not renders ([docs/DIFFERENTIABLE_TUNING_PLAN.md](docs/DIFFERENTIABLE_TUNING_PLAN.md),
+2026-12-04, a brainstorm with the user; nothing built): not gradients through rendered notes, but the steady note's
+equations (harmonic balance + continuation, Fable's F1) whose margins (threshold, onset kind, stable range, coexisting
+regimes) are smooth; RT0 the tube fit on smooth residuals, RT1 one note against the engine (go / no-go), RT2 regime maps,
+RT3 "can any physical reed do it?", RT4 margins as the design objective; its "Open decisions" are the user's.
 Measuring the user's own clarinet and mouth ([docs/CLARINET_MEASUREMENTS_PLAN.md](docs/CLARINET_MEASUREMENTS_PLAN.md),
 2026-12-03, a plan; nothing measured yet): home protocols (a water manometer, a syringe, taps, a plain tube,
 vowels, a $5 pressure sensor later) for the reed's closing pressure, resonance and damping, the mouthpiece, a
