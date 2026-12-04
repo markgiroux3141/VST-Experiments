@@ -746,6 +746,15 @@ Open:
   Goff's, the top's hiss within ~2 dB of pp, tuning 1.7 c sd. `JET_NOISE_STROUHAL` 32,000 is
   `jet.py`'s default. Open: the top's soft octave leaps, C6-D6's hiss, note endings.
 
+**The concert harp** ([docs/HARP_PLAN.md](docs/HARP_PLAN.md), 2026-12-04, prepared for later; nothing
+built; start at its "Start here"): the Camac Atlantide Prestige replicated (Le Carrou's 47-string table; the
+Salvi of Bell 1987 for its gaps), no paywalled papers (the user's call: the body from its construction and
+the measured low modes, then tuned by ear with ladders of one value), modal strings coupled to a modal body
+by Udwadia-Kalaba, the violin's `Pluck` / `Finger` for the hands and discs; code as `varimu/pedal_harp/`
+("harp" is the Rhodes' here). Sources `cache/sources/harp/{physics,instruments,references}/` (READMEs with the
+numbers read), recordings `real instrument samples/{VCSL concert harp,RWC harp,Commons harp techniques,VCSL
+folk harp}/`; milestones HP0-HP7.
+
 **The human voice** ([docs/VOICE_PLAN.md](docs/VOICE_PLAN.md), 2026-11-29/30, the user's ask after
 the woodwinds; **parked by the user 2026-11-30**: "a good experiment", still far from a real voice).
 Offline Python, `varimu/voice/` (outside the render cache key): a male and a female voice as one
