@@ -521,7 +521,9 @@ WOODWIND_PLAN.md "The reeds' fixes"), **adopted by the user the same day**:
   A/B; the whole-note audit per take in `audit.json`): 0 faulted; the user: today's "much better" but notes "cut off
   abruptly" in slow passages, so `clarinet.RELEASES` (off: "tongue") / `perform(..., releases=)`: a note ended by the breath
   (Pàmies-Vilà's technique II, `BREATH_RELEASE_S` 0.25 fitted by `clarinet_depth.py release`), K. 622's `--release breath
-  [--swells]` (`AB_II_b1-8_today_taper_swells.wav`). Open: the squeak's player fix, B4's vent, the taper by ear. The next session starts from [docs/CLARINET_DEPTH_HANDOFF.md](docs/CLARINET_DEPTH_HANDOFF.md).
+  [--swells]` (`AB_II_b1-8_today_taper_swells.wav`). Open: the squeak's player fix, B4's vent, the taper by ear.
+  **The oboe next, by the same ladder:** the next session starts from
+  [docs/OBOE_DEPTH_HANDOFF.md](docs/OBOE_DEPTH_HANDOFF.md) (O0-O8; the reed's characteristic and the lips first). The next session starts from [docs/CLARINET_DEPTH_HANDOFF.md](docs/CLARINET_DEPTH_HANDOFF.md).
   Editing `air.py` re-keys the oboe design's caches (some re-fit on next use).
 URMP's clarinet and oboe parts (separately recorded players in pieces, note annotations) are in
 `real instrument samples/URMP_woodwinds/` (README; from `DataDryad/Dataset.tar.gz`).
