@@ -603,6 +603,24 @@ WOODWIND_PLAN.md "The reeds' fixes"), **adopted by the user the same day**:
   model at mf on every low note; the artificial-mouth reed (Vergez Fig. 12) is as bright as the model: the missing
   darkener is the player's mouth on the reed, unmodelled. The next session starts from
   [docs/OBOE_LIPS_HANDOFF.md](docs/OBOE_LIPS_HANDOFF.md) (the reed alone under an imposed pressure, then the lips).
+  **Its E0-E2 probed (2026-12-04, `scripts/oboe_lips.py e0 | e0-lips | e0-amplitude | e1 | e1-sweep | e2 | listen` ->
+  `reports/woodwind/oboe_lips/`; nothing in the engine changed; OBOE_DEPTH_PLAN.md "The reed alone and the lips"):** the
+  reed driven by the played staple pressure gives back the played flow (1e-11); a massless reed is as bright, so the
+  flow's top is made where the pressure across the reed sweeps through closure: with a smooth pressure -47 to -77 dB
+  never shutting, -32 to -40 grazing closure, -15 to -25 beating hard (the model's notes reach 1.4-2.4 p_M). The real mf
+  sits where the reed barely shuts. A 2-DOF blade + lip (sourced tissue modulus 33.7-303 kPa, flesh's Q 0.46-1.8; the
+  blade's mass unsourced, 1.5-5 mg) is 11-14 dB darker at the same fundamental on the A#3 cone with a direct onset, but
+  only as one heavy reed at ~270 Hz: on the instrument it captures D4-G4's pitch, so it is ruled out as built. Options
+  L-A (the regime by harmonic balance), L-B (the lip as the tissue's impedance), L-C (measure the reed). Then the walled
+  sources (`cache/woodwind/sources/oboe/`): Grothe's lipped bassoon reed beats as hard as ours at every dynamic (so
+  L-A's premise fails: the darkness is in the two-step's corners), Gazengel 2007's human lip is 2-6 g, 6-29 N s/m (a
+  near-clamp, not a mass on the tip). **L-D run** (`scripts/oboe_blade.py`: a cane beam fitted to Almeida's k_s, free
+  mode 4.4 kHz vs the played reed's ~3 kHz; Gazengel's lip at the contact): on the A#3 cone it speaks only at gamma
+  0.45, 44-52 c flat, never darker: a measured lip freezes a 10 mg blade, so the unmeasured contact compliance is what
+  matters. Every sourced lip model so far captures the pitch or stops the reed. The user's rule amended (2026-12-04): real
+  sources where they exist, sweeps / fits where there are gaps. Next: the lip's contact swept inside physical ranges and
+  kept only where several checks against the real players pass; the next session starts from
+  [docs/OBOE_CONTACT_SWEEP_HANDOFF.md](docs/OBOE_CONTACT_SWEEP_HANDOFF.md).
   The clarinet's next session starts from [docs/CLARINET_DEPTH_HANDOFF.md](docs/CLARINET_DEPTH_HANDOFF.md).
   Editing `air.py` re-keys the oboe design's caches (some re-fit on next use).
 URMP's clarinet and oboe parts (separately recorded players in pieces, note annotations) are in

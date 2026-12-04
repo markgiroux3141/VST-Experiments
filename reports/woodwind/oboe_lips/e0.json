@@ -1,0 +1,842 @@
+[
+ {
+  "note": "A#3",
+  "f0_hz": 229.12,
+  "control_a": {
+   "max_abs_dq_rel": 1.0536846576966969e-11,
+   "max_abs_dse_rel": 7.922348740955592e-15
+  },
+  "played": {
+   "top_db": -23.0,
+   "shape": [
+    -0.5,
+    -11.9,
+    -15.9,
+    -16.6,
+    -24.8,
+    -29.1,
+    -32.7
+   ],
+   "h1_db": -87.0,
+   "shut": 0.103,
+   "overshoot": 1.63,
+   "staple_top_db": -32.5,
+   "rad_top_db": -22.3,
+   "rad_top_via_path_db": -22.3,
+   "se_top_db": -32.8,
+   "q_mean_l_s": 0.0654
+  },
+  "cell": {
+   "mouth": 3824.5935,
+   "tongue": 0.0,
+   "w2": 101893910.423,
+   "damping": 3000.0,
+   "smooth": 0.1,
+   "ks": 5306122448.9796,
+   "s0": 2.45,
+   "f_r_hz": 1606.5
+  },
+  "rows": [
+   {
+    "variant": "periodic",
+    "top_db": -22.2,
+    "shape": [
+     -0.6,
+     -11.0,
+     -16.1,
+     -16.1,
+     -23.9,
+     -29.2,
+     -31.6
+    ],
+    "h1_db": -87.5,
+    "shut": 0.102,
+    "overshoot": 1.63,
+    "rad_top_db": -21.9,
+    "se_top_db": -32.8,
+    "sqrt_dp_top_db": -29.2,
+    "q_mean_l_s": 0.0669
+   },
+   {
+    "variant": "down_lp_8k",
+    "top_db": -15.4,
+    "shape": [
+     -0.7,
+     -11.2,
+     -16.8,
+     -16.4,
+     -24.6,
+     -17.2,
+     -21.7
+    ],
+    "h1_db": -87.4,
+    "shut": 0.102,
+    "overshoot": 1.63,
+    "rad_top_db": -16.0,
+    "se_top_db": -32.8,
+    "sqrt_dp_top_db": -28.7,
+    "q_mean_l_s": 0.0668
+   },
+   {
+    "variant": "down_lp_4k",
+    "top_db": -11.3,
+    "shape": [
+     -0.9,
+     -11.4,
+     -18.6,
+     -14.7,
+     -12.1,
+     -20.2,
+     -28.2
+    ],
+    "h1_db": -87.3,
+    "shut": 0.102,
+    "overshoot": 1.63,
+    "rad_top_db": -9.3,
+    "se_top_db": -32.2,
+    "sqrt_dp_top_db": -27.3,
+    "q_mean_l_s": 0.0665
+   },
+   {
+    "variant": "down_lp_3k",
+    "top_db": -12.7,
+    "shape": [
+     -1.8,
+     -12.2,
+     -12.3,
+     -7.9,
+     -13.2,
+     -24.3,
+     -25.5
+    ],
+    "h1_db": -87.4,
+    "shut": 0.101,
+    "overshoot": 1.63,
+    "rad_top_db": -11.6,
+    "se_top_db": -31.6,
+    "sqrt_dp_top_db": -32.9,
+    "q_mean_l_s": 0.0668
+   },
+   {
+    "variant": "down_lp_2k",
+    "top_db": -13.5,
+    "shape": [
+     -5.3,
+     -12.7,
+     -3.0,
+     -9.7,
+     -14.8,
+     -20.4,
+     -25.8
+    ],
+    "h1_db": -88.1,
+    "shut": 0.105,
+    "overshoot": 1.71,
+    "rad_top_db": -17.1,
+    "se_top_db": -29.6,
+    "sqrt_dp_top_db": -28.0,
+    "q_mean_l_s": 0.0671
+   },
+   {
+    "variant": "down_x0.5",
+    "top_db": -21.9,
+    "shape": [
+     -4.2,
+     -3.6,
+     -8.3,
+     -15.1,
+     -23.1,
+     -28.9,
+     -36.3
+    ],
+    "h1_db": -95.0,
+    "shut": 0.071,
+    "overshoot": 1.26,
+    "rad_top_db": -26.9,
+    "se_top_db": -32.9,
+    "sqrt_dp_top_db": -33.6,
+    "q_mean_l_s": 0.1067
+   },
+   {
+    "variant": "down_x0.8",
+    "top_db": -22.8,
+    "shape": [
+     -3.1,
+     -4.5,
+     -9.4,
+     -14.5,
+     -24.4,
+     -29.3,
+     -33.6
+    ],
+    "h1_db": -93.1,
+    "shut": 0.093,
+    "overshoot": 1.48,
+    "rad_top_db": -27.8,
+    "se_top_db": -32.0,
+    "sqrt_dp_top_db": -32.1,
+    "q_mean_l_s": 0.0917
+   },
+   {
+    "variant": "down_x1.2",
+    "top_db": -26.3,
+    "shape": [
+     -0.5,
+     -12.1,
+     -13.7,
+     -20.0,
+     -27.9,
+     -33.2,
+     -35.7
+    ],
+    "h1_db": -80.7,
+    "shut": 0.11,
+    "overshoot": 1.74,
+    "rad_top_db": -25.6,
+    "se_top_db": -34.0,
+    "sqrt_dp_top_db": -28.8,
+    "q_mean_l_s": 0.0165
+   },
+   {
+    "variant": "opened_ks0.6",
+    "top_db": -19.5,
+    "shape": [
+     -0.9,
+     -13.0,
+     -10.2,
+     -15.1,
+     -20.8,
+     -27.1,
+     -30.4
+    ],
+    "h1_db": -83.0,
+    "shut": 0.103,
+    "overshoot": 1.63,
+    "rad_top_db": -18.9,
+    "se_top_db": -32.8,
+    "sqrt_dp_top_db": -29.2,
+    "q_mean_l_s": 0.1329
+   },
+   {
+    "variant": "pinched_ks1.6",
+    "top_db": -22.0,
+    "shape": [
+     -0.7,
+     -10.4,
+     -16.2,
+     -16.2,
+     -23.7,
+     -28.9,
+     -31.3
+    ],
+    "h1_db": -91.7,
+    "shut": 0.101,
+    "overshoot": 1.63,
+    "rad_top_db": -22.1,
+    "se_top_db": -32.7,
+    "sqrt_dp_top_db": -29.2,
+    "q_mean_l_s": 0.0399
+   },
+   {
+    "variant": "pinched_ks3.0",
+    "top_db": -21.8,
+    "shape": [
+     -0.7,
+     -10.1,
+     -16.1,
+     -16.1,
+     -23.5,
+     -28.8,
+     -31.2
+    ],
+    "h1_db": -97.3,
+    "shut": 0.101,
+    "overshoot": 1.63,
+    "rad_top_db": -22.2,
+    "se_top_db": -32.5,
+    "sqrt_dp_top_db": -29.2,
+    "q_mean_l_s": 0.0209
+   },
+   {
+    "variant": "pinched_ks1.6_lp_4k",
+    "top_db": -12.2,
+    "shape": [
+     -0.9,
+     -10.8,
+     -17.8,
+     -15.1,
+     -12.9,
+     -21.1,
+     -29.2
+    ],
+    "h1_db": -91.5,
+    "shut": 0.102,
+    "overshoot": 1.63,
+    "rad_top_db": -10.4,
+    "se_top_db": -32.0,
+    "sqrt_dp_top_db": -27.3,
+    "q_mean_l_s": 0.0396
+   }
+  ]
+ },
+ {
+  "note": "E4",
+  "f0_hz": 330.86,
+  "control_a": {
+   "max_abs_dq_rel": 8.2914791652819e-15,
+   "max_abs_dse_rel": 5.073677224030519e-15
+  },
+  "played": {
+   "top_db": -18.7,
+   "shape": [
+    -2.1,
+    -7.6,
+    -9.3,
+    -11.5,
+    -19.5,
+    -27.0,
+    -37.8
+   ],
+   "h1_db": -97.9,
+   "shut": 0.143,
+   "overshoot": 1.23,
+   "staple_top_db": -32.2,
+   "rad_top_db": -18.6,
+   "rad_top_via_path_db": -18.6,
+   "se_top_db": -33.3,
+   "q_mean_l_s": 0.0288
+  },
+  "cell": {
+   "mouth": 4135.1374,
+   "tongue": 0.0,
+   "w2": 409582305.5768,
+   "damping": 6000.0,
+   "smooth": 0.5,
+   "ks": 10400000000.0,
+   "s0": 1.25,
+   "f_r_hz": 3221.0
+  },
+  "rows": [
+   {
+    "variant": "periodic",
+    "top_db": -18.7,
+    "shape": [
+     -2.1,
+     -7.6,
+     -9.3,
+     -11.5,
+     -19.5,
+     -27.0,
+     -37.7
+    ],
+    "h1_db": -97.9,
+    "shut": 0.143,
+    "overshoot": 1.23,
+    "rad_top_db": -18.7,
+    "se_top_db": -33.2,
+    "sqrt_dp_top_db": -32.0,
+    "q_mean_l_s": 0.0288
+   },
+   {
+    "variant": "down_lp_8k",
+    "top_db": -18.7,
+    "shape": [
+     -2.1,
+     -7.6,
+     -9.3,
+     -11.5,
+     -19.5,
+     -26.8,
+     -36.7
+    ],
+    "h1_db": -97.9,
+    "shut": 0.143,
+    "overshoot": 1.23,
+    "rad_top_db": -18.7,
+    "se_top_db": -33.3,
+    "sqrt_dp_top_db": -31.9,
+    "q_mean_l_s": 0.0288
+   },
+   {
+    "variant": "down_lp_4k",
+    "top_db": -13.8,
+    "shape": [
+     -2.2,
+     -8.1,
+     -9.2,
+     -10.7,
+     -14.2,
+     -26.1,
+     -33.5
+    ],
+    "h1_db": -97.8,
+    "shut": 0.145,
+    "overshoot": 1.19,
+    "rad_top_db": -12.8,
+    "se_top_db": -28.1,
+    "sqrt_dp_top_db": -30.9,
+    "q_mean_l_s": 0.0287
+   },
+   {
+    "variant": "down_lp_3k",
+    "top_db": -13.2,
+    "shape": [
+     -2.3,
+     -8.4,
+     -9.2,
+     -9.9,
+     -13.7,
+     -24.3,
+     -27.7
+    ],
+    "h1_db": -97.7,
+    "shut": 0.147,
+    "overshoot": 1.19,
+    "rad_top_db": -12.2,
+    "se_top_db": -29.4,
+    "sqrt_dp_top_db": -29.0,
+    "q_mean_l_s": 0.0286
+   },
+   {
+    "variant": "down_lp_2k",
+    "top_db": -21.8,
+    "shape": [
+     -2.6,
+     -8.1,
+     -8.3,
+     -8.4,
+     -22.3,
+     -31.8,
+     -42.9
+    ],
+    "h1_db": -97.9,
+    "shut": 0.144,
+    "overshoot": 1.07,
+    "rad_top_db": -20.7,
+    "se_top_db": -30.2,
+    "sqrt_dp_top_db": -38.5,
+    "q_mean_l_s": 0.0287
+   },
+   {
+    "variant": "down_x0.5",
+    "top_db": -27.5,
+    "shape": [
+     -2.3,
+     -5.1,
+     -11.4,
+     -15.5,
+     -27.8,
+     -38.7,
+     -54.8
+    ],
+    "h1_db": -101.0,
+    "shut": 0.032,
+    "overshoot": 0.88,
+    "rad_top_db": -27.8,
+    "se_top_db": -35.3,
+    "sqrt_dp_top_db": -31.8,
+    "q_mean_l_s": 0.0363
+   },
+   {
+    "variant": "down_x0.8",
+    "top_db": -22.0,
+    "shape": [
+     -2.1,
+     -5.9,
+     -11.6,
+     -13.0,
+     -22.4,
+     -32.5,
+     -40.4
+    ],
+    "h1_db": -98.6,
+    "shut": 0.121,
+    "overshoot": 1.03,
+    "rad_top_db": -24.9,
+    "se_top_db": -32.3,
+    "sqrt_dp_top_db": -31.5,
+    "q_mean_l_s": 0.0325
+   },
+   {
+    "variant": "down_x1.2",
+    "top_db": -14.3,
+    "shape": [
+     -3.0,
+     -9.5,
+     -5.9,
+     -10.0,
+     -15.8,
+     -20.6,
+     -26.4
+    ],
+    "h1_db": -95.6,
+    "shut": 0.157,
+    "overshoot": 1.44,
+    "rad_top_db": -13.7,
+    "se_top_db": -30.6,
+    "sqrt_dp_top_db": -26.5,
+    "q_mean_l_s": 0.0211
+   },
+   {
+    "variant": "opened_ks0.6",
+    "top_db": -19.0,
+    "shape": [
+     -2.0,
+     -7.6,
+     -9.6,
+     -11.6,
+     -19.8,
+     -27.3,
+     -38.1
+    ],
+    "h1_db": -93.4,
+    "shut": 0.143,
+    "overshoot": 1.22,
+    "rad_top_db": -18.9,
+    "se_top_db": -33.6,
+    "sqrt_dp_top_db": -32.0,
+    "q_mean_l_s": 0.0486
+   },
+   {
+    "variant": "pinched_ks1.6",
+    "top_db": -18.6,
+    "shape": [
+     -2.1,
+     -7.6,
+     -9.2,
+     -11.5,
+     -19.4,
+     -26.9,
+     -37.6
+    ],
+    "h1_db": -102.1,
+    "shut": 0.143,
+    "overshoot": 1.23,
+    "rad_top_db": -18.6,
+    "se_top_db": -33.1,
+    "sqrt_dp_top_db": -32.0,
+    "q_mean_l_s": 0.0179
+   },
+   {
+    "variant": "pinched_ks3.0",
+    "top_db": -18.6,
+    "shape": [
+     -2.1,
+     -7.6,
+     -9.2,
+     -11.5,
+     -19.3,
+     -26.9,
+     -37.5
+    ],
+    "h1_db": -107.5,
+    "shut": 0.143,
+    "overshoot": 1.23,
+    "rad_top_db": -18.5,
+    "se_top_db": -33.1,
+    "sqrt_dp_top_db": -32.0,
+    "q_mean_l_s": 0.0095
+   },
+   {
+    "variant": "pinched_ks1.6_lp_4k",
+    "top_db": -13.8,
+    "shape": [
+     -2.3,
+     -8.0,
+     -9.1,
+     -10.7,
+     -14.2,
+     -26.1,
+     -33.5
+    ],
+    "h1_db": -102.0,
+    "shut": 0.145,
+    "overshoot": 1.19,
+    "rad_top_db": -12.8,
+    "se_top_db": -28.1,
+    "sqrt_dp_top_db": -30.9,
+    "q_mean_l_s": 0.0179
+   }
+  ]
+ },
+ {
+  "note": "G4",
+  "f0_hz": 390.1,
+  "control_a": {
+   "max_abs_dq_rel": 7.597028514908825e-15,
+   "max_abs_dse_rel": 8.162110534006497e-15
+  },
+  "played": {
+   "top_db": -23.4,
+   "shape": [
+    -7.3,
+    -4.5,
+    -3.7,
+    -15.3,
+    -25.0,
+    -29.0,
+    -39.5
+   ],
+   "h1_db": -98.2,
+   "shut": 0.129,
+   "overshoot": 1.42,
+   "staple_top_db": -35.7,
+   "rad_top_db": -20.6,
+   "rad_top_via_path_db": -20.6,
+   "se_top_db": -33.5,
+   "q_mean_l_s": 0.0353
+  },
+  "cell": {
+   "mouth": 4314.926,
+   "tongue": 0.0,
+   "w2": 150270688.2476,
+   "damping": 6000.0,
+   "smooth": 0.5,
+   "ks": 10400000000.0,
+   "s0": 1.5385,
+   "f_r_hz": 1951.0
+  },
+  "rows": [
+   {
+    "variant": "periodic",
+    "top_db": -23.4,
+    "shape": [
+     -7.3,
+     -4.5,
+     -3.7,
+     -15.3,
+     -24.9,
+     -28.9,
+     -39.2
+    ],
+    "h1_db": -98.2,
+    "shut": 0.129,
+    "overshoot": 1.42,
+    "rad_top_db": -20.6,
+    "se_top_db": -33.5,
+    "sqrt_dp_top_db": -33.6,
+    "q_mean_l_s": 0.0353
+   },
+   {
+    "variant": "down_lp_8k",
+    "top_db": -23.0,
+    "shape": [
+     -7.3,
+     -4.5,
+     -3.7,
+     -15.3,
+     -25.0,
+     -27.8,
+     -37.3
+    ],
+    "h1_db": -98.2,
+    "shut": 0.129,
+    "overshoot": 1.42,
+    "rad_top_db": -20.3,
+    "se_top_db": -33.5,
+    "sqrt_dp_top_db": -33.1,
+    "q_mean_l_s": 0.0353
+   },
+   {
+    "variant": "down_lp_4k",
+    "top_db": -16.4,
+    "shape": [
+     -7.4,
+     -4.7,
+     -3.7,
+     -16.0,
+     -17.1,
+     -25.7,
+     -33.0
+    ],
+    "h1_db": -98.1,
+    "shut": 0.129,
+    "overshoot": 1.42,
+    "rad_top_db": -13.3,
+    "se_top_db": -33.4,
+    "sqrt_dp_top_db": -27.5,
+    "q_mean_l_s": 0.0351
+   },
+   {
+    "variant": "down_lp_3k",
+    "top_db": -14.4,
+    "shape": [
+     -6.8,
+     -5.6,
+     -4.3,
+     -9.5,
+     -15.5,
+     -21.2,
+     -31.0
+    ],
+    "h1_db": -96.9,
+    "shut": 0.128,
+    "overshoot": 1.39,
+    "rad_top_db": -13.9,
+    "se_top_db": -33.0,
+    "sqrt_dp_top_db": -31.6,
+    "q_mean_l_s": 0.0342
+   },
+   {
+    "variant": "down_lp_2k",
+    "top_db": -13.6,
+    "shape": [
+     -7.0,
+     -6.1,
+     -4.1,
+     -9.1,
+     -14.4,
+     -22.0,
+     -28.3
+    ],
+    "h1_db": -96.3,
+    "shut": 0.133,
+    "overshoot": 1.44,
+    "rad_top_db": -14.0,
+    "se_top_db": -32.1,
+    "sqrt_dp_top_db": -28.4,
+    "q_mean_l_s": 0.0338
+   },
+   {
+    "variant": "down_x0.5",
+    "top_db": -26.9,
+    "shape": [
+     -7.7,
+     -3.1,
+     -4.8,
+     -24.7,
+     -27.0,
+     -42.2,
+     -56.4
+    ],
+    "h1_db": -100.4,
+    "shut": 0.043,
+    "overshoot": 1.02,
+    "rad_top_db": -24.3,
+    "se_top_db": -38.5,
+    "sqrt_dp_top_db": -36.0,
+    "q_mean_l_s": 0.0495
+   },
+   {
+    "variant": "down_x0.8",
+    "top_db": -23.8,
+    "shape": [
+     -7.1,
+     -3.3,
+     -5.1,
+     -17.9,
+     -24.8,
+     -30.7,
+     -41.3
+    ],
+    "h1_db": -98.5,
+    "shut": 0.103,
+    "overshoot": 1.26,
+    "rad_top_db": -20.6,
+    "se_top_db": -37.4,
+    "sqrt_dp_top_db": -34.8,
+    "q_mean_l_s": 0.0426
+   },
+   {
+    "variant": "down_x1.2",
+    "top_db": -17.8,
+    "shape": [
+     -10.8,
+     -6.4,
+     -2.3,
+     -10.7,
+     -21.2,
+     -22.1,
+     -25.3
+    ],
+    "h1_db": -97.7,
+    "shut": 0.145,
+    "overshoot": 1.55,
+    "rad_top_db": -16.6,
+    "se_top_db": -31.6,
+    "sqrt_dp_top_db": -25.0,
+    "q_mean_l_s": 0.0181
+   },
+   {
+    "variant": "opened_ks0.6",
+    "top_db": -24.2,
+    "shape": [
+     -7.1,
+     -4.5,
+     -3.8,
+     -15.5,
+     -25.8,
+     -29.7,
+     -40.0
+    ],
+    "h1_db": -93.4,
+    "shut": 0.131,
+    "overshoot": 1.41,
+    "rad_top_db": -21.6,
+    "se_top_db": -34.0,
+    "sqrt_dp_top_db": -33.6,
+    "q_mean_l_s": 0.0603
+   },
+   {
+    "variant": "pinched_ks1.6",
+    "top_db": -23.1,
+    "shape": [
+     -7.4,
+     -4.5,
+     -3.7,
+     -15.2,
+     -24.6,
+     -28.6,
+     -39.0
+    ],
+    "h1_db": -102.4,
+    "shut": 0.129,
+    "overshoot": 1.42,
+    "rad_top_db": -20.2,
+    "se_top_db": -33.3,
+    "sqrt_dp_top_db": -33.6,
+    "q_mean_l_s": 0.0219
+   },
+   {
+    "variant": "pinched_ks3.0",
+    "top_db": -22.9,
+    "shape": [
+     -7.4,
+     -4.5,
+     -3.7,
+     -15.2,
+     -24.5,
+     -28.5,
+     -38.9
+    ],
+    "h1_db": -108.0,
+    "shut": 0.128,
+    "overshoot": 1.42,
+    "rad_top_db": -20.1,
+    "se_top_db": -33.3,
+    "sqrt_dp_top_db": -33.6,
+    "q_mean_l_s": 0.0116
+   },
+   {
+    "variant": "pinched_ks1.6_lp_4k",
+    "top_db": -16.4,
+    "shape": [
+     -7.4,
+     -4.7,
+     -3.7,
+     -16.0,
+     -17.1,
+     -25.7,
+     -32.9
+    ],
+    "h1_db": -102.3,
+    "shut": 0.128,
+    "overshoot": 1.42,
+    "rad_top_db": -13.3,
+    "se_top_db": -33.2,
+    "sqrt_dp_top_db": -27.5,
+    "q_mean_l_s": 0.0217
+   }
+  ]
+ }
+]

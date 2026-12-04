@@ -500,6 +500,111 @@ mouth on the reed, in a way none of the mechanisms modelled reproduces. Open, fo
 The user's call (2026-12-04): the lips, the mouth or the reed, in depth, with the most isolated experiment; the next
 session starts from [OBOE_LIPS_HANDOFF.md](OBOE_LIPS_HANDOFF.md).
 
+### The reed alone and the lips (2026-12-04, probes; nothing in the engine changed)
+
+`scripts/oboe_lips.py e0 | e0-lips | e0-amplitude | e1 | e1-sweep | e2 | listen` -> `reports/woodwind/oboe_lips/`
+(README: every table, the listening guide). From [OBOE_LIPS_HANDOFF.md](OBOE_LIPS_HANDOFF.md):
+- **E0, the reed under an imposed staple pressure** (its reed lines line for line, the played note's per-sample
+  embouchure): controls pass (its own staple pressure gives back the played flow to 1e-11; the periodic drive its top).
+  **The flow's top is not made by the reed's dynamics**: a massless reed fed the same pressure is as bright (A#3 -14,
+  E4 -20, G4 -19 dB against the dynamic -23 / -19 / -23); damping x16 slows A#3's reopening 0.15 -> 0.57 ms and moves
+  its top 2.5 dB. It is made where the pressure across the reed sweeps through the closing pressure: the model's notes
+  beat hard (the cone's pulse takes the swing to 1.4-2.4 p_M, shut 10-14 %, reopening in 0.11-0.15 ms). With a smooth
+  pressure the flow's top follows the swing's reach: -47 to -77 dB never shutting (0.5-0.75 p_M), -32 to -40 grazing
+  closure, -15 to -25 beating hard. **The real oboe's mf sits where the reed barely shuts, the model's far past it**;
+  Iowa's mf -> ff (+2.5 dB level, +12 top) is that steep side, the model's 0.2-0.6 dB of top per dB of breath the flat
+  one. A dark note also needs a smooth pressure: the cone's own sharp pulse floors the flow at -23 to -33.
+- **E0 + lips**: a 1-DOF damping sweep and a 2-DOF blade + lip (the lip tissue's sourced modulus 33.7-303 kPa,
+  thickness 8 mm, flesh's Q 0.46-1.8, via arXiv:2404.05056; the blade's modal mass 3-30 mg unsourced, estimated
+  1.5-5 mg) under the played pressure: at most -16 dB, mostly with the fundamental moving. None passes E0 as stated.
+- **E1, the loop on the A#3 cone in the harmonicity window** (f2/f1 2.013): the contracted lip on a 2-3 mg blade is
+  11-14 dB darker than today at the same fundamental, starts the first register at gamma 0.10-0.12 (today 0.23) with no
+  hysteresis (a direct onset), and at 3 mg its top brightens with the breath (-42 -> -34) as Iowa's does. E0's single
+  pass missed it: the rounding compounds every round trip.
+- **E2, the instrument: the 2-DOF lip is ruled out as built.** The tissue's loss locks the 3 mg blade to the 0.1 g lip
+  mass: one heavy reed resonating at ~265-280 Hz. On the A#3 cone that sits just above f0 and rounds the pulse (E1's
+  darkening); on the instrument it captures the pitch (D4 plays 275 Hz, G4 280; C4 and A#3 speak, 9-12 dB darker, A#3
+  67 c sharper). A reed that plays to F6 can't have a 280 Hz lipped resonance. At kHz the lip's moving mass is the
+  tissue within a shear wavelength (3-10 mm at 1 kHz), closer to a resistance (rho c_s A ~0.12-0.36 N s/m, i.e.
+  damping: E1's x4 raised the threshold and darkened 2-3 dB). An estimate, not run.
+- So: the darkener is the regime (the reed at mf barely shutting, with a smooth pressure), and no lip mechanism probed
+  puts the loop there for physical values. A slower (heavier, lower-resonance) reed is darker, as t4 / t5's lower
+  resonance was, until it captures the pitch.
+
+Options (the user's call; nothing built):
+- **L-A, the regime directly** (recommended): what embouchure puts the loop where the reed barely shuts on each note,
+  with the instrument's pitch held: the steady note's amplitude-to-closure margin as a function of p_M, the opening, the
+  resonance and damping, by harmonic balance and continuation (DIFFERENTIABLE_TUNING_PLAN.md RT1-RT2, brought forward
+  from the ladder's step 7), the margins as the target, Iowa's tone the check. It answers whether any physical reed has
+  a dark mf regime on this tube, and how far (O3's subcritical low notes say: not today's).
+- **L-B, the lip as the tissue's impedance**: a frequency-dependent lip load (stiffness at low frequency, the shear
+  waves' resistance at kHz, no locked mass), sourced from soft-tissue viscoelasticity (walled: the sources below). Its
+  prior: damping, 2-3 dB. Cheap with the hooks built (one session); worth it only for the motion's fidelity.
+- **L-C, measure the reed**: the blade's modal mass or tip stiffness, a lipped reed's resonance and damping, and a
+  played oboe's staple pressure (the one measurement that would say how close to closure real players are). Walled
+  sources below; the user's clarinet bench (CLARINET_MEASUREMENTS_PLAN.md) could do the single-reed analogue.
+
+**The walled sources read (2026-12-04, the user fetched them to `cache/woodwind/sources/oboe/`): L-A's premise doesn't
+fit reality, so it isn't built.**
+- Grothe's bassoon thesis (five bassoons in an artificial mouth with a glycerin-balloon lip modelled on human lips;
+  Sec. 5.1.2, 5.2.3, Figs. 5.10, 5.18-5.20): "in the normal playing regimes on the bassoon, the reed closes once per
+  period"; the bocal pressure's two-step waveform keeps its shape from piano to forte ("subtle details ... are
+  preserved"); gamma 0.15-0.33 in the low register (above 1/3 from A3, >1 at the top); from his open / closed means
+  (|p_c| = 0.84 tau_o / tau_c p_o, tau_c / tau 0.1-0.45) the swing reaches ~1-2 p_M, as hard as the model's. The radiated
+  centroid still rises with dynamics (up to +150 Hz), the reed pressure's barely moves. So a lipped double reed beats
+  hard at mf; the darkness is in the two-step's corners, not in avoiding closure (E0's map stays true physics, not the
+  mechanism). His spectra (Fig. 5.17) span only 24 dB: no top to compare.
+- Gazengel et al., ISMA 2007 (a human lip by impedance head, three tensions; Table 1): moving mass 2-6.3 g, damping
+  5.8-29 N s/m, compliance 11-300 um/N, Q ~1.5, resonance 56-323 Hz with the plate; a single reed pressed by an
+  artificial lip responds as two damped modes, ~1.2 kHz and ~4 kHz, the first nearly vanishing at high lip pressure.
+  20-60x heavier and 7-35x lossier than E1's lip: on a few-mg blade tip it would freeze it (E2's pitch capture, worse).
+  The lip acts as a heavy lossy near-clamp at its contact; the blade vibrates around it.
+- The Arundo donax paper (MDPI Materials 18, 2759): outer-layer cane 670-1060 kg/m^3 (the stem ~500): the blade's
+  modal mass estimate rises to ~2.5-3.5 mg.
+- Next (the user's call): **L-D**, the lip as Gazengel's heavy lossy clamp at the contact on a two-mode blade (modes
+  checked against his lipped reed's ~1.2 / 4 kHz and Almeida 2002's played opening), asking E1 / E2's question: darker
+  corners with the pitch held A#3-E5. L-C (a human-played oboe's staple pressure) stays the decisive measurement.
+
+**L-D run (2026-12-04, `scripts/oboe_blade.py d0 | d2-check | d2-cone`; the lips README has the tables): ruled out as
+built.** D0: a tapered cane cantilever (Vergez 2003 Fig. 4's reed, Salter's tie width, MDPI's cane 870 kg/m^3, 20 GPa,
+the scrape provisional) with one factor fitted to Almeida's k_s (x20.8, about what the gouge's arc section explains)
+predicts its free mode at 4.4 kHz against the played reed's ~3 kHz (46 % high); tip modal mass 10 mg. D1: Gazengel's
+lip at the contact makes the blade an overdamped low-pass (-5 to -24 dB at 1-2 kHz, 16-39 deg of lag at A#3) or, at
+low tension, a 215-315 Hz lip-mass mode. D2 (Newmark in the hooks; the stepping within 0.1 dB of the beam): on the A#3
+cone the lipped blade speaks only at gamma 0.45, 44-52 c flat and never darker than today; the free beam is brighter
+(-13.7 dB). A measured human lip lumped on a 10 mg blade freezes it: what lets real reeds speak is the contact's local
+compliance between cane and lip, which no source measures. Yamamoto et al. 2025 (a printed classical oboe) confirms the
+bore's material doesn't set the tone. Where the lips line stands: every lip model built on sourced values either
+captures the pitch or stops the reed; the next step needs a measurement (L-C) or the contact's compliance (L-B with an
+unsourced contact): the user's call.
+
+**Next (the user's call, 2026-12-04): the contact swept**, inside physical ranges, kept only where every check against
+the real players passes (pitch held, speaks pp-ff, inside the Iowa-Philharmonia band, brightening mf -> ff): the next
+session starts from [OBOE_CONTACT_SWEEP_HANDOFF.md](OBOE_CONTACT_SWEEP_HANDOFF.md).
+
+**The user's ear on the lips' files:** the cone's lip at gamma 0.33 a bit darker, at 0.15 far darker than the real oboe,
+C4 with the lip not very dark, the D4 capture a semitone low; the ear agrees with the top measure. Iowa and Philharmonia
+differ 15-25 dB on top at mf: the target is a band, not a number.
+
+Sources fetched for this (originally bot-blocked): Grothe's bassoon thesis (an artificial mouth with measured lip
+force and position on a double reed):
+
+```
+https://core.ac.uk/download/pdf/236371590.pdf
+```
+
+The Arundo donax cane's density and moduli (the blade's mass):
+
+```
+https://www.mdpi.com/1996-1944/18/12/2759
+```
+
+Gazengel et al., ISMA 2007, human and artificial lips' mechanical impedance on a single reed:
+
+```
+https://www.researchgate.net/publication/272819457_EXPERIMENTAL_INVESTIGATION_OF_THE_INFLUENCE_OF_THE_MECHANICAL_CHARACTERISTICS_OF_THE_LIP_ON_THE_VIBRATIONS_OF_THE_SINGLE_REED
+```
+
 ### Options (the user's call; nothing is a default)
 
 1. **A lipped reed that keeps more of its opening, with the low notes' tube stretched** (O1's laws, then
@@ -557,7 +662,9 @@ https://doi.org/10.1152/jappl.1964.19.5.967
 Don't commit until told; targeted tests only (`tests/test_oboe_depth.py`, `test_oboe_design.py`,
 `test_oboe.py`, `test_reed_rust.py`, `test_woodwind_audit.py`, `test_woodwind_feedback.py`,
 `test_fable_reeds.py`); new physics behind switches defaulting to today's, Rust checked against the
-Python reference; physical values with sources, never tuned to a sound; judge whole notes against
+Python reference; physical values from real sources where they exist, and where there are gaps whatever is
+necessary (sweeps, fits: amended by the user 2026-12-04, was "never tuned to a sound"), judged by several independent
+checks against reality with the ear last, each moved value tagged with what chose it; judge whole notes against
 reality; instrument before player; listening files short, isolating, loudness-matched; stop for the
 user's ear before anything becomes the default; fold results into this doc, WOODWIND_PLAN.md and
 CLAUDE.md. `oboe_design.py`'s caches are keyed on `air.py`, `double_reed.py` and `oboe.py`'s bytes.

@@ -1,0 +1,186 @@
+{
+ "rows": [
+  {
+   "note": "C4",
+   "variant": "today",
+   "words": [
+    "note"
+   ],
+   "level_db": 84.9,
+   "cents": -1.8,
+   "b2_3k_db": -8.2,
+   "top_db": -20.3,
+   "jag_db": 5.2,
+   "flow_top": -20.7
+  },
+  {
+   "note": "C4",
+   "variant": "mb3_contracted_Q0.46+blade",
+   "words": [
+    "note"
+   ],
+   "level_db": 79.6,
+   "cents": -15.0,
+   "b2_3k_db": -18.1,
+   "top_db": -29.1,
+   "jag_db": 5.3,
+   "flow_top": -35.9
+  },
+  {
+   "note": "C4",
+   "variant": "mb2_contracted_Q1.0+blade",
+   "words": [
+    "note"
+   ],
+   "level_db": 83.6,
+   "cents": -13.7,
+   "b2_3k_db": -21.6,
+   "top_db": -0.1,
+   "jag_db": 8.4,
+   "flow_top": -0.1
+  },
+  {
+   "note": "D4",
+   "variant": "today",
+   "words": [
+    "note"
+   ],
+   "level_db": 82.7,
+   "cents": -2.7,
+   "b2_3k_db": -16.1,
+   "top_db": -26.8,
+   "jag_db": 8.4,
+   "flow_top": -23.6
+  },
+  {
+   "note": "D4",
+   "variant": "mb3_contracted_Q0.46+blade",
+   "words": [
+    "note"
+   ],
+   "level_db": 75.5,
+   "cents": 22.2,
+   "b2_3k_db": -15.4,
+   "top_db": -0.5,
+   "jag_db": 9.1,
+   "flow_top": -0.2
+  },
+  {
+   "note": "D4",
+   "variant": "mb2_contracted_Q1.0+blade",
+   "words": [
+    "unpitched"
+   ],
+   "level_db": 76.2,
+   "cents": 0.5,
+   "b2_3k_db": -11.8,
+   "top_db": -1.9,
+   "jag_db": 30.8,
+   "flow_top": -3.3
+  },
+  {
+   "note": "E4",
+   "variant": "today",
+   "words": [
+    "note"
+   ],
+   "level_db": 79.8,
+   "cents": 6.5,
+   "b2_3k_db": -9.1,
+   "top_db": -18.6,
+   "jag_db": 10.3,
+   "flow_top": -18.7
+  },
+  {
+   "note": "E4",
+   "variant": "mb3_contracted_Q0.46+blade",
+   "words": [
+    "unpitched"
+   ],
+   "level_db": 75.7,
+   "cents": -6.9,
+   "b2_3k_db": -13.6,
+   "top_db": -9.9,
+   "jag_db": 22.3,
+   "flow_top": -9.5
+  },
+  {
+   "note": "E4",
+   "variant": "mb2_contracted_Q1.0+blade",
+   "words": [
+    "unpitched"
+   ],
+   "level_db": 73.4,
+   "cents": 9.0,
+   "b2_3k_db": -6.5,
+   "top_db": -10.4,
+   "jag_db": 41.8,
+   "flow_top": -4.8
+  },
+  {
+   "note": "G4",
+   "variant": "today",
+   "words": [
+    "note"
+   ],
+   "level_db": 80.1,
+   "cents": -8.4,
+   "b2_3k_db": -8.7,
+   "top_db": -20.6,
+   "jag_db": 28.2,
+   "flow_top": -23.4
+  },
+  {
+   "note": "G4",
+   "variant": "mb3_contracted_Q0.46+blade",
+   "words": [
+    "unpitched"
+   ],
+   "level_db": 74.9,
+   "cents": 6.4,
+   "b2_3k_db": -6.4,
+   "top_db": -9.8,
+   "jag_db": 40.4,
+   "flow_top": -5.9
+  },
+  {
+   "note": "G4",
+   "variant": "mb2_contracted_Q1.0+blade",
+   "words": [
+    "unpitched"
+   ],
+   "level_db": 72.1,
+   "cents": -11.5,
+   "b2_3k_db": -9.0,
+   "top_db": -8.0,
+   "jag_db": 35.9,
+   "flow_top": -3.5
+  }
+ ],
+ "reference": {
+  "C4": {
+   "iowa_mf": -41.4,
+   "iowa_ff": -29.7,
+   "phil_mf": -55.9,
+   "phil_ff": -53.0
+  },
+  "D4": {
+   "iowa_mf": -33.2,
+   "iowa_ff": -30.0,
+   "phil_mf": -53.3,
+   "phil_ff": -36.9
+  },
+  "E4": {
+   "iowa_mf": -41.1,
+   "iowa_ff": -39.0,
+   "phil_mf": -58.1,
+   "phil_ff": -42.1
+  },
+  "G4": {
+   "iowa_mf": -33.7,
+   "iowa_ff": -20.2,
+   "phil_mf": -65.4,
+   "phil_ff": -52.4
+  }
+ }
+}

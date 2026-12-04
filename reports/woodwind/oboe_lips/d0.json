@@ -1,0 +1,93 @@
+{
+ "kappa": 20.787,
+ "ks_check": 10400000000.047657,
+ "free_modes_hz": [
+  4384,
+  21393,
+  49298,
+  82076
+ ],
+ "blade_mass_mg": 61.2,
+ "f_ring_almeida_hz": 3000.0,
+ "mode1_tip_modal_mass_mg": 10.04,
+ "tip_response": {
+  "free": [
+   {
+    "f_hz": 4384,
+    "gain_db": 27.9,
+    "q": 23.81
+   }
+  ],
+  "lip_small_at_3mm": {
+   "static_x": 1.31,
+   "peaks": [
+    {
+     "f_hz": 215,
+     "gain_db": 4.4,
+     "q": 1.28
+    }
+   ]
+  },
+  "lip_medium_at_3mm": {
+   "static_x": 2.72,
+   "peaks": []
+  },
+  "lip_high_at_3mm": {
+   "static_x": 10.18,
+   "peaks": []
+  },
+  "lip_small_at_5mm": {
+   "static_x": 1.22,
+   "peaks": [
+    {
+     "f_hz": 249,
+     "gain_db": 5.3,
+     "q": 1.53
+    },
+    {
+     "f_hz": 6103,
+     "gain_db": -42.3,
+     "q": 1.03
+    }
+   ]
+  },
+  "lip_medium_at_5mm": {
+   "static_x": 2.2,
+   "peaks": [
+    {
+     "f_hz": 7711,
+     "gain_db": -41.3,
+     "q": 1.78
+    }
+   ]
+  },
+  "lip_high_at_5mm": {
+   "static_x": 6.74,
+   "peaks": [
+    {
+     "f_hz": 7313,
+     "gain_db": -31.0,
+     "q": 0.74
+    }
+   ]
+  },
+  "lip_small_at_8mm": {
+   "static_x": 1.13,
+   "peaks": [
+    {
+     "f_hz": 315,
+     "gain_db": 6.6,
+     "q": 1.99
+    }
+   ]
+  },
+  "lip_medium_at_8mm": {
+   "static_x": 1.66,
+   "peaks": []
+  },
+  "lip_high_at_8mm": {
+   "static_x": 3.79,
+   "peaks": []
+  }
+ }
+}

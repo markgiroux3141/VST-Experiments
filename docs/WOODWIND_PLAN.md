@@ -1975,6 +1975,10 @@ engines changed). Found:
   Later the same day: harmonicity is the low register's playability gate (f2/f1 2.007-2.03 on the cone), a second real
   player (Philharmonia) confirms the 20-40 dB, the artificial-mouth reed is as bright as ours: the darkener is the
   player's mouth on the reed. Next: [OBOE_LIPS_HANDOFF.md](OBOE_LIPS_HANDOFF.md).
+  E0-E2 probed (2026-12-04, `scripts/oboe_lips.py`, OBOE_DEPTH_PLAN.md "The reed alone and the lips"): the flow's top is
+  made where the pressure across the reed sweeps through closure, so the real mf is a reed that barely shuts; a 2-DOF
+  blade + lip darkens 11-14 dB on the cone but as one ~270 Hz reed that captures the instrument's pitch (ruled out as
+  built). Options L-A / L-B / L-C, the user's.
 
 ## Queued (the user's, 2026-11-29)
 

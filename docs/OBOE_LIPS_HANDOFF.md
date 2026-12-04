@@ -1,5 +1,9 @@
 # The oboe's darkness: the lips, the mouth, the reed (handoff, 2026-12-04)
 
+**Status (2026-12-04, the same day):** E0-E2 run, results in OBOE_DEPTH_PLAN.md "The reed alone and the lips" and
+`reports/woodwind/oboe_lips/README.md`: the darkener is the regime (a reed that barely shuts), the 2-DOF lip ruled out
+as built; options L-A / L-B / L-C there.
+
 For the next session. The user's question: **why does a real oboe sound so much darker than ours?** The source
 session ([OBOE_SOURCE_HANDOFF.md](OBOE_SOURCE_HANDOFF.md); [OBOE_DEPTH_PLAN.md](OBOE_DEPTH_PLAN.md) from "The source:
 darker and smoother" to "The low register's coupling and colour"; every table in `reports/woodwind/oboe_source/README.md`)
