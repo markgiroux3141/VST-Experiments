@@ -324,6 +324,9 @@ over 4 kHz where the cells smooth most, mf - pp of the speaking notes 6.7 dB (5.
 cell at the fitted 0.0655 (the patches removed) 95 faulted and 2-5 dB *brighter*. The phrase bench: 96 of
 688 notes bad (today 70; breaks 12 -> 21, squeaks 17 -> 27). The user's ear (2026-12-04): "not much difference
 except that I hear some bad notes with closure" (A#3 ff off, a couple of others): as predicted; it stays off.
+So the per-note smoothing cells (0.3-1.0 x S0) are patches darkening the instrument, and the real reed's
+closure is no rounder than 0.07 x S0: what they stand in for is in the reed's motion or the lips (steps 3-4).
+Listening in `reports/woodwind/oboe_reed/s1_listen/`.
 [DIFFERENTIABLE_TUNING_PLAN.md](DIFFERENTIABLE_TUNING_PLAN.md) (regime maps by harmonic balance) is slotted into
 step 7 (the handoff's ladder).
 
@@ -357,10 +360,51 @@ sponge) and `vergez_2003_fig12.csv` (the opening and the pressure at the bore's 
   (each hole and the bell a monopole without directivity, heard abeam at 1 m) is now the prime suspect
   for the brightness; step 0's bound on it assumed a right source. The flatness with dynamic stays the
   source's (the lips). Caveat: the real path pairs another oboe, reed and dynamic (Iowa) with Fig. 12's.
- So the per-note
-smoothing cells (0.3-1.0 x S0) are patches darkening the instrument, and the real reed's closure is no
-rounder than 0.07 x S0: what they stand in for is in the reed's motion or the lips (steps 3-4). Not a
-default; listening in `reports/woodwind/oboe_reed/s1_listen/`.
+
+### The radiation (2026-12-04, probes; nothing in the engine changed)
+
+`scripts/oboe_radiation.py r1 | r1-compare | r2 | r3 | r4-directivity | r5` -> `reports/woodwind/oboe_radiation/`
+(README: every table, the sources, the listening guide). From [OBOE_RADIATION_HANDOFF.md](OBOE_RADIATION_HANDOFF.md):
+- **Step 3's headline was mostly a measurement bug.** `s3-probe` read the model's pressure at the opening's period
+  rounded to whole samples, so h10-h15 fell off their bins (10-29 dB too low). Fixed (`oboe_reed_physics.refined_period`),
+  re-run: the source is ~5 / ~12 dB darker than Fig. 12 at h5-h9 / h10-h15, the path +10-20 dB "re h1"; and "re h1"
+  is ill-conditioned (the played h1 sits on the steep side of the path's dip at the resonance).
+- **The path is linear, passive and right as physics (r1, r2).** The engine's grid solved in the frequency domain
+  (`tube_solution`) equals the time-domain transfer within ~1-3 dB per harmonic, the holes' jet loss on or off. Above
+  ~3 kHz the radiation loads take half the power entering at the staple's end (the rest wall loss): 3-4 dB under a
+  passive bore's ceiling. Among point monopoles the listener's place moves bands <= 5 dB.
+- **Reality** (sources in the README): Benade sec. 22.4: +6 dB/octave to the cutoff (~1450-1500 Hz for a conservatory
+  oboe, Fig. 22.7), flat above, beaming along the axis above ~1.5 f_c; Patynen & Lokki 2010: the oboe beams toward the
+  bell from 1-2 kHz, the front 6-10 dB and the side 10-15 dB under the maximum at 4 kHz, dynamics barely matter; Iowa:
+  a KM 84 at 5 ft, no angle stated. The model's path keeps rising above f_c by ~2.5-5 dB, ~3 of it the bell's monopole
+  past ka ~ 2 ((ka)^2 / 4 x its load's power).
+- **The bell's directivity on the body** (r4: `varimu/mics/bor.py` by reciprocity, the mouth a uniform piston, the
+  outside provisional) on the played oboe (r5): 4-8 kHz -2 dB abeam, +3 dB at a frontal Iowa-like place; 8-16 kHz -11
+  dB abeam (much of it the piston's null). Model - Iowa at 4-8 kHz stays +11-15 dB at mf whatever the radiation.
+- **Through the validated path Iowa asks for a darker source** (r3): the model's internal spectrum +5 / +11 / +15 / +12 dB
+  too bright over 2.5-4 / 4-6 / 6-9 / 9-16 kHz at mf, +4-8 at ff, and the same at both; Fig. 12 is 15-25 dB brighter than
+  what Iowa needs, so it isn't a usable source reference there. **The brightness is the source's, chiefly the missing
+  mf**: the handoff's expectation that fixing the radiation would make the oboe too dark doesn't hold.
+
+Options (the user's call):
+- R-A, the bell's directivity behind a switch (post-processing, `_radiate` in both paths; the loop untouched): -2 dB at
+  4-8 kHz, a softer top; its uniform piston over-deepens the side above 8 kHz (ff's 8-16 kHz 4.7 dB under Iowa). Worth
+  it only with a bell whose mouth isn't a uniform piston, and after the source.
+- R-B, a frontal listener (Iowa's place, its angle inferred): no darkening (the bell beams toward it).
+- R-C (recommended): leave the radiation; back to the source, step 4: the mf / ff difference (r3's target: the
+  source ~7 dB darker over 4 kHz at mf than at ff). First probe: the embouchure cells raise the beating pressure with
+  the breath, holding gamma (0.30 mf, 0.32 ff), so both dynamics play the same regime; hold a note's cell and sweep the
+  breath, and the bitten reed's overshoot (Almeida 2002 Fig. 10), on the plain cone and the instrument.
+
+**The user's call (2026-12-04): R-C**, step 4 next, keeping on the plan why the real oboe sounds much darker *and
+smoother* than ours. Meyer 2009 and Benade & Kouzoupis 1988 are paywalled: work without them (Patynen & Lokki,
+Benade's book, Fletcher 1999 suffice for the path). **"Smoother", a first check** (`scripts/oboe_smoothness.py`
+on `r5_listen/`; table in the radiation README): four things, only the last one the radiation's: the top's slope
+(h8 up 10-25 dB too strong: the darkness itself); noise between the harmonics on the low notes (C4 +14 dB over
+Iowa, G4 / E5 within ~5): not yet traced; a frozen sound (the model's harmonic levels move 0.01-0.04 dB frame to
+frame and its pitch 0 cents, Iowa's 0.1-0.2 dB and 0.7-1 c: the player's, after the instrument); the monopole
+comb abeam (G4's h7 / h9 notches), gone at a frontal listener with the bell's directivity (R-A + R-B, for later).
+The next session starts from [OBOE_SOURCE_HANDOFF.md](OBOE_SOURCE_HANDOFF.md).
 
 ### Options (the user's call; nothing is a default)
 

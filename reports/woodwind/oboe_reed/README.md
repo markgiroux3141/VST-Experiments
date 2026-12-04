@@ -136,6 +136,15 @@ file a note but G4 without the lump.
 
 ## Step 3's reference: a played reed measured (`s3-ref`, `s3-probe`, `s3-transfer`)
 
+**Corrected 2026-12-04 (the radiation session, `reports/woodwind/oboe_radiation/README.md`):** `s3-probe`
+read the model's pressure harmonics at the opening's period rounded to whole samples, which put h10-h15
+off their bins (10-29 dB too low). Fixed (`refined_period`), `s3_probe.json` / `s3_transfer.json` re-run.
+With it the model's source is ~5 dB darker than Fig. 12 at h5-h9 and ~12 dB at h10-h15 (not 10-40), the
+path +10-20 dB "re h1" (not +31-38), and both comparisons are weak: "re h1" is ill-conditioned (h1 sits on
+a deep dip of the path), and through the validated path Iowa asks for a source darker than the model's,
+which Fig. 12 is 15-25 dB brighter than. The radiation is not the prime suspect; the tables below are
+kept as first written, struck by this note.
+
 Two papers the user found (2026-12-04, PDFs in `cache/woodwind/sources/oboe/`), digitized by
 `scripts/digitize_double_reed_motion.py` (provenance sidecars beside each CSV):
 - Almeida, Vergez, Causse & Rodet, ISMSA 2002 (HAL hal-01161426), Fig. 10 ->

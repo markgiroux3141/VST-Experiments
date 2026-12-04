@@ -574,6 +574,15 @@ WOODWIND_PLAN.md "The reeds' fixes"), **adopted by the user the same day**:
   overshoot ~1.7); the model's source is 10-40 dB darker than the measured from h8 up, and its bore-to-listener path
   31-38 dB brighter than reality's above ~3.7 kHz: the radiation (monopoles abeam, no directivity) is the prime
   suspect for the brightness. The next session starts from [docs/OBOE_RADIATION_HANDOFF.md](docs/OBOE_RADIATION_HANDOFF.md).
+  **The radiation checked (2026-12-04, `scripts/oboe_radiation.py` -> `reports/woodwind/oboe_radiation/`, probes):**
+  step 3's numbers came mostly from `s3-probe` reading harmonics off their bins (fixed: `refined_period`). The path is
+  linear, passive physics (frequency domain = time domain within 1-3 dB), near a passive bore's ceiling above 3 kHz; the
+  bell's directivity on the body (`bor.py` by reciprocity) moves 4-8 kHz +-2-3 dB. Through it Iowa needs a source 5-15 dB
+  darker over 2.5 kHz at mf, 4-8 at ff (Fig. 12 isn't usable there): the brightness is the source's, chiefly the
+  missing mf. Options in OBOE_DEPTH_PLAN.md "The radiation"; the user chose back to the source (step 4), keeping
+  "why the real oboe is darker and smoother" on the plan; "smoother" measured once (`scripts/oboe_smoothness.py`: the
+  top's slope, noise between the low notes' harmonics, a frozen sound, the comb abeam). The next session starts from
+  [docs/OBOE_SOURCE_HANDOFF.md](docs/OBOE_SOURCE_HANDOFF.md).
   The clarinet's next session starts from [docs/CLARINET_DEPTH_HANDOFF.md](docs/CLARINET_DEPTH_HANDOFF.md).
   Editing `air.py` re-keys the oboe design's caches (some re-fit on next use).
 URMP's clarinet and oboe parts (separately recorded players in pieces, note annotations) are in

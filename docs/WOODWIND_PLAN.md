@@ -1959,6 +1959,13 @@ engines changed). Found:
   pressure at the bore's beginning measured (Almeida et al. 2002, Vergez et al. 2003, digitized). The reed's motion is
   close; the model's source is 10-40 dB *darker* than the measured one from h8 up; its bore-to-listener path is
   31-38 dB brighter than reality's from ~3.7 kHz: the radiation is the prime suspect for the brightness.
+- **The radiation** (2026-12-04; OBOE_DEPTH_PLAN.md "The radiation", `scripts/oboe_radiation.py`, probes): step 3's
+  headline was mostly a bug (the model's harmonics read off their bins; fixed). The path is linear, passive and near a
+  passive bore's ceiling above 3 kHz; the bell's directivity moves 4-8 kHz by +-2-3 dB. Through it Iowa asks for a source
+  5-15 dB darker over 2.5 kHz at mf, 4-8 at ff: the brightness is the source's, chiefly the missing mf. The user chose
+  step 4 next (R-C), keeping "why the real oboe is darker and smoother" on the plan; "smoother" measured once
+  (`scripts/oboe_smoothness.py`): the top's slope, noise between the low notes' harmonics (C4 +14 dB), a frozen sound
+  (the player's), the comb abeam. Next session: [OBOE_SOURCE_HANDOFF.md](OBOE_SOURCE_HANDOFF.md).
 
 ## Queued (the user's, 2026-11-29)
 

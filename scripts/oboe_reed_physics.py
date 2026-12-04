@@ -625,8 +625,25 @@ def opening_figures(t_s: np.ndarray, area: np.ndarray) -> dict:
     return figs | {"cycles": len(rows)}
 
 
+def refined_period(x: np.ndarray, period_n: float) -> float:
+    """The period (samples) refined on a 16x zero-padded spectrum's peaks at h1-h3 near
+    ``period_n``. An opening's period from ``opening_figures`` is a whole number of samples, which
+    over ~200 periods put the h10-h15 bins off their harmonics (2026-12-04, docs/OBOE_DEPTH_PLAN.md
+    "The radiation": s3-probe's model pressure read 10-29 dB too low there)."""
+    n = x.size
+    spec = np.abs(np.fft.rfft(np.hanning(n) * (x - x.mean()), 16 * n))
+    f = np.fft.rfftfreq(16 * n, 1 / FS)
+    g = FS / period_n
+    best = []
+    for k in (1, 2, 3):
+        sel = (f > k * g * 0.94) & (f < k * g * 1.06)
+        best.append(f[sel][np.argmax(spec[sel])] / k)
+    return float(FS / np.median(best))
+
+
 def harmonics_db(x: np.ndarray, period_n: float, n_h: int = 15) -> np.ndarray:
-    """A periodic signal's harmonics (dB re the first) from a whole number of its periods."""
+    """A periodic signal's harmonics (dB re the first) from a whole number of its periods
+    (``period_n`` must be exact to a small fraction of a sample: ``refined_period``)."""
     n_per = int(len(x) // period_n)
     seg = x[: int(round(n_per * period_n))]
     seg = seg - seg.mean()
@@ -672,7 +689,7 @@ def _model_figures(args) -> dict:
         "dyn": dyn,
         "f0_hz": 1 / fig["period_s"],
         "opening": fig,
-        "pressure_harmonics_db": _r(harmonics_db(mp, fig["period_s"] * FS), 1),
+        "pressure_harmonics_db": _r(harmonics_db(mp, refined_period(mp, fig["period_s"] * FS)), 1),
     }
 
 
@@ -784,7 +801,7 @@ def _probe_job(args) -> dict:
         dr.SMOOTH_S = keep
     i0, i1 = int(0.5 * FS), int(1.05 * FS)
     fig = opening_figures(np.arange(i1 - i0) / FS, out["reed"][i0:i1])
-    per = fig["period_s"] * FS
+    per = refined_period(out["probe"][i0:i1], fig["period_s"] * FS)
     return {
         "note": note,
         "dyn": dyn,
