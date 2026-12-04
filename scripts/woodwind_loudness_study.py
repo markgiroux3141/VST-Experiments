@@ -42,6 +42,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "scripts"))
 
 from varimu.woodwind import air, study  # noqa: E402
 from varimu.woodwind import clarinet as cl  # noqa: E402
@@ -258,6 +259,10 @@ def steady(args) -> dict:
         finally:
             dr.K_S_PA_M2 = keep
     else:  # vel: the reed's opening x (the lip's force, its stiffness kept)
+        if extra.get("clarinet"):  # a clarinet_depth.CLARINETS variant (module state per worker)
+            import clarinet_depth
+
+            clarinet_depth.use_clarinet(extra["clarinet"])
         geo = cl.tune(verbose=False)
         midi = _concert(name)
         ev = [air.Event(0.02, midi, True, 0.5), air.Event(STEADY_S, midi, False)]
@@ -335,12 +340,18 @@ CLARINET_GRID = tuple(round(0.36 + 0.01 * i, 2) for i in range(25)) + tuple(
 )
 
 
-def write_clarinet_table(workers: int) -> None:
+def write_clarinet_table(workers: int, variant: str = "") -> None:
     """Every clarinet note tongued at each gamma of CLARINET_GRID: where it speaks (in tune
     within 50 c, periodic) and its steady level -> config/woodwind/clarinet_loudness.json
     (read by ``varimu.woodwind.loudness``)."""
     names = [study.name(m) for m in cl.NOTES if cl.fingering(m) is not None]
-    jobs = [("clarinet", n, g, 1.0, {}) for n in names for g in CLARINET_GRID]
+    if variant:
+        import clarinet_depth
+
+        clarinet_depth.use_clarinet(variant)
+        cl.tune(verbose=False)
+    extra = {"clarinet": variant} if variant else {}
+    jobs = [("clarinet", n, g, 1.0, extra) for n in names for g in CLARINET_GRID]
     with Pool(min(workers, len(jobs))) as p:
         rows = p.map(steady, jobs)
     notes = {}
@@ -485,6 +496,7 @@ def main() -> None:
     ap.add_argument("--tag", default="stock")
     ap.add_argument("--var", default="breath", help="what ramps: breath, or pm (the oboe's lips)")
     ap.add_argument("--workers", type=int, default=8)
+    ap.add_argument("--clarinet", default="", help="table: a clarinet_depth.CLARINETS variant")
     a = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     if a.what == "iowa":
@@ -496,7 +508,7 @@ def main() -> None:
         pick_oboe_soft(a.tag)
         return
     if a.what == "table":
-        write_clarinet_table(a.workers)
+        write_clarinet_table(a.workers, a.clarinet)
         return
     if a.what == "kick":
         jobs = [(n, k, k0, h, f) for n in (a.notes or DEFAULT_NOTES["oboe"]) for k in a.k

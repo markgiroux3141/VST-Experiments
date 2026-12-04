@@ -1,0 +1,269 @@
+{
+ "source": "Mozart, Clarinet Concerto in A, K. 622, 'Solo Clarinet in A with articulation' (worldofclarinet.com; cache/woodwind/sources/Mozart_Clarinet_Concerto_Solo_part_Clarinet_in_A_with_articulation.pdf)",
+ "instrument": "clarinet.py (Bb), the A part as written (a semitone high)",
+ "passage": "II_b1-8",
+ "notes": [
+  {
+   "t_s": 0.3,
+   "dur_s": 1.2,
+   "written_a": "C5",
+   "fingered_bb": "C5",
+   "concert": "A#4",
+   "vel": 0.15,
+   "slurred_in": false,
+   "bar": 1
+  },
+  {
+   "t_s": 1.5,
+   "dur_s": 1.8,
+   "written_a": "F5",
+   "fingered_bb": "F5",
+   "concert": "D#5",
+   "vel": 0.137,
+   "slurred_in": true,
+   "bar": 1
+  },
+  {
+   "t_s": 3.3,
+   "dur_s": 0.42,
+   "written_a": "A5",
+   "fingered_bb": "A5",
+   "concert": "G5",
+   "vel": 0.162,
+   "slurred_in": true,
+   "bar": 1
+  },
+  {
+   "t_s": 3.9,
+   "dur_s": 0.6,
+   "written_a": "A5",
+   "fingered_bb": "A5",
+   "concert": "G5",
+   "vel": 0.19,
+   "slurred_in": false,
+   "bar": 2
+  },
+  {
+   "t_s": 4.5,
+   "dur_s": 0.42,
+   "written_a": "G5",
+   "fingered_bb": "G5",
+   "concert": "F5",
+   "vel": 0.152,
+   "slurred_in": true,
+   "bar": 2
+  },
+  {
+   "t_s": 5.1,
+   "dur_s": 1.104,
+   "written_a": "F5",
+   "fingered_bb": "F5",
+   "concert": "D#5",
+   "vel": 0.143,
+   "slurred_in": false,
+   "bar": 2
+  },
+  {
+   "t_s": 7.5,
+   "dur_s": 1.8,
+   "written_a": "C5",
+   "fingered_bb": "C5",
+   "concert": "A#4",
+   "vel": 0.15,
+   "slurred_in": false,
+   "bar": 3
+  },
+  {
+   "t_s": 9.3,
+   "dur_s": 0.6,
+   "written_a": "F5",
+   "fingered_bb": "F5",
+   "concert": "D#5",
+   "vel": 0.155,
+   "slurred_in": true,
+   "bar": 3
+  },
+  {
+   "t_s": 9.9,
+   "dur_s": 0.6,
+   "written_a": "A5",
+   "fingered_bb": "A5",
+   "concert": "G5",
+   "vel": 0.167,
+   "slurred_in": true,
+   "bar": 3
+  },
+  {
+   "t_s": 10.5,
+   "dur_s": 0.42,
+   "written_a": "C6",
+   "fingered_bb": "C6",
+   "concert": "A#5",
+   "vel": 0.178,
+   "slurred_in": true,
+   "bar": 3
+  },
+  {
+   "t_s": 11.1,
+   "dur_s": 0.6,
+   "written_a": "C6",
+   "fingered_bb": "C6",
+   "concert": "A#5",
+   "vel": 0.21,
+   "slurred_in": false,
+   "bar": 4
+  },
+  {
+   "t_s": 11.7,
+   "dur_s": 0.42,
+   "written_a": "Bb5",
+   "fingered_bb": "A#5",
+   "concert": "G#5",
+   "vel": 0.168,
+   "slurred_in": true,
+   "bar": 4
+  },
+  {
+   "t_s": 12.3,
+   "dur_s": 1.104,
+   "written_a": "A5",
+   "fingered_bb": "A5",
+   "concert": "G5",
+   "vel": 0.157,
+   "slurred_in": false,
+   "bar": 4
+  },
+  {
+   "t_s": 14.7,
+   "dur_s": 1.656,
+   "written_a": "G5",
+   "fingered_bb": "G5",
+   "concert": "F5",
+   "vel": 0.14,
+   "slurred_in": false,
+   "bar": 5
+  },
+  {
+   "t_s": 16.5,
+   "dur_s": 0.6,
+   "written_a": "C6",
+   "fingered_bb": "C6",
+   "concert": "A#5",
+   "vel": 0.2,
+   "slurred_in": false,
+   "bar": 5
+  },
+  {
+   "t_s": 17.1,
+   "dur_s": 0.6,
+   "written_a": "A5",
+   "fingered_bb": "A5",
+   "concert": "G5",
+   "vel": 0.18,
+   "slurred_in": true,
+   "bar": 5
+  },
+  {
+   "t_s": 17.7,
+   "dur_s": 0.42,
+   "written_a": "C6",
+   "fingered_bb": "C6",
+   "concert": "A#5",
+   "vel": 0.19,
+   "slurred_in": true,
+   "bar": 5
+  },
+  {
+   "t_s": 18.3,
+   "dur_s": 1.656,
+   "written_a": "G5",
+   "fingered_bb": "G5",
+   "concert": "F5",
+   "vel": 0.19,
+   "slurred_in": false,
+   "bar": 6
+  },
+  {
+   "t_s": 20.1,
+   "dur_s": 0.6,
+   "written_a": "C6",
+   "fingered_bb": "C6",
+   "concert": "A#5",
+   "vel": 0.205,
+   "slurred_in": false,
+   "bar": 6
+  },
+  {
+   "t_s": 20.7,
+   "dur_s": 0.6,
+   "written_a": "D5",
+   "fingered_bb": "D5",
+   "concert": "C5",
+   "vel": 0.17,
+   "slurred_in": true,
+   "bar": 6
+  },
+  {
+   "t_s": 21.3,
+   "dur_s": 0.42,
+   "written_a": "A5",
+   "fingered_bb": "A5",
+   "concert": "G5",
+   "vel": 0.165,
+   "slurred_in": true,
+   "bar": 6
+  },
+  {
+   "t_s": 21.9,
+   "dur_s": 2.3489,
+   "written_a": "C5",
+   "fingered_bb": "C5",
+   "concert": "A#4",
+   "vel": 0.16,
+   "slurred_in": false,
+   "bar": 7,
+   "marks": "<>20"
+  },
+  {
+   "t_s": 24.4532,
+   "dur_s": 0.07,
+   "written_a": "E5",
+   "fingered_bb": "E5",
+   "concert": "D5",
+   "vel": 0.127,
+   "slurred_in": false,
+   "bar": 7
+  },
+  {
+   "t_s": 24.5232,
+   "dur_s": 0.8874,
+   "written_a": "D5",
+   "fingered_bb": "D5",
+   "concert": "C5",
+   "vel": 0.127,
+   "slurred_in": true,
+   "bar": 7
+  },
+  {
+   "t_s": 25.4106,
+   "dur_s": 0.2234,
+   "written_a": "C5",
+   "fingered_bb": "C5",
+   "concert": "A#4",
+   "vel": 0.114,
+   "slurred_in": true,
+   "bar": 7
+  },
+  {
+   "t_s": 25.7298,
+   "dur_s": 1.2545,
+   "written_a": "C5",
+   "fingered_bb": "C5",
+   "concert": "A#4",
+   "vel": 0.1,
+   "slurred_in": false,
+   "bar": 8,
+   "marks": ">07"
+  }
+ ]
+}

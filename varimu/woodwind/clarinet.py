@@ -234,6 +234,31 @@ REED_ROLL = True
 # for its runs and its player (``air_reed``).
 EMBOUCHURE = (6000.0, 0.6e-3, 13.3e-3)  # (p_M Pa, H0 m, w m)
 REED_P_M_PA, REED_H0_M, REED_W_M = EMBOUCHURE
+# The flow the reed's own motion pumps into the mouthpiece (``air.REED_SWEPT_M2``, both engines),
+# given as Nederveen's length correction: the reed's induced flow lengthens a clarinet by Delta l
+# = rho c^2 S_r / (K_a S) (the flow S_r dy/dt with y = p / K_a below the reed's resonance: the
+# low-frequency limit of Silva, Kergomard, Vergez & Gilbert 2008's Eqs. 27-28, web:
+# https://arxiv.org/abs/0810.2870), and Sec. III.B there: "Nederveen linked Delta l to reed
+# strength (or hardness): Delta l may approximately vary from 6 mm (strong reeds) to 9 mm (softer
+# reeds)"; "Dalmont et al. reported typical values of 10 mm for a clarinet". So S_r from the
+# embouchure's stiffness per area K_a = p_M / H0 and the mouthpiece's bore (``swept_m2``; 7.5 mm,
+# Nederveen's middle: 0.95 cm^2 on Dalmont's embouchure, a 7.53 mm bore).
+# 0: off (the clarinet since the tone fit of 2026-11-29, which took it
+# out when the reed struck a rigid lay; docs/CLARINET_DEPTH_PLAN.md "The squeak"). Its tuning and
+# loudness table are kept apart (``reed_tag``). Candidate, not the default: the user's ear first.
+REED_SWEPT_DL_M = 0.0
+SWEPT_NEDERVEEN_DL_M = 7.5e-3
+
+
+def swept_m2(dl_m: float | None = None) -> float:
+    """The reed's swept area (m^2) for a length correction (``REED_SWEPT_DL_M`` unless given):
+    S_r = Delta l K_a S / (rho c^2), K_a = p_M / H0, S the bore's area at the reed."""
+    from . import air
+
+    dl = REED_SWEPT_DL_M if dl_m is None else dl_m
+    k_a = REED_P_M_PA / REED_H0_M
+    s = math.pi * (HOLES[0][3] * 1e-3) ** 2
+    return dl * k_a * s / (air.RHO * air.C**2)
 
 
 @contextmanager
@@ -244,9 +269,11 @@ def air_reed():
 
     names = (
         "REED_F_HZ", "REED_DAMPING_S", "REED_ROLL", "REED_CLOSING_PA", "REED_OPENING_M",
-        "REED_WIDTH_M",
+        "REED_WIDTH_M", "REED_SWEPT_M2",
     )  # fmt: skip
-    vals = (REED_F_HZ, REED_DAMPING_S, REED_ROLL, REED_P_M_PA, REED_H0_M, REED_W_M)
+    vals = (
+        REED_F_HZ, REED_DAMPING_S, REED_ROLL, REED_P_M_PA, REED_H0_M, REED_W_M, swept_m2(),
+    )  # fmt: skip
     keep = [getattr(air, k) for k in names]
     try:
         for k, v in zip(names, vals, strict=True):
@@ -295,11 +322,22 @@ def reed_tag() -> str:
         tag += "_noroll"
     if (REED_P_M_PA, REED_H0_M, REED_W_M) != EMBOUCHURE:
         tag += f"_pm{REED_P_M_PA:.0f}_h{REED_H0_M * 1e6:.0f}_w{REED_W_M * 1e5:.0f}"
+    if REED_SWEPT_DL_M:
+        tag += f"_swept{REED_SWEPT_DL_M * 1e4:.0f}"
     return tag
 
 
+def use_swept(dl_m: float = 0.0) -> None:
+    """Sets the reed's induced flow as Nederveen's length correction (m; 0 = off, the clarinet's;
+    ``SWEPT_NEDERVEEN_DL_M`` the candidate). Pool workers must call it too (module state)."""
+    global REED_SWEPT_DL_M
+    REED_SWEPT_DL_M = float(dl_m)
+    loudness.CLARINET_TABLE = loudness_table_name()
+
+
 def loudness_table_name() -> str:
-    return f"clarinet_loudness{reed_tag()}.json"
+    vent = f"_lower{LOWER_VENT}" if LOWER_VENT != "designed" else ""
+    return f"clarinet_loudness{vent}{reed_tag()}.json"
 
 
 ALL = ("T", "L1", "L2", "L3", "R1", "R2", "R3")
@@ -387,14 +425,34 @@ def open_holes(concert_midi: int) -> list[int]:
     return out
 
 
+# The designed lower vent's size (2026-12-03, docs/CLARINET_DEPTH_PLAN.md "Written B4"): "designed"
+# (``DESIGN_VENTS[24]``, the clarinet's: b 1.05 mm, chimney 2.5 mm, sized on the attacks under the
+# 4 kPa reed) or "y250" (hole 24 as measured, Moers & Kergomard's Table 1: b 1.5 mm, chimney
+# 12.5 mm). Under Dalmont's embouchure with the roll the narrowed vent leaves written B4 weak (it
+# speaks from 2.6 kPa, 8 dB under its neighbours at mf, falling above 4 kPa); the measured one
+# doesn't, but brings back the growl on tongued E5 / F5 (the phrase bench: 31 late). "redesigned"
+# (b 1.05 mm, chimney 6.0 mm; design: optimized under today's reed by
+# scripts/clarinet_lower_vent.py: B4 speaks from 2.5 kPa, 78 dB at mf, rising to ff; the tongued
+# B4-F5 attacks 1 of 70 over 50 ms). Candidates, not the default: the user's ear first.
+LOWER_VENT = "designed"
+LOWER_VENTS = {"redesigned": (24, 156.50, 1.05, 7.53, 6.00)}
+
+
 def _holes(vents: str) -> list[tuple]:
     """The hole table top to bottom (as the paper lists it) for a vent design."""
     if vents == "y250":
         return list(Y250_HOLES)
     if vents != "designed":
         raise ValueError(f"unknown vents {vents!r}")
-    rows = [DESIGN_VENTS.get(r[0], r) for r in Y250_HOLES]
-    added = [v for no, v in DESIGN_VENTS.items() if no > 24]
+    design = dict(DESIGN_VENTS)
+    if LOWER_VENT == "y250":
+        design.pop(24)
+    elif LOWER_VENT in LOWER_VENTS:
+        design[24] = LOWER_VENTS[LOWER_VENT]
+    elif LOWER_VENT != "designed":
+        raise ValueError(f"unknown lower vent {LOWER_VENT!r}")
+    rows = [design.get(r[0], r) for r in Y250_HOLES]
+    added = [v for no, v in design.items() if no > 24]
     return sorted(rows + added, key=lambda r: r[1])
 
 
@@ -441,6 +499,15 @@ def use_vents(vents: str, throat: str | None = None) -> None:
     KEYWORK = _keywork(HOLES, vents)
     CHART = _chart()
     NOTES = tuple(sorted(w - WRITTEN_SHIFT for w in CHART))
+
+
+def use_lower_vent(name: str = "designed") -> None:
+    """Sets ``LOWER_VENT`` ("designed", the clarinet's, or "y250") and rebuilds the instrument
+    (``use_vents``); ``tune`` caches each apart. Pool workers must call it too."""
+    global LOWER_VENT
+    LOWER_VENT = name
+    use_vents(VENTS)
+    loudness.CLARINET_TABLE = loudness_table_name()
 
 
 @dataclass(frozen=True)
@@ -532,6 +599,151 @@ def attack_overshoot(ctl: Controls, onsets: list[float], over: float | None = No
     return replace(ctl, mouth_pa=ctl.mouth_pa * gain)
 
 
+# The breath between tongued notes (docs/CLARINET_DEPTH_PLAN.md, the order's step 4 / D7): "smooth"
+# (the clarinet's: ``air.perform``'s ramps, held ``air.BREATH_HOLD_S`` then off, and the attack's
+# overshoot on every note tongued after a release) or "measured", Pàmies-Vilà, Hofmann &
+# Chatziioannou 2018 (Front. Psychol. 9:617, Table 1 and Sec. 3.1-3.3; eleven players): between two
+# notes the tongue stops (a key released, the next pressed within ``GESTURE_MAX_GAP_S``), the
+# blowing pressure doesn't stop or bump: in portato it is constant ("no significant pressure
+# variation" between notes; their T_c 37 ms), in staccato it dips by P_d, a share of the condition's
+# mean blowing pressure p̂_m: slow (T_c 347 ms) 1.2 / 2.7 kPa at piano, 2.2 / 3.8 at forte; fast
+# (T_c 115 ms) 1.1 / 2.7 and 0.8 / 4.2. Here the share is interpolated linearly in the tongue's
+# contact time T_c (the release to the next key plus ``air.TONGUE_DELAY_S``) between those three
+# classes (portato's 0; flat beyond) and in the note's breath between their piano (2.7 kPa) and
+# forte (4.0, between 3.8 and 4.2): that interpolation is an assumption. The dip falls as a raised
+# cosine from the release to the gap's middle and rises back to the next note's pressure by the
+# tongue's release. The overshoot only on notes after a longer silence (a phrase's start).
+# Candidate, not the default: the user's ear first.
+GESTURES = "smooth"
+GESTURE_MAX_GAP_S = 0.40  # their slow staccato's T_c 347 ms + 2 sd (27 ms), rounded
+GESTURE_TC_S = (0.037, 0.115, 0.347)  # Table 1: portato; staccato fast, slow (technique I)
+GESTURE_DIP = ((0.0, 0.0), (1.1 / 2.7, 0.8 / 4.2), (1.2 / 2.7, 2.2 / 3.8))  # P_d / p̂_m (p, f)
+GESTURE_P_KPA = (2.7, 4.0)  # their piano and forte blowing pressures
+
+
+def gesture_breath(
+    ctl: Controls, events: list[Event], seconds: float, gamma
+) -> tuple[Controls, list[float]]:
+    """``ctl`` with the breath between tongued notes as ``GESTURES`` "measured" says (above), and
+    the key times of the notes still to get the attack's overshoot (those after a silence longer
+    than ``GESTURE_MAX_GAP_S``, or the first). ``gamma(midi, vel)``: the breath law in use (x
+    p_M)."""
+    from dataclasses import replace
+
+    from . import air
+
+    old = loudness.breath_track(KEYWORK, events, seconds, gamma)
+    new = old.copy()
+    playable = sorted(
+        (e for e in events if KEYWORK.fingering(e.midi) is not None), key=lambda e: (e.t_s, e.on)
+    )
+    pm = air.REED_CLOSING_PA
+    held: list[int] = []
+    last_off: tuple[float, float] | None = None  # (time, breath Pa) of the last release to silence
+    onsets: list[float] = []
+    for e in playable:
+        if e.on:
+            if not held:
+                gap = None if last_off is None else e.t_s - last_off[0]
+                if gap is None or gap > GESTURE_MAX_GAP_S:
+                    onsets.append(e.t_s)
+                else:
+                    p0, p1 = last_off[1], gamma(e.midi, e.vel) * pm
+                    tc = gap + air.TONGUE_DELAY_S
+                    p_kpa = 0.5 * (p0 + p1) / 1e3
+                    w = float(np.clip((p_kpa - GESTURE_P_KPA[0]) / np.diff(GESTURE_P_KPA)[0], 0, 1))
+                    by_tc = [(1 - w) * lo + w * hi for lo, hi in GESTURE_DIP]
+                    dip = float(np.interp(tc, GESTURE_TC_S, by_tc))
+                    i0 = int(round(last_off[0] * FS_SIM))
+                    i2 = min(int(round((e.t_s + air.TONGUE_DELAY_S) * FS_SIM)), new.size)
+                    i1 = (i0 + i2) // 2
+                    x = np.arange(i0, i2)
+                    down = 0.5 - 0.5 * np.cos(np.pi * (x - i0) / max(i1 - i0, 1))
+                    up = 0.5 - 0.5 * np.cos(np.pi * (x - i1) / max(i2 - i1, 1))
+                    low = p0 * (1 - dip)
+                    seg = np.where(x < i1, p0 + (low - p0) * down, low + (p1 - low) * up)
+                    new[i0:i2] = seg
+                    # the note's own level from the tongue's release on (no BREATH_ON ramp: the
+                    # breath is there already)
+                    j = int(round((e.t_s + air.BREATH_ON_S) * FS_SIM))
+                    new[i2 : max(j, i2)] = p1
+            held = [h for h in held if h != e.midi] + [e.midi]
+        else:
+            was = held[-1] if held else None
+            held = [h for h in held if h != e.midi]
+            if e.midi == was and not held:
+                i = min(int(round(e.t_s * FS_SIM)), old.size - 1)
+                last_off = (e.t_s, float(old[i]))
+    if np.array_equal(old, new):
+        return ctl, onsets
+    ratio = np.divide(ctl.mouth_pa, old, out=np.ones_like(old), where=old > 0)
+    return replace(ctl, mouth_pa=new * ratio), onsets
+
+
+# How a note before a silence ends (2026-12-03, third session; docs/CLARINET_DEPTH_PLAN.md "Ending a
+# note"): "tongue" (the clarinet's: the tongue stops the reed at the key's release, Pàmies-Vilà et
+# al. 2018's technique I) or "breath" (their technique II, Table 1, slow staccato: the player lowers
+# the mouth pressure until the reed stops, p̂_m at the sound's end 1.7 (0.3) kPa, and the tongue
+# touches the reed only after the sound has ended, T_ce -137 (64) ms; the release, the mouthpiece's
+# envelope 95 % -> 5 %, 152 (47) ms against technique I's 110 (21)). Here the mouth pressure falls
+# as a raised cosine over the note's last ``BREATH_RELEASE_S`` (at most half the note) to nothing at
+# the key's release, stays off, and rebuilds behind the tongue over ``air.BREATH_ON_S`` at the next
+# key. Which notes is the music's (the keys' timing can't tell it: technique II's key gap is
+# portato's), so ``perform``'s ``releases`` takes "breath" (every note before a silence), "tongue"
+# or the key release times of the notes the breath ends (a score's reading). At fast tempi every
+# player used the tongue. ``BREATH_RELEASE_S`` fitted on their melody's slow staccato with technique
+# II's timing (``clarinet_depth.py release``): at 0.25 s T_ce -123 / -89 ms, T_sil 180 / 149 ms,
+# p̂_m;e 1.46 / 1.31 kPa (p / f), inside their deviations; the release 72 / 101 ms to the note's
+# steady level, short of their 152 (the tongue's here 81 / 98). Phrase ends weren't measured ("the
+# last note release of every musical phrase is omitted"). Candidate, not the default.
+RELEASES = "tongue"
+BREATH_RELEASE_S = 0.25
+
+
+def breath_release(
+    ctl: Controls, events: list[Event], seconds: float, only: list[float] | None = None
+) -> Controls:
+    """``ctl`` with the notes before a silence ended by the breath (above): every one, or those
+    whose key is released at a time in ``only`` (within 1 ms); the rest as they are."""
+    from dataclasses import replace
+
+    from . import air
+
+    playable = sorted(
+        (e for e in events if KEYWORK.fingering(e.midi) is not None), key=lambda e: (e.t_s, e.on)
+    )
+    mouth = ctl.mouth_pa.copy()
+    n = mouth.size
+    held: list[int] = []
+    note_on = 0.0
+    ends: list[tuple[float, float]] = []  # (the sounding note's start, its release)
+    for e in playable:
+        if e.on:
+            note_on = e.t_s  # the newest key sounds from its press (a slur's next note too)
+            held = [h for h in held if h != e.midi] + [e.midi]
+        else:
+            was = held[-1] if held else None
+            held = [h for h in held if h != e.midi]
+            if e.midi == was and not held:
+                ends.append((note_on, e.t_s))
+    onsets = [e.t_s for e in playable if e.on]
+    for start, off in ends:
+        nxt = next((t for t in onsets if t > off), seconds)
+        if only is not None and not any(abs(off - t) < 1e-3 for t in only):
+            continue
+        r = min(BREATH_RELEASE_S, 0.5 * (off - start))
+        i0, i1 = int(round((off - r) * FS_SIM)), min(int(round(off * FS_SIM)), n)
+        i2 = min(int(round(nxt * FS_SIM)), n)
+        x = np.arange(i0, i1)
+        mouth[i0:i1] *= 0.5 + 0.5 * np.cos(np.pi * (x - i0) / max(i1 - i0, 1))
+        mouth[i1:i2] = 0.0
+        j = min(i2 + int(round(air.BREATH_ON_S * FS_SIM)), n)
+        if j > i2:  # the next note's breath rebuilt from nothing behind the tongue
+            w = np.arange(1, j - i2 + 1) / (j - i2)
+            mouth[i2:j] *= 0.5 - 0.5 * np.cos(np.pi * w)
+    return replace(ctl, mouth_pa=mouth)
+
+
 def perform(
     events: list[Event],
     seconds: float,
@@ -540,6 +752,8 @@ def perform(
     start_midi: int | None = None,
     law: str = "players",
     attack: bool = True,
+    gestures: str | None = None,
+    releases: str | list[float] | None = None,
 ) -> Controls:
     """``air.perform`` on the clarinet's keywork. ``law``: "players" (the default since 2026-12-03)
     the players' pascals from mf up and each note's level curve below (``loudness.clarinet_players_
@@ -547,14 +761,35 @@ def perform(
     breath below mf per note from its measured level curve, pp ~11 dB under the note's mf
     (``loudness.clarinet_gamma``; from mf up, and so at every velocity >= 0.25, bit for bit
     the old law); "linear" ``air.perform``'s own (0.47-0.60 p_M). ``attack``: the breath's
-    overshoot on tongued notes (``attack_overshoot``; False: the breath as the law gives it)."""
+    overshoot on tongued notes (``attack_overshoot``; False: the breath as the law gives it).
+    ``gestures``: the breath between tongued notes, "smooth" or "measured" (``GESTURES`` unless
+    given; ``gesture_breath``). ``releases``: how a note before a silence ends, "tongue",
+    "breath", or the key release times of the notes the breath ends (``RELEASES`` unless given;
+    ``breath_release``)."""
+    gestures = GESTURES if gestures is None else gestures
+    releases = RELEASES if releases is None else releases
+    onsets = tongued_onsets(events)
     with air_reed():
         ctl = _perform(KEYWORK, HOLE_B, events, seconds, seed, ideal, start_midi)
+        laws = {
+            "players": loudness.clarinet_players_gamma,
+            "level": loudness.clarinet_gamma,
+            "linear": lambda _m, v: loudness.linear_gamma(v),
+        }
         if law != "linear":
-            gamma = {"players": loudness.clarinet_players_gamma, "level": loudness.clarinet_gamma}
-            ctl = loudness.reshape_breath(ctl, KEYWORK, events, seconds, gamma[law])
+            ctl = loudness.reshape_breath(ctl, KEYWORK, events, seconds, laws[law])
+        if gestures == "measured":
+            ctl, onsets = gesture_breath(ctl, events, seconds, laws[law])
+        elif gestures != "smooth":
+            raise ValueError(f"unknown gestures {gestures!r}")
     if attack:
-        ctl = attack_overshoot(ctl, tongued_onsets(events))
+        ctl = attack_overshoot(ctl, onsets)
+    if releases == "breath":
+        ctl = breath_release(ctl, events, seconds)
+    elif not isinstance(releases, str):
+        ctl = breath_release(ctl, events, seconds, list(releases))
+    elif releases != "tongue":
+        raise ValueError(f"unknown releases {releases!r}")
     return ctl
 
 
@@ -590,6 +825,8 @@ def tune(verbose: bool = True) -> Geometry:
     """The one tuned value, the mouthpiece's deficit, by the secant method (steps clipped
     to +-30 %) on the reference notes' mean deviation. Cached by the sources."""
     tag = "" if (VENTS, THROAT) == ("designed", "rh_down") else f"_{VENTS}_{THROAT}"
+    if VENTS == "designed" and LOWER_VENT != "designed":
+        tag += f"_lower{LOWER_VENT}"
     tag += reed_tag()
     path = CACHE / f"clarinet_tuning_{source_key('air.py', 'clarinet.py')}{tag}.json"
     if path.exists():

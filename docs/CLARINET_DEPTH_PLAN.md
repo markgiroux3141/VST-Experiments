@@ -308,6 +308,125 @@ before the user's ear on the whole):**
   B4 pp break and the E4 squeak, the ff anchor (a source: Fuks & Sundberg 1999), K. 622 and the woodwind workbench
   re-rendered, and step 4 (D7).
 
+### The squeak and written B4 (2026-12-03, third session): isolated, options for the user's ear
+
+Code: `clarinet.REED_SWEPT_DL_M` / `use_swept` / `swept_m2` (the reed's induced flow as Nederveen's length
+correction; 0 = off, the clarinet's), `clarinet.LOWER_VENT` / `use_lower_vent` ("designed" the clarinet's, "y250",
+"redesigned"), both kept apart in the tuning and level-table caches; `scripts/clarinet_lower_vent.py` (the vent
+grid); `clarinet_depth.py`'s `CLARINETS` variants (swept, lv250, lvre, damp14, ...), `notes_audit --clarinets ...
+--name`, `squeak` (listening files); `reed_phrases.py --clarinet NAME` and `woodwind_loudness_study.py table
+--clarinet NAME` take the same variants. Nothing in `air.py` or the Rust loop changed; every default is today's.
+Listening: `reports/woodwind/depth/squeak/` (README).
+
+**The squeak** (`break_down_slurred` mf, seed 1: the E4 on its twelfth for the whole note). The E4 is *slurred*
+from written B4, not tongued: B4 is E3's fingering + the key, so seven controls lift. Found, step by step:
+- In isolation the pair fails often, on today's clarinet and on this morning's alike (mf: 13 of 24 seeds; p: 9 late;
+  f: 15 wrong); the bench only met it on one seed. With every control moving at once (`ideal`) it never fails: the
+  fingers' order makes it.
+- The trap: when the right hand lifts before the thumb releases the key, the clarinet is briefly fingered written B5
+  (E4 + the upper vent), B4's own octave; once B5 sounds, closing the vent doesn't stop it. Held at a fixed breath
+  with the vent shut instantly, **every chalumeau fingering keeps its twelfth from 2.8 kPa up** (E3, G3, C4, E4, F4;
+  this morning's reed from 1.9-2.2 kPa): the players' pascals (mf 3.3 kPa) sit inside that range, this morning's law
+  (2.0 kPa) at its edge. (Szwarcberg et al. 2025, arXiv 2506.03875, Sec. 2: "it is possible to play the second
+  register while the hole is closed"; no published range.)
+- The tube is not the cause: on the closed E4 fingering the model's second resonance is 5.5 dB under its first, the
+  measured clarinet's 4.4 (UNSW), the frequencies within a few cents (`clarinet_impedance_check`'s grid). The vocal
+  tract (schwa), the reed's resonance (2500 Hz) and wall losses raised to UNSW's peak heights (x1.33) don't remove it.
+- What removes it: **the reed's induced flow** at Nederveen's middle (Delta l 7.5 mm, "6 mm (strong reeds) to 9 mm
+  (softer reeds)", Silva et al. 2008 Sec. III.B; S_r 0.95 cm^2 through Dalmont's stiffness): C4-F4 drop back at every
+  pressure (E3 / G3 still hold at 3.3-4 kPa), the slur 72 of 72 seeds at p / mf / f. But it costs the top of the
+  clarion: whole-note audit 14 of 165 faulted with its own level table (G5-C6 at pp / p, **B5 and C6 at mf**, which real
+  clarinets play), the reed's resonance at 1600 Hz amplifying it (x1 / (1 - theta^2), 1.4 at B5). The lip's damping
+  x1.4 (q_r 1.33) does the same with 22 of 165 faulted. Neither is a fix.
+- So the fix is the player (WOODWIND_PLAN.md flagged this squeak as "the register key lagging the fingers" on
+  2026-12-02; "a practised player" was agreed next): a player who releases the register key with or before the fingers
+  on a slur down across the break. That lives in `air.perform`'s finger timing (an `air.py` edit: it re-keys the
+  oboe's, trumpet's and tuba's caches), so it is **the user's call**; `fingers_together` in the listening file is its
+  ideal limit.
+
+**Written B4 at pp** (the audit's one fault): B4 had no level-table entry (never clean up to gamma 1.25: it *falls* above
+4 kPa), so its pp fell back to 2.2 kPa, under its 2.6 kPa threshold; at mf it was 73 dB against its neighbours' 76-82.
+The cause is the designed lower vent (hole 24, b 1.05 mm, chimney 2.5 mm), sized this morning under the 4 kPa reed: the
+measured Y250's vent (b 1.5, chimney 12.5) gives a normal B4 (2.4 kPa, 81 dB, rising) but brings back the growl on tongued
+E5 / F5 (bench 422 / 33 / 1). The chimney decides (`clarinet_lower_vent.py`, B4 at 2.3-4.6 kPa x tongued B4 C#5 E5 F5 at p /
+mf, seeds 1-5): 2.5 mm leaves B4 weak at any radius, 12.5 mm growls, 5-7.5 mm does both. **"redesigned": b 1.05 mm, chimney
+6.0 mm** (design: optimized), with its own level table (`clarinet_loudness_lowerredesigned.json`): whole-note audit **0 of
+165** faulted, mf - pp 10.74 dB (Iowa 11.15); B4 pp 2.47 kPa 68 dB ... mf 79 ... ff 84; the bench 442 ok / 13 late / 1 wrong
+(today 446 / 9 / 1): B4's tongued attacks 48-56 -> 23-24 ms at mf, F5's first 31-33 -> 50-53 ms (just over the 50 ms line;
+chimney 5.0 mm: 0 of 70 late on the grid, B4 3 dB weaker). The E4 squeak is unchanged by it (its own cause, above).
+
+### Step 4 (D7), the players' breath between tongued notes (2026-12-03, third session): built behind a switch
+
+`clarinet.GESTURES` ("smooth" the clarinet's, bit for bit: `pv_smooth/` reproduces `pv_now/` row for row; "measured")
+and `clarinet.gesture_breath`, `perform(..., gestures=)`, `articulation.performance(..., gestures=)`, `clarinet_depth.py
+pv --gestures measured --name NAME`, the `gestures` / `lvre_gestures` variants. Python only (the controls, not the loop).
+Pàmies-Vilà et al. 2018 read again for it: "for legato and portato ... the mouth pressure is maintained at a constant
+playing level during note transitions, whereas in staccato ... a mouth pressure variation appears during note
+transitions" (Sec. 3.2.1); nothing about a pressure peak at a staccato onset. "measured": between two notes whose gap is
+a tongue's (a release, the next key within `GESTURE_MAX_GAP_S` 0.40 s, their slow T_c + 2 sd) the breath neither stops nor
+bumps: constant in portato, a dip of P_d / p̂_m (Table 1: slow staccato 1.2 / 2.7 p, 2.2 / 3.8 f; fast 1.1 / 2.7, 0.8 / 4.2)
+interpolated in the tongue's contact time between portato (0), fast and slow staccato, and in the breath between 2.7 and
+4.0 kPa (the interpolation an assumption), down from the release to the gap's middle and back by the tongue's release;
+the attack's overshoot only after a real silence. The tongue's contacts are the keys' timing, as before.
+
+Against Table 1 (`pv_gestures/table.md` vs `pv_smooth/table.md`, our breath law; to the note's steady level):
+- **portato attacks** 48 / 30 / 50 / 29 ms (60 p / 60 f / 120 p / 120 f; players 48 / 40 / 46 / 33; smooth 19 / 23 / 20 /
+  22); its breath between notes P_d 0.03-0.12 kPa (smooth 0.51-0.78, the bump; players: constant);
+- **staccato dips** 1.24 / 2.43 / 1.07 / 0.79 kPa (60 p / 60 f / 120 p / 120 f; players 1.2 / 2.2 / 1.1 / 0.8; smooth 3.1 /
+  4.7 to zero, 0.52 / 0.69 the bump); p̂_m at the note's end 1.98 / 2.64 / 1.93 / 3.73 (players 2.3 / 3.4 / 2.3 / 3.4);
+- **staccato attacks now too slow**: 55 / 41 / 53 / 43 ms (players 38 / 32 / 33 / 29; smooth 24 / 38 / 25 / 41), with T_ce
+  unchanged at 79-95 ms (players 53): what is left there is the tongue on the reed, our rigid stop (step 1's "a tongue is a
+  lossy end"), not the breath; the paper's technique I players (the tongue stopping the note, as our keys do) "show a
+  shorter attack transient";
+- every condition speaks, 1 of 336 notes faulted by the audit (portato 120 p), the mouthpiece swing unchanged (0.71-0.92).
+- **The phrase bench** (`measures_gestures.json`): **452 ok / 3 late / 1 wrong** (smooth 446 / 9 / 1): the re-tongued B4s of
+  `clarion_tongued_repeats` (48-56 ms) settle on time without the bump; the E4 squeak stays (its own cause).
+- With the redesigned lower vent too (`lvre_gestures`): 432 / 23 / 1, F5's tongued attacks late at p: the vent was sized
+  under the bump. Re-sized under the gestures (`clarinet_lower_vent.py ... measured`): b 1.25 mm, chimney 5.0 mm, 0 of 70
+  attacks late on the grid, B4 61 / 75 / 80 dB at 2.5 / 3.3 / 4.6 kPa: the vent to bench if both are adopted.
+- Listening: `reports/woodwind/depth/listen_gestures/` (README): smooth first, measured second, matched pairs.
+
+**For the user's ear** (none is a default): (1) the squeak: the player's register key with the fingers (an `air.perform`
+edit; `squeak/AB_slur_B4_E4_mf.wav`), or the reed's induced flow (costs the top clarion), or leave it; (2) written B4: the
+redesigned lower vent (`squeak/AB_written_B4.wav`); (3) the measured gestures (`listen_gestures/`); if (2) and (3) both,
+the vent re-sized as above. Next after that: the tongue on the reed as a lossy, compliant contact (staccato attacks, T_ce).
+
+**The user's ear (2026-12-03):** in the matched pairs "I like the first one rather than the second. It sounds punchier":
+today's breath (`GESTURES` "smooth") stays, the measured gestures stay an off switch (closer to the lab's numbers, less
+punch: the overshoot reads as articulation). Then K. 622 re-rendered on today's clarinet to judge progress in music
+(`reports/woodwind/mozart_k622/`, README): two new passages, the Adagio's theme (II, 1-8) and the Rondo's (III, 0-8, with
+its portato: tongued with Pàmies-Vilà's 37 ms contact, the score's "p" mark), A/B files this morning's -> today's; every
+note of every take in tune and **0 faulted by the whole-note audit**, both clarinets. Found on the way: the script's swells
+(and `reed_phrases.py`'s `swell_entrances`) followed the old "level" law's slope: both on the clarinet's "players" law now
+(the bench's swell takes on disk are the old ones until re-rendered). The squeak's and B4's options are still open.
+
+### Ending a note (2026-12-03, third session): the breath release, built behind a switch
+
+The user on K. 622: today's takes "much better" than this morning's, but "the notes cut off abruptly, noticeable in slow
+passages". Real players end notes two ways (Pàmies-Vilà et al. 2018, Table 1, slow staccato): technique I, the tongue
+stops the reed (ours, the only one we had), and technique II, the breath falls until the reed stops and the tongue touches
+it only afterwards (T_ce -137 (64) ms, p̂_m at the sound's end 1.7 (0.3) kPa, T_sil 196 (91) ms, T_R 152 (47) ms against
+technique I's 110 (21)); "the harmonics are damped progressively from higher to lower frequencies during the mouth pressure
+decrease", where the tongue damps them all at once; at fast tempi every player used the tongue; phrase ends weren't measured.
+Built: `clarinet.RELEASES` ("tongue" the clarinet's, bit for bit) / `perform(..., releases="breath" | key-off times)` /
+`clarinet.breath_release`: the mouth pressure falls as a raised cosine over the note's last `BREATH_RELEASE_S` (at most half
+the note) to nothing at the key's release, stays off, rebuilds behind the tongue at the next key. Which notes is the score's
+(technique II's key gap is portato's, so timing can't tell). Fitted on the melody's slow staccato with technique II's timing
+(`articulation` "staccato_ii", T_c 64 ms; `clarinet_depth.py release` -> `reports/woodwind/depth/release/`): 0.25 s gives
+T_ce -123 / -89 ms, T_sil 180 / 149, p̂_m;e 1.46 / 1.31 kPa (p / f), inside their deviations; the release 72 / 101 ms to the
+note's steady level, short of their 152 (and our tongue stop already rings 81 / 98 ms: the difference is the shape, a full
+note to the stop against a fade, not the time).
+
+K. 622 (`clarinet_mozart_k622.py --release breath [--swells]`): in a slow passage (quarter <= 60) a note ends by the breath
+where a silence of at least 0.15 s follows it (technique II's T_sil less half a deviation): before rests, after slurs' lifted
+last notes, at the end (10 of the Adagio theme's 26 notes; the legato-tongued detached notes keep the tongue); `--swells` adds
+subtle hairpins (`EXTRA_SWELLS`, performance practice: messa di voce on the long notes, +0.03-0.05 velocity, ~1-2 dB, and
+the phrase ends fading). Measured: today's notes hold their level to the stop (within 4 dB 30 ms before it); tapered they are
+16-44 dB down 120 ms before the release and gone by it. Every take in tune, 0 faulted by the audit. Listening:
+`reports/woodwind/mozart_k622/AB_II_b1-8_today_taper_swells.wav` (today -> taper -> taper + swells, seed 2),
+`AB_II_b43-51_today_taper.wav`. For the user's ear; a longer, musical fade at phrase ends would be interpretation beyond the
+measured data (the hairpins carry it).
+
 ### Sources to fetch (bot-blocked or paywalled; each URL alone)
 
 Dalmont, Gilbert & Ollivier 2003 (D1's measured characteristic):

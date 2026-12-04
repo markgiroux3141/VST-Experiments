@@ -506,8 +506,22 @@ WOODWIND_PLAN.md "The reeds' fixes"), **adopted by the user the same day**:
   other reeds' tunings and tables by `clarinet.reed_tag`. Checks: every note pp-ff 1 of 165 faulted (written B4 pp),
   pp at 2.37 kPa and p at 2.60 (players' 2.1-2.9 / 2.7), mf - pp 10.7 dB, the bench 446 ok / 9 late / 1 wrong, tone
   5.54 dB from Iowa mf (was 7.41). The user: "miles ahead ... sounds really good" (one squeak, the E4): adopted.
-  Next: the E4 squeak and the B4 pp break, then step 4 (D7); K. 622 not re-rendered yet. **The next
-  session starts from [docs/CLARINET_DEPTH_HANDOFF.md](docs/CLARINET_DEPTH_HANDOFF.md).**
+  **Third session (same day; the plan's "The squeak and written B4", "Step 4 (D7)"; three candidates behind
+  switches defaulting to today's, waiting for the user's ear):** the squeak is written B4 *slurred* to E4 passing
+  through the B5 fingering (the right hand before the register key) and the chalumeau fingerings keeping their
+  twelfth with the vent shut from 2.8 kPa; the tube matches UNSW; the reed's induced flow (`clarinet.REED_SWEPT_DL_M`,
+  Nederveen's Delta l) cures it but breaks the top clarion, so the fix is the player's register key with the fingers
+  (an `air.perform` edit, the user's call; `reports/woodwind/depth/squeak/`); written B4's pp break is the lower vent
+  sized under the old reed: `clarinet.LOWER_VENT` "redesigned" (chimney 6.0 mm, `scripts/clarinet_lower_vent.py`,
+  0 of 165 faulted, its own level table); step 4: `clarinet.GESTURES` "measured" (Pàmies-Vilà's constant portato
+  breath and staccato dips; portato attacks 29-50 ms, the bench 452 / 3 / 1; `listen_gestures/`); variants by name in
+  `clarinet_depth.py`'s `CLARINETS` (`notes_audit --clarinets`, `reed_phrases.py --clarinet`, `woodwind_loudness_study.py
+  table --clarinet`). The user preferred today's breath ("punchier"): `GESTURES` stays "smooth". K. 622 re-rendered
+  on today's clarinet (+ the Adagio's theme II 1-8 and the Rondo's III 0-8 with its portato; `--clarinet before` for
+  A/B; the whole-note audit per take in `audit.json`): 0 faulted; the user: today's "much better" but notes "cut off
+  abruptly" in slow passages, so `clarinet.RELEASES` (off: "tongue") / `perform(..., releases=)`: a note ended by the breath
+  (Pàmies-Vilà's technique II, `BREATH_RELEASE_S` 0.25 fitted by `clarinet_depth.py release`), K. 622's `--release breath
+  [--swells]` (`AB_II_b1-8_today_taper_swells.wav`). Open: the squeak's player fix, B4's vent, the taper by ear. The next session starts from [docs/CLARINET_DEPTH_HANDOFF.md](docs/CLARINET_DEPTH_HANDOFF.md).
   Editing `air.py` re-keys the oboe design's caches (some re-fit on next use).
 URMP's clarinet and oboe parts (separately recorded players in pieces, note annotations) are in
 `real instrument samples/URMP_woodwinds/` (README; from `DataDryad/Dataset.tar.gz`).

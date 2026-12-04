@@ -33,6 +33,7 @@ from scipy import signal
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "scripts"))
 
 from varimu.invented import common  # noqa: E402
 from varimu.woodwind import air  # noqa: E402
@@ -306,7 +307,9 @@ def controls(inst: str, ev, seconds: float, seed: int, swells):
 
         shaped = [dy.curve(t0, t1, m, 0.0, marks=f"<>{round(100 * v)}") for m, t0, t1, v in swells]
         if inst == "clarinet":
-            ctl = dy.apply(ctl, shaped, loudness.clarinet_breath_pa, None, air.LEGATO_BREATH_S)
+            ctl = dy.apply(  # the clarinet's law (its swells were on "level" until 2026-12-03)
+                ctl, shaped, loudness.clarinet_players_gamma, None, air.LEGATO_BREATH_S
+            )
         else:
             emb = dy.oboe_embouchure(geo)
             ctl = dy.apply(ctl, shaped, geo.breath_at, emb, dr.LEGATO_BREATH_S, dr.EMBOUCHURE_S)
@@ -361,7 +364,11 @@ def measure(mp: np.ndarray, fs: float, notes) -> list[dict]:
 
 
 def render(job) -> dict:
-    inst, phrase, dyn, seed, audio, tag = job
+    inst, phrase, dyn, seed, audio, tag, variant = job
+    if inst == "clarinet" and variant:
+        import clarinet_depth
+
+        clarinet_depth.use_clarinet(variant)
     title, listen, groups = (CLARINET if inst == "clarinet" else OBOE)[phrase]
     ev, notes, swells, seconds = schedule(inst, groups, DYN[inst][dyn])
     geo, ctl = controls(inst, ev, seconds, seed, swells)
@@ -391,14 +398,21 @@ def main() -> None:
     ap.add_argument("--tag", default="")
     ap.add_argument("--no-audio", action="store_true")
     ap.add_argument("--workers", type=int, default=12)
+    ap.add_argument(
+        "--clarinet", default="", help="a clarinet_depth.CLARINETS variant (e.g. lv250, swept)"
+    )
     args = ap.parse_args()
     phrases = CLARINET if args.inst == "clarinet" else OBOE
     names = args.only or list(phrases)
     dyns = args.dyn or PHRASE_DYNS[args.inst]
     if args.inst == "clarinet":
+        if args.clarinet:
+            import clarinet_depth
+
+            clarinet_depth.use_clarinet(args.clarinet)
         cl.tune(verbose=False)
     jobs = [
-        (args.inst, p, d, s, (not args.no_audio) and s == args.seeds[0], args.tag)
+        (args.inst, p, d, s, (not args.no_audio) and s == args.seeds[0], args.tag, args.clarinet)
         for p in names for d in dyns for s in args.seeds
     ]  # fmt: skip
     with Pool(min(args.workers, len(jobs))) as pool:

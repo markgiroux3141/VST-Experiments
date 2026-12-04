@@ -494,7 +494,9 @@ def _fmt(v) -> str:
     return f"{v:.3g}"
 
 
-def pv(breaths: list[str], name: str = "pv", reed=None, tag: str = "") -> dict:
+def pv(
+    breaths: list[str], name: str = "pv", reed=None, tag: str = "", gestures: str | None = None
+) -> dict:
     """Every condition on the main clarinet (``reed``: a ``depth.reed.ReedParams`` in place of the
     clarinet's, for step 2's option) -> reports/woodwind/depth/<name>/."""
     from varimu.woodwind import audit
@@ -514,7 +516,7 @@ def pv(breaths: list[str], name: str = "pv", reed=None, tag: str = "") -> dict:
                 for dyn in ar.DYNAMICS:
                     key = f"{breath}_{art}_{tempo}_{dyn}"
                     with emb.clarinet_reed(reed):
-                        ctl, notes, _ = ar.performance(art, tempo, dyn, breath)
+                        ctl, notes, _ = ar.performance(art, tempo, dyn, breath, gestures=gestures)
                         o = cl.simulate(geo, ctl)
                     m = ar.measure(o, ctl, notes)
                     s = ar.summarize(m, art)
@@ -642,10 +644,37 @@ def ab_files(files: list[tuple[str, list[tuple[str, str]]]], out_name: str, bars
 
 
 AUDIT_DYN = {"pp": 0.0, "p": 0.12, "mf": 0.25, "f": 0.6, "ff": 0.85}
-CLARINETS = {  # name: (depth reed or None = the clarinet's own, breath law)
+CLARINETS = {  # name: (depth reed or None = the clarinet's own, breath law[, variant dict])
     "now": (None, "players"),
     "before": ("main", "level"),  # this morning's: the 4 kPa reed, no roll, the level law
+    # docs/CLARINET_DEPTH_PLAN.md "The squeak and written B4": candidates, not defaults
+    "swept": (None, "players", {"swept_m": 7.5e-3}),  # the reed's induced flow, Nederveen's middle
+    "lv250": (None, "players", {"lower_vent": "y250"}),  # the lower vent at the Y250's size
+    "damp14": (None, "players", {"damping_x": 1.4}),  # the lip's damping 1.4 x (q_r 1.33)
+    "lv250_swept": (None, "players", {"lower_vent": "y250", "swept_m": 7.5e-3}),
+    "lvre": (None, "players", {"lower_vent": "redesigned"}),  # scripts/clarinet_lower_vent.py
+    "gestures": (None, "players", {"gestures": "measured"}),  # step 4: Pàmies-Vilà's breath
+    "lvre_gestures": (None, "players", {"lower_vent": "redesigned", "gestures": "measured"}),
 }
+
+
+def use_variant(v: dict | None) -> None:
+    """The clarinet's module state for a variant (swept_m, lower_vent, damping_x; {} = the
+    clarinet's own). Pool workers call it too."""
+    from varimu.woodwind import clarinet as cl
+
+    v = v or {}
+    cl.use_swept(v.get("swept_m", 0.0))
+    cl.use_reed((cl.REED[0], cl.REED[1] * v.get("damping_x", 1.0), *cl.REED[2:]))
+    cl.GESTURES = v.get("gestures", "smooth")
+    if cl.LOWER_VENT != v.get("lower_vent", "designed"):
+        cl.use_lower_vent(v.get("lower_vent", "designed"))
+
+
+def use_clarinet(which: str) -> None:
+    """Module state for a ``CLARINETS`` entry (pool workers call it too)."""
+    entry = CLARINETS[which]
+    use_variant(entry[2] if len(entry) > 2 else None)
 
 
 def _note_audit(args) -> dict:
@@ -656,7 +685,8 @@ def _note_audit(args) -> dict:
     from varimu.woodwind.depth import embouchure as emb
 
     which, midi, dyn = args
-    reed, law = CLARINETS[which]
+    reed, law = CLARINETS[which][:2]
+    use_clarinet(which)
     r = None if reed is None else rd.REEDS[reed]
     geo = emb.tune(r)
     with emb.clarinet_reed(r):
@@ -685,7 +715,9 @@ def notes_audit(which: list[str], workers: int = 7, out_name: str = "notes_audit
 
     for w in which:
         reed = CLARINETS[w][0]
+        use_clarinet(w)
         emb.tune(None if reed is None else rd.REEDS[reed])
+    use_clarinet("now")
     notes = [m for m in cl.NOTES if cl.fingering(m) is not None]
     jobs = [(w, m, d) for w in which for m in notes for d in AUDIT_DYN]
     with Pool(workers) as pool:
@@ -870,8 +902,9 @@ def levels(table: str = "clarinet_loudness.json", out_name: str = "levels") -> d
     return res
 
 
-def wav_ab(files: list[str], out_path: str) -> dict:
-    """Whole WAVs under reports/woodwind/depth/ in turn, 0.6 s apart, each at -20 LUFS."""
+def wav_ab(files: list[str], out_path: str, match_s: float | None = None) -> dict:
+    """Whole WAVs under reports/woodwind/depth/ in turn, 0.6 s apart, each at -20 LUFS (measured
+    on the first ``match_s`` seconds when given: a part the takes share)."""
     import pyloudnorm
     import soundfile as sf
 
@@ -879,7 +912,7 @@ def wav_ab(files: list[str], out_path: str) -> dict:
     parts, lufs_in = [], []
     for f in files:
         y, fs = sf.read(OUT / f, dtype="float64")
-        lv = meter.integrated_loudness(y)
+        lv = meter.integrated_loudness(y if match_s is None else y[: int(match_s * fs)])
         lufs_in.append(round(lv, 1))
         parts += [y * 10 ** ((LUFS - lv) / 20), np.zeros(int(0.6 * fs))]
     y = np.concatenate(parts)
@@ -888,6 +921,120 @@ def wav_ab(files: list[str], out_path: str) -> dict:
     out.parent.mkdir(parents=True, exist_ok=True)
     sf.write(out, y.astype(np.float32), 48000, subtype="FLOAT")
     return {"file": out_path, "order": files, "lufs_in": lufs_in}
+
+
+SQUEAK_TAKES = {  # name: (CLARINETS entry, ideal fingers)
+    "now": ("now", False),
+    "swept": ("swept", False),  # the reed's induced flow (Nederveen): the instrument-side cure
+    "fingers_together": ("now", True),  # every control at once: what a coordinated player gives
+    "lvre": ("lvre", False),  # the lower vent redesigned under today's reed
+}
+
+
+def _squeak_take(args) -> tuple[str, str]:
+    """One take of ``squeak``'s phrases: "slur" = written B4 slurred to E4 at mf (quarter = 133:
+    the phrase bench's last pair, seed 1, alone), "b4" = written A#4 B4 C5 tongued at mf, then B4
+    at pp p mf f ff (0.8 s each, 0.3 s apart)."""
+    import soundfile as sf
+    from scipy import signal as sg
+
+    from varimu.woodwind import clarinet as cl
+
+    phrase, take = args
+    which, ideal = SQUEAK_TAKES[take]
+    use_clarinet(which)
+    geo = cl.tune(verbose=False)
+    ev, t = [], 0.15
+    if phrase == "slur":
+        b4, e4 = (cl.midi_of(n) - cl.WRITTEN_SHIFT for n in ("B4", "E4"))
+        mf = AUDIT_DYN["mf"]
+        ev = [air.Event(t, b4, True, mf), air.Event(t + 0.45, e4, True, mf),
+              air.Event(t + 0.46, b4, False), air.Event(t + 0.45 + 0.51, e4, False)]  # fmt: skip
+        seconds = 1.4
+    else:
+        seq = [(n, "mf") for n in ("A#4", "B4", "C5")] + [("B4", d) for d in AUDIT_DYN]
+        for n, d in seq:
+            m = cl.midi_of(n) - cl.WRITTEN_SHIFT
+            ev += [air.Event(t, m, True, AUDIT_DYN[d]), air.Event(t + 0.8, m, False)]
+            t += 1.1
+        seconds = t + 0.3
+    out = cl.simulate(geo, cl.perform(ev, seconds, seed=1, ideal=ideal))
+    y = sg.resample_poly(out["radiated"], 1, 2)
+    name = f"squeak/{phrase}_{take}.wav"
+    (OUT / "squeak").mkdir(parents=True, exist_ok=True)
+    sf.write(OUT / name, (y / max(float(np.max(np.abs(y))), 1e-9) * 0.5).astype(np.float32), 48000,
+             subtype="FLOAT")  # fmt: skip
+    return phrase, name
+
+
+def squeak() -> list:
+    """docs/CLARINET_DEPTH_PLAN.md "The squeak and written B4": the listening files ->
+    reports/woodwind/depth/squeak/ (the takes, then the A/B files at -20 LUFS each)."""
+    from multiprocessing import Pool
+
+    from varimu.woodwind import clarinet as cl
+
+    for take in SQUEAK_TAKES.values():  # tune once here
+        use_clarinet(take[0])
+        cl.tune(verbose=False)
+    jobs = [("slur", k) for k in ("now", "swept", "fingers_together")] + [
+        ("b4", k) for k in ("now", "lvre")
+    ]
+    with Pool(5) as pool:
+        names = dict(((ph, n.split("_", 1)[1][:-4]), n) for ph, n in pool.map(_squeak_take, jobs))
+    files = [
+        wav_ab([names[("slur", k)] for k in ("now", "swept", "fingers_together")],
+               "squeak/AB_slur_B4_E4_mf.wav", match_s=0.6),
+        wav_ab([names[("b4", k)] for k in ("now", "lvre")], "squeak/AB_written_B4.wav"),
+    ]  # fmt: skip
+    (OUT / "squeak" / "files.json").write_text(json.dumps(files, indent=1))
+    return files
+
+
+RELEASE_GRID_S = (0.10, 0.15, 0.20, 0.25)
+
+
+def _release_run(args) -> dict:
+    """Pamies-Vila's melody, slow staccato, with the notes ended by the breath at release time r
+    (None: today's tongue): their measures."""
+    from varimu.woodwind import clarinet as cl
+    from varimu.woodwind.depth import articulation as ar
+
+    dyn, r = args
+    if r is not None:
+        cl.BREATH_RELEASE_S = r
+    geo = cl.tune(verbose=False)
+    # technique II's timing with the breath release; today's: technique I's with the tongue
+    art = "staccato" if r is None else "staccato_ii"
+    rel = "tongue" if r is None else "breath"
+    ctl, notes, _ = ar.performance(art, 60, dyn, "ours", releases=rel)
+    o = cl.simulate(geo, ctl)
+    m = ar.measure(o, ctl, notes)
+    s = ar.summarize(m, "staccato")
+    return {"dyn": dyn, "release_s": r, **{k: s[k] for k in ("T_R", "T_R_steady", "T_A", "pm_e", "T_ce",
+            "T_sil", "speaking")}}  # fmt: skip
+
+
+def release() -> dict:
+    """The breath release (``clarinet.RELEASES`` "breath") fitted to Pamies-Vila et al. 2018's
+    technique II on their melody's slow staccato: T_R 152 (47) ms, p̂_m;e 1.7 (0.3) kPa, T_ce
+    -137 (64) ms, T_A 52 / 36 ms (p / f); today's tongue for comparison ->
+    reports/woodwind/depth/release/results.json."""
+    from multiprocessing import Pool
+
+    from varimu.woodwind import clarinet as cl
+
+    cl.tune(verbose=False)
+    jobs = [(d, r) for d in ("p", "f") for r in (None, *RELEASE_GRID_S)]
+    with Pool(min(12, len(jobs))) as pool:
+        rows = pool.map(_release_run, jobs)
+    for r in rows:
+        print(json.dumps(r), flush=True)
+    out = OUT / "release"
+    out.mkdir(parents=True, exist_ok=True)
+    ref = {"T_R": (152, 47), "pm_e": (1.7, 0.3), "T_ce": (-137, 64), "T_A": {"p": 52, "f": 36}}
+    (out / "results.json").write_text(json.dumps({"technique_II": ref, "rows": rows}, indent=1))
+    return {"rows": rows}
 
 
 def pv_ab(folders: list[str], keys: list[str], out_name: str) -> list:
@@ -982,6 +1129,8 @@ def main() -> None:
             "levels",
             "pa_levels",
             "notes_audit",
+            "squeak",
+            "release",
         ),
     )
     ap.add_argument("--vels", nargs="*", type=float, default=[0.25, 0.5, 0.85])
@@ -995,6 +1144,8 @@ def main() -> None:
     ap.add_argument("--hold", type=float, default=0.8)
     ap.add_argument("--name", help="d3: the output folder (default d3)")
     ap.add_argument("--engine", default="rust", choices=("rust", "python"))
+    ap.add_argument("--clarinets", nargs="*", default=["now", "before"], help="notes_audit")
+    ap.add_argument("--gestures", choices=("smooth", "measured"), help="pv: clarinet.GESTURES")
     a = ap.parse_args()
     global ENGINE
     ENGINE = a.engine
@@ -1004,8 +1155,12 @@ def main() -> None:
         d2()
     elif a.what == "d3":
         d3(a.reeds, a.walls, a.hold, a.name or "d3")
+    elif a.what == "release":
+        release()
+    elif a.what == "squeak":
+        print(json.dumps(squeak(), indent=1))
     elif a.what == "notes_audit":
-        notes_audit(["now", "before"])
+        notes_audit(a.clarinets, out_name=a.name or "notes_audit")
     elif a.what == "pa_levels":
         pa_levels(a.reeds if a.reeds != DEFAULT_REEDS else ["clarinet", "dalmont_mid_roll"])
     elif a.what == "levels":
@@ -1027,9 +1182,9 @@ def main() -> None:
         pv_ab(a.folders, a.keys, a.name or "listen")
     elif a.what == "pv":
         if a.reed:
-            pv(a.breaths, f"pv_{a.reed}", rd.REEDS[a.reed])
+            pv(a.breaths, a.name or f"pv_{a.reed}", rd.REEDS[a.reed], gestures=a.gestures)
         else:
-            pv(a.breaths)
+            pv(a.breaths, a.name or "pv", gestures=a.gestures)
     else:
         d0(a.hold)
 

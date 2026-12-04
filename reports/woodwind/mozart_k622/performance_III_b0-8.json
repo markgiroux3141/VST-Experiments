@@ -1,0 +1,588 @@
+{
+ "source": "Mozart, Clarinet Concerto in A, K. 622, 'Solo Clarinet in A with articulation' (worldofclarinet.com; cache/woodwind/sources/Mozart_Clarinet_Concerto_Solo_part_Clarinet_in_A_with_articulation.pdf)",
+ "instrument": "clarinet.py (Bb), the A part as written (a semitone high)",
+ "passage": "III_b0-8",
+ "notes": [
+  {
+   "t_s": 0.3,
+   "dur_s": 0.1,
+   "written_a": "E5",
+   "fingered_bb": "E5",
+   "concert": "D5",
+   "vel": 0.25,
+   "slurred_in": false,
+   "bar": 0
+  },
+  {
+   "t_s": 0.4,
+   "dur_s": 0.07,
+   "written_a": "F5",
+   "fingered_bb": "F5",
+   "concert": "D#5",
+   "vel": 0.22,
+   "slurred_in": true,
+   "bar": 0
+  },
+  {
+   "t_s": 0.5,
+   "dur_s": 0.16,
+   "written_a": "G5",
+   "fingered_bb": "G5",
+   "concert": "F5",
+   "vel": 0.22,
+   "slurred_in": false,
+   "bar": 1
+  },
+  {
+   "t_s": 0.7,
+   "dur_s": 0.16,
+   "written_a": "G5",
+   "fingered_bb": "G5",
+   "concert": "F5",
+   "vel": 0.227,
+   "slurred_in": false,
+   "bar": 1
+  },
+  {
+   "t_s": 0.9,
+   "dur_s": 0.16,
+   "written_a": "G5",
+   "fingered_bb": "G5",
+   "concert": "F5",
+   "vel": 0.233,
+   "slurred_in": false,
+   "bar": 1
+  },
+  {
+   "t_s": 1.1,
+   "dur_s": 0.1,
+   "written_a": "A5",
+   "fingered_bb": "A5",
+   "concert": "G5",
+   "vel": 0.27,
+   "slurred_in": false,
+   "bar": 1
+  },
+  {
+   "t_s": 1.2,
+   "dur_s": 0.1,
+   "written_a": "G5",
+   "fingered_bb": "G5",
+   "concert": "F5",
+   "vel": 0.243,
+   "slurred_in": true,
+   "bar": 1
+  },
+  {
+   "t_s": 1.3,
+   "dur_s": 0.1,
+   "written_a": "F#5",
+   "fingered_bb": "F#5",
+   "concert": "E5",
+   "vel": 0.247,
+   "slurred_in": true,
+   "bar": 1
+  },
+  {
+   "t_s": 1.4,
+   "dur_s": 0.1,
+   "written_a": "G5",
+   "fingered_bb": "G5",
+   "concert": "F5",
+   "vel": 0.25,
+   "slurred_in": true,
+   "bar": 1
+  },
+  {
+   "t_s": 1.5,
+   "dur_s": 0.1,
+   "written_a": "A5",
+   "fingered_bb": "A5",
+   "concert": "G5",
+   "vel": 0.253,
+   "slurred_in": true,
+   "bar": 1
+  },
+  {
+   "t_s": 1.6,
+   "dur_s": 0.07,
+   "written_a": "G5",
+   "fingered_bb": "G5",
+   "concert": "F5",
+   "vel": 0.257,
+   "slurred_in": true,
+   "bar": 1
+  },
+  {
+   "t_s": 1.7,
+   "dur_s": 0.6,
+   "written_a": "F5",
+   "fingered_bb": "F5",
+   "concert": "D#5",
+   "vel": 0.29,
+   "slurred_in": false,
+   "bar": 2
+  },
+  {
+   "t_s": 2.3,
+   "dur_s": 0.14,
+   "written_a": "E5",
+   "fingered_bb": "E5",
+   "concert": "D5",
+   "vel": 0.23,
+   "slurred_in": true,
+   "bar": 2
+  },
+  {
+   "t_s": 2.7,
+   "dur_s": 0.1,
+   "written_a": "C6",
+   "fingered_bb": "C6",
+   "concert": "A#5",
+   "vel": 0.24,
+   "slurred_in": false,
+   "bar": 2
+  },
+  {
+   "t_s": 2.8,
+   "dur_s": 0.07,
+   "written_a": "B5",
+   "fingered_bb": "B5",
+   "concert": "A5",
+   "vel": 0.205,
+   "slurred_in": true,
+   "bar": 2
+  },
+  {
+   "t_s": 2.9,
+   "dur_s": 0.16,
+   "written_a": "A5",
+   "fingered_bb": "A5",
+   "concert": "G5",
+   "vel": 0.22,
+   "slurred_in": false,
+   "bar": 3
+  },
+  {
+   "t_s": 3.1,
+   "dur_s": 0.16,
+   "written_a": "A5",
+   "fingered_bb": "A5",
+   "concert": "G5",
+   "vel": 0.227,
+   "slurred_in": false,
+   "bar": 3
+  },
+  {
+   "t_s": 3.3,
+   "dur_s": 0.1,
+   "written_a": "A5",
+   "fingered_bb": "A5",
+   "concert": "G5",
+   "vel": 0.263,
+   "slurred_in": false,
+   "bar": 3
+  },
+  {
+   "t_s": 3.4,
+   "dur_s": 0.07,
+   "written_a": "G5",
+   "fingered_bb": "G5",
+   "concert": "F5",
+   "vel": 0.237,
+   "slurred_in": true,
+   "bar": 3
+  },
+  {
+   "t_s": 3.5,
+   "dur_s": 0.09,
+   "written_a": "F5",
+   "fingered_bb": "F5",
+   "concert": "D#5",
+   "vel": 0.24,
+   "slurred_in": false,
+   "bar": 3
+  },
+  {
+   "t_s": 3.7,
+   "dur_s": 0.1,
+   "written_a": "F5",
+   "fingered_bb": "F5",
+   "concert": "D#5",
+   "vel": 0.277,
+   "slurred_in": false,
+   "bar": 3
+  },
+  {
+   "t_s": 3.8,
+   "dur_s": 0.1,
+   "written_a": "E5",
+   "fingered_bb": "E5",
+   "concert": "D5",
+   "vel": 0.25,
+   "slurred_in": true,
+   "bar": 3
+  },
+  {
+   "t_s": 3.9,
+   "dur_s": 0.1,
+   "written_a": "D5",
+   "fingered_bb": "D5",
+   "concert": "C5",
+   "vel": 0.253,
+   "slurred_in": true,
+   "bar": 3
+  },
+  {
+   "t_s": 4.0,
+   "dur_s": 0.07,
+   "written_a": "C5",
+   "fingered_bb": "C5",
+   "concert": "A#4",
+   "vel": 0.257,
+   "slurred_in": true,
+   "bar": 3
+  },
+  {
+   "t_s": 4.1,
+   "dur_s": 0.175,
+   "written_a": "B4",
+   "fingered_bb": "B4",
+   "concert": "A4",
+   "vel": 0.26,
+   "slurred_in": false,
+   "bar": 4
+  },
+  {
+   "t_s": 4.3,
+   "dur_s": 0.175,
+   "written_a": "C5",
+   "fingered_bb": "C5",
+   "concert": "A#4",
+   "vel": 0.253,
+   "slurred_in": false,
+   "bar": 4
+  },
+  {
+   "t_s": 4.5,
+   "dur_s": 0.175,
+   "written_a": "C#5",
+   "fingered_bb": "C#5",
+   "concert": "B4",
+   "vel": 0.247,
+   "slurred_in": false,
+   "bar": 4
+  },
+  {
+   "t_s": 4.7,
+   "dur_s": 0.16,
+   "written_a": "D5",
+   "fingered_bb": "D5",
+   "concert": "C5",
+   "vel": 0.24,
+   "slurred_in": false,
+   "bar": 4
+  },
+  {
+   "t_s": 5.1,
+   "dur_s": 0.1,
+   "written_a": "E5",
+   "fingered_bb": "E5",
+   "concert": "D5",
+   "vel": 0.257,
+   "slurred_in": false,
+   "bar": 4
+  },
+  {
+   "t_s": 5.2,
+   "dur_s": 0.07,
+   "written_a": "F5",
+   "fingered_bb": "F5",
+   "concert": "D#5",
+   "vel": 0.223,
+   "slurred_in": true,
+   "bar": 4
+  },
+  {
+   "t_s": 5.3,
+   "dur_s": 0.16,
+   "written_a": "G5",
+   "fingered_bb": "G5",
+   "concert": "F5",
+   "vel": 0.24,
+   "slurred_in": false,
+   "bar": 5
+  },
+  {
+   "t_s": 5.5,
+   "dur_s": 0.16,
+   "written_a": "G5",
+   "fingered_bb": "G5",
+   "concert": "F5",
+   "vel": 0.25,
+   "slurred_in": false,
+   "bar": 5
+  },
+  {
+   "t_s": 5.7,
+   "dur_s": 0.16,
+   "written_a": "G5",
+   "fingered_bb": "G5",
+   "concert": "F5",
+   "vel": 0.26,
+   "slurred_in": false,
+   "bar": 5
+  },
+  {
+   "t_s": 5.9,
+   "dur_s": 0.1,
+   "written_a": "A5",
+   "fingered_bb": "A5",
+   "concert": "G5",
+   "vel": 0.3,
+   "slurred_in": false,
+   "bar": 5
+  },
+  {
+   "t_s": 6.0,
+   "dur_s": 0.1,
+   "written_a": "G5",
+   "fingered_bb": "G5",
+   "concert": "F5",
+   "vel": 0.275,
+   "slurred_in": true,
+   "bar": 5
+  },
+  {
+   "t_s": 6.1,
+   "dur_s": 0.1,
+   "written_a": "F#5",
+   "fingered_bb": "F#5",
+   "concert": "E5",
+   "vel": 0.28,
+   "slurred_in": true,
+   "bar": 5
+  },
+  {
+   "t_s": 6.2,
+   "dur_s": 0.1,
+   "written_a": "G5",
+   "fingered_bb": "G5",
+   "concert": "F5",
+   "vel": 0.285,
+   "slurred_in": true,
+   "bar": 5
+  },
+  {
+   "t_s": 6.3,
+   "dur_s": 0.1,
+   "written_a": "A5",
+   "fingered_bb": "A5",
+   "concert": "G5",
+   "vel": 0.29,
+   "slurred_in": true,
+   "bar": 5
+  },
+  {
+   "t_s": 6.4,
+   "dur_s": 0.07,
+   "written_a": "G5",
+   "fingered_bb": "G5",
+   "concert": "F5",
+   "vel": 0.295,
+   "slurred_in": true,
+   "bar": 5
+  },
+  {
+   "t_s": 6.5,
+   "dur_s": 0.6,
+   "written_a": "B5",
+   "fingered_bb": "B5",
+   "concert": "A5",
+   "vel": 0.35,
+   "slurred_in": false,
+   "bar": 6
+  },
+  {
+   "t_s": 7.1,
+   "dur_s": 0.14,
+   "written_a": "C6",
+   "fingered_bb": "C6",
+   "concert": "A#5",
+   "vel": 0.29,
+   "slurred_in": true,
+   "bar": 6
+  },
+  {
+   "t_s": 7.5,
+   "dur_s": 0.08,
+   "written_a": "C6",
+   "fingered_bb": "C6",
+   "concert": "A#5",
+   "vel": 0.27,
+   "slurred_in": false,
+   "bar": 6
+  },
+  {
+   "t_s": 7.6,
+   "dur_s": 0.08,
+   "written_a": "B5",
+   "fingered_bb": "B5",
+   "concert": "A5",
+   "vel": 0.265,
+   "slurred_in": false,
+   "bar": 6
+  },
+  {
+   "t_s": 7.7,
+   "dur_s": 0.1,
+   "written_a": "A5",
+   "fingered_bb": "A5",
+   "concert": "G5",
+   "vel": 0.31,
+   "slurred_in": false,
+   "bar": 7
+  },
+  {
+   "t_s": 7.8,
+   "dur_s": 0.07,
+   "written_a": "G5",
+   "fingered_bb": "G5",
+   "concert": "F5",
+   "vel": 0.277,
+   "slurred_in": true,
+   "bar": 7
+  },
+  {
+   "t_s": 7.9,
+   "dur_s": 0.08,
+   "written_a": "F5",
+   "fingered_bb": "F5",
+   "concert": "D#5",
+   "vel": 0.273,
+   "slurred_in": false,
+   "bar": 7
+  },
+  {
+   "t_s": 8.0,
+   "dur_s": 0.08,
+   "written_a": "E5",
+   "fingered_bb": "E5",
+   "concert": "D5",
+   "vel": 0.27,
+   "slurred_in": false,
+   "bar": 7
+  },
+  {
+   "t_s": 8.1,
+   "dur_s": 0.08,
+   "written_a": "D5",
+   "fingered_bb": "D5",
+   "concert": "C5",
+   "vel": 0.267,
+   "slurred_in": false,
+   "bar": 7
+  },
+  {
+   "t_s": 8.2,
+   "dur_s": 0.08,
+   "written_a": "C5",
+   "fingered_bb": "C5",
+   "concert": "A#4",
+   "vel": 0.263,
+   "slurred_in": false,
+   "bar": 7
+  },
+  {
+   "t_s": 8.3,
+   "dur_s": 0.1,
+   "written_a": "B4",
+   "fingered_bb": "B4",
+   "concert": "A4",
+   "vel": 0.29,
+   "slurred_in": false,
+   "bar": 7
+  },
+  {
+   "t_s": 8.4,
+   "dur_s": 0.07,
+   "written_a": "C5",
+   "fingered_bb": "C5",
+   "concert": "A#4",
+   "vel": 0.257,
+   "slurred_in": true,
+   "bar": 7
+  },
+  {
+   "t_s": 8.5,
+   "dur_s": 0.08,
+   "written_a": "D5",
+   "fingered_bb": "D5",
+   "concert": "C5",
+   "vel": 0.253,
+   "slurred_in": false,
+   "bar": 7
+  },
+  {
+   "t_s": 8.6,
+   "dur_s": 0.08,
+   "written_a": "E5",
+   "fingered_bb": "E5",
+   "concert": "D5",
+   "vel": 0.25,
+   "slurred_in": false,
+   "bar": 7
+  },
+  {
+   "t_s": 8.7,
+   "dur_s": 0.08,
+   "written_a": "F5",
+   "fingered_bb": "F5",
+   "concert": "D#5",
+   "vel": 0.247,
+   "slurred_in": false,
+   "bar": 7
+  },
+  {
+   "t_s": 8.8,
+   "dur_s": 0.08,
+   "written_a": "B4",
+   "fingered_bb": "B4",
+   "concert": "A4",
+   "vel": 0.243,
+   "slurred_in": false,
+   "bar": 7
+  },
+  {
+   "t_s": 8.9,
+   "dur_s": 0.4286,
+   "written_a": "C5",
+   "fingered_bb": "C5",
+   "concert": "A#4",
+   "vel": 0.27,
+   "slurred_in": false,
+   "bar": 8
+  },
+  {
+   "t_s": 9.3286,
+   "dur_s": 0.15,
+   "written_a": "E5",
+   "fingered_bb": "E5",
+   "concert": "D5",
+   "vel": 0.22,
+   "slurred_in": true,
+   "bar": 8
+  },
+  {
+   "t_s": 9.5429,
+   "dur_s": 0.3771,
+   "written_a": "C5",
+   "fingered_bb": "C5",
+   "concert": "A#4",
+   "vel": 0.21,
+   "slurred_in": false,
+   "bar": 8,
+   "marks": ">16"
+  }
+ ]
+}

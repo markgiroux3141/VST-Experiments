@@ -1,4 +1,29 @@
-# Handoff: the clarinet depth work, next the squeak and step 4 (2026-12-03)
+# Handoff: the clarinet depth work (2026-12-03)
+
+## Third session (same day): the squeak, written B4 and step 4 done, waiting for the user's ear
+
+Read docs/CLARINET_DEPTH_PLAN.md "The squeak and written B4" and "Step 4 (D7)" first. Three candidates, each behind a
+switch defaulting to today's clarinet (bit for bit; 77 targeted tests pass), each with its own tuning / level-table
+cache tag, selected by name through `scripts/clarinet_depth.py`'s `CLARINETS` (`use_clarinet`):
+- the squeak's cure on the instrument side, `clarinet.REED_SWEPT_DL_M` (`swept`): rejected by the audit (B5 / C6 break at
+  mf); the remaining fix is the player (register key with the fingers on slurs down across the break), which needs
+  `air.perform`'s finger timing (an `air.py` edit: re-keys the oboe's / trumpet's / tuba's caches): ask before;
+- `clarinet.LOWER_VENT` "redesigned" (`lvre`, level table `config/woodwind/clarinet_loudness_lowerredesigned.json`);
+- `clarinet.GESTURES` "measured" (`gestures`); with `lvre` the vent should be re-sized under it (b 1.25, chimney 5.0 mm
+  on the grid, not benched; add it to `LOWER_VENTS` and measure its table before benching).
+Listening: `reports/woodwind/depth/squeak/`, `listen_gestures/` (READMEs). If the user adopts one: make it the default,
+re-measure what its tag keeps apart (the default level table), re-run the bench's main takes, delete the worse renders.
+Pitfalls added: `loudness_table_name()` must know every switch that changes the levels (it once didn't know the vent and
+would have overwritten the clarinet's table); `clarinet.air_reed` now also sets `air.REED_SWEPT_M2`, so setting that on
+`air` for the clarinet is silently ignored (use `use_swept`); `pitch_hz` with too high a guess reads a chalumeau note's
+third harmonic (use `yin_track`).
+
+Later the same session: the user kept today's breath (`GESTURES` "smooth": "punchier"), heard K. 622 on today's clarinet
+as "much better" (two new passages: II 1-8, III 0-8), and asked for tapered note ends: `clarinet.RELEASES` / `releases=`
+(the breath release, technique II, off by default) and K. 622's `--release breath --swells`; waiting for the user's ear
+(the plan's "Ending a note").
+
+## Before the third session: next the squeak and step 4
 
 For a new session. Read this, then docs/CLARINET_DEPTH_PLAN.md (from "Status (2026-12-03, second session)" to
 the end), reports/woodwind/depth/README.md ("The order's steps 1-2" onward) and CLAUDE.md's clarinet-depth bullet.

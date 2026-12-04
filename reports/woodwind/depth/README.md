@@ -239,3 +239,11 @@ reed. The clarinet now: `clarinet.EMBOUCHURE` + `REED_ROLL`, `perform`'s law "pl
 Dalmont, Gilbert & Ollivier 2003 (the measured characteristic, D1's reference): https://hal.science/hal-00474990 ;
 Dalmont & Frappé 2007 (measured thresholds on a cylinder, D3's reality check) and Dalmont, Gilbert,
 Kergomard & Ollivier 2005 (the analytic direct / inverse criterion): see docs/CLARINET_DEPTH_PLAN.md.
+
+## The squeak, written B4 and step 4 (2026-12-03, third session)
+
+Numbers in docs/CLARINET_DEPTH_PLAN.md "The squeak and written B4" and "Step 4 (D7)". Listening: `squeak/` (the B4 -> E4
+slur today / with the reed's induced flow / with the keys together; written B4 today / with the redesigned lower vent)
+and `listen_gestures/` (today's breath, then Pàmies-Vilà's between tongued notes), READMEs there. Audits:
+`notes_audit_swept*/`, `notes_audit_candidates/`, `notes_audit_lv250/`, `notes_audit_lvre/`; the melody: `pv_smooth/`
+(today, = `pv_now/`), `pv_gestures/`; the bench: `reports/woodwind/phrases/clarinet/measures_<variant>.json`.

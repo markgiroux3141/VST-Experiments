@@ -72,6 +72,9 @@ DYNAMICS = ("p", "f")
 OUR_VEL = {"p": 0.12, "f": 0.6}  # scripts/reed_phrases.py DYN["clarinet"]
 PORTATO_TC_S = 0.037  # Table 1
 STACCATO_TC_S = {60: 0.347, 120: 0.115}  # Table 1, technique I
+# Table 1, technique II (slow only: the breath stops the note, the tongue touches the reed briefly
+# before the next): "staccato_ii" in ``schedule``
+STACCATO_II_TC_S = 0.064
 LEGATO_OVERLAP_S = 0.01
 START_S = 0.1
 TAIL_S = 0.6
@@ -179,6 +182,8 @@ def schedule(art: str, tempo: int) -> list[Note]:
         gap = PORTATO_TC_S - air.TONGUE_DELAY_S
     elif art == "staccato":
         gap = STACCATO_TC_S[tempo] - air.TONGUE_DELAY_S
+    elif art == "staccato_ii":
+        gap = STACCATO_II_TC_S - air.TONGUE_DELAY_S
     else:
         gap = PORTATO_TC_S - air.TONGUE_DELAY_S  # a repeated note in legato: tongued
     for bar in MELODY:
@@ -211,9 +216,18 @@ def events(notes: list[Note], vel: float) -> list[air.Event]:
     return sorted(ev, key=lambda e: (e.t_s, e.on))
 
 
-def performance(art: str, tempo: int, dyn: str, breath: str, seed: int = 1):
+def performance(
+    art: str,
+    tempo: int,
+    dyn: str,
+    breath: str,
+    seed: int = 1,
+    gestures: str | None = None,
+    releases: str | None = None,
+):
     """(controls, notes, seconds) for a condition; ``breath`` "ours" (the clarinet's default law),
-    "level" / "players" (that law of ``clarinet.perform``), or "measured" (Table 1 in pascals)."""
+    "level" / "players" (that law of ``clarinet.perform``), or "measured" (Table 1 in pascals);
+    ``gestures`` the breath between tongued notes (``clarinet.GESTURES`` unless given)."""
     from .. import clarinet as cl
     from .. import loudness
 
@@ -222,7 +236,7 @@ def performance(art: str, tempo: int, dyn: str, breath: str, seed: int = 1):
     if breath in ("ours", "level", "players"):
         ev = events(notes, OUR_VEL[dyn])
         law = {} if breath == "ours" else {"law": breath}  # ours: the clarinet's default law
-        ctl = cl.perform(ev, seconds, seed=seed, **law)
+        ctl = cl.perform(ev, seconds, seed=seed, gestures=gestures, releases=releases, **law)
     elif breath == "measured":
         vel = 0.5
         ev = events(notes, vel)
@@ -231,7 +245,11 @@ def performance(art: str, tempo: int, dyn: str, breath: str, seed: int = 1):
         ctl = replace(
             ctl, mouth_pa=ctl.mouth_pa * target / (loudness.linear_gamma(vel) * air.REED_CLOSING_PA)
         )
-        ctl = cl.attack_overshoot(ctl, cl.tongued_onsets(ev))
+        onsets = cl.tongued_onsets(ev)
+        if (cl.GESTURES if gestures is None else gestures) == "measured":
+            g = target / air.REED_CLOSING_PA  # the same p_M as air.perform's above
+            ctl, onsets = cl.gesture_breath(ctl, ev, seconds, lambda _m, _v: g)
+        ctl = cl.attack_overshoot(ctl, onsets)
     else:
         raise ValueError(breath)
     return ctl, notes, seconds

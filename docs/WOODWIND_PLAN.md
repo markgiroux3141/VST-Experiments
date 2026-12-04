@@ -1893,6 +1893,22 @@ audit); `config/woodwind/clarinet_loudness.json` re-measured. Every note pp-ff: 
 pp lands at 2.37 kPa and p at 2.60, inside the players' measurements; the bench 446 / 9 / 1; tone 5.54 dB from Iowa mf
 (7.41 before). The user: "miles ahead ... sounds really good", one squeak (the E4): adopted.
 
+Third session (same day; CLARINET_DEPTH_PLAN.md "The squeak and written B4", "Step 4 (D7)"; nothing a default, three
+options for the user's ear in `reports/woodwind/depth/squeak/` and `listen_gestures/`):
+- **The squeak** is written B4 *slurred* to E4: when the right hand lifts before the register key, the clarinet is
+  briefly fingered written B5, B4's octave, and the model's chalumeau fingerings then keep their twelfth with the vent
+  shut at any breath from 2.8 kPa (this morning's reed from ~2 kPa; mf is now 3.3): 13 of 24 seeds at mf in isolation.
+  The tube matches UNSW (second resonance 5.5 dB under the first, the real 4.4); tract, losses and the reed's resonance
+  don't move it; the reed's induced flow (Nederveen's Delta l 7.5 mm, `clarinet.REED_SWEPT_DL_M`) and a damper lip do, but
+  break the top clarion (B5 / C6 at mf). So the fix is the player's register key moving with the fingers (an
+  `air.perform` edit: the user's call).
+- **Written B4** was weak (8 dB under its neighbours, breaking at pp, falling at ff) on the lower vent sized under the 4 kPa
+  reed; re-sized under today's reed (`clarinet.LOWER_VENT` "redesigned", chimney 2.5 -> 6.0 mm,
+  `scripts/clarinet_lower_vent.py`): every note pp-ff clean (0 of 165), the bench 442 / 13 / 1 (F5's first attack 50 ms).
+- **Step 4**, Pàmies-Vilà's breath between tongued notes (`clarinet.GESTURES` "measured": portato constant, staccato dips
+  by their P_d): portato attacks 29-50 ms to steady (players 33-48; today 19-23), the bench 452 / 3 / 1; staccato attacks
+  now slower than theirs (41-55 vs 29-38: the tongue's rigid stop is next).
+
 ## Queued (the user's, 2026-11-29)
 
 The flute is its own plan since 2026-12-01: [FLUTE_PLAN.md](FLUTE_PLAN.md) (`jet.py`, `flute.py`).

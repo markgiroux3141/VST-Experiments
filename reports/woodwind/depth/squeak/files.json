@@ -1,0 +1,26 @@
+[
+ {
+  "file": "squeak/AB_slur_B4_E4_mf.wav",
+  "order": [
+   "squeak/slur_now.wav",
+   "squeak/slur_swept.wav",
+   "squeak/slur_fingers_together.wav"
+  ],
+  "lufs_in": [
+   -13.4,
+   -36.1,
+   -30.5
+  ]
+ },
+ {
+  "file": "squeak/AB_written_B4.wav",
+  "order": [
+   "squeak/b4_now.wav",
+   "squeak/b4_lvre.wav"
+  ],
+  "lufs_in": [
+   -21.0,
+   -18.2
+  ]
+ }
+]

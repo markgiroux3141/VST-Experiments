@@ -88,7 +88,8 @@ T = Fraction(2, 3)  # a 16th triplet (or a sextuplet 16th), in 16ths
 
 # The score as written for clarinet in A: per bar, (pitch or "r", length in 16ths, marks).
 # Pitches carry their accidentals explicitly ("Bb4", "B3" = B natural). Marks: "(" a slur
-# starts on the note, ")" it ends, "." staccato, "~" tied to the next, "g" a short grace note
+# starts on the note, ")" it ends, "." staccato, "p" portato (dots under a slur: tongued, the
+# tongue's contact PORTATO_TC_S), "~" tied to the next, "g" a short grace note
 # (length 0: taken from the next note's time), "tr" a trill with a Nachschlag, "tr0" one
 # ending into a written turn; a hairpin through the note (not printed: performance practice,
 # ``dynamics.hairpin``): "<NN" a crescendo to velocity NN / 100, ">NN" a diminuendo to it,
@@ -180,6 +181,39 @@ II_92_98: list[list[tuple]] = [
 ]  # fmt: skip
 
 
+# II, bars 1-8: the Adagio's theme (as written: F major), two slurred arches, then bars 5-7 as one
+# line into the cadence; the tenuto lines on the slurs' last notes read as full length.
+II_1_8: list[list[tuple]] = [
+    [("C5", 4, "("), ("F5", 6, ""), ("A5", 2, ")")],  # 1
+    [("A5", 2, "("), ("G5", 2, ")"), ("F5", 4, ""), ("r", 4, "")],  # 2
+    [("C5", 6, "("), ("F5", 2, ""), ("A5", 2, ""), ("C6", 2, ")")],  # 3
+    [("C6", 2, "("), ("Bb5", 2, ")"), ("A5", 4, ""), ("r", 4, "")],  # 4
+    [("G5", 6, ""), ("C6", 2, "("), ("A5", 2, ""), ("C6", 2, ")")],  # 5
+    [("G5", 6, ""), ("C6", 2, "("), ("D5", 2, ""), ("A5", 2, ")")],  # 6
+    [("C5", 8, "<>20"), ("E5", 0, "g("), ("D5", 3, ""), ("C5", 1, ")")],  # 7
+    [("C5", 4, ">07"), ("r", 4, ""), ("r", 4, "")],  # 8
+]  # fmt: skip
+# III, bars 0-8: the Rondo's theme (as written: C major, 6/8): repeated detached eighths, slurred
+# 16th groups, a staccato eighth, bar 4's portato (dots under a slur: "p"), the leaps to C6.
+III_0_8: list[list[tuple]] = [
+    [("E5", 1, "("), ("F5", 1, ")")],  # 0 (the upbeat)
+    [("G5", 2, ""), ("G5", 2, ""), ("G5", 2, ""), ("A5", 1, "("), ("G5", 1, ""), ("F#5", 1, ""),
+     ("G5", 1, ""), ("A5", 1, ""), ("G5", 1, ")")],  # 1
+    [("F5", 6, "("), ("E5", 2, ")"), ("r", 2, ""), ("C6", 1, "("), ("B5", 1, ")")],  # 2
+    [("A5", 2, ""), ("A5", 2, ""), ("A5", 1, "("), ("G5", 1, ")"), ("F5", 2, "."),
+     ("F5", 1, "("), ("E5", 1, ""), ("D5", 1, ""), ("C5", 1, ")")],  # 3
+    [("B4", 2, "p"), ("C5", 2, "p"), ("C#5", 2, "p"), ("D5", 2, ""), ("r", 2, ""),
+     ("E5", 1, "("), ("F5", 1, ")")],  # 4
+    [("G5", 2, ""), ("G5", 2, ""), ("G5", 2, ""), ("A5", 1, "("), ("G5", 1, ""), ("F#5", 1, ""),
+     ("G5", 1, ""), ("A5", 1, ""), ("G5", 1, ")")],  # 5
+    [("B5", 6, "("), ("C6", 2, ")"), ("r", 2, ""), ("C6", 1, ""), ("B5", 1, "")],  # 6
+    [("A5", 1, "("), ("G5", 1, ")"), ("F5", 1, ""), ("E5", 1, ""), ("D5", 1, ""), ("C5", 1, ""),
+     ("B4", 1, "("), ("C5", 1, ")"), ("D5", 1, ""), ("E5", 1, ""), ("F5", 1, ""),
+     ("B4", 1, "")],  # 7
+    [("C5", 4, "("), ("E5", 2, ")"), ("C5", 4, ">16"), ("r", 2, "")],  # 8
+]  # fmt: skip
+
+
 @dataclass(frozen=True)
 class Passage:
     first_bar: int
@@ -192,6 +226,7 @@ class Passage:
 
 
 ALLEGRO, ADAGIO = 120, 50
+RONDO = 150  # the Rondo's dotted quarter = 100 (provisional: model knowledge, common practice)
 # Velocity -> breath (``loudness.clarinet_gamma``): the tone fit matched the Iowa clarinet's mf
 # at ~0.25 and ff at ~0.85 (docs/WOODWIND_PLAN.md "Tone"); below mf, since 2026-12-01, levels
 # linear in dB down to pp at 0 (~11 dB under mf, "Loudness"). Here p ~0.12 (~6 dB under mf),
@@ -214,6 +249,17 @@ PASSAGES = {
          51: (0.18, 0.18)},
         detached_long=0.92, detached_short=0.92,
     ),
+    "II_b1-8": Passage(
+        1, II_1_8, {b: ADAGIO for b in range(1, 7)} | {7: 47, 8: 44},
+        {1: (0.12, 0.17), 2: (0.16, 0.11), 3: (0.12, 0.19), 4: (0.18, 0.11),
+         5: (0.14, 0.20), 6: (0.19, 0.16), 7: (0.16, 0.11), 8: (0.10, 0.09)},
+        detached_long=0.92, detached_short=0.92,
+    ),
+    "III_b0-8": Passage(
+        0, III_0_8, {b: RONDO for b in range(0, 8)} | {8: 140},
+        {0: (0.22, 0.22), 1: (0.22, 0.26), 2: (0.26, 0.20), 3: (0.22, 0.26), 4: (0.26, 0.22),
+         5: (0.24, 0.30), 6: (0.32, 0.26), 7: (0.28, 0.24), 8: (0.24, 0.18)},
+    ),
     "II_b92-98": Passage(
         92, II_92_98, {b: ADAGIO for b in range(92, 96)} | {96: 48, 97: 45, 98: 40},
         {92: (0.22, 0.18), 93: (0.20, 0.16), 94: (0.16, 0.14), 95: (0.14, 0.12),
@@ -221,8 +267,30 @@ PASSAGES = {
         detached_long=0.92, detached_short=0.92, trill_note_s=(0.12, 0.075),
     ),
 }  # fmt: skip
+# Ending notes (2026-12-03, the user: "the notes cut off abruptly, noticeable in slow passages"):
+# ``--release breath`` ends a note by the breath (``clarinet.breath_release``, Pamies-Vila et al.
+# 2018's technique II, which players used at slow tempi) where an audible silence follows it in a
+# slow passage (quarter <= 60): a silence of at least BREATH_GAP_S before the next note (their
+# technique II's T_sil 196 (91) ms, less half a deviation): before a rest, after a slur's lifted
+# last note, at the passage's end; a detached note's short legato-tongued gap keeps the tongue.
+RELEASE = "tongue"
+BREATH_GAP_S = 0.15
+# Subtle swells (``--swells``; performance practice, not printed: a messa di voce on the long
+# notes, the phrase's last note fading into its rest), as (bar, index in the bar) -> hairpin,
+# joined to the note's own marks.
+SWELLS = False
+EXTRA_SWELLS = {
+    "II_b1-8": {
+        (1, 1): "<>19", (2, 2): ">10", (3, 0): "<>18", (4, 2): ">10", (5, 0): "<>22",
+        (6, 0): "<>21",
+    },
+}  # fmt: skip
 SLUR_LAST = 0.70
 STACCATO = 0.45
+# Portato: the tongue on the reed this long between the notes (Pamies-Vila, Hofmann &
+# Chatziioannou 2018, Front. Psychol. 9:617, Table 1: T_c 37 (14) ms at every tempo and dynamic):
+# the key is released T_c - air.TONGUE_DELAY_S before the next note.
+PORTATO_TC_S = 0.037
 GRACE_S = 0.07
 TRILL_START_S = 0.11
 NACHSCHLAG_S = 0.065
@@ -267,11 +335,16 @@ def perform(key: str) -> list[Played]:
         length = sum(Fraction(n) for _, n, _ in bar)
         pos = Fraction(0)
         v0, v1 = ps.arc[b]
-        for pitch, n16, marks in bar:
+        for idx, (pitch, n16, marks) in enumerate(bar):
+            if SWELLS:
+                marks += EXTRA_SWELLS.get(key, {}).get((b, idx), "")
             vel = v0 + (v1 - v0) * float(pos / length)
             starts, ends = "(" in marks, ")" in marks
             staccato = "." in marks
-            slurred_in = in_slur or tie_from is not None or (after_trill and not staccato)
+            portato = "p" in marks
+            slurred_in = not portato and (
+                in_slur or tie_from is not None or (after_trill and not staccato)
+            )
             if starts:
                 in_slur = True
             if pitch == "r":
@@ -295,7 +368,9 @@ def perform(key: str) -> list[Played]:
                 out += trill(t, value, m, vel, slurred_in, "tr0" not in marks, b, pitch, ps)
                 after_trill = True
             else:
-                if "~" in marks or (in_slur and not ends):
+                if portato:
+                    frac = max(1.0 - (PORTATO_TC_S - air.TONGUE_DELAY_S) / value, 0.5)
+                elif "~" in marks or (in_slur and not ends):
                     frac = 1.0
                 elif in_slur and ends:
                     frac = SLUR_LAST
@@ -392,7 +467,10 @@ def with_dynamics(ctl: air.Controls, played: list[Played], key: str, mode: str) 
         return ctl
     arc = dy.arc_knots(bar_arc(key))
     shapes = [dy.curve(p.t_s, p.t_s + p.dur_s, p.midi, p.vel, arc, p.marks) for p in played]
-    return dy.apply(ctl, shapes, loudness.clarinet_gamma, None, air.LEGATO_BREATH_S)
+    # the breath law the clarinet plays by (these swells were on the old "level" law until the
+    # third session of 2026-12-03; the clarinet's law has been "players" since that morning)
+    law = loudness.clarinet_gamma if CLARINET == "before" else loudness.clarinet_players_gamma
+    return dy.apply(ctl, shapes, law, None, air.LEGATO_BREATH_S)
 
 
 def check(played: list[Played], mouthpiece: np.ndarray) -> list[dict]:
@@ -430,8 +508,40 @@ def check(played: list[Played], mouthpiece: np.ndarray) -> list[dict]:
     return rows
 
 
+# "now" (the clarinet) or "before": this morning's (2026-12-03), before the roll, Dalmont's
+# embouchure and the players' pascals (the 4 kPa reed, the "level" law), to hear the progress.
+CLARINET = "now"
+
+
+def use_clarinet(which: str) -> None:
+    global CLARINET
+    CLARINET = which
+    if which == "before":
+        cl.use_embouchure(4000.0, 0.4e-3, 12e-3, roll=False)
+    else:
+        cl.use_embouchure()
+
+
+def breath_ends(played: list[Played], key: str) -> list[float] | str:
+    """The key releases the breath ends (``RELEASE`` "breath", above), else "tongue"."""
+    if RELEASE != "breath" or PASSAGES[key].tempo[PASSAGES[key].first_bar] > 60:
+        return "tongue"
+    ends = []
+    for k, p in enumerate(played):
+        nxt = played[k + 1] if k + 1 < len(played) else None
+        if nxt is not None and nxt.slurred_in:
+            continue  # slurred on: no silence after it
+        off = p.t_s + p.dur_s  # its key's release (``events``)
+        next_key = math.inf if nxt is None else nxt.t_s - air.TONGUE_DELAY_S
+        if next_key - off >= BREATH_GAP_S:
+            ends.append(off)
+    return ends
+
+
 def _render(args):
-    take, seed, key, mode = args
+    global RELEASE, SWELLS
+    take, seed, key, mode, which, RELEASE, SWELLS = args
+    use_clarinet(which)
     geo = cl.tune(verbose=False)
     played = perform(key)
     missing = sorted({p.written for p in played if cl.fingering(p.midi) is None})
@@ -439,9 +549,17 @@ def _render(args):
         raise ValueError(f"{key}: no fingering for written-for-A {missing}")
     ev = events(played)
     seconds = max(e.t_s for e in ev) + 0.6
-    ctl = with_dynamics(cl.perform(ev, seconds, seed=seed), played, key, mode)
+    law = "level" if which == "before" else "players"
+    rel = breath_ends(played, key)
+    ctl = cl.perform(ev, seconds, seed=seed, law=law, releases=rel)
+    ctl = with_dynamics(ctl, played, key, mode)
     out = cl.simulate(geo, ctl)
-    return take, key, study.to48(out["radiated"]), check(played, out["mouthpiece"]), seconds
+    from varimu.woodwind import audit  # the whole-note audit (breaks, wobble), not pitch alone
+
+    notes = [(p.midi, p.t_s, p.t_s + p.dur_s) for p in played if p.dur_s > 0.08]
+    summary = audit.summary(audit.audit(out["radiated"], air.FS_SIM, notes))
+    rows = check(played, out["mouthpiece"])
+    return take, key, study.to48(out["radiated"]), rows, seconds, summary
 
 
 def _score(key: str) -> list[dict]:
@@ -457,15 +575,30 @@ def _score(key: str) -> list[dict]:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--only", nargs="*", default=None)
+    ap.add_argument("--clarinet", default="now", choices=("now", "before"))
+    ap.add_argument("--release", default="tongue", choices=("tongue", "breath"))
+    ap.add_argument("--swells", action="store_true")
     args = ap.parse_args()
+    use_clarinet(args.clarinet)
     cl.tune()  # once, before the workers (cached by the sources)
+    tag = "" if args.clarinet == "now" else f"_{args.clarinet}"
+    tag += ("_taper" if args.release == "breath" else "") + ("_swells" if args.swells else "")
+    style = (args.release, args.swells)
     jobs = [
-        (f"k622_{key}{'_take2' if seed == 2 else ''}", seed, key, "breath")
+        (
+            f"k622_{key}{'_take2' if seed == 2 else ''}{tag}",
+            seed,
+            key,
+            "breath",
+            args.clarinet,
+            *style,
+        )
         for key in PASSAGES
         for seed in (1, 2)
     ]
     jobs += [  # what the dynamics within notes add
-        (f"k622_{key}_flat", 1, key, "flat") for key in ("I_b57-64", "II_b43-51", "II_b92-98")
+        (f"k622_{key}_flat{tag}", 1, key, "flat", args.clarinet, *style)
+        for key in ("I_b57-64", "II_b43-51", "II_b92-98")
     ]
     if args.only:
         jobs = [j for j in jobs if j[0] in args.only]
@@ -475,15 +608,21 @@ def main() -> None:
     old = out / "check.json"
     checks = json.loads(old.read_text()) if old.exists() else {}
     takes = []
-    for take, _key, y, rows, seconds in res:
+    audits_path = out / "audit.json"
+    audits = json.loads(audits_path.read_text()) if audits_path.exists() else {}
+    for take, _key, y, rows, seconds, summary in res:
+        audits[take] = summary
         takes.append(common.finish(NAME, take, y, root=study.ROOT))
         checks[take] = rows
         bad = [r for r in rows if r["result"] != "ok"]
-        print(f"{take}: {seconds:.1f} s, {len(rows) - len(bad)} of {len(rows)} in tune", flush=True)
+        print(f"{take}: {seconds:.1f} s, {len(rows) - len(bad)} of {len(rows)} in tune; audit "
+              f"{summary['notes_faulted']} of {summary['audited']} faulted",
+              flush=True)  # fmt: skip
         for r in bad:
             print(f"   bar {r['bar']} {r['written_a']} (Bb {r['fingered_bb']}): {r['result']}"
                   f" {r.get('cents', '')}", flush=True)  # fmt: skip
     (out / "check.json").write_text(json.dumps(checks, indent=1))
+    audits_path.write_text(json.dumps(audits, indent=1))
     for key in PASSAGES:
         (out / f"performance_{key}.json").write_text(
             json.dumps({"source": SOURCE, "instrument": "clarinet.py (Bb), the A part "

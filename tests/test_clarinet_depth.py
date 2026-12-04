@@ -171,3 +171,80 @@ def test_steady_reads_a_square_wave_and_its_regime():
     s = ms.steady(x, np.ones_like(x), 0.5, 4000.0, 150.0, 1600.0)
     assert s.regime == "first" and abs(s.half_p2p - 0.1) < 1e-6
     assert abs(s.a1 - 0.1 * 4 / math.pi) < 2e-3
+
+
+# --- the squeak, written B4 and step 4 (docs/CLARINET_DEPTH_PLAN.md, third session) ----------
+
+
+def test_the_new_switches_default_to_the_clarinet_as_it_was():
+    from varimu.woodwind import clarinet as cl
+
+    assert cl.REED_SWEPT_DL_M == 0.0 and cl.swept_m2() == 0.0
+    assert cl.LOWER_VENT == "designed" and cl.GESTURES == "smooth"
+    assert cl.reed_tag() == "" and cl.loudness_table_name() == "clarinet_loudness.json"
+    assert [r for r in cl.HOLES if r[0] == 24] == [cl.DESIGN_VENTS[24]]
+    ev = [air.Event(0.05, 60, True, 0.25), air.Event(0.3, 60, False),
+          air.Event(0.34, 62, True, 0.25), air.Event(0.6, 62, False)]  # fmt: skip
+    a = cl.perform(ev, 0.7, seed=3)
+    b = cl.perform(ev, 0.7, seed=3, gestures="smooth")
+    assert np.array_equal(a.mouth_pa, b.mouth_pa)
+
+
+def test_the_swept_area_is_nederveens_length_correction():
+    from varimu.woodwind import clarinet as cl
+
+    s_r = cl.swept_m2(7.5e-3)
+    k_a = cl.REED_P_M_PA / cl.REED_H0_M
+    s = math.pi * (cl.HOLES[0][3] * 1e-3) ** 2
+    assert math.isclose(air.RHO * air.C**2 * s_r / (k_a * s), 7.5e-3, rel_tol=1e-12)
+    assert 0.9e-4 < s_r < 1.0e-4
+
+
+def test_the_lower_vent_switch_rebuilds_the_hole_and_keeps_its_caches_apart():
+    from varimu.woodwind import clarinet as cl
+
+    try:
+        cl.use_lower_vent("redesigned")
+        assert [r for r in cl.HOLES if r[0] == 24] == [cl.LOWER_VENTS["redesigned"]]
+        assert cl.loudness_table_name() == "clarinet_loudness_lowerredesigned.json"
+        cl.use_lower_vent("y250")
+        assert [r for r in cl.HOLES if r[0] == 24] == [cl.Y250_HOLES[0]]
+    finally:
+        cl.use_lower_vent("designed")
+    assert [r for r in cl.HOLES if r[0] == 24] == [cl.DESIGN_VENTS[24]]
+
+
+@pytest.mark.parametrize(("art", "tempo", "dyn", "p_d"), [
+    ("portato", 120, "f", 0.0), ("staccato", 60, "p", 1.2), ("staccato", 120, "f", 0.8),
+])  # fmt: skip
+def test_the_measured_gestures_hold_portato_and_dip_staccato_by_pamies_vilas_p_d(
+    art, tempo, dyn, p_d
+):
+    from varimu.woodwind.depth import articulation as ar
+
+    ctl, notes, _ = ar.performance(art, tempo, dyn, "ours", gestures="measured")
+    pm = ar.blowing(ctl.mouth_pa)
+    a, b = int(notes[1].on_s * ar.FS), int(notes[4].on_s * ar.FS)
+    level = float(pm[int((notes[2].on_s + 0.06) * ar.FS)])  # a note's own level
+    assert abs((pm[a:b].max() - pm[a:b].min()) / 1e3 - p_d) < 0.15
+    assert pm[a:b].max() < 1.02 * level  # no overshoot inside the phrase
+
+
+def test_the_breath_release_fades_the_breath_and_defaults_to_the_tongue():
+    from varimu.woodwind import clarinet as cl
+
+    assert cl.RELEASES == "tongue"
+    ev = [air.Event(0.05, 60, True, 0.25), air.Event(0.8, 60, False),
+          air.Event(1.3, 62, True, 0.25), air.Event(1.9, 62, False)]  # fmt: skip
+    tongue = cl.perform(ev, 2.0, seed=2)
+    breath = cl.perform(ev, 2.0, seed=2, releases="breath")
+    only_first = cl.perform(ev, 2.0, seed=2, releases=[0.8])
+    fs = air.FS_SIM
+    i_off, i_r = int(0.8 * fs), int((0.8 - cl.BREATH_RELEASE_S) * fs)
+    assert np.array_equal(tongue.mouth_pa[:i_r], breath.mouth_pa[:i_r])
+    assert breath.mouth_pa[i_off - 10] < 0.01 * tongue.mouth_pa[i_off - 10]
+    assert np.all(breath.mouth_pa[i_off : int(1.3 * fs)] == 0)
+    assert tongue.mouth_pa[i_off + 100] > 0  # the tongue's: the breath held behind it
+    j = int(1.9 * fs) - 10  # the second note's end: only the first was asked for
+    assert only_first.mouth_pa[j] == tongue.mouth_pa[j]
+    assert breath.mouth_pa[j] < 0.01 * tongue.mouth_pa[j]
