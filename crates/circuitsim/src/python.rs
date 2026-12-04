@@ -950,9 +950,11 @@ fn single_reed_run<'py>(
 
 /// The double reed's time loop (`woodwind.rs`'s `run_double`; built by
 /// `varimu/woodwind/reed_rust.py` from `double_reed.simulate`'s grid). Per sample: the mouth
-/// pressure, the tongue, the reed's w_r^2, rest area S0, damping and closure smoothing;
-/// `area` n x nh. Returns (holes, bell, mouthpiece, flow area, flow). Releases the GIL.
+/// pressure, the tongue, the reed's w_r^2, rest area S0, damping and closure smoothing, and
+/// optionally its area stiffness `k_s` (None: the model's); `area` n x nh. Returns (holes, bell,
+/// mouthpiece, flow area, flow). Releases the GIL.
 #[pyfunction]
+#[pyo3(signature = (model, mouth, tongue, area, w2, s0, damping, smooth, k_s=None))]
 #[allow(clippy::too_many_arguments)]
 fn double_reed_run<'py>(
     py: Python<'py>,
@@ -964,6 +966,7 @@ fn double_reed_run<'py>(
     s0: PyReadonlyArray1<'py, f64>,
     damping: PyReadonlyArray1<'py, f64>,
     smooth: PyReadonlyArray1<'py, f64>,
+    k_s: Option<PyReadonlyArray1<'py, f64>>,
 ) -> PyResult<Bound<'py, PyAny>> {
     let r: crate::woodwind::DoubleReed =
         serde_json::from_str(model).map_err(|e| invalid(format!("double_reed_run: {e}")))?;
@@ -976,11 +979,16 @@ fn double_reed_run<'py>(
         s0: s0.as_slice().map_err(invalid)?,
         damping: damping.as_slice().map_err(invalid)?,
         smooth: smooth.as_slice().map_err(invalid)?,
+        k_s: match &k_s {
+            Some(k) => Some(k.as_slice().map_err(invalid)?),
+            None => None,
+        },
     };
     let n = inp.mouth.len();
     if [inp.tongue, inp.w2, inp.s0, inp.damping, inp.smooth]
         .iter()
         .any(|a| a.len() != n)
+        || inp.k_s.is_some_and(|k| k.len() != n)
         || inp.area.len() != n * r.tube.nh
     {
         return Err(invalid("double_reed_run: inputs don't match"));

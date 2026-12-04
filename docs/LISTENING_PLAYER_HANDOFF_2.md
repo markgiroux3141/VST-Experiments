@@ -50,7 +50,11 @@ For the next session. Read this, then docs/WOODWIND_PLAN.md "A player who listen
    3 % matches Iowa pp's floor but doubles C4's octave starts: needs the listening player); (c) an airway.
 5. **Rust**: the player into `crates/circuitsim/src/woodwind.rs` only once the user wants it in renders.
 
-**Step 0, before the steps above:** the user labelled `low_held_f_reedlaw.wav` note by note and the
+**Step 0 done (2026-12-03, docs/OBOE_DEPTH_PLAN.md):** rerun; the counts stand (only the "near octave"
+calls are gone; `law6`'s breaks 26 -> 69). And the oboe depth work (O0-O3) found the low notes blown under
+their own threshold, which the player's rehearsal would be compensating for: read OBOE_DEPTH_PLAN.md first.
+
+**Step 0, as it was asked:** the user labelled `low_held_f_reedlaw.wav` note by note and the
 audit and the ear were recalibrated on it the same day (docs/WOODWIND_PLAN.md, "The user's verdict and
 labels": the octave heard at -15 dB of odd harmonics up to A4, a `wrong_start` fault, the ear's margin
 0.06). The player study's numbers (open / players / listen) predate that: rerun them and update the

@@ -1,0 +1,63 @@
+{
+  "_about": "The user's labels of this listening set (2026-12-03), verbatim, and the words each maps to per sounding stretch (varimu/woodwind/describe.py's words; 'slow' = takes a while to sound). Stretches are the take's sounding parts in order: one per swell, four attacks, three oboe notes (A#3, C4, C#4).",
+  "cone_plain_swell_free.wav": {
+    "heard": "plays the note consistently, although on second listening it had a slight squeak at the beginning (first said: buzzes consistently)",
+    "words": [["squeak", "note"]]
+  },
+  "cone_plain_swell_today.wav": {
+    "heard": "squeaks for a while and then drops to the tone",
+    "words": [["squeak", "note"]]
+  },
+  "cone_reed_attacks_g29_free.wav": {
+    "heard": "warbles throughout",
+    "words": [["warble"], ["warble"], ["warble"], ["warble"]]
+  },
+  "cone_reed_attacks_g29_kept.wav": {
+    "heard": "kind of halfway between squeak and the expected note",
+    "words": [["in_between"], ["in_between"], ["in_between"], ["in_between"]]
+  },
+  "cone_reed_attacks_g29_today.wav": {
+    "heard": "warbles the first time, and then has an inbetween ring mod tone",
+    "words": [["warble"], ["in_between"], ["in_between"], ["in_between"]]
+  },
+  "cone_reed_swell_elementary.wav": {
+    "heard": "does sound right away, starts with a squeak, drops to an in between tone, then drops to the tone",
+    "words": [["squeak", "in_between", "note"]]
+  },
+  "cone_reed_swell_free.wav": {
+    "heard": "starts with a short squeak and then warbles throughout",
+    "words": [["squeak", "warble"]]
+  },
+  "cone_reed_swell_kept.wav": {
+    "heard": "starts with a squeak and then goes to an intermediate tone, then warbles at the end (labelled 'cone_reed_swell')",
+    "words": [["squeak", "in_between", "warble"]]
+  },
+  "cone_reed_swell_today.wav": {
+    "heard": "starts with a squeak, then a warble, then a higher tone, then dropping to a lower tone",
+    "words": [["squeak", "warble", "octave", "note"]]
+  },
+  "oboe_main_As3_C4_Cs4_ff_free.wav": {
+    "heard": "the first note warbles, the second 2 sound consistent",
+    "words": [["warble"], ["note"], ["note"]]
+  },
+  "oboe_main_As3_C4_Cs4_ff_open2.wav": {
+    "heard": "all 3 notes are consistent",
+    "words": [["note"], ["note"], ["note"]]
+  },
+  "oboe_main_As3_C4_Cs4_ff_shrink.wav": {
+    "heard": "the first note squeaks an octave too high, the second 2 are fine",
+    "words": [["octave"], ["note"], ["note"]]
+  },
+  "oboe_main_As3_C4_Cs4_mp_free.wav": {
+    "heard": "all 3 notes sound consistent",
+    "words": [["note"], ["note"], ["note"]]
+  },
+  "oboe_main_As3_C4_Cs4_mp_open2.wav": {
+    "heard": "all 3 notes sound, the 3rd one takes a slightly longer time to sound",
+    "words": [["note"], ["note"], ["slow", "note"]]
+  },
+  "oboe_main_As3_C4_Cs4_mp_shrink.wav": {
+    "heard": "the first note sounds but takes a second to sound, the 2nd note squeaks an octave high, the 3rd note starts with a slight squeak then hits the right note",
+    "words": [["slow", "note"], ["octave"], ["squeak", "note"]]
+  }
+}

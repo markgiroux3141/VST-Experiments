@@ -1,0 +1,346 @@
+# The oboe, taken apart and put back together (2026-12-03, a plan; O0, O1, O3 built the same day)
+
+The clarinet's ladder ([CLARINET_DEPTH_PLAN.md](CLARINET_DEPTH_PLAN.md)) for the oboe, started from
+[OBOE_DEPTH_HANDOFF.md](OBOE_DEPTH_HANDOFF.md): each part of the instrument tested alone against its
+own measured reference, then on a plain tube whose answer is known, then reassembled. **Instrument
+before player**: the listening player ([LISTENING_PLAYER_HANDOFF_2.md](LISTENING_PLAYER_HANDOFF_2.md))
+waits behind this.
+
+## Why
+
+The main oboe (`oboe_design.main_oboe()`, `config/woodwind/oboe.json`) fails in its low register: C4
+starts on its octave about 120 ms in and stays; C#4 slips to its octave 100-200 ms in; A#3 settles
+slowly from ~40 c flat; A#3-E4 have no soft range (Iowa: mf - pp 7-9 dB on A#3-C4); A#3 breaks at ff.
+No single lever is monotone for the attack (the notes are bistable). The last redesign (`law6`) was
+"way worse" by ear. Known going in (docs/fable/REEDS_FINDINGS.md): the low notes are blown at gamma
+0.29-0.31 of the lips' p_M, at the lipped reed's static flow maximum; with the lips on, the model's
+reed loses the pressure recovery Almeida et al. measured (R4).
+
+## The parts and their references
+
+| Part | The model today | Alone, measure | Reality to check against |
+|---|---|---|---|
+| reed, quasi-static | `double_reed.py`: Almeida et al.'s k_s 1.04e10 Pa/m^2, the staple's recovery C_P 0.8 at S_c 4 mm^2, closure smoothed (S_s 0.1 S0); lips = the slit shrunk at the same stiffness (S0 = p_M / k_s, p_M 9-16 kPa per note) | steady flow vs the pressure difference, with and without lips | Almeida, Vergez & Causse 2007 (arXiv physics/0607011), Fig. 13 / 15, digitized: `data/datasheets/almeida_2007_fig13.csv`; no lipped double reed measured anywhere |
+| reed, dynamic | one mode per note, 1.4-4.5 kHz, 3000-20000 1/s (Q 0.4-2.9), chosen per note for playability | its response to a driving pressure | Almeida, Vergez & Causse 2007 (Acta Acustica 93, image analysis of a played double reed; HAL, to fetch); Grothe 2014 (bassoon, no lip) |
+| reed on a plain cone | the engine on any `Bore` | thresholds, onset kind, regimes, the fold | Dalmont, Gilbert & Kergomard 2000 (Acta Acustica 86, 671-684: cones subcritical, no small-amplitude oscillations); Grand, Gilbert & Laloe 1996 (Acustica 82, 137); Colinot et al. 2021 (Acta Acustica 5, 33: harmonicity and the first register) |
+| staple + reed volume | a lumped volume (0.0756 cm^3, the one tuned value) + the channel as bore | the geometry alone, then on the oboe | Plitnik & Strong 1979; Almeida et al. 2007 Fig. 14 (the channel) |
+| slit turbulence | none (0.3 % breath noise at the mouth) | the noise floor between harmonics | Iowa pp's floor (-27 to -31 dB) |
+| lips, airway | the reed's numbers; `tract.py` exists (clarinet) | the reed alone and on the cone, per lip law | thin: see O1's options |
+| the player | rules: Ob1's breath (Fuks & Sundberg 1996, Table A5), the attack's overshoot | the control signals | Fuks & Sundberg 1996 (Ob1 3.7-4.0 kPa on Bb3 at every dynamic) |
+
+## The ladder
+
+- **O0, the measures** (built): the whole-note audit on A#3-G4 tongued 1 s at pp / mp / mf / f / ff,
+  levels against Iowa; on the instrument, per low note with its mf embouchure held: the tube's peaks,
+  the linear stability analysis per gamma (`fable.reeds.modes`) and a staircase up and down (onset,
+  fold, regimes). And LISTENING_PLAYER_HANDOFF_2's step 0 rerun on the recalibrated audit.
+- **O1, the reed alone, quasi-static** (built): the engine's law against Almeida et al.'s measured
+  curve; what each lip law does to it.
+- **O2, the reed alone, dynamic**: resonance, damping, amplitude dependence, against Almeida et al.'s
+  image analysis of a played reed (to fetch).
+- **O3, the reed on a plain cone** (built): a frustum with the oboe's own half-angle and apex
+  truncation; thresholds, onset kind, regimes, the fold; does the oboe's low-note gamma sit at a fold?
+- **O4** the staple and the reed's volume as geometry; **O5** the slit's turbulence; **O6** the lips and
+  the airway; **O7** the player's gestures (Fuks & Sundberg's measured breath and attacks), then the
+  listening player; **O8** assembled, against the main oboe, the phrase bench, Iowa / URMP and K. 314.
+
+A part is kept only if it moves a measure toward reality or the user prefers it by ear.
+
+## Status (2026-12-03): O0, O1, O3 built, before the user's ear
+
+Code: `varimu/woodwind/depth/double.py` (the double reed's static law exactly, parametrized by the
+slit's area; the engine's reed lines driven with imposed pressures; lip laws; the plain cone; the
+double reed on any tube through the Rust loop, the linear analysis, growth and the staircase),
+`scripts/oboe_depth.py o0 | o1 | o3 [--reeds ...] | harm | probe | tone | listen` ->
+`reports/woodwind/oboe_depth/` (**README.md there: numbers and the listening guide**),
+`scripts/digitize_almeida_2007.py` -> `data/datasheets/almeida_2007_fig13.csv` (+ provenance), tests
+`tests/test_oboe_depth.py` (7). **Nothing in `double_reed.py`, `oboe_design.py`, `air.py` or the Rust
+loop changed**: experiments set `double_reed`'s module constants in a context manager
+(`double.engine_double`) or around a run (k_s); no oboe cache moved. The Rust loop equals the
+Python reference to the bit on the cone with every variant reed (the test).
+
+### O0, the baseline
+
+- **The audit** (A#3-G4 x pp-ff, 3 seeds; a single tongued note is the same on every seed, only the
+  fingers are seeded): 16 of 150 faulted = A#3 mp and f (range: the slow flat settle), A#3 ff (break),
+  C4 mp (break to the octave), C4 pp (range), and F4 mp once (aperiodic). Levels: mf - pp 0.0-0.1 dB on
+  A#3-C#4 (Iowa 7.4 / 9.0 / 7.7 on A#3 / B3 / C4; Iowa's pp C#4-B4 are misnamed, see WOODWIND_PLAN.md
+  "The second pass"), 3.8-5.7 dB on D4-G4; ff - mf 0.1-1.4 dB (Iowa 3-5).
+- **The depth measures on the instrument** (mf embouchure held; LSA = the linear analysis):
+  | note | breath gamma | flow max gamma | first register's LSA threshold | the first mode to grow (LSA) | staircase up | fold (down) | f2/f1 | Z1/Z2 |
+  |---|---|---|---|---|---|---|---|---|
+  | A#3 | 0.294 | 0.299 | 0.393 | 899 Hz at 0.26 | 0.28 on a 3.7x regime, first from 0.29 | 0.27 (octave above 0.31) | 1.992 | -4.2 dB |
+  | B3 | 0.297 | 0.299 | 0.387 | 955 Hz at 0.25 | 0.26 (3.8x) | 0.22 | 2.001 | -4.4 |
+  | C4 | 0.300 | 0.299 | 0.375 | 1013 Hz at 0.24 | 0.25 (3.8x) | 0.21 | 2.000 | -4.2 |
+  | C#4 | 0.246 | 0.270 | 0.348 | 1385 Hz at 0.23 | 0.24 (5x) | 0.17 (octave above 0.22) | 1.998 | -4.1 |
+  | D4 | 0.306 | 0.273 | 0.346 | 1146 Hz at 0.22 | 0.24 (3.8x) | 0.19 | 2.001 | -3.8 |
+  | E4 | 0.318 | 0.259 | 0.333 | 1003 Hz at 0.28 | 0.30 (first) | 0.21 | 2.007 | -3.3 |
+  | G4 | 0.270 | 0.257 | 0.299 | 1149 Hz at 0.25 | 0.26 (twelfth) | 0.19 | 2.054 | -3.0 |
+
+  Every low note is blown **under its own first-register threshold** (by 0.03-0.10 in gamma) and lives
+  on a subcritical branch. The oscillation is born on a resonance 3.7-5 x the note, which the lightly
+  damped reed (A#3-C4: 1397 Hz, Q 2.9) destabilizes first, and falls into the first register. The
+  first register's window is narrow and capped: A#3 plays it between 0.27 and 0.30 on the way down and
+  its octave above 0.31 (its ff breath, 0.313, is past the cap: the ff break); C#4 has its octave
+  coexisting from 0.22 up, its breath 0.246 inside that window (the slip).
+- **Step 0** (the player study rerun on the recalibrated audit; WOODWIND_PLAN.md "The second pass"):
+  open loop, the main oboe 123 of 816 notes faulted (24 breaks, 99 range) as before, the old
+  "near octave" calls gone; `law6` 187 (69 breaks, was 26): the audit now sees what the user heard.
+  The `players` comparison (Python reference, the seven phrases x pp-f x seeds 1-2) reproduces its table
+  exactly in faulted notes (open 99, the muscles' motion 112, pitch 117, rescue 112, both 117) and notes
+  with a break; time off the note within 0.1-0.4 points (rescue 1.0 -> 1.1 % of the notes' time); only the
+  old "near octave" calls (10-11 a strategy) are gone. The rescued C4s still crack 0.14-0.17 s
+  (`listen`, re-rendered). The player study's conclusions stand on the recalibrated audit.
+
+### O1, the reed alone
+
+- **The digitization**: Fig. 13's 1137 markers (the run's order: rising to the largest pressure, then
+  falling) and the paper's fitted curves; label fits within 0.002 kPa / 0.0001 l/s. Measured maximum
+  0.311 l/s at ~7.6 kPa rising (p_M / 4.6), 0.248 at ~6 kPa falling.
+- **The engine's law is Almeida et al.'s**: without the closure's smoothing it reproduces their Fig. 15
+  curves to 0.004 l/s rms (the digitization's level); the elementary model their Fig. 13 to 0.003. On
+  the markers the engine's law (with its smoothing) is closer than the elementary model: rms 0.016 vs
+  0.021 l/s rising, 0.015 vs 0.035 falling. The dynamic reed on a slow ramp is the static law to 7e-6.
+- **Where the measured reed departs from the law**: it closes gradually, not linearly (normalized flow
+  at 3x the maximum's pressure ~0.6 against the engine's law's 0.44 without lips, 0.15 with today's), and never seals (a residual ~0.025 l/s,
+  8-9 % of the maximum, from 35 kPa up; their Fig. 9-10: "very hard to completely close the reed").
+  The double reed's counterpart of the clarinet's roll; not modelled.
+- **What lips do** (no measurement exists: "artificial lips ... were not used", their Sec. II.C). The
+  recovery is C_P (S / S_c)^2 of the slit's pressure drop, so it scales with the opening squared. The
+  lip laws, each at the note's p_M (`double.lipped`):
+  | law | S0 at 13 kPa | k_s | flow max at | A#3 / C4 breath over the max | C#4 | static flow at C4 mf's breath |
+  |---|---|---|---|---|---|---|
+  | `shrink` (today: the slit closed at the reed's stiffness) | 1.25 mm^2 | 1.04e10 | p_M / 3.35 | 0.98 / 1.00 | 0.91 | 0.062 l/s |
+  | `open2` (the slit at "around 2 mm^2", their Sec. III.B.1) | 2.0 | 6.5e9 | p_M / 3.51 | 1.03 / 1.05 | 0.93 | 0.099 |
+  | `free` (the measured reed's own 3.37 mm^2) | 3.37 | 3.86e9 | p_M / 4.10 | 1.21 / 1.23 | 1.03 | 0.164 |
+  | `scaled_sc` (today's opening, S_c scaled with it: the measured shape; an analysis device) | 1.25 | 1.04e10 | p_M / 4.10 | 1.21 / 1.23 | 1.03 | 0.061 |
+
+  With today's lips A#3 and C#4 are blown at or below the static flow maximum (a positive conductance:
+  no negative resistance at all), C4 exactly at it. Real flows can't yet settle the laws: UNSW says
+  only "0.1 to 1 L/s ... maybe a bit lower for oboes playing softly"; Bouhuys 1964 is walled.
+
+### O3, the reed on a plain cone
+
+The main oboe's bore from the staple's end to the bell (75-545 mm) is one cone within 0.07 mm rms:
+half-angle 0.76 deg, apex 73 mm above the reed's tip (truncation 0.11 of the length). The frustum alone
+(`plain`, 0.653 m, no holes, no bell): f1 231 Hz (A#3's region), f2/f1 2.017, the first peak 4.1 dB
+*under* the second, as Benade measured on the Strasser (4-5 dB). Its missing apex holds 0.072 cm^3, the
+reed's 0.0756: with the reed's volume (`reed`) the resonances are harmonic (f2/f1 2.0005). The reed is
+the main oboe's A#3 at mf (p_M 13 kPa, 1397 Hz, 3000 1/s, smoothing 0.1) under each lip law.
+
+- **The theory holds on the cone**: with a near-massless elementary reed the linear analysis's
+  threshold equals the quasi-static first-peak threshold exactly (0.450 / 0.444), and the onset's kind
+  follows the harmonicity: direct on the stretched plain cone (a tiny oscillation at 0.41), inverse on the
+  harmonic one (born at 0.40, held down to a fold at 0.18): Dalmont, Gilbert & Kergomard 2000's
+  subcritical cone, Colinot et al. 2021's harmonicity.
+- **The reeds on the cones** (`plain` f2/f1 2.017 | `reed` 2.0005; the first register's strong
+  branch is its steps with a1 > 0.1 p_M; "range" its amplitude from the fold up; `first_window`):
+  | reed | flow max | first register's threshold (LSA) | first mode to grow (LSA) | strong first register, way down: plain / harmonic | range plain / harmonic | at the breath (0.29-0.31), way down: plain / harmonic |
+  |---|---|---|---|---|---|---|
+  | today | 0.299 | **0.408 / 0.402** | 1110 / 885 Hz at 0.23 / 0.26 | 0.19-0.27 / 0.20-0.26 | 4.8 / 2.5 dB | the 5x regime / first, weak (a1 0.07) |
+  | `open2` | 0.285 | 0.347 / 0.343 | | 0.16-0.36 / 0.17-0.24 | 6.9 / 3.3 | first, weak / other |
+  | `kept` (`scaled_sc`) | 0.244 | 0.371 / 0.363 | 1118 / 1095 Hz at 0.16 / 0.17 | 0.14-0.25 / 0.15-0.19 | 6.0 / 2.2 | |
+  | `free` | 0.244 | **0.276 / 0.274** | 1063 / 844 Hz at 0.18 / 0.19 | **0.15-0.55** / 0.18-0.30 | **12.8** / 4.2 | first / first, other from 0.31 |
+  | elementary | 0.333 | 0.440 / 0.434 | 1106 / 883 Hz at 0.27 / 0.29 | 0.21-0.29 / 0.22-0.29 | 5.8 / 2.5 | |
+
+  (Every row is inverse: it holds below its threshold down to the fold. "The 5x regime": the cone's 5th
+  resonance, ~1.15 kHz, which a reed resonating at 1397 Hz with Q 2.9 drives.)
+- **The cone's harmonicity** (`harm`: the reed's volume 0-0.11 cm^3 steps f2/f1 from 2.017 to 1.992;
+  `o3/harmonicity.json`, `.png`). With the measured opening (`free`) the first register runs from the fold
+  (0.15-0.17) through the whole staircase (to 0.55) while f2/f1 >= 2.009, with 6.5-12.8 dB of range; at
+  f2/f1 <= 2.004 it is **capped at gamma 0.29-0.32** (a weak regime at 0.85-0.9 f1 takes over, then the
+  octave), with 3-4.6 dB. With today's reed no harmonicity helps: on the stretched cones the 5x regime
+  holds the breath on the way down, on the harmonic ones the first register there is weak (a1 0.07),
+  its strong branch ending at 0.24-0.28. Colinot et al. 2021 (abstract): a slightly positive
+  inharmonicity gives the first register over the widest range, a perfectly harmonic resonator less.
+  The main oboe's A#3-D4 are at 1.992-2.001 (the design fit aims the second harmonic at a resonance
+  exactly: the cure for the old warble at 2.09-2.10; REEDS_FINDINGS.md's correction found the window
+  between "octave" and "warble" narrower than 2.02).
+- **The answer to O3's question.** On a plain cone the reed with today's lips, blown at the oboe's
+  low-note gamma (0.29-0.31), sits **0.1 under its own first-register threshold**: a note there exists
+  only on the subcritical branch, reached through a high mode the reed destabilizes first, and competes
+  with that mode's regime. Not at the fold on the cone (0.19-0.20); on the oboe the tube lifts A#3's fold
+  to 0.27, right under its breath. So two causes, each shown on a plain cone: **the reed and lips** put
+  the low notes under threshold (any cone, any harmonicity), and **an exactly harmonic tube** caps the
+  first register at the breath (even for a reed above threshold). Only a reed that keeps the measured
+  opening puts the breath above threshold, and with a tube stretched 0.5-0.9 % it gives the first
+  register a soft range beyond Iowa's 7-9 dB.
+- **The probe on the instrument** (only k_s changed, so S0 under the lips is the law's; cells, tube and
+  breath today's; A#3-D4 x pp-ff x 3 seeds; `probe`, `tone`):
+  | law | faulted of 75 | where | flow at mf | pitch at mf | tone vs Iowa mf (A#3-C4), bands rms / over 4 kHz |
+  |---|---|---|---|---|---|
+  | today | 15 | A#3 mp / f / ff, C4 pp / mp | 0.036-0.049 l/s | -3 to -15 c | 11.7 dB / +16 dB |
+  | `open2` | 6 | C#4 f / ff (breaks) | 0.053-0.062 | -13 to -35 c | 14.1 / +19 |
+  | `free` | 6 | A#3 f / ff (breaks, aperiodic) | 0.078-0.091 | -30 to -68 c | 16.3 / +22 |
+
+  mf - pp stays ~0 on A#3-C#4 under every law: Ob1's breath barely changes with dynamic there, so the
+  soft range is the lips' (O6 / O7), not the reed law's.
+
+### The user's ear on the listening set (2026-12-03)
+
+Labels verbatim in `reports/woodwind/oboe_depth/listen/user_labels.json`. What they say about O3:
+- **The harmonicity result holds by ear.** `cone_plain_swell_free` (the measured opening on the stretched
+  cone, f2/f1 2.017): "plays the note consistently", a slight squeak at the start: the only clean cone take.
+  The same reed on the exactly harmonic cone (`cone_reed_swell_free`): "a short squeak, then warbles
+  throughout". The harmonic cone's cap is a **warble** (a quasi-periodic beating, 4.5 s of it read from the
+  audio), not "a weaker regime" as the staircase's ratio test called it.
+- **Today's reed** on the plain cone squeaks on its 5th-harmonic regime (~1.12 kHz) for 5 s, then drops to
+  the tone, as predicted. On the harmonic cone it goes squeak, warble, octave ("a higher tone"), then a
+  note with a weak fundamental. The ear called both the cone's octave regime and that weak-fundamental note
+  "intermediate" / "in-between": h1 14-20 dB under h2 sounds between the note and its octave.
+- **At the oboe's low-note breath** (the attacks, gamma 0.29-0.305) no reed plays a clean note on the
+  harmonic cone: today warbles then plays the in-between tone, `kept` the in-between tone, `free` warbles.
+- **On the instrument**, `open2` (2 mm^2) was heard clean on all three notes at mp and ff (one seed; the
+  probe's C#4 f / ff breaks didn't show); `free` warbles on A#3 ff; today's lips: A#3 ff and C4 mp flip to the
+  octave, A#3 mp is slow (a 60 c scoop over 0.15 s), C#4 mp starts with a slight squeak.
+
+So the ear points at Option 1 with `open2`, and at the stretched tube (the only clean cone take).
+
+### Reading the ear from the audio (2026-12-03)
+
+The user asked for a general way to tell a squeak, flutter and a weird in-between note from the audio, good
+enough to iterate on alone, the ear the final check (not an exact match of the labels).
+`varimu/woodwind/describe.py` reads a note into those words (its docstring: what each word is, its sources
+and numbers); `scripts/sound_describe.py [DIR] [--plots]` reads a folder against its `user_labels.json`
+(-> `DIR/describe/`: a json and a spectrogram per file with the words under it), `--real` the held-out
+check; `tests/test_woodwind_describe.py`. What it reads:
+- **octave / twelfth**: the audit's labels; plus Hermes' (1988) subharmonic summation for an upper
+  harmonic's own series carrying the sound (**squeak**: the cone's 5x regime scores 1.6-1.75, octaves
+  1.15-1.42, every note heard as fine <= 0.93);
+- **warble** (flutter): energy between the harmonics over 0.3 s windows, -25 dB or more re the series and
+  tonal (99th percentile 20 dB over the median: breath noise is flat), bands widened by a glide;
+- **in-between**: the fundamental 10 dB or more under the 2nd harmonic, up to A4 (Iowa's low notes keep it
+  within 9 dB; the cone's in-between tones 14-20 dB under);
+- **onset** hints: an onset squeak (a tonal rough onset of 0.1 s or more) and slow (over 0.15 s, past a
+  real player's mf / ff 0.05-0.10 s; the user heard 0.08-0.11 s as slow next to faster notes, so
+  `speaks_s` is reported for that comparison).
+
+Agreement: 28 of 36 labelled stretches (the misses: the kept attacks' 70-140 ms octave start, which "halfway
+between squeak and the expected note" may include; two onsets heard as slow at 0.08 s; a slight squeak at
+0.11 s read as nothing). Held out: Iowa's A#3-A4 read clean on 27 of 35 notes (the 8 are onset hints:
+breathy pp onsets, short tongued transients), C5-B5 on 34 of 42; `low_held_f_reedlaw` 5 of 7 (D4's octave
+found; A#3's semitone-low start read as an onset squeak). URMP (room recordings) can't referee the
+in-between and warble readings: its room shapes the fundamental and fills the gaps between the harmonics.
+Robust: the words read on a note's body. Hints: the onset words.
+
+### Option 1, worked (2026-12-03, the user: "let's just start slogging through this")
+
+`scripts/oboe_option1.py` (`screen`, `opening`, `converge`, `lips`, `phrases`) -> `reports/woodwind/oboe/
+option1/`; listening `reports/woodwind/oboe_depth/option1_listen/` (README). Built, off by default:
+`ReedControls.k_s_pa_m2` (the reed's stiffness per sample, both engines, Rust within 1e-9 of the
+reference: `tests/test_reed_rust.py`), `double_reed.perform(..., reed_ks=)`, `Oboe.reed_open_m2` /
+`Oboe.reed_opens` (per note; a config's `reed.open_m2` / `reed.opens`).
+- **`open2` on every note is worse** (the screen: every chart note pp-ff x 2 seeds): low register 12 of 120
+  takes faulted (today 11), high 62 of 200 (today 8), the high notes 40-90 c flat. The probe had only
+  looked at A#3-D4; above them today's opening is 0.87-1.06 mm^2, so 2 mm^2 nearly doubles it.
+- **Per note** (`opening`: each note's opening x 0.8-2.0 with its embouchure held; a note clean today
+  keeps it, the others take the factor whose neighbours are clean too): A#3, C4, F4, G#4 x1.4; C#4, C#5
+  x1.8; A4, D#5, F5 x1.2; D5, D#6 x0.8. A player opening the reed for the low notes and pinching it for
+  the high ones. Screened on 3 seeds (the third held out of the choice): low **0 of 180** faulted, no
+  fault words (today 16, with octave flips, squeaks, in-between tones); high 3 of 300 (today 12). Cost:
+  the opened notes 8-22 c flat.
+- **The tube re-fit doesn't take it** (`converge`, the reed-law study's loop): the low notes come into
+  tune but A#5 / B5 go 30 c flat and E4 silent; moving only the opened notes' targets, two notes still go
+  silent and the fit stalls. The main tube's embouchures were searched on it.
+- **The lips take it** (`lips`: the reed's resonance, the player's intonation; ratio from a measured
+  slope, +-15 %, notes within 5 c left alone): A#3 -14 -> -6 c, C4 -12 -> -2, C#5 -9 -> -2, D#5 +6 -> -1;
+  C#4, F4, G#4 stay 12-18 c flat at the cap. Low still 0 of 180 faulted (A4's 2.8 c, tuned, broke its f /
+  ff: left). Low mf 9.6 c rms (today 7.6), tone vs Iowa mf 12.1 dB (10.8: ~1.3 dB brighter over 4 kHz),
+  mf - pp 4.6 dB (5.0; Iowa 10.8).
+- **The phrase bench** (688 notes, 2 seeds, audit + describer): today 151 bad, the candidate **83**
+  (breaks 34 -> 12, squeaks 48 -> 17; low held 15 -> 2, low tongued 95 -> 61, slurred chromatic 8 -> 0).
+  Left in both: short tongued low notes scooping > 30 c (the audit's `range` on 0.3 s notes), D#4 / E4
+  pp near the twelfth, D5's below-regime blips, and **G4 -> G5 landing on D5** (1.5 x G4) at mp-f: a tube
+  fault, today's too.
+- **Adopted (2026-12-03, the user: "if candidate is a better design that will get us further let's go
+  with it")**: `config/woodwind/oboe.json`'s `reed.opens`. The user heard `low_tongued`'s second note
+  warble at mf and pp: A#3 re-attacked 45 ms after a note lands on a regime ~110 c flat (on pitch or flat
+  by chance and opening, `retongue`); the describer had no word for it, now **off-pitch** (against the
+  same note's other attacks in the take: alone, an 82 c flat A#3 was heard as "consistent"). A#3 opened
+  again x1.4 (2.45 mm^2): 1 of 36 re-attacks bad (was 14 of 24 by the first candidate's opening); its
+  lips can't pull it up (more resonance brings the flat regime back), so it plays ~20 c flat. The whole
+  bench: 70 bad of 688 (the old main 151); single low notes still 0 of 180. The old main's comparison
+  renders deleted.
+- **A#3 has no dynamics**: Ob1's breath is the same at pp and mf there and it has no soft embouchure, so
+  its pp is its mf to the sample (the phrase bench's pp and mf A#3 identical). The soft range's start.
+- Left: short tongued notes scooping (B3, C4; both oboes; the ear's call), D#4 / E4 pp near the twelfth,
+  D5's blips, G4 -> G5 on D5 (the tube), the low register's tuning (12.7 c rms at mf; A#3 -20, C#4 / F4 /
+  G#4 12-18 flat), ~1.3 dB brighter over 4 kHz.
+
+**Next, the soft range** (O6 / O7, from an oboist's teaching: Aaron Broy, principal oboe of the
+Saskatoon Symphony, a YouTube lesson on soft dynamics, summarized by the user 2026-12-03; URL not
+kept): soft playing keeps the air fast (the mouth pressure up; Fuks & Sundberg also measure it nearly
+constant across dynamics) and the embouchure limits the air: the lips roll in and cushion the reed from
+the mouth's corners, not by biting. In the model: at pp a smaller reed opening (`reed_opens` per
+dynamic) and more lip damping with the breath held, where today's soft layer lowers the breath. The
+mf - pp gap (4.6 against Iowa's 10.8 dB) is the target.
+
+### The pivot: the reed and mouth in depth (2026-12-03, the user's decision)
+
+The main oboe is far too bright (+13-15 dB over Iowa above 4 kHz at mf) and leans on per-note patches;
+the user: simulate the reed and mouth at least as deeply as the clarinet's, where the magic may be.
+The ladder (sensitivity check, the closure, the channel and staple, the reed's dynamics, the lips,
+turbulence at the slit, the airway, then re-search the embouchures) and everything a fresh session needs:
+[OBOE_REED_PHYSICS_HANDOFF.md](OBOE_REED_PHYSICS_HANDOFF.md). The options below predate it.
+
+### Options (the user's call; nothing is a default)
+
+1. **A lipped reed that keeps more of its opening, with the low notes' tube stretched** (O1's laws, then
+   O6, then the design loop): `open2` (2 mm^2) clears A#3 and C4 at every dynamic on the probe with nothing
+   re-fitted, at the cost of C#4 at f / ff, 13-35 c flat and ~2.5 dB brighter; `free` goes further on the
+   cone (threshold under the breath; with f2/f1 >= 2.009 the first register from 0.15 to past 0.55, 6.5-13
+   dB of range) but plays 30-68 c flat and 4.6 dB brighter on the instrument as it stands. Either needs
+   the embouchure cells re-searched and the tube re-fitted for the new pull, with the low notes' f2 / f1
+   aimed at ~2.01 instead of 2.00 (the fit's `harm2_c` target; under the old warble's 2.09), and a real flow
+   to check against (Bouhuys 1964). A physical reading: a more open, softer reed (a professional's
+   scrape), not lips that soften a reed: provisional.
+1b. **The harmonicity alone** (the tube re-fitted with f2/f1 ~2.01 on A#3-D4, today's reed): the cone says
+   it won't help today's reed (the 5x regime holds the breath); cheap to confirm on the instrument
+   (`passive_table` + the probe) before any re-fit.
+2. **The measured closure** (O1): gradual, never sealed (8-9 % leak). New physics behind a switch in
+   `double_reed.py` and `woodwind.rs` (re-keys the oboe design's caches when edited): the clarinet's roll
+   for the double reed, fitted to Fig. 13's markers. Its effect on the thresholds is untested (a gentler
+   negative slope past the maximum).
+3. **The reed's dynamics first** (O2): the first mode to grow is a 0.9-1.4 kHz resonance driven by the
+   lightly damped 1397 Hz reed; Almeida et al.'s image analysis of a played reed (walled) would replace
+   the per-note resonance and damping.
+4. Leave the instrument; the listening player's rescue (LISTENING_PLAYER_HANDOFF_2) covers the breaks.
+
+### Sources to fetch (bot-blocked; each URL alone)
+
+Dalmont, Gilbert & Kergomard 2000, "Reed instruments, from small to large amplitude periodic
+oscillations and the Helmholtz motion analogy" (O3's theory: the cone's subcritical threshold, read here
+only in its abstract):
+
+```
+https://hal.science/hal-00474996
+```
+
+Colinot, Vergez, Guillemain & Doc 2021, Acta Acustica 5, 33 (open access, but 403 to scripts; its Fig. 3's
+fold, cited from REEDS_FINDINGS.md):
+
+```
+https://acta-acustica.edpsciences.org/articles/aacus/full_html/2021/01/aacus200059/aacus200059.html
+```
+
+Almeida, Vergez & Causse 2007, image analysis of a played double reed (O2):
+
+```
+https://hal.science/hal-00109075
+```
+
+Bouhuys 1964, air flow in wind playing (the oboe's flow: O1's check between the lip laws):
+
+```
+https://doi.org/10.1152/jappl.1964.19.5.967
+```
+
+## Rules (the user's)
+
+Don't commit until told; targeted tests only (`tests/test_oboe_depth.py`, `test_oboe_design.py`,
+`test_oboe.py`, `test_reed_rust.py`, `test_woodwind_audit.py`, `test_woodwind_feedback.py`,
+`test_fable_reeds.py`); new physics behind switches defaulting to today's, Rust checked against the
+Python reference; physical values with sources, never tuned to a sound; judge whole notes against
+reality; instrument before player; listening files short, isolating, loudness-matched; stop for the
+user's ear before anything becomes the default; fold results into this doc, WOODWIND_PLAN.md and
+CLAUDE.md. `oboe_design.py`'s caches are keyed on `air.py`, `double_reed.py` and `oboe.py`'s bytes.

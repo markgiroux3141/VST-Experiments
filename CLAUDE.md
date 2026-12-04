@@ -522,8 +522,34 @@ WOODWIND_PLAN.md "The reeds' fixes"), **adopted by the user the same day**:
   abruptly" in slow passages, so `clarinet.RELEASES` (off: "tongue") / `perform(..., releases=)`: a note ended by the breath
   (Pàmies-Vilà's technique II, `BREATH_RELEASE_S` 0.25 fitted by `clarinet_depth.py release`), K. 622's `--release breath
   [--swells]` (`AB_II_b1-8_today_taper_swells.wav`). Open: the squeak's player fix, B4's vent, the taper by ear.
-  **The oboe next, by the same ladder:** the next session starts from
-  [docs/OBOE_DEPTH_HANDOFF.md](docs/OBOE_DEPTH_HANDOFF.md) (O0-O8; the reed's characteristic and the lips first). The next session starts from [docs/CLARINET_DEPTH_HANDOFF.md](docs/CLARINET_DEPTH_HANDOFF.md).
+  **The oboe by the same ladder** ([docs/OBOE_DEPTH_PLAN.md](docs/OBOE_DEPTH_PLAN.md), from
+  [docs/OBOE_DEPTH_HANDOFF.md](docs/OBOE_DEPTH_HANDOFF.md); **O0, O1, O3 built 2026-12-03**, nothing in the instrument
+  changed: `varimu/woodwind/depth/double.py`, `scripts/oboe_depth.py o0|o1|o3|probe|tone|listen` ->
+  `reports/woodwind/oboe_depth/` (README the listening guide), `scripts/digitize_almeida_2007.py` ->
+  `data/datasheets/almeida_2007_fig13.csv`, `tests/test_oboe_depth.py`): the engine's reed law is Almeida et al.'s (the
+  real reed also closes gradually and leaks 8-9 %); every low note is blown 0.03-0.10 in gamma under its own
+  first-register threshold and lives on a narrow subcritical branch (A#3 0.27-0.30, its octave above); on a plain cone with
+  the oboe's taper and truncation two causes separate: **the reed and lips** put the low notes 0.1 under threshold on any cone
+  (the lips as modelled, the slit shrunk at the reed's stiffness, lose the recovery), and **an exactly harmonic tube** (f2/f1
+  <= 2.004; the design put A#3-D4 at 1.992-2.001) caps the first register at the breath, which a 0.5-0.9 % stretch lifts; a
+  2 mm^2 opening clears A#3 / C4 on the instrument (C#4 f / ff breaks, flat and brighter until re-fitted). Options and walled sources (each URL alone) in the plan.
+  The user's ear (labels in `listen/user_labels.json`): the stretched cone is the only clean cone take, the harmonic cone's
+  cap is a warble, `open2` clean on the instrument: it points at Option 1 with `open2`; the option is the user's call.
+  **Reading the ear from the audio** (the plan's section): `varimu/woodwind/describe.py` reads a note as squeak / octave /
+  warble (flutter) / in-between / note / slow (Hermes' subharmonic summation for squeaks, tonal energy between the harmonics
+  for warbles, h1 vs h2 for in-between up to A4), `scripts/sound_describe.py [DIR] [--plots] [--real]`,
+  `tests/test_woodwind_describe.py`: 28 of 36 labelled stretches, Iowa's low notes clean on 27 of 35 (onset hints only);
+  for screening renders between listens, the user's ear the final check.
+  **Option 1, worked** (the plan's section; `scripts/oboe_option1.py screen|opening|converge|lips|phrases` ->
+  `reports/woodwind/oboe/option1/`): the reed's stiffness per sample (`ReedControls.k_s_pa_m2`, both engines; off by
+  default), per-note reed openings (`Oboe.reed_opens`, a config's `reed.opens`). `open2` everywhere is worse; per note
+  (low notes opened 1.2-1.8x, D5 / D#6 0.8x) and pitch pulled back by the lips: low register 0 of 180 takes faulted
+  (today 16), phrase bench 83 of 688 bad (today 151); the tube re-fit stalls (its embouchures were searched on it).
+  **Adopted as the main oboe 2026-12-03** (`config/woodwind/oboe.json`'s `reed.opens`; A#3 opened again 2.45 mm^2: its
+  re-attacks landed a semitone flat, the describer's new word **off-pitch**, against the same note elsewhere in the take):
+  phrase bench 70 of 688 bad; listening `reports/woodwind/oboe_depth/option1_listen/`. A#3 has no dynamics (Ob1's breath
+  equal at pp and mf). **Pivot (the user, 2026-12-03): the reed and mouth in depth, at least the clarinet's** (too bright,
+  too many patches): the next session starts from [docs/OBOE_REED_PHYSICS_HANDOFF.md](docs/OBOE_REED_PHYSICS_HANDOFF.md). The clarinet's next session starts from [docs/CLARINET_DEPTH_HANDOFF.md](docs/CLARINET_DEPTH_HANDOFF.md).
   Editing `air.py` re-keys the oboe design's caches (some re-fit on next use).
 URMP's clarinet and oboe parts (separately recorded players in pieces, note annotations) are in
 `real instrument samples/URMP_woodwinds/` (README; from `DataDryad/Dataset.tar.gz`).

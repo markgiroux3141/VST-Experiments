@@ -204,7 +204,9 @@ def simulate_double(bore, ctl, reed) -> dict[str, np.ndarray]:
     damp_ctl = getattr(ctl, "damping_s", None)
     smooth_ctl = getattr(ctl, "smooth_s", None)
     p_m_ctl = getattr(ctl, "p_m_pa", None)
-    s0_arr = np.full(n, reed.s0_m2) if p_m_ctl is None else p_m_ctl / dr.K_S_PA_M2
+    ks_ctl = getattr(ctl, "k_s_pa_m2", None)
+    ks_arr = dr.K_S_PA_M2 if ks_ctl is None else np.asarray(ks_ctl, dtype=float)
+    s0_arr = (np.full(n, reed.p_m_pa) if p_m_ctl is None else p_m_ctl) / ks_arr
     model = {
         "tube": tube, "k_s": dr.K_S_PA_M2, "contact": dr.CONTACT_STIFFNESS,
         "inv_sc2": dr.C_P / (dr.S_C_M2 * dr.S_C_M2), "recovery_floor": dr.RECOVERY_FLOOR,
@@ -220,6 +222,7 @@ def simulate_double(bore, ctl, reed) -> dict[str, np.ndarray]:
         _col(s0_arr, n),
         _col(damping if damp_ctl is None else damp_ctl, n),
         _col(dr.SMOOTH_S if smooth_ctl is None else smooth_ctl, n),
+        None if ks_ctl is None else _col(ks_arr, n),
     )
     holes = holes.reshape(n, tube["nh"])
     return {"radiated": _radiate(bore, holes, bell, dr), "mouthpiece": mp, "reed": s, "flow": q}

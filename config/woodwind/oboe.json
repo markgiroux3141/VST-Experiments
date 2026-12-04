@@ -2,12 +2,26 @@
  "name": "oboe",
  "candidate": "v0p0756_lips2_held_pp",
  "source": "design: optimized (varimu/woodwind/oboe_design.py, 2026-11-30) from the Strasser of Plitnik & Strong, JASA 65 (1979) 816-825, Tables III-IV (a Strasser oboe); fingerings: web: http://www.wfg.woodwind.org/oboe/ob_bas_1.html; breath: Fuks & Sundberg, KTH TMH-QPSR 3/1996, Table A5 (player Ob1, Marigaux conservatoire)",
- "frozen": "2026-11-30, the user's choice of the dark reed (docs/WOODWIND_PLAN.md)",
+ "frozen": "2026-11-30, the user's choice of the dark reed (docs/WOODWIND_PLAN.md); 2026-12-03 the user's choice of the per-note reed openings (docs/OBOE_DEPTH_PLAN.md \"Option 1, worked\")",
  "reed": {
   "volume_m3": 7.56e-08,
   "damping_s": null,
   "smooth_s": null,
-  "source": "the Strasser study's tuned reed volume (design round 2); Almeida et al.'s reed (double_reed.py)"
+  "source": "the Strasser study's tuned reed volume (design round 2); Almeida et al.'s reed (double_reed.py)",
+  "opens": {
+   "A#3": 2.45e-06,
+   "C4": 1.75e-06,
+   "C#4": 2.7684e-06,
+   "F4": 2.1532e-06,
+   "G#4": 1.75e-06,
+   "A4": 1.5e-06,
+   "C#5": 2.25e-06,
+   "D5": 1e-06,
+   "D#5": 1.5e-06,
+   "F5": 1.5e-06,
+   "D#6": 6.92e-07
+  },
+  "opens_source": "design: per note, scripts/oboe_option1.py opening (each note's rest opening under the lips x 0.8-2.0 of its beating pressure / double_reed.K_S_PA_M2, screened by the whole-note audit and the describer); a player opening the reed for the low notes and pinching it for the high ones; the user's choice 2026-12-03; A#3 opened again x1.4 (2.45 mm^2): its re-attacks 45 ms after a note landed a semitone flat (the user: 'the second note warbles'), scripts/oboe_option1.py retongue"
  },
  "tube": {
   "u": [
@@ -96,7 +110,7 @@
  "embouchure": {
   "mf": {
    "A#3": [
-    1397.0,
+    1606.55,
     13000.0
    ],
    "B3": [
@@ -104,11 +118,11 @@
     13000.0
    ],
    "C4": [
-    1397.0,
+    1507.978608949906,
     13000.0
    ],
    "C#4": [
-    2100.0,
+    2415.0,
     16000.0
    ],
    "D4": [
@@ -124,7 +138,7 @@
     13000.0
    ],
    "F4": [
-    3221.0,
+    3704.1499999999996,
     16000.0
    ],
    "F#4": [
@@ -136,7 +150,7 @@
     16000.0
    ],
    "G#4": [
-    2726.0,
+    3134.8999999999996,
     13000.0
    ],
    "A4": [
@@ -156,7 +170,7 @@
     13000.0
    ],
    "C#5": [
-    2306.0,
+    2651.8999999999996,
     13000.0
    ],
    "D5": [
@@ -164,7 +178,7 @@
     13000.0
    ],
    "D#5": [
-    2726.0,
+    2352.347808217498,
     13000.0
    ],
    "E5": [
@@ -402,7 +416,7 @@
  "ff": {
   "slots": {
    "G#4": [
-    2726.0,
+    3134.8999999999996,
     16000.0
    ],
    "B4": [
@@ -410,11 +424,11 @@
     13000.0
    ],
    "C#5": [
-    2306.0,
+    2651.8999999999996,
     16000.0
    ],
    "D#5": [
-    3221.0,
+    2779.498272292208,
     13000.0
    ],
    "E5": [
@@ -474,7 +488,7 @@
  "soft": {
   "slots": {
    "G#4": [
-    2726.0,
+    3134.8999999999996,
     10400.0
    ],
    "A4": [
@@ -494,7 +508,7 @@
     10400.0
    ],
    "C#5": [
-    2306.0,
+    2651.8999999999996,
     13000.0
    ],
    "D5": [
@@ -502,7 +516,7 @@
     10400.0
    ],
    "D#5": [
-    2726.0,
+    2352.347808217498,
     13000.0
    ],
    "E5": [
@@ -574,7 +588,7 @@
     10400.0
    ],
    "F4": [
-    3221.0,
+    3704.1499999999996,
     12800.0
    ],
    "F#4": [
@@ -845,5 +859,15 @@
    }
   },
   "source": "design: the soft embouchure search (scripts/woodwind_loudness_study.py steady --vel 0 --set rel=1 damp=.. smooth=1.0 pm=.. then oboe-soft, 2026-12-01): per note tongued at Ob1's pp breath x 0.7-1.0, the lips' damping and beating pressure varied; the setting nearest -10.8 dB under the note's mf (the Iowa oboe's median) that speaks within 20 c, if 1 dB under the stock pp; D4 left out (2026-12-01: its soft lips, 3 dB, break it in a swell, 25 % of windows clean against 97 % without: scripts/woodwind_swell_study.py); B3-G4 (2026-12-01, after the low register's new cells): searched again on those cells with the tongued attack's settling required (<= 200 ms, two seeds; scratch soft_low)"
- }
+ },
+ "lips_tuned": {
+  "A#3": 1.15,
+  "C4": 1.0794,
+  "C#4": 1.15,
+  "F4": 1.15,
+  "G#4": 1.15,
+  "C#5": 1.15,
+  "D#5": 0.8629
+ },
+ "lips_tuned_source": "the opened notes' pitch pulled back with the lips (scripts/oboe_option1.py lips: the reed's resonance x lips_tuned, +-15 %)"
 }

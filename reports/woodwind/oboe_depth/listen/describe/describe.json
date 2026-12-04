@@ -1,0 +1,1955 @@
+{
+ "cone_plain_swell_free.wav": [
+  {
+   "t0_s": 1.5,
+   "t1_s": 9.0,
+   "midi": 58,
+   "reading": "squeak [double] (0.07 s), note (7.27 s)",
+   "words": [
+    "squeak",
+    "note"
+   ],
+   "segments": [
+    {
+     "word": "squeak",
+     "t_s": 1.58,
+     "dur_s": 0.07,
+     "off_harmonic_db": -15.7,
+     "ripple_db": 3.68,
+     "pitch_score": 0.93,
+     "h1_re_h2_db": -1.7,
+     "regime": "double"
+    },
+    {
+     "word": "onset",
+     "t_s": 1.65,
+     "dur_s": 0.05,
+     "off_harmonic_db": -16.6,
+     "ripple_db": 3.63,
+     "pitch_score": 0.87,
+     "cents": -86.1,
+     "h1_re_h2_db": -0.5
+    },
+    {
+     "word": "note",
+     "t_s": 1.7,
+     "dur_s": 7.27,
+     "off_harmonic_db": -36.8,
+     "ripple_db": 0.12,
+     "pitch_score": 0.87,
+     "cents": -63.5,
+     "h1_re_h2_db": 0.2,
+     "beat_off_db": -41.6,
+     "beat_tonal_db": 24.2
+    }
+   ],
+   "speaks_s": 0.101,
+   "late_s": 0.031,
+   "heard": [
+    "squeak",
+    "note"
+   ],
+   "agree": "yes"
+  }
+ ],
+ "cone_plain_swell_today.wav": [
+  {
+   "t0_s": 1.9899999999999998,
+   "t1_s": 8.09,
+   "midi": 58,
+   "reading": "squeak [h5] (4.98 s), note (0.83 s)",
+   "words": [
+    "squeak",
+    "note"
+   ],
+   "segments": [
+    {
+     "word": "squeak",
+     "t_s": 2.08,
+     "dur_s": 4.98,
+     "off_harmonic_db": -36.6,
+     "ripple_db": 0.01,
+     "pitch_score": 1.76,
+     "cents": -57.5,
+     "h1_re_h2_db": -6.7,
+     "beat_off_db": -37.8,
+     "beat_tonal_db": 24.4,
+     "regime": "h5"
+    },
+    {
+     "word": "note",
+     "t_s": 7.06,
+     "dur_s": 0.83,
+     "off_harmonic_db": -36.2,
+     "ripple_db": 0.14,
+     "pitch_score": 0.84,
+     "cents": -42.7,
+     "h1_re_h2_db": -0.4,
+     "beat_off_db": -41.0,
+     "beat_tonal_db": 18.5
+    }
+   ],
+   "speaks_s": 4.969,
+   "late_s": 0.0,
+   "heard": [
+    "squeak",
+    "note"
+   ],
+   "agree": "yes"
+  }
+ ],
+ "cone_reed_attacks_g29_free.wav": [
+  {
+   "t0_s": 0.0,
+   "t1_s": 0.92,
+   "midi": 58,
+   "reading": "warble (0.23 s), note (0.66 s)",
+   "words": [
+    "warble",
+    "note"
+   ],
+   "segments": [
+    {
+     "word": "warble",
+     "t_s": 0.032,
+     "dur_s": 0.23,
+     "off_harmonic_db": -17.3,
+     "ripple_db": 1.6,
+     "pitch_score": 0.84,
+     "cents": -111.3,
+     "h1_re_h2_db": 1.1,
+     "beat_off_db": -11.7,
+     "beat_tonal_db": 20.1
+    },
+    {
+     "word": "note",
+     "t_s": 0.262,
+     "dur_s": 0.66,
+     "off_harmonic_db": -36.8,
+     "ripple_db": 0.14,
+     "pitch_score": 0.85,
+     "cents": -108.3,
+     "h1_re_h2_db": 0.0,
+     "beat_off_db": -39.2,
+     "beat_tonal_db": 28.2
+    }
+   ],
+   "speaks_s": 0.233,
+   "late_s": null,
+   "heard": [
+    "warble"
+   ],
+   "agree": "yes"
+  },
+  {
+   "t0_s": 1.0799999999999998,
+   "t1_s": 2.08,
+   "midi": 58,
+   "reading": "warble (0.75 s), note (0.18 s)",
+   "words": [
+    "warble",
+    "note"
+   ],
+   "segments": [
+    {
+     "word": "warble",
+     "t_s": 1.16,
+     "dur_s": 0.75,
+     "off_harmonic_db": -18.6,
+     "ripple_db": 0.26,
+     "pitch_score": 0.84,
+     "cents": -111.3,
+     "h1_re_h2_db": 0.7,
+     "beat_off_db": -10.7,
+     "beat_tonal_db": 21.2
+    },
+    {
+     "word": "note",
+     "t_s": 1.91,
+     "dur_s": 0.18,
+     "off_harmonic_db": -18.8,
+     "ripple_db": 4.56,
+     "pitch_score": 0.84,
+     "cents": -108.7,
+     "h1_re_h2_db": 0.1,
+     "beat_off_db": -16.4,
+     "beat_tonal_db": 16.3
+    }
+   ],
+   "speaks_s": 0.731,
+   "late_s": 0.731,
+   "heard": [
+    "warble"
+   ],
+   "agree": "yes"
+  },
+  {
+   "t0_s": 2.23,
+   "t1_s": 3.22,
+   "midi": 58,
+   "reading": "warble (0.75 s), note (0.17 s)",
+   "words": [
+    "warble",
+    "note"
+   ],
+   "segments": [
+    {
+     "word": "warble",
+     "t_s": 2.31,
+     "dur_s": 0.75,
+     "off_harmonic_db": -17.5,
+     "ripple_db": 0.18,
+     "pitch_score": 0.85,
+     "cents": -113.8,
+     "h1_re_h2_db": 1.1,
+     "beat_off_db": -11.4,
+     "beat_tonal_db": 21.3
+    },
+    {
+     "word": "note",
+     "t_s": 3.06,
+     "dur_s": 0.17,
+     "off_harmonic_db": -15.4,
+     "ripple_db": 1.61,
+     "pitch_score": 0.84,
+     "cents": -114.4,
+     "h1_re_h2_db": 0.7,
+     "beat_off_db": -16.9,
+     "beat_tonal_db": 16.3
+    }
+   ],
+   "speaks_s": 0.731,
+   "late_s": 0.731,
+   "heard": [
+    "warble"
+   ],
+   "agree": "yes"
+  },
+  {
+   "t0_s": 3.38,
+   "t1_s": 4.37,
+   "midi": 58,
+   "reading": "warble (0.35 s), note (0.10 s), note (0.42 s)",
+   "words": [
+    "warble",
+    "note"
+   ],
+   "segments": [
+    {
+     "word": "warble",
+     "t_s": 3.46,
+     "dur_s": 0.35,
+     "off_harmonic_db": -15.7,
+     "ripple_db": 3.94,
+     "pitch_score": 0.84,
+     "cents": -113.1,
+     "h1_re_h2_db": 1.6,
+     "beat_off_db": -9.8,
+     "beat_tonal_db": 22.5
+    },
+    {
+     "word": "note",
+     "t_s": 3.81,
+     "dur_s": 0.1,
+     "off_harmonic_db": -20.4,
+     "ripple_db": 0.14,
+     "pitch_score": 0.85,
+     "cents": -111.0,
+     "h1_re_h2_db": 0.5,
+     "beat_off_db": -10.2,
+     "beat_tonal_db": 19.6
+    },
+    {
+     "word": "transient",
+     "t_s": 3.91,
+     "dur_s": 0.05,
+     "off_harmonic_db": -15.5,
+     "ripple_db": 0.14,
+     "pitch_score": 0.85,
+     "cents": -116.5,
+     "h1_re_h2_db": 1.9,
+     "beat_off_db": -10.0,
+     "beat_tonal_db": 20.1
+    },
+    {
+     "word": "note",
+     "t_s": 3.96,
+     "dur_s": 0.42,
+     "off_harmonic_db": -17.6,
+     "ripple_db": 0.77,
+     "pitch_score": 0.85,
+     "cents": -113.2,
+     "h1_re_h2_db": 0.9,
+     "beat_off_db": -11.6,
+     "beat_tonal_db": 18.7
+    }
+   ],
+   "speaks_s": 0.331,
+   "late_s": 0.331,
+   "heard": [
+    "warble"
+   ],
+   "agree": "yes"
+  }
+ ],
+ "cone_reed_attacks_g29_kept.wav": [
+  {
+   "t0_s": 0.0,
+   "t1_s": 0.93,
+   "midi": 58,
+   "reading": "squeak [octave] (0.14 s), in-between (0.75 s)",
+   "words": [
+    "squeak",
+    "in_between"
+   ],
+   "segments": [
+    {
+     "word": "onset",
+     "t_s": 0.032,
+     "dur_s": 0.01,
+     "off_harmonic_db": -9.7,
+     "ripple_db": 2.11,
+     "pitch_score": 0.94,
+     "cents": -99.2,
+     "h1_re_h2_db": -6.9
+    },
+    {
+     "word": "squeak",
+     "t_s": 0.042,
+     "dur_s": 0.14,
+     "off_harmonic_db": -36.8,
+     "ripple_db": 1.65,
+     "pitch_score": 0.99,
+     "cents": -71.8,
+     "h1_re_h2_db": -34.0,
+     "beat_off_db": -50.7,
+     "beat_tonal_db": 16.7,
+     "regime": "octave"
+    },
+    {
+     "word": "in_between",
+     "t_s": 0.182,
+     "dur_s": 0.75,
+     "off_harmonic_db": -36.7,
+     "ripple_db": 0.13,
+     "pitch_score": 0.83,
+     "cents": -79.0,
+     "h1_re_h2_db": -15.3,
+     "beat_off_db": -44.1,
+     "beat_tonal_db": 23.0
+    }
+   ],
+   "speaks_s": 0.153,
+   "late_s": null,
+   "heard": [
+    "in_between"
+   ],
+   "agree": "extra squeak"
+  },
+  {
+   "t0_s": 1.0799999999999998,
+   "t1_s": 2.08,
+   "midi": 58,
+   "reading": "squeak [octave] (0.13 s), in-between (0.77 s)",
+   "words": [
+    "squeak",
+    "in_between"
+   ],
+   "segments": [
+    {
+     "word": "onset",
+     "t_s": 1.16,
+     "dur_s": 0.03,
+     "off_harmonic_db": -5.0,
+     "ripple_db": 6.48,
+     "pitch_score": 0.82,
+     "cents": -101.5,
+     "h1_re_h2_db": -4.1
+    },
+    {
+     "word": "squeak",
+     "t_s": 1.19,
+     "dur_s": 0.13,
+     "off_harmonic_db": -36.5,
+     "ripple_db": 6.21,
+     "pitch_score": 0.97,
+     "cents": -70.6,
+     "h1_re_h2_db": -33.7,
+     "beat_off_db": -50.8,
+     "beat_tonal_db": 16.3,
+     "regime": "octave"
+    },
+    {
+     "word": "in_between",
+     "t_s": 1.32,
+     "dur_s": 0.77,
+     "off_harmonic_db": -36.8,
+     "ripple_db": 0.18,
+     "pitch_score": 0.84,
+     "cents": -78.1,
+     "h1_re_h2_db": -15.6,
+     "beat_off_db": -42.7,
+     "beat_tonal_db": 24.4
+    }
+   ],
+   "speaks_s": 0.141,
+   "late_s": 0.011,
+   "heard": [
+    "in_between"
+   ],
+   "agree": "extra squeak"
+  },
+  {
+   "t0_s": 2.23,
+   "t1_s": 3.23,
+   "midi": 58,
+   "reading": "squeak [octave] (0.07 s), in-between (0.81 s)",
+   "words": [
+    "squeak",
+    "in_between"
+   ],
+   "segments": [
+    {
+     "word": "onset",
+     "t_s": 2.31,
+     "dur_s": 0.05,
+     "off_harmonic_db": -8.7,
+     "ripple_db": 6.33,
+     "pitch_score": 0.82,
+     "cents": -103.2,
+     "h1_re_h2_db": -4.3
+    },
+    {
+     "word": "squeak",
+     "t_s": 2.36,
+     "dur_s": 0.07,
+     "off_harmonic_db": -24.0,
+     "ripple_db": 6.15,
+     "pitch_score": 0.89,
+     "cents": -68.9,
+     "h1_re_h2_db": -26.3,
+     "beat_off_db": -38.5,
+     "beat_tonal_db": 25.5,
+     "regime": "octave"
+    },
+    {
+     "word": "in_between",
+     "t_s": 2.43,
+     "dur_s": 0.81,
+     "off_harmonic_db": -36.8,
+     "ripple_db": 0.34,
+     "pitch_score": 0.84,
+     "cents": -77.2,
+     "h1_re_h2_db": -16.1,
+     "beat_off_db": -38.1,
+     "beat_tonal_db": 27.8
+    }
+   ],
+   "speaks_s": 0.101,
+   "late_s": 0.011,
+   "heard": [
+    "in_between"
+   ],
+   "agree": "extra squeak"
+  },
+  {
+   "t0_s": 3.38,
+   "t1_s": 4.38,
+   "midi": 58,
+   "reading": "squeak [octave] (0.13 s), in-between (0.76 s)",
+   "words": [
+    "squeak",
+    "in_between"
+   ],
+   "segments": [
+    {
+     "word": "onset",
+     "t_s": 3.46,
+     "dur_s": 0.04,
+     "off_harmonic_db": -6.7,
+     "ripple_db": 6.51,
+     "pitch_score": 0.8,
+     "cents": -102.5,
+     "h1_re_h2_db": -5.3
+    },
+    {
+     "word": "squeak",
+     "t_s": 3.5,
+     "dur_s": 0.13,
+     "off_harmonic_db": -36.6,
+     "ripple_db": 6.15,
+     "pitch_score": 0.96,
+     "cents": -69.2,
+     "h1_re_h2_db": -33.0,
+     "beat_off_db": -50.5,
+     "beat_tonal_db": 16.7,
+     "regime": "octave"
+    },
+    {
+     "word": "in_between",
+     "t_s": 3.63,
+     "dur_s": 0.76,
+     "off_harmonic_db": -36.8,
+     "ripple_db": 0.16,
+     "pitch_score": 0.84,
+     "cents": -76.2,
+     "h1_re_h2_db": -16.4,
+     "beat_off_db": -38.7,
+     "beat_tonal_db": 27.8
+    }
+   ],
+   "speaks_s": 0.151,
+   "late_s": 0.011,
+   "heard": [
+    "in_between"
+   ],
+   "agree": "extra squeak"
+  }
+ ],
+ "cone_reed_attacks_g29_today.wav": [
+  {
+   "t0_s": 0.0,
+   "t1_s": 0.93,
+   "midi": 58,
+   "reading": "warble (0.83 s)",
+   "words": [
+    "warble"
+   ],
+   "segments": [
+    {
+     "word": "note",
+     "t_s": 0.032,
+     "dur_s": 0.07,
+     "off_harmonic_db": -20.4,
+     "ripple_db": 2.17,
+     "pitch_score": 0.84,
+     "cents": -100.1,
+     "h1_re_h2_db": -1.6
+    },
+    {
+     "word": "warble",
+     "t_s": 0.102,
+     "dur_s": 0.83,
+     "off_harmonic_db": -22.4,
+     "ripple_db": 0.49,
+     "pitch_score": 0.82,
+     "cents": -96.4,
+     "h1_re_h2_db": 4.0,
+     "beat_off_db": -13.4,
+     "beat_tonal_db": 30.5
+    }
+   ],
+   "speaks_s": null,
+   "late_s": null,
+   "heard": [
+    "warble"
+   ],
+   "agree": "yes"
+  },
+  {
+   "t0_s": 1.0799999999999998,
+   "t1_s": 2.08,
+   "midi": 58,
+   "reading": "in-between (0.85 s)",
+   "words": [
+    "in_between"
+   ],
+   "segments": [
+    {
+     "word": "onset",
+     "t_s": 1.16,
+     "dur_s": 0.08,
+     "off_harmonic_db": -16.9,
+     "ripple_db": 6.01,
+     "pitch_score": 0.86,
+     "cents": -99.1,
+     "h1_re_h2_db": -4.9
+    },
+    {
+     "word": "in_between",
+     "t_s": 1.24,
+     "dur_s": 0.85,
+     "off_harmonic_db": -36.8,
+     "ripple_db": 0.51,
+     "pitch_score": 0.82,
+     "cents": -88.5,
+     "h1_re_h2_db": -13.7,
+     "beat_off_db": -36.4,
+     "beat_tonal_db": 29.1
+    }
+   ],
+   "speaks_s": 0.061,
+   "late_s": 0.051,
+   "heard": [
+    "in_between"
+   ],
+   "agree": "yes"
+  },
+  {
+   "t0_s": 2.23,
+   "t1_s": 3.22,
+   "midi": 58,
+   "reading": "in-between (0.84 s)",
+   "words": [
+    "in_between"
+   ],
+   "segments": [
+    {
+     "word": "onset",
+     "t_s": 2.31,
+     "dur_s": 0.04,
+     "off_harmonic_db": -8.5,
+     "ripple_db": 6.17,
+     "pitch_score": 0.77,
+     "cents": -103.7,
+     "h1_re_h2_db": -2.9
+    },
+    {
+     "word": "attack",
+     "t_s": 2.35,
+     "dur_s": 0.04,
+     "off_harmonic_db": -19.4,
+     "ripple_db": 6.08,
+     "pitch_score": 0.86,
+     "cents": -77.9,
+     "h1_re_h2_db": -17.6,
+     "regime": "octave"
+    },
+    {
+     "word": "in_between",
+     "t_s": 2.39,
+     "dur_s": 0.84,
+     "off_harmonic_db": -36.8,
+     "ripple_db": 0.43,
+     "pitch_score": 0.82,
+     "cents": -87.7,
+     "h1_re_h2_db": -13.7,
+     "beat_off_db": -37.3,
+     "beat_tonal_db": 29.4
+    }
+   ],
+   "speaks_s": 0.061,
+   "late_s": 0.031,
+   "heard": [
+    "in_between"
+   ],
+   "agree": "yes"
+  },
+  {
+   "t0_s": 3.38,
+   "t1_s": 4.37,
+   "midi": 58,
+   "reading": "in-between (0.84 s)",
+   "words": [
+    "in_between"
+   ],
+   "segments": [
+    {
+     "word": "onset",
+     "t_s": 3.46,
+     "dur_s": 0.04,
+     "off_harmonic_db": -8.4,
+     "ripple_db": 6.26,
+     "pitch_score": 0.79,
+     "cents": -104.6,
+     "h1_re_h2_db": -3.1
+    },
+    {
+     "word": "attack",
+     "t_s": 3.5,
+     "dur_s": 0.04,
+     "off_harmonic_db": -19.5,
+     "ripple_db": 6.16,
+     "pitch_score": 0.85,
+     "cents": -76.3,
+     "h1_re_h2_db": -20.8,
+     "regime": "octave"
+    },
+    {
+     "word": "in_between",
+     "t_s": 3.54,
+     "dur_s": 0.84,
+     "off_harmonic_db": -36.9,
+     "ripple_db": 0.42,
+     "pitch_score": 0.82,
+     "cents": -86.9,
+     "h1_re_h2_db": -13.8,
+     "beat_off_db": -38.4,
+     "beat_tonal_db": 29.6
+    }
+   ],
+   "speaks_s": 0.061,
+   "late_s": 0.031,
+   "heard": [
+    "in_between"
+   ],
+   "agree": "yes"
+  }
+ ],
+ "cone_reed_swell_elementary.wav": [
+  {
+   "t0_s": 2.54,
+   "t1_s": 7.76,
+   "midi": 58,
+   "reading": "squeak [double] (0.19 s), in-between (0.79 s), octave (2.13 s), in-between (1.27 s), note (0.69 s)",
+   "words": [
+    "squeak",
+    "in_between",
+    "octave",
+    "in_between",
+    "note"
+   ],
+   "segments": [
+    {
+     "word": "squeak",
+     "t_s": 2.63,
+     "dur_s": 0.19,
+     "off_harmonic_db": -29.1,
+     "ripple_db": 4.93,
+     "pitch_score": 1.34,
+     "cents": -94.2,
+     "h1_re_h2_db": -10.8,
+     "beat_off_db": -27.1,
+     "beat_tonal_db": 30.5,
+     "regime": "double"
+    },
+    {
+     "word": "in_between",
+     "t_s": 2.82,
+     "dur_s": 0.79,
+     "off_harmonic_db": -36.8,
+     "ripple_db": 0.05,
+     "pitch_score": 0.85,
+     "cents": -76.1,
+     "h1_re_h2_db": -19.3,
+     "beat_off_db": -41.5,
+     "beat_tonal_db": 24.0
+    },
+    {
+     "word": "octave",
+     "t_s": 3.61,
+     "dur_s": 2.13,
+     "off_harmonic_db": -36.9,
+     "ripple_db": 0.04,
+     "pitch_score": 1.36,
+     "cents": -68.4,
+     "h1_re_h2_db": -60.8,
+     "beat_off_db": -9.6,
+     "beat_tonal_db": 53.1
+    },
+    {
+     "word": "in_between",
+     "t_s": 5.74,
+     "dur_s": 1.27,
+     "off_harmonic_db": -36.8,
+     "ripple_db": 0.05,
+     "pitch_score": 0.85,
+     "cents": -88.3,
+     "h1_re_h2_db": -15.2,
+     "beat_off_db": -41.6,
+     "beat_tonal_db": 25.0
+    },
+    {
+     "word": "note",
+     "t_s": 7.01,
+     "dur_s": 0.69,
+     "off_harmonic_db": -36.7,
+     "ripple_db": 0.19,
+     "pitch_score": 0.81,
+     "cents": -94.2,
+     "h1_re_h2_db": -0.7,
+     "beat_off_db": -41.0,
+     "beat_tonal_db": 23.8
+    }
+   ],
+   "speaks_s": 0.177,
+   "late_s": 0.007,
+   "heard": [
+    "squeak",
+    "in_between",
+    "note"
+   ],
+   "agree": "yes"
+  }
+ ],
+ "cone_reed_swell_free.wav": [
+  {
+   "t0_s": 1.65,
+   "t1_s": 8.6,
+   "midi": 58,
+   "reading": "squeak [double] (0.08 s), note (0.28 s), note (0.10 s), warble (4.60 s), note (1.53 s)",
+   "words": [
+    "squeak",
+    "note",
+    "warble",
+    "note"
+   ],
+   "segments": [
+    {
+     "word": "squeak",
+     "t_s": 1.73,
+     "dur_s": 0.08,
+     "off_harmonic_db": -21.9,
+     "ripple_db": 3.36,
+     "pitch_score": 0.69,
+     "h1_re_h2_db": -9.6,
+     "regime": "double"
+    },
+    {
+     "word": "onset",
+     "t_s": 1.81,
+     "dur_s": 0.05,
+     "off_harmonic_db": -12.6,
+     "ripple_db": 3.25,
+     "pitch_score": 0.84,
+     "cents": -115.2,
+     "h1_re_h2_db": -0.2
+    },
+    {
+     "word": "note",
+     "t_s": 1.86,
+     "dur_s": 0.28,
+     "off_harmonic_db": -36.9,
+     "ripple_db": 1.31,
+     "pitch_score": 0.84,
+     "cents": -107.8,
+     "h1_re_h2_db": -0.1,
+     "beat_off_db": -40.2,
+     "beat_tonal_db": 26.4
+    },
+    {
+     "word": "transient",
+     "t_s": 2.14,
+     "dur_s": 0.1,
+     "off_harmonic_db": -36.8,
+     "ripple_db": 0.11,
+     "pitch_score": 0.85,
+     "cents": -107.7,
+     "h1_re_h2_db": 0.0,
+     "beat_off_db": -15.4,
+     "beat_tonal_db": 21.9
+    },
+    {
+     "word": "note",
+     "t_s": 2.24,
+     "dur_s": 0.1,
+     "off_harmonic_db": -16.9,
+     "ripple_db": 0.12,
+     "pitch_score": 0.85,
+     "cents": -117.6,
+     "h1_re_h2_db": 2.1,
+     "beat_off_db": -12.7,
+     "beat_tonal_db": 19.6
+    },
+    {
+     "word": "warble",
+     "t_s": 2.34,
+     "dur_s": 4.6,
+     "off_harmonic_db": -15.4,
+     "ripple_db": 0.16,
+     "pitch_score": 0.84,
+     "cents": -107.1,
+     "h1_re_h2_db": 3.5,
+     "beat_off_db": -8.7,
+     "beat_tonal_db": 29.5
+    },
+    {
+     "word": "note",
+     "t_s": 6.94,
+     "dur_s": 1.53,
+     "off_harmonic_db": -36.6,
+     "ripple_db": 0.07,
+     "pitch_score": 0.84,
+     "cents": -125.0,
+     "h1_re_h2_db": -0.3,
+     "beat_off_db": -45.5,
+     "beat_tonal_db": 18.4
+    }
+   ],
+   "speaks_s": 0.112,
+   "late_s": 0.032,
+   "heard": [
+    "squeak",
+    "warble"
+   ],
+   "agree": "yes"
+  }
+ ],
+ "cone_reed_swell_kept.wav": [
+  {
+   "t0_s": 1.44,
+   "t1_s": 9.0,
+   "midi": 58,
+   "reading": "squeak [h5] (0.13 s), in-between (0.14 s), squeak [octave] (0.07 s), in-between (1.01 s), octave (3.86 s), in-between (0.71 s), squeak [octave] (0.15 s), in-between (0.10 s), warble (0.75 s), note (0.53 s)",
+   "words": [
+    "squeak",
+    "in_between",
+    "squeak",
+    "in_between",
+    "octave",
+    "in_between",
+    "squeak",
+    "in_between",
+    "warble",
+    "note"
+   ],
+   "segments": [
+    {
+     "word": "squeak",
+     "t_s": 1.52,
+     "dur_s": 0.13,
+     "off_harmonic_db": -32.0,
+     "ripple_db": 5.14,
+     "pitch_score": 2.95,
+     "cents": -116.0,
+     "h1_re_h2_db": -9.4,
+     "beat_off_db": -35.4,
+     "beat_tonal_db": 28.2,
+     "regime": "h5"
+    },
+    {
+     "word": "in_between",
+     "t_s": 1.65,
+     "dur_s": 0.14,
+     "off_harmonic_db": -32.8,
+     "ripple_db": 3.17,
+     "pitch_score": 0.87,
+     "cents": -90.9,
+     "h1_re_h2_db": -15.8,
+     "beat_off_db": -35.4,
+     "beat_tonal_db": 28.2
+    },
+    {
+     "word": "squeak",
+     "t_s": 1.79,
+     "dur_s": 0.07,
+     "off_harmonic_db": -36.8,
+     "ripple_db": 0.11,
+     "pitch_score": 0.95,
+     "cents": -82.3,
+     "h1_re_h2_db": -31.5,
+     "beat_off_db": -36.1,
+     "beat_tonal_db": 30.9,
+     "regime": "octave"
+    },
+    {
+     "word": "in_between",
+     "t_s": 1.86,
+     "dur_s": 1.01,
+     "off_harmonic_db": -36.8,
+     "ripple_db": 0.05,
+     "pitch_score": 0.85,
+     "cents": -75.5,
+     "h1_re_h2_db": -18.4,
+     "beat_off_db": -41.9,
+     "beat_tonal_db": 26.4
+    },
+    {
+     "word": "octave",
+     "t_s": 2.87,
+     "dur_s": 3.86,
+     "off_harmonic_db": -37.0,
+     "ripple_db": 0.02,
+     "pitch_score": 1.41,
+     "cents": -63.6,
+     "h1_re_h2_db": -69.6,
+     "beat_off_db": 15.1,
+     "beat_tonal_db": 74.3
+    },
+    {
+     "word": "in_between",
+     "t_s": 6.73,
+     "dur_s": 0.71,
+     "off_harmonic_db": -36.7,
+     "ripple_db": 0.05,
+     "pitch_score": 0.84,
+     "cents": -83.2,
+     "h1_re_h2_db": -15.1,
+     "beat_off_db": -40.8,
+     "beat_tonal_db": 26.0
+    },
+    {
+     "word": "squeak",
+     "t_s": 7.44,
+     "dur_s": 0.15,
+     "off_harmonic_db": -36.7,
+     "ripple_db": 0.11,
+     "pitch_score": 0.96,
+     "cents": -91.2,
+     "h1_re_h2_db": -31.5,
+     "beat_off_db": -40.0,
+     "beat_tonal_db": 25.2,
+     "regime": "octave"
+    },
+    {
+     "word": "in_between",
+     "t_s": 7.59,
+     "dur_s": 0.1,
+     "off_harmonic_db": -36.3,
+     "ripple_db": 0.3,
+     "pitch_score": 0.87,
+     "cents": -92.9,
+     "h1_re_h2_db": -18.3,
+     "beat_off_db": -32.3,
+     "beat_tonal_db": 28.6
+    },
+    {
+     "word": "warble",
+     "t_s": 7.69,
+     "dur_s": 0.75,
+     "off_harmonic_db": -32.0,
+     "ripple_db": 0.28,
+     "pitch_score": 0.82,
+     "cents": -92.6,
+     "h1_re_h2_db": 1.0,
+     "beat_off_db": -19.5,
+     "beat_tonal_db": 32.0
+    },
+    {
+     "word": "note",
+     "t_s": 8.44,
+     "dur_s": 0.53,
+     "off_harmonic_db": -36.6,
+     "ripple_db": 0.09,
+     "pitch_score": 0.8,
+     "cents": -94.5,
+     "h1_re_h2_db": -0.2,
+     "beat_off_db": -38.3,
+     "beat_tonal_db": 22.8
+    }
+   ],
+   "speaks_s": null,
+   "late_s": null,
+   "heard": [
+    "squeak",
+    "in_between",
+    "warble"
+   ],
+   "agree": "yes"
+  }
+ ],
+ "cone_reed_swell_today.wav": [
+  {
+   "t0_s": 2.2199999999999998,
+   "t1_s": 7.99,
+   "midi": 58,
+   "reading": "squeak [double] (0.19 s), note (0.15 s), warble (0.30 s), in-between (0.25 s), octave (2.81 s), in-between (1.00 s), note (0.66 s)",
+   "words": [
+    "squeak",
+    "note",
+    "warble",
+    "in_between",
+    "octave",
+    "in_between",
+    "note"
+   ],
+   "segments": [
+    {
+     "word": "squeak",
+     "t_s": 2.31,
+     "dur_s": 0.19,
+     "off_harmonic_db": -36.2,
+     "ripple_db": 4.83,
+     "pitch_score": 1.45,
+     "h1_re_h2_db": -5.0,
+     "beat_off_db": -22.5,
+     "beat_tonal_db": 29.0,
+     "regime": "double"
+    },
+    {
+     "word": "transient",
+     "t_s": 2.5,
+     "dur_s": 0.12,
+     "off_harmonic_db": -21.9,
+     "ripple_db": 0.84,
+     "pitch_score": 0.84,
+     "cents": -96.5,
+     "h1_re_h2_db": -1.3,
+     "beat_off_db": -23.7,
+     "beat_tonal_db": 27.1
+    },
+    {
+     "word": "note",
+     "t_s": 2.62,
+     "dur_s": 0.04,
+     "off_harmonic_db": -22.9,
+     "ripple_db": 0.6,
+     "pitch_score": 0.81,
+     "cents": -100.0,
+     "h1_re_h2_db": 9.4,
+     "beat_off_db": -26.4,
+     "beat_tonal_db": 22.8
+    },
+    {
+     "word": "transient",
+     "t_s": 2.66,
+     "dur_s": 0.1,
+     "off_harmonic_db": -23.9,
+     "ripple_db": 0.57,
+     "pitch_score": 0.82,
+     "cents": -70.7,
+     "h1_re_h2_db": 0.2,
+     "beat_off_db": -24.5,
+     "beat_tonal_db": 21.4
+    },
+    {
+     "word": "note",
+     "t_s": 2.76,
+     "dur_s": 0.15,
+     "off_harmonic_db": -26.4,
+     "ripple_db": 0.36,
+     "pitch_score": 0.82,
+     "cents": -93.0,
+     "h1_re_h2_db": -8.5,
+     "beat_off_db": -26.3,
+     "beat_tonal_db": 20.8
+    },
+    {
+     "word": "warble",
+     "t_s": 2.91,
+     "dur_s": 0.3,
+     "off_harmonic_db": -29.8,
+     "ripple_db": 0.18,
+     "pitch_score": 0.82,
+     "cents": -91.8,
+     "h1_re_h2_db": -10.4,
+     "beat_off_db": -18.9,
+     "beat_tonal_db": 34.0
+    },
+    {
+     "word": "in_between",
+     "t_s": 3.21,
+     "dur_s": 0.25,
+     "off_harmonic_db": -31.8,
+     "ripple_db": 0.13,
+     "pitch_score": 0.84,
+     "cents": -81.9,
+     "h1_re_h2_db": -12.9,
+     "beat_off_db": -34.4,
+     "beat_tonal_db": 19.7
+    },
+    {
+     "word": "octave",
+     "t_s": 3.46,
+     "dur_s": 2.81,
+     "off_harmonic_db": -36.9,
+     "ripple_db": 0.03,
+     "pitch_score": 1.39,
+     "cents": -67.6,
+     "h1_re_h2_db": -66.5,
+     "beat_off_db": 15.8,
+     "beat_tonal_db": 71.1
+    },
+    {
+     "word": "in_between",
+     "t_s": 6.27,
+     "dur_s": 1.0,
+     "off_harmonic_db": -36.8,
+     "ripple_db": 0.05,
+     "pitch_score": 0.83,
+     "cents": -87.6,
+     "h1_re_h2_db": -14.3,
+     "beat_off_db": -41.4,
+     "beat_tonal_db": 24.5
+    },
+    {
+     "word": "note",
+     "t_s": 7.27,
+     "dur_s": 0.66,
+     "off_harmonic_db": -36.7,
+     "ripple_db": 0.18,
+     "pitch_score": 0.81,
+     "cents": -93.9,
+     "h1_re_h2_db": -0.7,
+     "beat_off_db": -40.2,
+     "beat_tonal_db": 26.2
+    }
+   ],
+   "speaks_s": null,
+   "late_s": null,
+   "heard": [
+    "squeak",
+    "warble",
+    "octave",
+    "note"
+   ],
+   "agree": "yes"
+  }
+ ],
+ "oboe_main_As3_C4_Cs4_ff_free.wav": [
+  {
+   "t0_s": 0.03,
+   "t1_s": 1.17,
+   "midi": 58,
+   "reading": "in-between (0.17 s), warble (0.76 s)",
+   "words": [
+    "in_between",
+    "warble"
+   ],
+   "segments": [
+    {
+     "word": "onset",
+     "t_s": 0.112,
+     "dur_s": 0.07,
+     "off_harmonic_db": -3.5,
+     "ripple_db": 7.09,
+     "pitch_score": 0.84,
+     "cents": -124.8,
+     "h1_re_h2_db": -3.7,
+     "beat_off_db": -28.2,
+     "beat_tonal_db": 24.3
+    },
+    {
+     "word": "in_between",
+     "t_s": 0.182,
+     "dur_s": 0.17,
+     "off_harmonic_db": -28.2,
+     "ripple_db": 4.61,
+     "pitch_score": 0.9,
+     "cents": -143.5,
+     "h1_re_h2_db": -16.4,
+     "beat_off_db": -28.2,
+     "beat_tonal_db": 24.3
+    },
+    {
+     "word": "warble",
+     "t_s": 0.352,
+     "dur_s": 0.76,
+     "off_harmonic_db": -20.5,
+     "ripple_db": 0.06,
+     "pitch_score": 0.91,
+     "cents": -153.3,
+     "h1_re_h2_db": -16.3,
+     "beat_off_db": -15.9,
+     "beat_tonal_db": 36.1
+    },
+    {
+     "word": "attack",
+     "t_s": 1.112,
+     "dur_s": 0.03,
+     "off_harmonic_db": -2.1,
+     "ripple_db": 9.09,
+     "pitch_score": 0.8,
+     "h1_re_h2_db": -8.5,
+     "beat_off_db": -16.4,
+     "beat_tonal_db": 28.7,
+     "regime": "unpitched"
+    }
+   ],
+   "speaks_s": 0.043,
+   "late_s": 0.043,
+   "heard": [
+    "warble"
+   ],
+   "agree": "extra in_between"
+  },
+  {
+   "t0_s": 1.53,
+   "t1_s": 2.69,
+   "midi": 60,
+   "reading": "note (0.97 s)",
+   "words": [
+    "note"
+   ],
+   "segments": [
+    {
+     "word": "onset",
+     "t_s": 1.61,
+     "dur_s": 0.06,
+     "off_harmonic_db": -2.3,
+     "ripple_db": 6.84,
+     "pitch_score": 0.8,
+     "cents": -36.1,
+     "h1_re_h2_db": -0.4
+    },
+    {
+     "word": "note",
+     "t_s": 1.67,
+     "dur_s": 0.97,
+     "off_harmonic_db": -37.2,
+     "ripple_db": 0.13,
+     "pitch_score": 0.8,
+     "cents": -42.2,
+     "h1_re_h2_db": -1.1,
+     "beat_off_db": -40.7,
+     "beat_tonal_db": 24.1
+    }
+   ],
+   "speaks_s": 0.041,
+   "late_s": 0.041,
+   "heard": [
+    "note"
+   ],
+   "agree": "yes"
+  },
+  {
+   "t0_s": 3.03,
+   "t1_s": 4.17,
+   "midi": 61,
+   "reading": "note (0.97 s)",
+   "words": [
+    "note"
+   ],
+   "segments": [
+    {
+     "word": "onset",
+     "t_s": 3.11,
+     "dur_s": 0.06,
+     "off_harmonic_db": -10.4,
+     "ripple_db": 6.71,
+     "pitch_score": 0.84,
+     "cents": -22.9,
+     "h1_re_h2_db": -2.8
+    },
+    {
+     "word": "note",
+     "t_s": 3.17,
+     "dur_s": 0.97,
+     "off_harmonic_db": -36.6,
+     "ripple_db": 0.14,
+     "pitch_score": 0.85,
+     "cents": -25.1,
+     "h1_re_h2_db": -1.7,
+     "beat_off_db": -40.4,
+     "beat_tonal_db": 21.5
+    }
+   ],
+   "speaks_s": 0.042,
+   "late_s": 0.042,
+   "heard": [
+    "note"
+   ],
+   "agree": "yes"
+  }
+ ],
+ "oboe_main_As3_C4_Cs4_ff_open2.wav": [
+  {
+   "t0_s": 0.03,
+   "t1_s": 1.22,
+   "midi": 58,
+   "reading": "note (0.97 s)",
+   "words": [
+    "note"
+   ],
+   "segments": [
+    {
+     "word": "onset",
+     "t_s": 0.112,
+     "dur_s": 0.06,
+     "off_harmonic_db": -7.9,
+     "ripple_db": 6.9,
+     "pitch_score": 0.81,
+     "cents": -71.8,
+     "h1_re_h2_db": 0.2
+    },
+    {
+     "word": "note",
+     "t_s": 0.172,
+     "dur_s": 0.97,
+     "off_harmonic_db": -36.6,
+     "ripple_db": 0.15,
+     "pitch_score": 0.79,
+     "cents": -13.9,
+     "h1_re_h2_db": -1.7,
+     "beat_off_db": -36.8,
+     "beat_tonal_db": 21.8
+    }
+   ],
+   "speaks_s": 0.043,
+   "late_s": 0.043,
+   "heard": [
+    "note"
+   ],
+   "agree": "yes"
+  },
+  {
+   "t0_s": 1.53,
+   "t1_s": 2.7,
+   "midi": 60,
+   "reading": "note (0.96 s)",
+   "words": [
+    "note"
+   ],
+   "segments": [
+    {
+     "word": "onset",
+     "t_s": 1.61,
+     "dur_s": 0.07,
+     "off_harmonic_db": -8.4,
+     "ripple_db": 6.43,
+     "pitch_score": 0.78,
+     "cents": -44.3,
+     "h1_re_h2_db": 1.1
+    },
+    {
+     "word": "note",
+     "t_s": 1.68,
+     "dur_s": 0.96,
+     "off_harmonic_db": -36.5,
+     "ripple_db": 0.14,
+     "pitch_score": 0.81,
+     "cents": -15.1,
+     "h1_re_h2_db": -1.0,
+     "beat_off_db": -37.4,
+     "beat_tonal_db": 22.7
+    }
+   ],
+   "speaks_s": 0.051,
+   "late_s": 0.051,
+   "heard": [
+    "note"
+   ],
+   "agree": "yes"
+  },
+  {
+   "t0_s": 3.03,
+   "t1_s": 4.18,
+   "midi": 61,
+   "reading": "note (0.95 s)",
+   "words": [
+    "note"
+   ],
+   "segments": [
+    {
+     "word": "onset",
+     "t_s": 3.11,
+     "dur_s": 0.08,
+     "off_harmonic_db": -12.0,
+     "ripple_db": 6.18,
+     "pitch_score": 0.81,
+     "cents": -25.1,
+     "h1_re_h2_db": 0.3
+    },
+    {
+     "word": "note",
+     "t_s": 3.19,
+     "dur_s": 0.95,
+     "off_harmonic_db": -36.6,
+     "ripple_db": 0.12,
+     "pitch_score": 0.84,
+     "cents": -25.2,
+     "h1_re_h2_db": 7.6,
+     "beat_off_db": -40.0,
+     "beat_tonal_db": 21.1
+    }
+   ],
+   "speaks_s": 0.062,
+   "late_s": 0.062,
+   "heard": [
+    "note"
+   ],
+   "agree": "yes"
+  }
+ ],
+ "oboe_main_As3_C4_Cs4_ff_shrink.wav": [
+  {
+   "t0_s": 0.03,
+   "t1_s": 1.18,
+   "midi": 58,
+   "reading": "octave (0.89 s)",
+   "words": [
+    "octave"
+   ],
+   "segments": [
+    {
+     "word": "note",
+     "t_s": 0.122,
+     "dur_s": 0.07,
+     "off_harmonic_db": -16.8,
+     "ripple_db": 7.03,
+     "pitch_score": 0.85,
+     "cents": -61.3,
+     "h1_re_h2_db": -6.0,
+     "beat_off_db": -31.4,
+     "beat_tonal_db": 25.6
+    },
+    {
+     "word": "in_between",
+     "t_s": 0.192,
+     "dur_s": 0.06,
+     "off_harmonic_db": -27.7,
+     "ripple_db": 6.64,
+     "pitch_score": 0.92,
+     "cents": -44.9,
+     "h1_re_h2_db": -21.2,
+     "beat_off_db": -31.4,
+     "beat_tonal_db": 25.6
+    },
+    {
+     "word": "octave",
+     "t_s": 0.252,
+     "dur_s": 0.89,
+     "off_harmonic_db": -36.3,
+     "ripple_db": 0.09,
+     "pitch_score": 1.18,
+     "cents": -26.3,
+     "h1_re_h2_db": -46.1,
+     "beat_off_db": 7.9,
+     "beat_tonal_db": 56.2
+    }
+   ],
+   "speaks_s": null,
+   "late_s": null,
+   "heard": [
+    "octave"
+   ],
+   "agree": "yes"
+  },
+  {
+   "t0_s": 1.53,
+   "t1_s": 2.7,
+   "midi": 60,
+   "reading": "note (0.97 s)",
+   "words": [
+    "note"
+   ],
+   "segments": [
+    {
+     "word": "onset",
+     "t_s": 1.61,
+     "dur_s": 0.06,
+     "off_harmonic_db": -9.1,
+     "ripple_db": 6.9,
+     "pitch_score": 0.78,
+     "cents": -46.2,
+     "h1_re_h2_db": 2.8
+    },
+    {
+     "word": "note",
+     "t_s": 1.67,
+     "dur_s": 0.97,
+     "off_harmonic_db": -36.3,
+     "ripple_db": 0.13,
+     "pitch_score": 0.8,
+     "cents": -6.1,
+     "h1_re_h2_db": -2.4,
+     "beat_off_db": -40.4,
+     "beat_tonal_db": 21.0
+    }
+   ],
+   "speaks_s": 0.042,
+   "late_s": 0.042,
+   "heard": [
+    "note"
+   ],
+   "agree": "yes"
+  },
+  {
+   "t0_s": 3.03,
+   "t1_s": 4.18,
+   "midi": 61,
+   "reading": "note (0.94 s)",
+   "words": [
+    "note"
+   ],
+   "segments": [
+    {
+     "word": "onset",
+     "t_s": 3.11,
+     "dur_s": 0.09,
+     "off_harmonic_db": -14.3,
+     "ripple_db": 5.68,
+     "pitch_score": 0.82,
+     "cents": -16.4,
+     "h1_re_h2_db": 3.2
+    },
+    {
+     "word": "note",
+     "t_s": 3.2,
+     "dur_s": 0.94,
+     "off_harmonic_db": -35.5,
+     "ripple_db": 0.16,
+     "pitch_score": 0.82,
+     "cents": -16.6,
+     "h1_re_h2_db": 5.7,
+     "beat_off_db": -37.8,
+     "beat_tonal_db": 16.2
+    }
+   ],
+   "speaks_s": 0.072,
+   "late_s": 0.072,
+   "heard": [
+    "note"
+   ],
+   "agree": "yes"
+  }
+ ],
+ "oboe_main_As3_C4_Cs4_mp_free.wav": [
+  {
+   "t0_s": 0.03,
+   "t1_s": 1.2,
+   "midi": 58,
+   "reading": "note (0.97 s)",
+   "words": [
+    "note"
+   ],
+   "segments": [
+    {
+     "word": "onset",
+     "t_s": 0.112,
+     "dur_s": 0.06,
+     "off_harmonic_db": -13.4,
+     "ripple_db": 6.89,
+     "pitch_score": 0.85,
+     "cents": -63.6,
+     "h1_re_h2_db": -3.5
+    },
+    {
+     "word": "note",
+     "t_s": 0.172,
+     "dur_s": 0.97,
+     "off_harmonic_db": -36.7,
+     "ripple_db": 0.16,
+     "pitch_score": 0.86,
+     "cents": -81.8,
+     "h1_re_h2_db": -2.3,
+     "beat_off_db": -35.7,
+     "beat_tonal_db": 24.8
+    }
+   ],
+   "speaks_s": 0.043,
+   "late_s": 0.043,
+   "heard": [
+    "note"
+   ],
+   "agree": "yes"
+  },
+  {
+   "t0_s": 1.53,
+   "t1_s": 2.69,
+   "midi": 60,
+   "reading": "note (0.97 s)",
+   "words": [
+    "note"
+   ],
+   "segments": [
+    {
+     "word": "onset",
+     "t_s": 1.61,
+     "dur_s": 0.06,
+     "off_harmonic_db": -11.4,
+     "ripple_db": 6.83,
+     "pitch_score": 0.81,
+     "cents": -49.4,
+     "h1_re_h2_db": -2.4
+    },
+    {
+     "word": "note",
+     "t_s": 1.67,
+     "dur_s": 0.97,
+     "off_harmonic_db": -37.2,
+     "ripple_db": 0.13,
+     "pitch_score": 0.79,
+     "cents": -60.3,
+     "h1_re_h2_db": -1.3,
+     "beat_off_db": -39.1,
+     "beat_tonal_db": 25.7
+    }
+   ],
+   "speaks_s": 0.04,
+   "late_s": 0.04,
+   "heard": [
+    "note"
+   ],
+   "agree": "yes"
+  },
+  {
+   "t0_s": 3.03,
+   "t1_s": 4.17,
+   "midi": 61,
+   "reading": "note (0.96 s)",
+   "words": [
+    "note"
+   ],
+   "segments": [
+    {
+     "word": "onset",
+     "t_s": 3.11,
+     "dur_s": 0.07,
+     "off_harmonic_db": -11.6,
+     "ripple_db": 6.63,
+     "pitch_score": 0.84,
+     "cents": -29.8,
+     "h1_re_h2_db": -1.8
+    },
+    {
+     "word": "note",
+     "t_s": 3.18,
+     "dur_s": 0.96,
+     "off_harmonic_db": -36.6,
+     "ripple_db": 0.11,
+     "pitch_score": 0.85,
+     "cents": -34.4,
+     "h1_re_h2_db": -1.7,
+     "beat_off_db": -40.4,
+     "beat_tonal_db": 20.2
+    }
+   ],
+   "speaks_s": 0.051,
+   "late_s": 0.051,
+   "heard": [
+    "note"
+   ],
+   "agree": "yes"
+  }
+ ],
+ "oboe_main_As3_C4_Cs4_mp_open2.wav": [
+  {
+   "t0_s": 0.03,
+   "t1_s": 1.21,
+   "midi": 58,
+   "reading": "note (0.96 s)",
+   "words": [
+    "note"
+   ],
+   "segments": [
+    {
+     "word": "onset",
+     "t_s": 0.112,
+     "dur_s": 0.07,
+     "off_harmonic_db": -11.5,
+     "ripple_db": 6.4,
+     "pitch_score": 0.82,
+     "cents": -63.0,
+     "h1_re_h2_db": -3.1
+    },
+    {
+     "word": "note",
+     "t_s": 0.182,
+     "dur_s": 0.96,
+     "off_harmonic_db": -36.6,
+     "ripple_db": 0.2,
+     "pitch_score": 0.82,
+     "cents": -35.7,
+     "h1_re_h2_db": -1.8,
+     "beat_off_db": -39.4,
+     "beat_tonal_db": 20.1
+    }
+   ],
+   "speaks_s": 0.053,
+   "late_s": 0.053,
+   "heard": [
+    "note"
+   ],
+   "agree": "yes"
+  },
+  {
+   "t0_s": 1.53,
+   "t1_s": 2.69,
+   "midi": 60,
+   "reading": "note (0.96 s)",
+   "words": [
+    "note"
+   ],
+   "segments": [
+    {
+     "word": "onset",
+     "t_s": 1.61,
+     "dur_s": 0.07,
+     "off_harmonic_db": -12.8,
+     "ripple_db": 6.43,
+     "pitch_score": 0.81,
+     "cents": -32.1,
+     "h1_re_h2_db": -2.0
+    },
+    {
+     "word": "note",
+     "t_s": 1.68,
+     "dur_s": 0.96,
+     "off_harmonic_db": -36.6,
+     "ripple_db": 0.13,
+     "pitch_score": 0.8,
+     "cents": -21.9,
+     "h1_re_h2_db": -1.1,
+     "beat_off_db": -39.2,
+     "beat_tonal_db": 22.8
+    }
+   ],
+   "speaks_s": 0.051,
+   "late_s": 0.051,
+   "heard": [
+    "note"
+   ],
+   "agree": "yes"
+  },
+  {
+   "t0_s": 3.03,
+   "t1_s": 4.18,
+   "midi": 61,
+   "reading": "note (0.93 s)",
+   "words": [
+    "note"
+   ],
+   "segments": [
+    {
+     "word": "onset",
+     "t_s": 3.11,
+     "dur_s": 0.1,
+     "off_harmonic_db": -15.5,
+     "ripple_db": 5.26,
+     "pitch_score": 0.77,
+     "cents": -19.3,
+     "h1_re_h2_db": -1.0
+    },
+    {
+     "word": "note",
+     "t_s": 3.21,
+     "dur_s": 0.93,
+     "off_harmonic_db": -36.6,
+     "ripple_db": 0.2,
+     "pitch_score": 0.82,
+     "cents": -15.9,
+     "h1_re_h2_db": -1.9,
+     "beat_off_db": -39.9,
+     "beat_tonal_db": 22.2
+    }
+   ],
+   "speaks_s": 0.082,
+   "late_s": 0.082,
+   "heard": [
+    "slow",
+    "note"
+   ],
+   "agree": "missed slow"
+  }
+ ],
+ "oboe_main_As3_C4_Cs4_mp_shrink.wav": [
+  {
+   "t0_s": 0.03,
+   "t1_s": 1.21,
+   "midi": 58,
+   "reading": "note (0.93 s)",
+   "words": [
+    "note"
+   ],
+   "segments": [
+    {
+     "word": "onset",
+     "t_s": 0.112,
+     "dur_s": 0.1,
+     "off_harmonic_db": -14.1,
+     "ripple_db": 6.43,
+     "pitch_score": 0.82,
+     "cents": -65.0,
+     "h1_re_h2_db": -2.0,
+     "beat_off_db": -38.5,
+     "beat_tonal_db": 18.7
+    },
+    {
+     "word": "note",
+     "t_s": 0.212,
+     "dur_s": 0.93,
+     "off_harmonic_db": -36.3,
+     "ripple_db": 0.12,
+     "pitch_score": 0.78,
+     "cents": -15.9,
+     "h1_re_h2_db": -1.8,
+     "beat_off_db": -36.9,
+     "beat_tonal_db": 18.7
+    }
+   ],
+   "speaks_s": 0.083,
+   "late_s": 0.083,
+   "heard": [
+    "slow",
+    "note"
+   ],
+   "agree": "missed slow"
+  },
+  {
+   "t0_s": 1.53,
+   "t1_s": 2.67,
+   "midi": 60,
+   "reading": "octave (0.94 s)",
+   "words": [
+    "octave"
+   ],
+   "segments": [
+    {
+     "word": "note",
+     "t_s": 1.63,
+     "dur_s": 0.03,
+     "off_harmonic_db": -13.0,
+     "ripple_db": 6.64,
+     "pitch_score": 0.82,
+     "cents": -55.2,
+     "h1_re_h2_db": -6.4
+    },
+    {
+     "word": "in_between",
+     "t_s": 1.66,
+     "dur_s": 0.04,
+     "off_harmonic_db": -24.3,
+     "ripple_db": 6.57,
+     "pitch_score": 0.9,
+     "cents": -37.7,
+     "h1_re_h2_db": -17.4,
+     "beat_off_db": -37.2,
+     "beat_tonal_db": 17.7
+    },
+    {
+     "word": "octave",
+     "t_s": 1.7,
+     "dur_s": 0.94,
+     "off_harmonic_db": -35.3,
+     "ripple_db": 0.09,
+     "pitch_score": 1.29,
+     "cents": -33.3,
+     "h1_re_h2_db": -46.0,
+     "beat_off_db": 9.2,
+     "beat_tonal_db": 52.7
+    }
+   ],
+   "speaks_s": null,
+   "late_s": null,
+   "heard": [
+    "octave"
+   ],
+   "agree": "yes"
+  },
+  {
+   "t0_s": 3.03,
+   "t1_s": 4.18,
+   "midi": 61,
+   "reading": "note (0.90 s)",
+   "words": [
+    "note"
+   ],
+   "segments": [
+    {
+     "word": "onset",
+     "t_s": 3.11,
+     "dur_s": 0.13,
+     "off_harmonic_db": -22.3,
+     "ripple_db": 4.04,
+     "pitch_score": 0.74,
+     "cents": -5.3,
+     "h1_re_h2_db": 1.3
+    },
+    {
+     "word": "note",
+     "t_s": 3.24,
+     "dur_s": 0.9,
+     "off_harmonic_db": -36.9,
+     "ripple_db": 0.31,
+     "pitch_score": 0.82,
+     "cents": -10.3,
+     "h1_re_h2_db": -2.1,
+     "beat_off_db": -43.1,
+     "beat_tonal_db": 18.4
+    }
+   ],
+   "speaks_s": 0.112,
+   "late_s": 0.112,
+   "heard": [
+    "squeak",
+    "note"
+   ],
+   "agree": "missed squeak"
+  }
+ ],
+ "_agreement": {
+  "yes": 28,
+  "stretches": 36
+ }
+}

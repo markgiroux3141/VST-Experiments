@@ -110,6 +110,29 @@ def test_the_oboe_with_the_holes_viscous_loss_runs_alike(monkeypatch):
     assert np.max(np.abs(a["mouthpiece"] - b["mouthpiece"])) > 1.0  # the loss acts
 
 
+def test_the_oboe_with_a_set_reed_opening_runs_alike():
+    """Oboe.reed_open_m2 (docs/OBOE_DEPTH_PLAN.md Option 1): the reed's stiffness per sample, moved
+    on a slur, in both engines; at a note's mf the rest opening is the set one."""
+    from dataclasses import replace
+
+    plain = replace(od.main_oboe(), reed_opens=(), reed_open_m2=None)
+    geo = replace(plain, reed_open_m2=2e-6)
+    ev = [
+        dr.Event(0.02, 58, True, 2 / 3),
+        dr.Event(0.12, 61, True, 2 / 3),
+        dr.Event(0.13, 58, False),
+        dr.Event(0.22, 61, False),
+    ]
+    ctl = od.perform(geo, ev, 0.24, seed=2)
+    assert ctl.k_s_pa_m2 is not None
+    k = int(0.08 * dr.FS_SIM)
+    assert abs(ctl.p_m_pa[k] / ctl.k_s_pa_m2[k] - 2e-6) < 1e-12
+    a = od.simulate(geo, ctl, engine="rust")
+    _close(a, od.simulate(geo, ctl, engine="python"))
+    b = od.simulate(plain, od.perform(plain, ev, 0.24, seed=2), engine="rust")
+    assert np.max(np.abs(a["mouthpiece"] - b["mouthpiece"])) > 1.0  # the opening acts
+
+
 def test_the_clarinets_reed_is_its_own():
     """clarinet.REED (set inside clarinet.simulate for both engines, the chalumeau's air.py reed
     restored after) with its attack's overshoot, in both engines."""

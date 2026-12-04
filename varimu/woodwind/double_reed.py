@@ -160,6 +160,9 @@ class ReedControls(Controls):
     p_m_pa: np.ndarray | None = None
     damping_s: np.ndarray | None = None
     smooth_s: np.ndarray | None = None
+    # The reed's area stiffness per sample (Pa / m^2; 2026-12-03, docs/OBOE_DEPTH_PLAN.md Option 1:
+    # a reed whose rest opening under the lips is set, k_s = p_M / S0); None: K_S_PA_M2, as before.
+    k_s_pa_m2: np.ndarray | None = None
 
 
 def simulate(
@@ -245,7 +248,12 @@ def simulate(
     smooth = SMOOTH_S
     smooth_ctl = getattr(ctl, "smooth_s", None)
     p_m_ctl = getattr(ctl, "p_m_pa", None)
-    s0_arr = np.full(ctl.mouth_pa.size, reed.s0_m2) if p_m_ctl is None else p_m_ctl / K_S_PA_M2
+    ks_ctl = getattr(ctl, "k_s_pa_m2", None)
+    ks_arr = K_S_PA_M2 if ks_ctl is None else np.asarray(ks_ctl, dtype=float)
+    if p_m_ctl is None:
+        s0_arr = np.full(ctl.mouth_pa.size, reed.p_m_pa) / ks_arr
+    else:
+        s0_arr = p_m_ctl / ks_arr
     s0 = float(s0_arr[0])
     inv_sc2 = C_P / (S_C_M2 * S_C_M2)
     if player is not None:  # the player's own copies of what it may change
@@ -301,7 +309,8 @@ def simulate(
         s0 = s0_arr[i]
         w2_c = CONTACT_STIFFNESS * w2
         g_c = 2 * math.sqrt(w2_c)
-        force = -(w2 / K_S_PA_M2) * dpc - w2 * (s - s0)
+        ks = K_S_PA_M2 if ks_ctl is None else ks_arr[i]
+        force = -(w2 / ks) * dpc - w2 * (s - s0)
         g = damping if damp_ctl is None else damp_ctl[i]
         if s < 0:
             force -= w2_c * s
@@ -412,13 +421,15 @@ def perform(
     reed_pm: Callable[..., float] | None = None,
     reed_damp: Callable[..., float] | None = None,
     reed_smooth: Callable[..., float] | None = None,
+    reed_ks: Callable[..., float] | None = None,
 ) -> ReedControls:
     """``air.perform``'s player (monophonic, last-note priority, legato keeps the breath,
     a note from silence is tongued) on ``Keys``; ``breath_pa(midi, vel)`` the mouth
     pressure a note is blown with; the embouchure for a note, each ``(midi)`` or
     ``(midi, vel)``: ``reed_hz`` and ``reed_pm`` the reed's resonance and beating pressure,
     ``reed_damp`` and ``reed_smooth`` the lips' damping and the closure's smoothing (None: the
-    reed's own), moved over EMBOUCHURE_S on a slur."""
+    reed's own), ``reed_ks`` the reed's area stiffness (None: K_S_PA_M2), moved over
+    EMBOUCHURE_S on a slur."""
     n = int(round(seconds * FS_SIM))
     playable = [e for e in events if keys.fingering(e.midi) is not None]
     first_e = next((e for e in playable if e.on), None)
@@ -430,7 +441,13 @@ def perform(
     tongue = _Track(n, 1.0)
     emb = {
         k: (f, _arity(f))
-        for k, f in (("hz", reed_hz), ("pm", reed_pm), ("damp", reed_damp), ("smooth", reed_smooth))
+        for k, f in (
+            ("hz", reed_hz),
+            ("pm", reed_pm),
+            ("damp", reed_damp),
+            ("smooth", reed_smooth),
+            ("ks", reed_ks),
+        )
         if f is not None
     }
 
@@ -445,7 +462,8 @@ def perform(
     tight = _Track(n, start("pm", 0.0))
     damp = _Track(n, start("damp", REED_DAMPING_S))
     smooth = _Track(n, start("smooth", SMOOTH_S))
-    emb_tracks = (("hz", lips), ("pm", tight), ("damp", damp), ("smooth", smooth))
+    stiff = _Track(n, start("ks", K_S_PA_M2))
+    emb_tracks = (("hz", lips), ("pm", tight), ("damp", damp), ("smooth", smooth), ("ks", stiff))
     g = rng(seed, keys.rng_name)
     bias = g.uniform(0.0, FINGER_BIAS_S, keys.n_controls)
     target = np.asarray(rest, dtype=float).copy()
@@ -513,6 +531,7 @@ def perform(
         p_m_pa=None if reed_pm is None else tight.a,
         damping_s=None if reed_damp is None else damp.a,
         smooth_s=None if reed_smooth is None else smooth.a,
+        k_s_pa_m2=None if reed_ks is None else stiff.a,
     )
 
 

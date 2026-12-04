@@ -1,0 +1,1639 @@
+[
+ {
+  "factor": 1.2,
+  "dyn": "mp",
+  "seed": 1,
+  "attacks": [
+   {
+    "cents": -20.0,
+    "faults": [
+     "range"
+    ],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -18.3,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -18.8,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -18.9,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   }
+  ]
+ },
+ {
+  "factor": 1.2,
+  "dyn": "mp",
+  "seed": 2,
+  "attacks": [
+   {
+    "cents": -20.0,
+    "faults": [
+     "range"
+    ],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -18.2,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -19.0,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -18.9,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   }
+  ]
+ },
+ {
+  "factor": 1.2,
+  "dyn": "mp",
+  "seed": 3,
+  "attacks": [
+   {
+    "cents": -19.5,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -18.2,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -18.9,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -18.9,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   }
+  ]
+ },
+ {
+  "factor": 1.2,
+  "dyn": "mf",
+  "seed": 1,
+  "attacks": [
+   {
+    "cents": -10.7,
+    "faults": [
+     "range"
+    ],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -10.2,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -9.8,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -9.4,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   }
+  ]
+ },
+ {
+  "factor": 1.2,
+  "dyn": "mf",
+  "seed": 2,
+  "attacks": [
+   {
+    "cents": -10.7,
+    "faults": [
+     "range"
+    ],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -10.3,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -9.9,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -9.2,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   }
+  ]
+ },
+ {
+  "factor": 1.2,
+  "dyn": "mf",
+  "seed": 3,
+  "attacks": [
+   {
+    "cents": -10.7,
+    "faults": [
+     "range"
+    ],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -10.3,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -9.8,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -9.7,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   }
+  ]
+ },
+ {
+  "factor": 1.2,
+  "dyn": "f",
+  "seed": 1,
+  "attacks": [
+   {
+    "cents": -7.2,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -5.4,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -108.0,
+    "faults": [
+     "break"
+    ],
+    "words": [
+     "squeak"
+    ]
+   },
+   {
+    "cents": -6.9,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   }
+  ]
+ },
+ {
+  "factor": 1.2,
+  "dyn": "f",
+  "seed": 2,
+  "attacks": [
+   {
+    "cents": -7.2,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -5.3,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -108.8,
+    "faults": [
+     "break"
+    ],
+    "words": [
+     "squeak"
+    ]
+   },
+   {
+    "cents": -7.2,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   }
+  ]
+ },
+ {
+  "factor": 1.2,
+  "dyn": "f",
+  "seed": 3,
+  "attacks": [
+   {
+    "cents": -7.2,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -5.4,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -107.7,
+    "faults": [
+     "break"
+    ],
+    "words": [
+     "squeak"
+    ]
+   },
+   {
+    "cents": -7.1,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   }
+  ]
+ },
+ {
+  "factor": 1.29,
+  "dyn": "mp",
+  "seed": 1,
+  "attacks": [
+   {
+    "cents": -24.6,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -24.0,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": null,
+    "faults": [
+     "break"
+    ],
+    "words": [
+     "squeak"
+    ]
+   },
+   {
+    "cents": -24.6,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   }
+  ]
+ },
+ {
+  "factor": 1.29,
+  "dyn": "mp",
+  "seed": 2,
+  "attacks": [
+   {
+    "cents": -24.6,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -24.0,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": null,
+    "faults": [
+     "break"
+    ],
+    "words": [
+     "squeak"
+    ]
+   },
+   {
+    "cents": -24.6,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   }
+  ]
+ },
+ {
+  "factor": 1.29,
+  "dyn": "mp",
+  "seed": 3,
+  "attacks": [
+   {
+    "cents": -24.6,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -24.0,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": null,
+    "faults": [
+     "break"
+    ],
+    "words": [
+     "squeak"
+    ]
+   },
+   {
+    "cents": -24.6,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   }
+  ]
+ },
+ {
+  "factor": 1.29,
+  "dyn": "mf",
+  "seed": 1,
+  "attacks": [
+   {
+    "cents": -14.5,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -13.1,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -13.5,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -13.5,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   }
+  ]
+ },
+ {
+  "factor": 1.29,
+  "dyn": "mf",
+  "seed": 2,
+  "attacks": [
+   {
+    "cents": -14.4,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -13.1,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -13.6,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -13.6,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   }
+  ]
+ },
+ {
+  "factor": 1.29,
+  "dyn": "mf",
+  "seed": 3,
+  "attacks": [
+   {
+    "cents": -14.1,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -13.2,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -13.6,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -13.6,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   }
+  ]
+ },
+ {
+  "factor": 1.29,
+  "dyn": "f",
+  "seed": 1,
+  "attacks": [
+   {
+    "cents": -10.5,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -10.6,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -10.0,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -10.2,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   }
+  ]
+ },
+ {
+  "factor": 1.29,
+  "dyn": "f",
+  "seed": 2,
+  "attacks": [
+   {
+    "cents": -10.5,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -10.5,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -10.1,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -10.2,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   }
+  ]
+ },
+ {
+  "factor": 1.29,
+  "dyn": "f",
+  "seed": 3,
+  "attacks": [
+   {
+    "cents": -10.6,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -10.5,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -10.1,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -10.1,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   }
+  ]
+ },
+ {
+  "factor": 1.4,
+  "dyn": "mp",
+  "seed": 1,
+  "attacks": [
+   {
+    "cents": -32.0,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -29.9,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -30.5,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -30.6,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   }
+  ]
+ },
+ {
+  "factor": 1.4,
+  "dyn": "mp",
+  "seed": 2,
+  "attacks": [
+   {
+    "cents": -32.0,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -29.9,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -30.6,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -30.6,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   }
+  ]
+ },
+ {
+  "factor": 1.4,
+  "dyn": "mp",
+  "seed": 3,
+  "attacks": [
+   {
+    "cents": -31.8,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -30.0,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -30.6,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -30.6,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   }
+  ]
+ },
+ {
+  "factor": 1.4,
+  "dyn": "mf",
+  "seed": 1,
+  "attacks": [
+   {
+    "cents": -19.7,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -19.2,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -19.6,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -19.7,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   }
+  ]
+ },
+ {
+  "factor": 1.4,
+  "dyn": "mf",
+  "seed": 2,
+  "attacks": [
+   {
+    "cents": -19.7,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -19.2,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -19.7,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -19.7,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   }
+  ]
+ },
+ {
+  "factor": 1.4,
+  "dyn": "mf",
+  "seed": 3,
+  "attacks": [
+   {
+    "cents": -19.6,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -19.2,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -19.5,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -19.6,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   }
+  ]
+ },
+ {
+  "factor": 1.4,
+  "dyn": "f",
+  "seed": 1,
+  "attacks": [
+   {
+    "cents": -16.6,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -15.2,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -15.4,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -15.5,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   }
+  ]
+ },
+ {
+  "factor": 1.4,
+  "dyn": "f",
+  "seed": 2,
+  "attacks": [
+   {
+    "cents": -16.6,
+    "faults": [],
+    "words": [
+     "warble"
+    ]
+   },
+   {
+    "cents": -15.2,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -15.1,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -15.3,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   }
+  ]
+ },
+ {
+  "factor": 1.4,
+  "dyn": "f",
+  "seed": 3,
+  "attacks": [
+   {
+    "cents": -17.0,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -15.3,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -15.2,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -15.3,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   }
+  ]
+ },
+ {
+  "factor": 1.5,
+  "dyn": "mp",
+  "seed": 1,
+  "attacks": [
+   {
+    "cents": -37.6,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -36.7,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": null,
+    "faults": [
+     "break"
+    ],
+    "words": [
+     "squeak"
+    ]
+   },
+   {
+    "cents": -37.5,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   }
+  ]
+ },
+ {
+  "factor": 1.5,
+  "dyn": "mp",
+  "seed": 2,
+  "attacks": [
+   {
+    "cents": -37.5,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -36.8,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": null,
+    "faults": [
+     "break"
+    ],
+    "words": [
+     "squeak"
+    ]
+   },
+   {
+    "cents": -36.0,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   }
+  ]
+ },
+ {
+  "factor": 1.5,
+  "dyn": "mp",
+  "seed": 3,
+  "attacks": [
+   {
+    "cents": -37.5,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -36.8,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": null,
+    "faults": [
+     "break"
+    ],
+    "words": [
+     "squeak"
+    ]
+   },
+   {
+    "cents": -36.7,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   }
+  ]
+ },
+ {
+  "factor": 1.5,
+  "dyn": "mf",
+  "seed": 1,
+  "attacks": [
+   {
+    "cents": -25.5,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -24.9,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": null,
+    "faults": [
+     "break"
+    ],
+    "words": [
+     "squeak"
+    ]
+   },
+   {
+    "cents": -25.5,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   }
+  ]
+ },
+ {
+  "factor": 1.5,
+  "dyn": "mf",
+  "seed": 2,
+  "attacks": [
+   {
+    "cents": -25.5,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -25.0,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": null,
+    "faults": [
+     "break"
+    ],
+    "words": [
+     "squeak"
+    ]
+   },
+   {
+    "cents": -25.5,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   }
+  ]
+ },
+ {
+  "factor": 1.5,
+  "dyn": "mf",
+  "seed": 3,
+  "attacks": [
+   {
+    "cents": -25.5,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -25.0,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": null,
+    "faults": [
+     "break"
+    ],
+    "words": [
+     "squeak"
+    ]
+   },
+   {
+    "cents": -25.5,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   }
+  ]
+ },
+ {
+  "factor": 1.5,
+  "dyn": "f",
+  "seed": 1,
+  "attacks": [
+   {
+    "cents": -20.6,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -20.5,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -20.0,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -20.2,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   }
+  ]
+ },
+ {
+  "factor": 1.5,
+  "dyn": "f",
+  "seed": 2,
+  "attacks": [
+   {
+    "cents": -21.0,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -20.5,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -20.1,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -20.1,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   }
+  ]
+ },
+ {
+  "factor": 1.5,
+  "dyn": "f",
+  "seed": 3,
+  "attacks": [
+   {
+    "cents": -22.5,
+    "faults": [
+     "range"
+    ],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -20.6,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -20.1,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -20.1,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   }
+  ]
+ },
+ {
+  "factor": 1.6,
+  "dyn": "mp",
+  "seed": 1,
+  "attacks": [
+   {
+    "cents": -43.2,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -43.8,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -43.0,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -43.1,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   }
+  ]
+ },
+ {
+  "factor": 1.6,
+  "dyn": "mp",
+  "seed": 2,
+  "attacks": [
+   {
+    "cents": -43.0,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -43.8,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -43.1,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -43.0,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   }
+  ]
+ },
+ {
+  "factor": 1.6,
+  "dyn": "mp",
+  "seed": 3,
+  "attacks": [
+   {
+    "cents": -43.0,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -43.9,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -43.1,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -43.0,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   }
+  ]
+ },
+ {
+  "factor": 1.6,
+  "dyn": "mf",
+  "seed": 1,
+  "attacks": [
+   {
+    "cents": -31.0,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -124.2,
+    "faults": [
+     "break"
+    ],
+    "words": [
+     "squeak"
+    ]
+   },
+   {
+    "cents": -30.3,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -123.5,
+    "faults": [
+     "break"
+    ],
+    "words": [
+     "squeak"
+    ]
+   }
+  ]
+ },
+ {
+  "factor": 1.6,
+  "dyn": "mf",
+  "seed": 2,
+  "attacks": [
+   {
+    "cents": -31.0,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -124.2,
+    "faults": [
+     "break"
+    ],
+    "words": [
+     "squeak"
+    ]
+   },
+   {
+    "cents": -30.3,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -123.4,
+    "faults": [
+     "break"
+    ],
+    "words": [
+     "squeak"
+    ]
+   }
+  ]
+ },
+ {
+  "factor": 1.6,
+  "dyn": "mf",
+  "seed": 3,
+  "attacks": [
+   {
+    "cents": -31.0,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -124.1,
+    "faults": [
+     "break"
+    ],
+    "words": [
+     "squeak"
+    ]
+   },
+   {
+    "cents": -30.3,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -123.4,
+    "faults": [
+     "break"
+    ],
+    "words": [
+     "squeak"
+    ]
+   }
+  ]
+ },
+ {
+  "factor": 1.6,
+  "dyn": "f",
+  "seed": 1,
+  "attacks": [
+   {
+    "cents": -27.8,
+    "faults": [
+     "range"
+    ],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -26.0,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": null,
+    "faults": [
+     "break"
+    ],
+    "words": [
+     "squeak"
+    ]
+   },
+   {
+    "cents": -27.1,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   }
+  ]
+ },
+ {
+  "factor": 1.6,
+  "dyn": "f",
+  "seed": 2,
+  "attacks": [
+   {
+    "cents": -28.2,
+    "faults": [
+     "range"
+    ],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -26.1,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -120.7,
+    "faults": [
+     "break"
+    ],
+    "words": [
+     "off_pitch",
+     "squeak"
+    ]
+   },
+   {
+    "cents": -26.0,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   }
+  ]
+ },
+ {
+  "factor": 1.6,
+  "dyn": "f",
+  "seed": 3,
+  "attacks": [
+   {
+    "cents": -26.6,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": null,
+    "faults": [
+     "break"
+    ],
+    "words": [
+     "squeak"
+    ]
+   },
+   {
+    "cents": -111.5,
+    "faults": [
+     "break"
+    ],
+    "words": [
+     "off_pitch",
+     "squeak"
+    ]
+   },
+   {
+    "cents": -27.0,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   }
+  ]
+ }
+]

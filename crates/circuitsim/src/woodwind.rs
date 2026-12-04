@@ -423,6 +423,8 @@ pub struct DoubleInputs<'a> {
     pub s0: &'a [f64],
     pub damping: &'a [f64],
     pub smooth: &'a [f64],
+    /// The reed's area stiffness per sample (Pa / m^2); None: the model's `k_s`, as before.
+    pub k_s: Option<&'a [f64]>,
 }
 
 /// `double_reed.simulate`'s loop; ``extra`` is the reed's flow.
@@ -451,7 +453,11 @@ pub fn run_double(r: &DoubleReed, inp: &DoubleInputs) -> Outputs {
         let s0 = inp.s0[i];
         let w2_c = r.contact * w2;
         let g_c = 2.0 * w2_c.sqrt();
-        let mut force = -(w2 / r.k_s) * dpc - w2 * (s - s0);
+        let ks = match inp.k_s {
+            Some(k) => k[i],
+            None => r.k_s,
+        };
+        let mut force = -(w2 / ks) * dpc - w2 * (s - s0);
         let mut g = inp.damping[i];
         if s < 0.0 {
             force -= w2_c * s;

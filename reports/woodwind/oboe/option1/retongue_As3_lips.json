@@ -1,0 +1,328 @@
+[
+ {
+  "factor": 1.0,
+  "dyn": "mp",
+  "seed": 1,
+  "attacks": [
+   {
+    "cents": -22.3,
+    "faults": [],
+    "words": [
+     "warble"
+    ]
+   },
+   {
+    "cents": -21.6,
+    "faults": [],
+    "words": [
+     "warble"
+    ]
+   },
+   {
+    "cents": -21.6,
+    "faults": [],
+    "words": [
+     "warble"
+    ]
+   },
+   {
+    "cents": -21.6,
+    "faults": [],
+    "words": [
+     "warble"
+    ]
+   }
+  ]
+ },
+ {
+  "factor": 1.0,
+  "dyn": "mp",
+  "seed": 2,
+  "attacks": [
+   {
+    "cents": -21.7,
+    "faults": [],
+    "words": [
+     "warble"
+    ]
+   },
+   {
+    "cents": -21.7,
+    "faults": [],
+    "words": [
+     "warble"
+    ]
+   },
+   {
+    "cents": -21.7,
+    "faults": [],
+    "words": [
+     "warble"
+    ]
+   },
+   {
+    "cents": -21.7,
+    "faults": [],
+    "words": [
+     "warble"
+    ]
+   }
+  ]
+ },
+ {
+  "factor": 1.0,
+  "dyn": "mp",
+  "seed": 3,
+  "attacks": [
+   {
+    "cents": -22.3,
+    "faults": [],
+    "words": [
+     "warble"
+    ]
+   },
+   {
+    "cents": -21.7,
+    "faults": [],
+    "words": [
+     "warble"
+    ]
+   },
+   {
+    "cents": -21.8,
+    "faults": [],
+    "words": [
+     "warble"
+    ]
+   },
+   {
+    "cents": -21.8,
+    "faults": [],
+    "words": [
+     "warble"
+    ]
+   }
+  ]
+ },
+ {
+  "factor": 1.0,
+  "dyn": "mf",
+  "seed": 1,
+  "attacks": [
+   {
+    "cents": -12.5,
+    "faults": [],
+    "words": [
+     "warble"
+    ]
+   },
+   {
+    "cents": -12.5,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -12.2,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -12.1,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   }
+  ]
+ },
+ {
+  "factor": 1.0,
+  "dyn": "mf",
+  "seed": 2,
+  "attacks": [
+   {
+    "cents": -12.5,
+    "faults": [],
+    "words": [
+     "warble"
+    ]
+   },
+   {
+    "cents": -12.6,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -12.2,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -12.2,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   }
+  ]
+ },
+ {
+  "factor": 1.0,
+  "dyn": "mf",
+  "seed": 3,
+  "attacks": [
+   {
+    "cents": -12.4,
+    "faults": [],
+    "words": [
+     "warble"
+    ]
+   },
+   {
+    "cents": -12.6,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -12.2,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -12.1,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   }
+  ]
+ },
+ {
+  "factor": 1.0,
+  "dyn": "f",
+  "seed": 1,
+  "attacks": [
+   {
+    "cents": -9.3,
+    "faults": [],
+    "words": [
+     "warble"
+    ]
+   },
+   {
+    "cents": -9.3,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -80.2,
+    "faults": [
+     "break"
+    ],
+    "words": [
+     "squeak"
+    ]
+   },
+   {
+    "cents": -10.7,
+    "faults": [
+     "range"
+    ],
+    "words": [
+     "warble"
+    ]
+   }
+  ]
+ },
+ {
+  "factor": 1.0,
+  "dyn": "f",
+  "seed": 2,
+  "attacks": [
+   {
+    "cents": -9.2,
+    "faults": [],
+    "words": [
+     "warble"
+    ]
+   },
+   {
+    "cents": -9.2,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -10.0,
+    "faults": [],
+    "words": [
+     "warble"
+    ]
+   },
+   {
+    "cents": -81.1,
+    "faults": [
+     "break"
+    ],
+    "words": [
+     "off_pitch",
+     "squeak"
+    ]
+   }
+  ]
+ },
+ {
+  "factor": 1.0,
+  "dyn": "f",
+  "seed": 3,
+  "attacks": [
+   {
+    "cents": -9.2,
+    "faults": [],
+    "words": [
+     "warble"
+    ]
+   },
+   {
+    "cents": -9.2,
+    "faults": [],
+    "words": [
+     "note"
+    ]
+   },
+   {
+    "cents": -82.6,
+    "faults": [
+     "break"
+    ],
+    "words": [
+     "squeak"
+    ]
+   },
+   {
+    "cents": -10.7,
+    "faults": [
+     "range"
+    ],
+    "words": [
+     "note"
+    ]
+   }
+  ]
+ }
+]

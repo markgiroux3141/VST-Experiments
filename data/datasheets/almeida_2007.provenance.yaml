@@ -1,0 +1,19 @@
+device: "natural cane oboe reed (Glotin, ready to play), moist air, masses on the blades, no lips"
+curve: "Fig. 13 (and Fig. 15): volume flow q against the pressure difference (Delta p)_r = p_m - p_r, measured; the fitted models"
+document: "Quasi-static non-linear characteristics of double-reed instruments (J. Acoust. Soc. Am.
+  121(1), 536-546, 2007; arXiv physics/0607011v1, the preprint read)"
+publisher: "Almeida, Vergez, Causse (IRCAM / LMA Marseille)"
+date: 2007
+figure: "Fig. 13 (preprint p. 8): markers + elementary model per branch (red increasing p_M 35 kPa,
+  k_s 1.04e10; green decreasing p_M 27 kPa, k_s 8.86e9); Fig. 15 (p. 9): the recovery model, C_P 0.8"
+scan_source: "web: https://arxiv.org/pdf/physics/0607011 (local copy cache/woodwind/sources/oboe/, sha256 bffcfacb260616aa0311990b5216ba4895e5f1a603db1a32b4a61fa7d12b54f6)"
+digitized_with: "scripts/digitize_almeida_2007.py (the PDF's vector paths, pymupdf)"
+digitized_by: "Claude (Opus 5.5)"
+digitized_on: 2026-12-03
+axis_calibration: "tick-label centres, a straight-line fit per axis"
+estimated_error: "each marker's centre: ~0.1 kPa, ~0.001 l/s (label centring); the markers are the data"
+files: [almeida_2007_fig13.csv]
+notes: "kind measured: one row per marker in drawing order (= the run's order: up to the largest
+  pressure 'rising', after it 'falling'; the legend's marker dropped). kind fig13_elementary /
+  fig15_recovery: the paper's fitted curves (branch increasing / decreasing), every 0.25 kPa.
+  Columns: kind, branch, index, dp_pa, q_m3_s. Fig. 15's markers equal Fig. 13's (checked)."

@@ -1909,6 +1909,43 @@ options for the user's ear in `reports/woodwind/depth/squeak/` and `listen_gestu
   by their P_d): portato attacks 29-50 ms to steady (players 33-48; today 19-23), the bench 452 / 3 / 1; staccato attacks
   now slower than theirs (41-55 vs 29-38: the tongue's rigid stop is next).
 
+## The oboe taken apart (2026-12-03, the clarinet's ladder: docs/OBOE_DEPTH_PLAN.md)
+
+O0, O1 and O3 built (`varimu/woodwind/depth/double.py`, `scripts/oboe_depth.py`,
+`reports/woodwind/oboe_depth/README.md`, `tests/test_oboe_depth.py`; nothing in the instrument or the
+engines changed). Found:
+- **O1**: Almeida et al. 2007's measured reed digitized (`data/datasheets/almeida_2007_fig13.csv`); the
+  engine's law is theirs (their Fig. 15 to 0.004 l/s without the closure's smoothing) and fits the
+  markers better than the elementary model. The real reed closes gradually and never seals (8-9 % leak),
+  which the law lacks. With the lips as modelled (the slit shrunk at the reed's stiffness) the recovery
+  is gone (it scales with the opening squared): the flow maximum moves to p_M / 3.35 and A#3 / C#4 are
+  blown at or under it.
+- **O0**: every low note is blown 0.03-0.10 in gamma **under its own first-register threshold** (A#3
+  0.294 vs 0.393), born on a 3.7-5 x resonance the lightly damped reed destabilizes first, and kept on a
+  subcritical branch whose window is narrow (A#3: 0.27-0.30, its octave above 0.31: its ff break; C#4's
+  octave coexists from 0.22: its slip).
+- **O3**: on a plain cone with the oboe's own taper and truncation (no holes, no bell), two causes
+  separate. Today's reed is still 0.1 under its threshold at the low notes' breath (threshold 0.40, fold
+  0.20) on any cone, a reed-driven 5x regime competing: the reed and lips. And an exactly harmonic cone
+  (f2/f1 <= 2.004, where the design fit put A#3-D4: 1.992-2.001) caps the first register at gamma
+  0.29-0.32, the breath, even for a reed above threshold; a 0.5-0.9 % stretch (>= 2.009) lifts the cap
+  (Colinot et al. 2021). A reed keeping the measured opening (3.37 mm^2) on a stretched cone: threshold
+  0.27, the first register from 0.15 to past 0.55, 6.5-13 dB of range.
+- **The probe on the instrument** (only the opening under the lips changed): 2 mm^2 ("around 2 mm^2",
+  Almeida et al.) clears A#3 and C4 at every dynamic (15 -> 6 of 75 faulted; C#4 breaks at f / ff), but
+  13-35 c flat and ~2.5 dB brighter until the cells and the tube are re-fitted. Options to the user
+  (OBOE_DEPTH_PLAN.md).
+- **LISTENING_PLAYER_HANDOFF_2's step 0** rerun on the recalibrated audit: open loop the main oboe 123 of
+  816 notes faulted (24 breaks) as before, `law6` 187 (69 breaks, was 26); `players` reproduces "The second
+  pass"'s table (faulted 99 / 112 / 117 / 112 / 117, the same breaks; time off within 0.1-0.4 points; only
+  the old "near octave" calls gone), `listen` re-rendered: its conclusions stand.
+- **The user's ear on the depth set** (labels in `reports/woodwind/oboe_depth/listen/user_labels.json`): the
+  stretched cone with the measured opening is the only clean cone take, the harmonic cone's cap is a warble,
+  `open2` clean on the instrument. **Reading the ear from the audio**: `varimu/woodwind/describe.py` (squeak,
+  octave, warble / flutter, in-between, note, slow) and `scripts/sound_describe.py [--plots] [--real]`, for
+  screening any woodwind render between listens (28 of 36 labelled stretches; Iowa's low notes clean on 27 of
+  35, the rest onset hints). OBOE_DEPTH_PLAN.md "Reading the ear from the audio".
+
 ## Queued (the user's, 2026-11-29)
 
 The flute is its own plan since 2026-12-01: [FLUTE_PLAN.md](FLUTE_PLAN.md) (`jet.py`, `flute.py`).

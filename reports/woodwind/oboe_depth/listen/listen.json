@@ -1,0 +1,266 @@
+{
+ "cone_reed_swell_today.wav": {
+  "gamma_range": [
+   0.15,
+   0.45
+  ],
+  "seconds": 9.0,
+  "file": "cone_reed_swell_today.wav",
+  "lufs_in": -20.6,
+  "lowered_db": 0.0,
+  "sounds_from_gamma_up": 0.30523492450537515,
+  "sounds_until_gamma_down": 0.19209902994920228
+ },
+ "cone_reed_swell_kept.wav": {
+  "gamma_range": [
+   0.15,
+   0.45
+  ],
+  "seconds": 9.0,
+  "file": "cone_reed_swell_kept.wav",
+  "lufs_in": -20.3,
+  "lowered_db": 0.0,
+  "sounds_from_gamma_up": 0.2295792655821164,
+  "sounds_until_gamma_down": 0.15036539246102634
+ },
+ "cone_reed_swell_free.wav": {
+  "gamma_range": [
+   0.15,
+   0.45
+  ],
+  "seconds": 9.0,
+  "file": "cone_reed_swell_free.wav",
+  "lufs_in": -24.4,
+  "lowered_db": 0.0,
+  "sounds_from_gamma_up": 0.2486969785011497,
+  "sounds_until_gamma_down": 0.15734152255572692
+ },
+ "cone_reed_swell_elementary.wav": {
+  "gamma_range": [
+   0.15,
+   0.45
+  ],
+  "seconds": 9.0,
+  "file": "cone_reed_swell_elementary.wav",
+  "lufs_in": -20.0,
+  "lowered_db": 0.0,
+  "sounds_from_gamma_up": 0.3413456033725498,
+  "sounds_until_gamma_down": 0.20765077870115123
+ },
+ "cone_reed_attacks_g29_today.wav": {
+  "regimes": [
+   [
+    0.29,
+    "first"
+   ],
+   [
+    0.295,
+    "first"
+   ],
+   [
+    0.3,
+    "first"
+   ],
+   [
+    0.305,
+    "first"
+   ]
+  ],
+  "file": "cone_reed_attacks_g29_today.wav",
+  "lufs_in": -22.2,
+  "lowered_db": 0.0
+ },
+ "cone_reed_attacks_g29_kept.wav": {
+  "regimes": [
+   [
+    0.29,
+    "first"
+   ],
+   [
+    0.295,
+    "first"
+   ],
+   [
+    0.3,
+    "first"
+   ],
+   [
+    0.305,
+    "first"
+   ]
+  ],
+  "file": "cone_reed_attacks_g29_kept.wav",
+  "lufs_in": -20.0,
+  "lowered_db": 0.0
+ },
+ "cone_reed_attacks_g29_free.wav": {
+  "regimes": [
+   [
+    0.29,
+    "first"
+   ],
+   [
+    0.295,
+    "first"
+   ],
+   [
+    0.3,
+    "first"
+   ],
+   [
+    0.305,
+    "other"
+   ]
+  ],
+  "file": "cone_reed_attacks_g29_free.wav",
+  "lufs_in": -24.8,
+  "lowered_db": 0.0
+ },
+ "oboe_main_As3_C4_Cs4_mp_shrink.wav": {
+  "faults": [
+   [
+    "A#3",
+    [
+     "range"
+    ]
+   ],
+   [
+    "C4",
+    [
+     "break"
+    ]
+   ],
+   [
+    "C#4",
+    []
+   ]
+  ],
+  "file": "oboe_main_As3_C4_Cs4_mp_shrink.wav",
+  "lufs_in": -21.9,
+  "lowered_db": 0.0
+ },
+ "oboe_main_As3_C4_Cs4_mp_open2.wav": {
+  "faults": [
+   [
+    "A#3",
+    []
+   ],
+   [
+    "C4",
+    []
+   ],
+   [
+    "C#4",
+    []
+   ]
+  ],
+  "file": "oboe_main_As3_C4_Cs4_mp_open2.wav",
+  "lufs_in": -22.5,
+  "lowered_db": 0.0
+ },
+ "oboe_main_As3_C4_Cs4_mp_free.wav": {
+  "faults": [
+   [
+    "A#3",
+    []
+   ],
+   [
+    "C4",
+    []
+   ],
+   [
+    "C#4",
+    []
+   ]
+  ],
+  "file": "oboe_main_As3_C4_Cs4_mp_free.wav",
+  "lufs_in": -23.6,
+  "lowered_db": 0.0
+ },
+ "oboe_main_As3_C4_Cs4_ff_shrink.wav": {
+  "faults": [
+   [
+    "A#3",
+    [
+     "break"
+    ]
+   ],
+   [
+    "C4",
+    []
+   ],
+   [
+    "C#4",
+    []
+   ]
+  ],
+  "file": "oboe_main_As3_C4_Cs4_ff_shrink.wav",
+  "lufs_in": -20.8,
+  "lowered_db": 0.0
+ },
+ "oboe_main_As3_C4_Cs4_ff_open2.wav": {
+  "faults": [
+   [
+    "A#3",
+    []
+   ],
+   [
+    "C4",
+    []
+   ],
+   [
+    "C#4",
+    []
+   ]
+  ],
+  "file": "oboe_main_As3_C4_Cs4_ff_open2.wav",
+  "lufs_in": -21.7,
+  "lowered_db": 0.0
+ },
+ "oboe_main_As3_C4_Cs4_ff_free.wav": {
+  "faults": [
+   [
+    "A#3",
+    [
+     "break",
+     "aperiodic"
+    ]
+   ],
+   [
+    "C4",
+    []
+   ],
+   [
+    "C#4",
+    []
+   ]
+  ],
+  "file": "oboe_main_As3_C4_Cs4_ff_free.wav",
+  "lufs_in": -23.8,
+  "lowered_db": 0.0
+ },
+ "cone_plain_swell_today.wav": {
+  "gamma_range": [
+   0.15,
+   0.45
+  ],
+  "seconds": 9.0,
+  "file": "cone_plain_swell_today.wav",
+  "lufs_in": -19.0,
+  "lowered_db": 0.0,
+  "sounds_from_gamma_up": 0.284320730509852,
+  "sounds_until_gamma_down": 0.18509333353215332
+ },
+ "cone_plain_swell_free.wav": {
+  "gamma_range": [
+   0.15,
+   0.45
+  ],
+  "seconds": 9.0,
+  "file": "cone_plain_swell_free.wav",
+  "lufs_in": -26.9,
+  "lowered_db": 0.0,
+  "sounds_from_gamma_up": 0.23424432798163838,
+  "sounds_until_gamma_down": 0.15036539246102634
+ }
+}

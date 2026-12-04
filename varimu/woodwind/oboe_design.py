@@ -163,6 +163,28 @@ class Oboe(ob.Geometry):
     # over this many seconds from the release (``tongue_opening``); None: the engine's tongue,
     # its 4 ms raised cosine.
     tongue_open_s: float | None = None
+    # The reed's rest opening under the lips (m^2; 2026-12-03, docs/OBOE_DEPTH_PLAN.md Option 1,
+    # the lip law "open2": a more open, softer reed, Almeida et al. 2007 Sec. III.B.1's "around
+    # 2 mm^2"):
+    # each note's area stiffness k_s = its mf beating pressure / this, so its rest opening at mf is
+    # this; None: double_reed.K_S_PA_M2 for every note (the lips close the slit at the reed's own
+    # stiffness), as before.
+    reed_open_m2: float | None = None
+    # The same per note (MIDI, m^2): a player opens the reed for the low notes and pinches it for
+    # the high ones (docs/OBOE_DEPTH_PLAN.md "Option 1, worked"); a note not listed takes
+    # ``reed_open_m2`` or, None, the reed's own stiffness. Empty: as before.
+    reed_opens: tuple[tuple[int, float], ...] = ()
+
+    def opening(self, midi: int) -> float | None:
+        """The note's rest opening under the lips at mf (m^2), or None: its beating pressure /
+        double_reed.K_S_PA_M2 (the lips close the slit at the reed's own stiffness)."""
+        return next((a for m, a in self.reed_opens if m == midi), self.reed_open_m2)
+
+    def stiffness_at(self, midi: int) -> float:
+        """The reed's area stiffness for a note (Pa / m^2): its ``opening``'s law, else
+        double_reed.K_S_PA_M2."""
+        a = self.opening(midi)
+        return dr.K_S_PA_M2 if a is None else self.lip_pressure_at(midi, MF_VEL) / a
 
     def embouchure_at(self, midi: int, vel: float) -> float:
         w = pp_share(vel)
@@ -267,7 +289,9 @@ class Oboe(ob.Geometry):
             + ([] if not self.ff_lips else [["ff_lips", *self.ff_lips]])
             + ([] if not self.extra else [["extra", *self.extra]])
             + ([] if not self.hole_viscous else [["hole_viscous", self.hole_viscous]])
-            + ([] if self.tongue_open_s is None else [["tongue_open_s", self.tongue_open_s]]),
+            + ([] if self.tongue_open_s is None else [["tongue_open_s", self.tongue_open_s]])
+            + ([] if self.reed_open_m2 is None else [["reed_open_m2", self.reed_open_m2]])
+            + ([] if not self.reed_opens else [["reed_opens", *self.reed_opens]]),
             sort_keys=True,
         )  # fmt: skip
         src = source_key("air.py", "double_reed.py", "oboe.py")
@@ -337,6 +361,8 @@ def main_oboe_from(d: dict) -> Oboe:
         pp_lips=tuple((midi(n), dmp, sm) for n, (dmp, sm) in soft.get("lips", {}).items()),
         pp_breath=tuple((midi(n), k) for n, k in soft.get("breath", {}).items()),
         tongue_open_s=d.get("tongue_open_s"),
+        reed_open_m2=d["reed"].get("open_m2"),
+        reed_opens=tuple((midi(n), a) for n, a in d["reed"].get("opens", {}).items()),
     )
 
 
@@ -732,6 +758,7 @@ def perform(geo: Oboe, events, seconds, seed=1, ideal=False, start_midi=None, br
         geo.keys(), geo.hole_b_m, events, seconds, breath or geo.breath_at, seed, ideal,
         start_midi, geo.embouchure_at, geo.lip_pressure_at,
         geo.damping_at if lips else None, geo.smoothing_at if lips else None,
+        None if geo.reed_open_m2 is None and not geo.reed_opens else geo.stiffness_at,
     )  # fmt: skip
     if geo.tongue_open_s is not None:
         tongue_opening(ctl, geo.keys(), events, geo.tongue_open_s)
