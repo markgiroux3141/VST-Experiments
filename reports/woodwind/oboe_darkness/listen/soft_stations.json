@@ -1,0 +1,52 @@
+[
+ {
+  "note": "G4",
+  "p_m_x": 0.74,
+  "damping_x": 1.5,
+  "level_re_today_db": -2.2,
+  "top_db": -21.4,
+  "cents": 5.1,
+  "shut": 0.159
+ },
+ {
+  "note": "G4",
+  "p_m_x": 0.55,
+  "damping_x": 2.2,
+  "level_re_today_db": -5.7,
+  "top_db": -24.2,
+  "cents": 3.8,
+  "shut": 0.216
+ },
+ {
+  "note": "G4",
+  "p_m_x": 0.41,
+  "damping_x": 3.2,
+  "level_re_today_db": -9.9,
+  "top_db": -28.4,
+  "cents": -6.1,
+  "shut": 0.38
+ },
+ {
+  "note": "E5",
+  "p_m_x": 0.74,
+  "damping_x": 1.5,
+  "level_re_today_db": -2.2,
+  "top_db": -25.8,
+  "cents": 19.1,
+  "shut": 0.299
+ },
+ {
+  "note": "E5",
+  "p_m_x": 0.55,
+  "damping_x": 2.2,
+  "level_re_today_db": -6.0,
+  "top_db": -25.8,
+  "cents": 22.7,
+  "shut": 0.413
+ },
+ {
+  "note": "E5",
+  "p_m_x": 0.41,
+  "silent": true
+ }
+]

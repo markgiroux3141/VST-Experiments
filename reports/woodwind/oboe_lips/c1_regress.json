@@ -1,0 +1,382 @@
+{
+ "rows": [
+  {
+   "variant": "today",
+   "gamma": 0.2,
+   "silent": true
+  },
+  {
+   "variant": "today",
+   "gamma": 0.25,
+   "cents": -21.0,
+   "flow_top": -20.8,
+   "flow_h1_db": -93.6,
+   "rad_top": -17.3,
+   "shut": 0.11,
+   "words": [
+    "note"
+   ],
+   "peak_hz": 230.4,
+   "peak_over_f0": 1.001,
+   "h1_re_peak_db": 0.0,
+   "captured": false,
+   "note": true
+  },
+  {
+   "variant": "today",
+   "gamma": 0.33,
+   "cents": -16.2,
+   "flow_top": -21.7,
+   "flow_h1_db": -91.5,
+   "rad_top": -19.2,
+   "shut": 0.14,
+   "words": [
+    "note",
+    "transient"
+   ],
+   "peak_hz": 230.8,
+   "peak_over_f0": 1.0,
+   "h1_re_peak_db": 0.0,
+   "captured": false,
+   "note": true
+  },
+  {
+   "variant": "today",
+   "gamma": 0.45,
+   "cents": -25.5,
+   "flow_top": -25.6,
+   "flow_h1_db": -98.0,
+   "rad_top": -22.5,
+   "shut": 0.24,
+   "words": [
+    "in_between",
+    "note"
+   ],
+   "peak_hz": 459.2,
+   "peak_over_f0": 1.999,
+   "h1_re_peak_db": -9.8,
+   "captured": false,
+   "note": true
+  },
+  {
+   "variant": "lip_medium_5",
+   "gamma": 0.2,
+   "silent": true
+  },
+  {
+   "variant": "lip_medium_5",
+   "gamma": 0.25,
+   "silent": true
+  },
+  {
+   "variant": "lip_medium_5",
+   "gamma": 0.33,
+   "silent": true
+  },
+  {
+   "variant": "lip_medium_5",
+   "gamma": 0.45,
+   "cents": -49.0,
+   "flow_top": -15.2,
+   "flow_h1_db": -120.9,
+   "rad_top": -8.8,
+   "shut": 0.156,
+   "words": [
+    "note"
+   ],
+   "peak_hz": 223.3,
+   "peak_over_f0": 0.986,
+   "h1_re_peak_db": -48.8,
+   "captured": false,
+   "note": false
+  },
+  {
+   "variant": "c_medium_5_k1e+11_r0.1_mfirst",
+   "gamma": 0.2,
+   "silent": true
+  },
+  {
+   "variant": "c_medium_5_k1e+11_r0.1_mfirst",
+   "gamma": 0.25,
+   "silent": true
+  },
+  {
+   "variant": "c_medium_5_k1e+11_r0.1_mfirst",
+   "gamma": 0.33,
+   "silent": true
+  },
+  {
+   "variant": "c_medium_5_k1e+11_r0.1_mfirst",
+   "gamma": 0.45,
+   "cents": -51.2,
+   "flow_top": -42.0,
+   "flow_h1_db": -108.8,
+   "rad_top": -33.4,
+   "shut": 0.156,
+   "words": [
+    "note"
+   ],
+   "peak_hz": 223.3,
+   "peak_over_f0": 0.987,
+   "h1_re_peak_db": -23.1,
+   "captured": false,
+   "note": true
+  },
+  {
+   "variant": "lip_high_5",
+   "gamma": 0.2,
+   "silent": true
+  },
+  {
+   "variant": "lip_high_5",
+   "gamma": 0.25,
+   "silent": true
+  },
+  {
+   "variant": "lip_high_5",
+   "gamma": 0.33,
+   "silent": true
+  },
+  {
+   "variant": "lip_high_5",
+   "gamma": 0.45,
+   "cents": -43.6,
+   "flow_top": -26.6,
+   "flow_h1_db": -86.1,
+   "rad_top": -20.5,
+   "shut": 0.184,
+   "words": [
+    "note"
+   ],
+   "peak_hz": 227.5,
+   "peak_over_f0": 1.001,
+   "h1_re_peak_db": 0.0,
+   "captured": false,
+   "note": true
+  },
+  {
+   "variant": "c_high_5_k1e+11_r0.1_mfirst",
+   "gamma": 0.2,
+   "silent": true
+  },
+  {
+   "variant": "c_high_5_k1e+11_r0.1_mfirst",
+   "gamma": 0.25,
+   "silent": true
+  },
+  {
+   "variant": "c_high_5_k1e+11_r0.1_mfirst",
+   "gamma": 0.33,
+   "silent": true
+  },
+  {
+   "variant": "c_high_5_k1e+11_r0.1_mfirst",
+   "gamma": 0.45,
+   "cents": -43.6,
+   "flow_top": -26.6,
+   "flow_h1_db": -86.1,
+   "rad_top": -20.5,
+   "shut": 0.184,
+   "words": [
+    "note"
+   ],
+   "peak_hz": 227.5,
+   "peak_over_f0": 1.001,
+   "h1_re_peak_db": 0.0,
+   "captured": false,
+   "note": true
+  },
+  {
+   "variant": "lip_medium_5_mfree",
+   "gamma": 0.2,
+   "silent": true
+  },
+  {
+   "variant": "lip_medium_5_mfree",
+   "gamma": 0.25,
+   "silent": true
+  },
+  {
+   "variant": "lip_medium_5_mfree",
+   "gamma": 0.33,
+   "silent": true
+  },
+  {
+   "variant": "lip_medium_5_mfree",
+   "gamma": 0.45,
+   "cents": -51.9,
+   "flow_top": -77.1,
+   "flow_h1_db": -98.7,
+   "rad_top": -68.3,
+   "shut": 0.135,
+   "words": [
+    "note"
+   ],
+   "peak_hz": 223.8,
+   "peak_over_f0": 0.989,
+   "h1_re_peak_db": -14.7,
+   "captured": false,
+   "note": true
+  },
+  {
+   "variant": "beam",
+   "gamma": 0.2,
+   "silent": true
+  },
+  {
+   "variant": "beam",
+   "gamma": 0.25,
+   "silent": true
+  },
+  {
+   "variant": "beam",
+   "gamma": 0.33,
+   "cents": 16.4,
+   "flow_top": -14.7,
+   "flow_h1_db": -104.2,
+   "rad_top": -15.2,
+   "shut": 0.177,
+   "words": [
+    "in_between"
+   ],
+   "peak_hz": 470.4,
+   "peak_over_f0": 1.999,
+   "h1_re_peak_db": -13.3,
+   "captured": false,
+   "note": true
+  },
+  {
+   "variant": "beam",
+   "gamma": 0.45,
+   "cents": 13.7,
+   "flow_top": -13.7,
+   "flow_h1_db": -98.4,
+   "rad_top": -14.6,
+   "shut": 0.265,
+   "words": [
+    "note"
+   ],
+   "peak_hz": 939.6,
+   "peak_over_f0": 3.999,
+   "h1_re_peak_db": -4.5,
+   "captured": false,
+   "note": true
+  },
+  {
+   "variant": "c_medium_5_k1e-06_r1e-08",
+   "gamma": 0.2,
+   "silent": true
+  },
+  {
+   "variant": "c_medium_5_k1e-06_r1e-08",
+   "gamma": 0.25,
+   "silent": true
+  },
+  {
+   "variant": "c_medium_5_k1e-06_r1e-08",
+   "gamma": 0.33,
+   "cents": 16.4,
+   "flow_top": -14.7,
+   "flow_h1_db": -104.2,
+   "rad_top": -15.2,
+   "shut": 0.177,
+   "words": [
+    "in_between"
+   ],
+   "peak_hz": 470.4,
+   "peak_over_f0": 1.999,
+   "h1_re_peak_db": -13.3,
+   "captured": false,
+   "note": true
+  },
+  {
+   "variant": "c_medium_5_k1e-06_r1e-08",
+   "gamma": 0.45,
+   "cents": 13.7,
+   "flow_top": -13.7,
+   "flow_h1_db": -98.4,
+   "rad_top": -14.6,
+   "shut": 0.265,
+   "words": [
+    "note"
+   ],
+   "peak_hz": 939.6,
+   "peak_over_f0": 3.999,
+   "h1_re_peak_db": -4.5,
+   "captured": false,
+   "note": true
+  }
+ ],
+ "verdicts": [
+  {
+   "variant": "lip_medium_5",
+   "speaks_at": [],
+   "cents_re_today": {},
+   "pass": false
+  },
+  {
+   "variant": "c_medium_5_k1e+11_r0.1_mfirst",
+   "speaks_at": [
+    0.45
+   ],
+   "cents_re_today": {
+    "0.45": -25.7
+   },
+   "pass": false
+  },
+  {
+   "variant": "lip_high_5",
+   "speaks_at": [
+    0.45
+   ],
+   "cents_re_today": {
+    "0.45": -18.1
+   },
+   "pass": false
+  },
+  {
+   "variant": "c_high_5_k1e+11_r0.1_mfirst",
+   "speaks_at": [
+    0.45
+   ],
+   "cents_re_today": {
+    "0.45": -18.1
+   },
+   "pass": false
+  },
+  {
+   "variant": "lip_medium_5_mfree",
+   "speaks_at": [
+    0.45
+   ],
+   "cents_re_today": {
+    "0.45": -26.4
+   },
+   "pass": false
+  },
+  {
+   "variant": "beam",
+   "speaks_at": [
+    0.33,
+    0.45
+   ],
+   "cents_re_today": {
+    "0.33": 32.6,
+    "0.45": 39.2
+   },
+   "pass": false
+  },
+  {
+   "variant": "c_medium_5_k1e-06_r1e-08",
+   "speaks_at": [
+    0.33,
+    0.45
+   ],
+   "cents_re_today": {
+    "0.33": 32.6,
+    "0.45": 39.2
+   },
+   "pass": false
+  }
+ ]
+}

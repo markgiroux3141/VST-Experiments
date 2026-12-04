@@ -605,6 +605,105 @@ Gazengel et al., ISMA 2007, human and artificial lips' mechanical impedance on a
 https://www.researchgate.net/publication/272819457_EXPERIMENTAL_INVESTIGATION_OF_THE_INFLUENCE_OF_THE_MECHANICAL_CHARACTERISTICS_OF_THE_LIP_ON_THE_VIBRATIONS_OF_THE_SINGLE_REED
 ```
 
+### The lip's contact swept (2026-12-04, probes; nothing in the engine changed)
+
+From [OBOE_CONTACT_SWEEP_HANDOFF.md](OBOE_CONTACT_SWEEP_HANDOFF.md); `scripts/oboe_blade.py c0 | c1 | c2 | c4 | c-listen`
+-> `reports/woodwind/oboe_lips/` (README "The contact swept": every table and the listening guide),
+`tests/test_oboe_blade.py`. The lip behind a contact layer: Gazengel's lip mass on the teeth joined to the beam blade's
+node through a spring k_c and damper r_c (k_c -> infinity reproduces L-D's rows, k_c -> 0 the free beam, both exactly in
+the loop). Swept inside the physical ranges (k_c 50-30,000 N/m from tissue moduli, contact area and layer thickness;
+r_c 0.02-2 N s/m from flesh's Q and the shear wave's resistance; 2-10 mm from the tip; Gazengel's three tensions: 1050
+contacts), then the handoff's checks in order.
+
+- **The funnel: 1050 -> 544 (mechanical screen) -> 15 (the A#3 cone) -> 0 (the instrument at mf) -> 0 (the band).** Check
+  3 is the decisive one: every survivor's mf top is 10-33 dB brighter than the Iowa-Philharmonia band, as today is. Check
+  4 was set before any run as the players pass it (the median rise mf -> ff >= 6 dB, none darker: per note would fail
+  Iowa's D4 / E4 and Philharmonia's C4); probed on three survivors, no rise.
+- **Inside the screened set no contact darkens even the cone** (gamma 0.33: tops -23.2 to -13.4 against today's -19.2;
+  the free beam -14.7). The 15 survivors agree only on r_c (0.43-0.93 N s/m), scattered over k_c, place and tension, and
+  play as bright as today or brighter on the instrument.
+- **The one dark corner is the screen's rejected one, and it captures the pitch**: the soft "small" lip (6.3 g) held
+  stiffly at 10 mm gives -31 / -38 dB on the cone at gamma 0.33 (12-19 dB darker, pitch within 5 c) as a warble, back to
+  -21 at 0.45; on the instrument it locks to the lip's mode (C4 / D4 / E4 at 255 / 274 / 320 Hz, A4-E5 at 435 Hz). E1 /
+  E2's heavy reed again.
+- **The physics, why it can't work as a lumped contact:** the lip's bulk on any physical k_c resonates at <= 620 Hz, so at
+  the reed's kHz it is inertial ground and the layer is just a spring and damper on the blade, the damping E0 / E1
+  measured at 2-3 dB. Over the whole range there are three outcomes: the free blade (bright), the locked blade (L-D:
+  stops or flat), or a lip mode near f0 (dark on the cone, pitch captured on the instrument). None in between. The
+  survivors' agreement on r_c is the damping that keeps a light blade on its first register, not a darkener.
+- No contact gives Gazengel's ~1.2 kHz lipped mode (0 of 1050); the ~4.4 kHz cane mode survives in 544.
+- A confound noted: `blade=True` plays one beam blade for every note (E2: doesn't hold the pitch); retuning it per note
+  wouldn't move check 3.
+
+So the lip, as a mass behind a lumped contact on a beam, is not the darkener, for any physical value.
+
+**The same day, after the sweep (the user: take the remaining routes, Fable last; the order mine):**
+- **The measure was biased.** `oboe_source._nasal` reads harmonics at one f0 over the stretch; a real player's pitch
+  wanders 1-4 c and harmonic k k times as far, so it underread the players' top: Philharmonia's A#3 -71.0 fixed, -55.9
+  frame-wise (`oboe_source.framewise_top`), -52.6 by its PSD; Iowa 1-3 dB; models unchanged. The corrected band (mf,
+  Iowa / Philharmonia, `c_band.json`'s `_fw`): A#3 -45.7 / -55.7, C4 -37.3 / -44.7, D4 -32.5 / -46.7, E4 -39.1 / -45.9,
+  G4 -33.3 / -45.2, A4 -37.3 / -48.1, C5 -26.4 / -46.7, E5 -38.6 / -55.2. The gap to the model is 2-24 dB (median
+  ~15), not 20-40, and the players differ 7-20 dB, not 15-25. Numbers above this note that quote players' tops are
+  fixed-f0 readings.
+- **The recording explains ~3-5 dB** (the user's idea; `scripts/oboe_room.py`, `reports/woodwind/oboe_room/README.md`):
+  the model played through the room engine as Iowa was recorded (anechoic, a KM 84 into a clean preamp at 1.52 m: the
+  Iowa MIS pages; the bell's directivity aimed 40 deg down, provisional) is 2-4 dB darker (the mic ~1 dB, the bell 2-3),
+  a tracking room 0-3 dB more; an extreme bound (a larger bell 75 deg down) 8-10 dB. A#3 / C4 / E4 stay 14-20 dB above
+  Iowa recorded the same way (9-14 at the bound); D4 is within ~2 dB.
+  The user's ear: the room takes no darker, the low notes "still sound like a kazoo".
+- **Machine-blown oboes are bright** (Almeida, ISMRA 2016, Fig. 3: a YOB-441 with a Légère reed and artificial lips, C#5,
+  near the bell: h3-h9 to 4.8 kHz as strong as or stronger than h1, a top >= ~-7 dB by eye; the PDF in
+  `cache/woodwind/sources/oboe/`), as Vergez 2003's cane reed in an artificial mouth is. So the blade's curved shape
+  isn't the darkener either (Vergez's reed is a real cane shell), and no published human-played internal pressure was
+  found (L-C stays a measurement nobody has made public).
+- So the darkness belongs to what a human player does that an artificial mouth doesn't, and no mechanism modelled
+  reproduces it: **handed to Claude Fable 5.2**, [fable/HANDOFF_OBOE_DARKNESS.md](fable/HANDOFF_OBOE_DARKNESS.md)
+  (results to `docs/fable/OBOE_DARKNESS_FINDINGS.md`).
+
+### The darkness, audited (2026-12-04, Claude Fable 5.2; probes, nothing in the engine changed)
+
+[fable/OBOE_DARKNESS_FINDINGS.md](fable/OBOE_DARKNESS_FINDINGS.md) (the reasoning, the hypotheses ranked);
+`scripts/oboe_darkness.py bands | morph | frontier [--low] | settled | census | cone | closing | fig7 | listen` ->
+`reports/woodwind/oboe_darkness/` (README: every table, the listening guide; the WAVs are rewritten by `listen` and
+`settled`), `tests/test_oboe_darkness.py`, `data/datasheets/almeida_2016_fig7.csv`. **The next session starts from
+the findings' "Pick up here"**: the user's ear on `listen/settled/` and three decisions are owed.
+
+- **The frame was wrong.** Almeida 2016's Fig. 3 is recorded near the bell, stops at 4.8 kHz and is a pressure sweep
+  in which harmonics 7-9 rise ~20 dB while the rms rises ~11 dB over the first 1.3 kPa above threshold: a
+  machine-blown oboe changes colour steeply with its operating point. Vergez's Fig. 12 has no note or scale and isn't
+  a low note's two-step. Grothe calls his machine's dynamic range "very small", and his Sec. 4.3 measures the closing
+  pressure proportional to the slit under the lip, "tight embouchures, with small slit heights, are required to play
+  softly": a source for the engine's lip law and for S-A. Almeida 2007's "around 2 mm^2" is the free reed's opening,
+  not a lipped one. So "what a human does that a machine doesn't" isn't supported.
+- **The model's mf is the players' ff**, band by band to 9 kHz on D4, G4, A4, C5 (`bands`); A#3 and C4 are brighter
+  than Iowa's ff (4-10 dB at 2.5-6 kHz, 9-18 above 6 kHz: the kazoo). Iowa's mf is 0-5 dB under its ff in level and
+  4-16 dB darker.
+- **The players' mf exists in today's engine, reached from the sounding note** (`frontier`: the slit, p_M, the lips'
+  damping and the reed's resonance moved together while the note sounds, the breath held). The dark states have the
+  slit at 2/3 of the cell's, the damping x2-4 and the swing at 1.0-1.2 p_M (the cells: 1.4-2.4). From a tongued
+  attack with the embouchure moved 0.15-0.40 s after the key (`settled`, three seeds, the describer "note"
+  throughout): E4 -39.0 dB at -3.8 dB (Iowa mf -38.5), A4 -35.8 at -3.9 (-37.5), C5 -30.8 at -4.8 (-26.5), E5 -38.2
+  at -2.9 (-38.4); G4 -30.7 at -5.8 (-33.1). With Ob1's ff breath the top then rises 6-8 dB for under 1 dB of level
+  on E4, E5 and A#3 (the players' signature), 2 dB or less on the others. Every earlier "stops speaking" (t4 / t5,
+  the contact sweep's check 2) was an attack from silence on the cell under test: it says a regime can't be
+  tongued, not that it doesn't exist. One lever alone goes partway and then the note dies (`morph`; the slit
+  / 1.5 alone: E4 -28.6, E5 -31.9 dB).
+- **The low register stays unexplained.** At Iowa's level step A#3, C4 and D4 settle 5-17 dB short of Iowa's mf
+  (A#3 -39.8 only at -10.9 dB; its 2-3 kHz band -4 to -7 dB, its pitch from -30 to +13-16 c). Negative on A#3's
+  stretched cone (`cone`): a reed at 3 kHz, Q 1 with the measured free reed's 27-35 kPa holds the first register
+  down to 3.9-5.0 kPa (Ob1: 3.8) but is no darker; p_M 13-35 kPa, Q 3 to 0.12 and the closure's smoothing 0.07-10
+  (the rest area held) leave the top between -10 and -20 dB on a wide-open reed. Over 4 kHz half to three quarters of the energy
+  sits within 0.12 ms of the closing instant. A lead: against Almeida 2016's Fig. 7 (a YOB-441's measured input
+  impedance, every key released, the reed off) the tube's first peak agrees (609 Hz, +15.7 dB; measured 610, +17)
+  but its peaks at 1.5-2.6 kHz stand 5-9 dB taller (another maker's oboe, one fingering).
+- **A census on plain cones** (240 random physical reeds per note): the median reed is as bright as today's and
+  moves 3-4 dB over its range; the few that are dark while loud have a small slit (0.8-1.9 mm^2) and a heavily
+  damped or rounded closure: the frontier's recipe.
+- **The candidate** (the user's ear first; `reports/woodwind/oboe_darkness/listen/settled/`): the settled embouchure,
+  a player-layer change with no engine change, [fable/HANDOFF_OBOE_SETTLE_ADOPT.md](fable/HANDOFF_OBOE_SETTLE_ADOPT.md).
+  What would settle the low register: the ear on those files, a measured input impedance for Bb3-D4 to 6 kHz, a
+  machine-blown oboe recorded at a distance, a human-played staple pressure (L-C).
+
 ### Options (the user's call; nothing is a default)
 
 1. **A lipped reed that keeps more of its opening, with the low notes' tube stretched** (O1's laws, then

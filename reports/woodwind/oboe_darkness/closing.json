@@ -1,0 +1,134 @@
+{
+ "A#3": {
+  "f0_hz": 229.1,
+  "shut_share": 0.103,
+  "time_share": {
+   "open": 0.844,
+   "closing": 0.053,
+   "reopening": 0.053,
+   "shut": 0.05
+  },
+  "flow": {
+   "open": 0.099,
+   "closing": 0.643,
+   "reopening": 0.203,
+   "shut": 0.056
+  },
+  "staple": {
+   "open": 0.134,
+   "closing": 0.628,
+   "reopening": 0.097,
+   "shut": 0.14
+  }
+ },
+ "C4": {
+  "f0_hz": 261.4,
+  "shut_share": 0.118,
+  "time_share": {
+   "open": 0.822,
+   "closing": 0.06,
+   "reopening": 0.06,
+   "shut": 0.058
+  },
+  "flow": {
+   "open": 0.105,
+   "closing": 0.756,
+   "reopening": 0.064,
+   "shut": 0.076
+  },
+  "staple": {
+   "open": 0.116,
+   "closing": 0.569,
+   "reopening": 0.099,
+   "shut": 0.217
+  }
+ },
+ "D4": {
+  "f0_hz": 293.2,
+  "shut_share": 0.114,
+  "time_share": {
+   "open": 0.818,
+   "closing": 0.067,
+   "reopening": 0.067,
+   "shut": 0.047
+  },
+  "flow": {
+   "open": 0.216,
+   "closing": 0.525,
+   "reopening": 0.217,
+   "shut": 0.041
+  },
+  "staple": {
+   "open": 0.244,
+   "closing": 0.495,
+   "reopening": 0.102,
+   "shut": 0.159
+  }
+ },
+ "G4": {
+  "f0_hz": 390.1,
+  "shut_share": 0.129,
+  "time_share": {
+   "open": 0.781,
+   "closing": 0.089,
+   "reopening": 0.089,
+   "shut": 0.04
+  },
+  "flow": {
+   "open": 0.27,
+   "closing": 0.572,
+   "reopening": 0.139,
+   "shut": 0.018
+  },
+  "staple": {
+   "open": 0.31,
+   "closing": 0.487,
+   "reopening": 0.091,
+   "shut": 0.111
+  }
+ },
+ "C5": {
+  "f0_hz": 527.5,
+  "shut_share": 0.176,
+  "time_share": {
+   "open": 0.704,
+   "closing": 0.121,
+   "reopening": 0.121,
+   "shut": 0.055
+  },
+  "flow": {
+   "open": 0.28,
+   "closing": 0.57,
+   "reopening": 0.12,
+   "shut": 0.03
+  },
+  "staple": {
+   "open": 0.291,
+   "closing": 0.475,
+   "reopening": 0.122,
+   "shut": 0.111
+  }
+ },
+ "E5": {
+  "f0_hz": 662.1,
+  "shut_share": 0.226,
+  "time_share": {
+   "open": 0.622,
+   "closing": 0.152,
+   "reopening": 0.152,
+   "shut": 0.074
+  },
+  "flow": {
+   "open": 0.491,
+   "closing": 0.18,
+   "reopening": 0.318,
+   "shut": 0.011
+  },
+  "staple": {
+   "open": 0.667,
+   "closing": 0.135,
+   "reopening": 0.165,
+   "shut": 0.033
+  }
+ }
+}

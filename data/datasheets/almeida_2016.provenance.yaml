@@ -1,0 +1,14 @@
+device: "a Yamaha YOB-441 oboe, every key released (the trill fingering for C#5), the reed off"
+curve: "Fig. 7, top panel: the measured input impedance |Z_in / Z_c| (dB) against frequency, 0-4 kHz"
+document: "Non-stationary tones in reed instruments: a sequence of stationary states? (ISMRA 2016, paper ISMRA2016-85)"
+publisher: "A. Almeida (UNSW / Universite du Maine)"
+date: 2016
+figure: "Fig. 7 (p. 9), the blue Measured line; the green Simulated line (their modal fit with a reed compliance added) is not digitized"
+scan_source: "user-supplied PDF (cache/woodwind/sources/oboe/, sha256 276a123703b0dd8b42fe2e644e9144ccba5872de7052ef4f132815e3572c57e9)"
+digitized_with: "scripts/oboe_darkness.py fig7 (the page rendered at 6x with pymupdf; the blue line, its centre per pixel column)"
+digitized_by: "Claude (Fable 5.2)"
+digitized_on: "2026-12-04"
+axis_calibration: "the plot's frame: 0-4000 Hz over 1063 px (0.266 px/Hz), +20 to -40 dB over 321 px (5.35 px/dB)"
+estimated_error: "about +-0.5 dB and +-10 Hz (a 3 px line on a raster figure); the reference area of Z_c is not stated in the paper, so only the curve's shape is used"
+files: ["almeida_2016_fig7.csv"]
+notes: "columns f_hz, z_db_re_zc. Columns where the green line covers the blue one are missing, among them the first dip near 950 Hz (about -25 dB by eye). The measurement plane is not stated; the first peak (610 Hz) matches the model cut at the staple's top."

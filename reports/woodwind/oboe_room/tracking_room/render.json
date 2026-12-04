@@ -1,0 +1,73 @@
+{
+ "scene": "oboe_tracking_room",
+ "fs": 96000,
+ "quality": "production",
+ "rt60_s": {
+  "125": 0.527,
+  "250": 0.415,
+  "500": 0.392,
+  "1000": 0.356,
+  "2000": 0.353,
+  "4000": 0.399,
+  "8000": 0.338
+ },
+ "room": "polygon",
+ "free_field": false,
+ "room_backend": "gpu",
+ "gpu": "NVIDIA GeForce RTX 3080 (Vulkan)",
+ "wave_crossover_hz": null,
+ "mics": [
+  {
+   "name": "km84_1.5m_bell",
+   "file": "km84_1_5m_bell.wav",
+   "chain": "km84_clean",
+   "set": {
+    "gain_db_clean": 40.0
+   },
+   "pan": 0.0,
+   "entries": "body {'radius_m': 0.0095, 'rim_radius_m': 0.0105, 'rim_thickness_m': 0.0015, 'spacing_m': 0.005, 'ring_proud_m': 0.0}",
+   "rms_dbfs": -43.65,
+   "peak_dbfs": -26.76,
+   "hears": [
+    "bell"
+   ],
+   "passes": "together",
+   "free_field": false,
+   "noise": false,
+   "hum": false
+  },
+  {
+   "name": "km84_3m_bell",
+   "file": "km84_3m_bell.wav",
+   "chain": "km84_clean",
+   "set": {
+    "gain_db_clean": 40.0
+   },
+   "pan": 0.0,
+   "entries": "body {'radius_m': 0.0095, 'rim_radius_m': 0.0105, 'rim_thickness_m': 0.0015, 'spacing_m': 0.005, 'ring_proud_m': 0.0}",
+   "rms_dbfs": -48.11,
+   "peak_dbfs": -31.91,
+   "hears": [
+    "bell"
+   ],
+   "passes": "together",
+   "free_field": false,
+   "noise": false,
+   "hum": false
+  }
+ ],
+ "mix": "mix.wav",
+ "octaves_hz": [
+  63,
+  125,
+  250,
+  500,
+  1000,
+  2000,
+  4000,
+  8000,
+  16000
+ ],
+ "wall_s": 1.2,
+ "seconds": 12.635
+}

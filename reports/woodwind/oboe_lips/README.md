@@ -229,3 +229,83 @@ reed); their cepstral estimate of the reed's source differs between reeds (Fig. 
   agrees with the top measure everywhere.
 - Iowa and Philharmonia differ widely themselves (top at mf: A#3 -47 / -70, C4 -40 / -56, D4 -32 / -52): the real target is
   a band 15-25 dB wide (players, reeds, rooms, microphones, MP3), not a number. The model's -20 to -27 sits outside it.
+
+## The contact swept (`scripts/oboe_blade.py c0 | c1 | c2 | c4 | c-listen`; docs/OBOE_CONTACT_SWEEP_HANDOFF.md)
+
+The lip behind a contact layer (`Beam.add_lip_contact`): Gazengel's lip mass M_L on the teeth (K_L = 1 / c_L, R_L,
+Table 1's three tensions) joined to the blade's node at the contact's place through a spring k_c and a damper r_c, the
+two unknowns. Checks: k_c 1e13 gives `add_lip`'s lumped lip within 5e-7 (1e11: 5e-5), k_c -> 0 the free beam within 3e-8
+(`tests/test_oboe_blade.py`); the Newmark stepping within 0.1 dB of the beam's own response with the contact
+(`d2-check --names`); in the loop on the cone k_c 1e11 gives L-D's `lip_high_5` rows exactly and k_c -> 0 the free beam's
+exactly (`c1_regress.json`; L-D's `lip_medium_5` at gamma 0.45 moves, a marginal state whose h1 is 49 dB under the
+strongest line). The blades' closing contact is damped on the free cane's first-mode tip mass (10 mg) when the lip sits
+behind a layer (`m_tip_rule` "free"): the lipped system's first mode can be the lip's own, with almost no tip motion.
+
+The grid (each value's source in the code): k_c 50-30,000 N/m, 10 log steps (E A_c / h_c with E 33.7-303 kPa, Luboz 2014
+/ arXiv:2404.05056; A_c 2-10 mm x 6.5 mm; h_c 0.5-8 mm, Alkhalaf 2015: 55-39,000); r_c 0.02-2 N s/m, 7 log steps
+(flesh's Q 0.46-1.8, Velut 2017; the shear wave's rho c_s A_c 0.045-0.67); the place 2 / 3 / 5 / 7 / 10 mm from the tip;
+Gazengel's three tensions: 1050 contacts. Measured cost: 11.8 s a cone run, 10.8 s an instrument note, ~2 s each of
+throughput on 14 workers.
+
+**The funnel**
+
+| stage | survive | what killed the rest |
+|---|---|---|
+| c0, the mechanical screen | 544 / 1050 | 230 a tip peak below 600 Hz at >= -3 dB (the lip's mass mode), 414 no mode left at 2.5-5.5 kHz (the lip locks the blade, L-D) |
+| c1, the A#3 cone (the note at gamma 0.33 and 0.45, within 25 c of today) | 15 / 544 | 410 not the note at 0.45 (365 the octave: the light blade's habit, as the free beam's), 108 off pitch, 24 silent at 0.33 |
+| c2, the instrument A#3-E5 at mf (notes, +-15 c of the main oboe, no capture) | 0 / 15 | every one: C4 +39 to +42 c, A4 -49 to -51 c, D4 / E4 / G4 the third harmonic strongest (h1 17-23 dB under it, "unpitched") |
+| c3, the mf top inside the Iowa-Philharmonia band (+-3 dB) | 0 / 15 | every note 10-33 dB above the band's bright edge (A#3 +29.5, C4 +23, G4 +24.6, C5 +12.4) |
+| c4, pp / ff (median rise mf -> ff >= 6 dB, none darker; Iowa's median +9.0, Philharmonia's +15.7) | (none reached) | probe on three c1 survivors: no rise (tops wander a few dB, drop where the regime changes), none speaks at all three dynamics |
+
+The band (`c_band.json`, top at mf): A#3 -50.2 / -72.0, C4 -41.4 / -55.9, D4 -33.2 / -53.3, E4 -41.1 / -58.1, G4 -33.7 /
+-65.4, A4 -40.5 / -53.6, C5 -27.2 / -46.7, E5 -40.1 / -65.1 (Iowa / Philharmonia); today's main oboe -18.6 to -26.8.
+
+**Correction (later the same day):** these band edges are fixed-f0 readings (`_nasal`), which underread the real players
+(their pitch wanders; harmonic k k times as far): frame-wise (`oboe_source.framewise_top`, `c_band.json`'s `_fw`) the band
+is A#3 -45.7 / -55.7, C4 -37.3 / -44.7, D4 -32.5 / -46.7, E4 -39.1 / -45.9, G4 -33.3 / -45.2, A4 -37.3 / -48.1, C5 -26.4 /
+-46.7, E5 -38.6 / -55.2. Every verdict above stands (the survivors' bright side barely moves), but the gaps to the
+players are 2-24 dB, not 10-33; the earlier sections' players' tops are fixed-f0 too.
+
+- **No contact in the screened set darkens the cone.** At gamma 0.33, 520 of 544 speak as the note, the top -23.2 to
+  -13.4 dB (median -16.5) against today's -19.2: the free beam (-14.7) darkened 0-8 dB by the layer's damping, never past
+  today. The 15 that pass check 1 agree only on r_c (0.43 or 0.93 N s/m: twelve and three), scattered over k_c (50-14,700
+  N/m), place (2-7 mm) and tension; they all play 18-25 c sharp of today on the cone, and on the instrument as bright as
+  today or brighter (G4-E5 -9 to -16 against -20 to -24).
+- **The darkness the sweep found is the screen's rejected corner, and it captures the pitch** (`c1_rejected.json`,
+  `c2_rejected.json`, probes outside the funnel). The darkest cone takes are Gazengel's soft "small" lip (6.3 g on 3,300
+  N/m) held stiffly at 10 mm (k_c 30,000, r_c 0.43-0.93): -31 / -38 dB at gamma 0.33, 12-19 dB darker than today at the
+  same fundamental and within 5 c of its pitch, but the describer hears a warble, and at 0.45 it is back to -20.7. On the
+  instrument the same contacts lock to the lip mass's mode: C4 / D4 / E4 peak at 255 / 274 / 320 Hz off their harmonics,
+  A4-E5 all at 435 Hz, every note but A#3 unpitched, A#3 itself -20.7 (today -22.2). This is E1 / E2's heavy reed again.
+- **Why** (the layer at the reed's frequencies): the lip's bulk on the contact resonates at sqrt(k_c / M_L) / 2 pi <= 620
+  Hz for every k_c in range, so at kHz it is inertial ground and the layer is a spring and a damper from the blade to
+  ground, i.e. the damping E0 / E1 already measured (2-3 dB). The three outcomes over the whole range: a soft or lightly
+  damped layer leaves the free blade (bright, the octave at higher breath); a lossy layer locks the lip to the blade (L-D:
+  stops, or flat); a lip mode near f0 rounds the pulse every round trip (dark on the A#3 cone) and captures the pitch on
+  the instrument. No contact inside the physical ranges gives the middle: robustly darker with the pitch held. The
+  survivors are not scattered over a dark region; there is no dark region that passes check 2.
+- No contact makes Gazengel's lipped single reed's ~1.2 kHz mode (0 of 1050 with a peak at 0.9-1.6 kHz); the 2.5-5.5 kHz
+  mode survives in 544 (mostly 4.0-4.7 kHz: the free cane's 4.4).
+- A confound, for the record: with `blade=True` every note plays one beam blade (A#3's static law per note through
+  `sigma`, no per-note dynamics), which E2 already found doesn't hold the pitch (C4 +40, A4 -50 here). Retuning it per
+  note (the reed's volume, allowed by the handoff) would not move check 3's 10-33 dB, so it wasn't run.
+
+### Listening (`listen_contact/`; ~1 s, dry, -20 LUFS each)
+
+`b_damped_contact` = `c_high_3_k1750_r0.431` (a c1 survivor); `c_soft_lip_stiff_contact` = `c_small_10_k30000_r0.928`
+(the screen's rejected dark corner). Measured on the files (top / 2-3 kHz dB, pitch):
+
+| file | top | 2-3 kHz | pitch |
+|---|---|---|---|
+| `As3_cone_g0.33_a_today` / `_b_damped_contact` / `_c_soft_lip_stiff_contact` | -22.4 / -19.0 / **-38.6** | -10.9 / -9.7 / -21.6 | -17 / +2 / -11 c |
+| `As3_mf_a_today` / `_b_` / `_c_` | -22.3 / -20.7 / -21.0 | -9.6 / -8.3 / -9.2 | -30 / -30 / -29 c |
+| `As3_mf_z_iowa` / `_z_philharmonia` | -50.2 / -72.1 | -28.0 / -30.4 | |
+| `C4_mf_a_today` / `_b_` / `_c_` | -20.3 / -18.5 / -12.2 | -8.2 / -9.4 / -8.0 | -2 / +39 / captured |
+| `C4_mf_z_iowa` / `_z_philharmonia` | -41.4 / -56.0 | -25.3 / -25.9 | |
+| `E4_mf_a_today` / `_b_` / `_c_` | -18.7 / -19.1 / -7.4 | -9.1 / -10.7 / -7.8 | +6 / -14 / captured |
+| `E4_mf_z_iowa` / `_z_philharmonia` | -41.2 / -58.1 | -23.4 / -30.6 | |
+
+The describer: the cone's `c_` a warble, today's and `b_` notes; C4 `b_` / `c_` unpitched; on E4 it reads every file,
+the real players' too (octave, squeaks), as not a note: its known limit on low notes. Listen for: the cone's `c_`, what a
+lip mode near f0 does to the colour (dark, warbling); `b_` against today, the damped contact's near-nothing; C4 / E4 `c_`,
+the capture.

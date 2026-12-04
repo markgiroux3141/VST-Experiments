@@ -1978,7 +1978,23 @@ engines changed). Found:
   E0-E2 probed (2026-12-04, `scripts/oboe_lips.py`, OBOE_DEPTH_PLAN.md "The reed alone and the lips"): the flow's top is
   made where the pressure across the reed sweeps through closure, so the real mf is a reed that barely shuts; a 2-DOF
   blade + lip darkens 11-14 dB on the cone but as one ~270 Hz reed that captures the instrument's pitch (ruled out as
-  built). Options L-A / L-B / L-C, the user's.
+  built). Options L-A / L-B / L-C, the user's. L-D (a beam blade under Gazengel's measured lip) freezes the blade. The
+  contact between lip and cane swept (2026-12-04, `scripts/oboe_blade.py c0-c4`, OBOE_DEPTH_PLAN.md "The lip's contact
+  swept"): 1050 physical contacts -> 544 (mechanical screen) -> 15 (the A#3 cone) -> 0 (the instrument) -> 0 (the band);
+  every survivor 10-33 dB brighter than the players, the one dark corner (a soft lip held stiffly) captures the pitch. A
+  lumped lip contact isn't the darkener. Then: the top measure underread the real players (fixed f0 on a wandering pitch;
+  `oboe_source.framewise_top`: the gap is 2-24 dB, not 20-40); the recording explains ~3-5 dB (`scripts/oboe_room.py`, Iowa's
+  KM 84 at 1.52 m anechoic); machine-blown oboes are bright (Almeida ISMRA 2016, Vergez 2003): handed to Fable,
+  [fable/HANDOFF_OBOE_DARKNESS.md](fable/HANDOFF_OBOE_DARKNESS.md).
+  **Fable's answer (2026-12-04, [fable/OBOE_DARKNESS_FINDINGS.md](fable/OBOE_DARKNESS_FINDINGS.md); probes
+  `scripts/oboe_darkness.py` -> `reports/woodwind/oboe_darkness/`; nothing changed):** the "bright machines" were a
+  misreading (Almeida 2016's Fig. 3 is near the bell and shows the colour changing steeply with the blowing
+  pressure); the model's mf is the players' ff band by band on D4-C5; the players' mf exists in today's engine (the
+  slit at 2/3, the lips' damping x2-4, the swing 1.0-1.2 p_M) but only when reached from the sounding note, which no
+  earlier test did (all attacked from silence): E4, A4, C5 and E5 land on Iowa's mf top at 3-5 dB under today's
+  level. The low register (A#3, C4, D4) stays 5-17 dB short, unexplained (a lead: the tube's resonances at 1.5-2.6
+  kHz stand 5-9 dB over a measured oboe's). Candidate for the ear: the settled embouchure,
+  [fable/HANDOFF_OBOE_SETTLE_ADOPT.md](fable/HANDOFF_OBOE_SETTLE_ADOPT.md).
 
 ## Queued (the user's, 2026-11-29)
 

@@ -619,8 +619,34 @@ WOODWIND_PLAN.md "The reeds' fixes"), **adopted by the user the same day**:
   0.45, 44-52 c flat, never darker: a measured lip freezes a 10 mg blade, so the unmeasured contact compliance is what
   matters. Every sourced lip model so far captures the pitch or stops the reed. The user's rule amended (2026-12-04): real
   sources where they exist, sweeps / fits where there are gaps. Next: the lip's contact swept inside physical ranges and
-  kept only where several checks against the real players pass; the next session starts from
-  [docs/OBOE_CONTACT_SWEEP_HANDOFF.md](docs/OBOE_CONTACT_SWEEP_HANDOFF.md).
+  kept only where several checks against the real players pass ([docs/OBOE_CONTACT_SWEEP_HANDOFF.md](docs/OBOE_CONTACT_SWEEP_HANDOFF.md)).
+  **The contact swept (2026-12-04, probes; OBOE_DEPTH_PLAN.md "The lip's contact swept"):** `scripts/oboe_blade.py c0 | c1
+  | c2 | c4 | c-listen` (the lip behind a contact spring and damper, `Beam.add_lip_contact`: L-D as k_c -> infinity, the
+  free beam as k_c -> 0; `tests/test_oboe_blade.py`) -> `reports/woodwind/oboe_lips/` (README "The contact swept",
+  `listen_contact/`). 1050 physical contacts -> 544 (mechanical screen) -> 15 (A#3 cone) -> 0 (instrument A#3-E5 at mf)
+  -> 0 (the Iowa-Philharmonia band): every survivor 10-33 dB brighter than the players; the one dark corner (Gazengel's
+  soft lip held stiffly at 10 mm: 12-19 dB darker on the cone, a warble) locks the instrument's pitch to the lip's mode. At
+  kHz the lip's bulk is inertial ground, so a contact is only damping: a lumped lip contact is not the darkener for any
+  physical value. **Then (same day):** the top measure underread the real players (`oboe_source._nasal` reads one f0 over
+  the stretch; a player's pitch wanders, harmonic k k times as far): `oboe_source.framewise_top` (64 ms frames) is the
+  measure for real recordings, the gap to the model 2-24 dB (median ~15), not 20-40 (`c_band.json`'s `_fw`). The recording
+  explains ~3-5 dB (`scripts/oboe_room.py` -> `reports/woodwind/oboe_room/`: the model through the room engine as Iowa was
+  recorded, anechoic, a KM 84 into a clean pre at 1.52 m, composed into `cache/woodwind/oboe_room/`, not config). Machine-blown
+  oboes are bright (Almeida ISMRA 2016's Légère reed, Vergez 2003's cane reed), so the darkener is something a human does:
+  handed to Fable, [docs/fable/HANDOFF_OBOE_DARKNESS.md](docs/fable/HANDOFF_OBOE_DARKNESS.md) (results to
+  `docs/fable/OBOE_DARKNESS_FINDINGS.md`).
+  **Fable's answer (2026-12-04, [docs/fable/OBOE_DARKNESS_FINDINGS.md](docs/fable/OBOE_DARKNESS_FINDINGS.md);
+  `scripts/oboe_darkness.py bands | morph | frontier [--low] | settled | census | cone | closing | fig7 | listen` ->
+  `reports/woodwind/oboe_darkness/`, README the tables and listening guide; `tests/test_oboe_darkness.py`;
+  `data/datasheets/almeida_2016_fig7.csv`; nothing in the engine changed; **the next session starts from the
+  findings' "Pick up here"**):** the
+  "bright machines" were a misreading (Almeida 2016's Fig. 3: near the bell, the colour changing steeply with the
+  pressure); the model's mf is the players' ff band by band (D4-C5); the players' mf exists in today's engine (the
+  slit at 2/3 of the cell's, the lips' damping x2-4, the swing 1.0-1.2 p_M) but only reached from the sounding
+  note, which every earlier test missed by attacking from silence: E4, A4, C5, E5 land on Iowa's mf top at 3-5 dB
+  under today's level. The low register (A#3, C4, D4: the kazoo) stays 5-17 dB short, unexplained. Owed: the user's
+  ear on `reports/woodwind/oboe_darkness/listen/settled/`; then, on a go, the settled embouchure (player layer, no
+  engine change): [docs/fable/HANDOFF_OBOE_SETTLE_ADOPT.md](docs/fable/HANDOFF_OBOE_SETTLE_ADOPT.md).
   The clarinet's next session starts from [docs/CLARINET_DEPTH_HANDOFF.md](docs/CLARINET_DEPTH_HANDOFF.md).
   Editing `air.py` re-keys the oboe design's caches (some re-fit on next use).
 URMP's clarinet and oboe parts (separately recorded players in pieces, note annotations) are in

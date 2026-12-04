@@ -810,6 +810,27 @@ def pinched_ctl(geo, m: int, ks_x: float, fr_x: float, damp_x: float, vel: float
     return ctl
 
 
+def framewise_top(x: np.ndarray, fs: float, f0_guess: float, win_s: float = 0.064) -> dict:
+    """``_nasal``'s top (and 2-3 kHz share) with f0 measured per 64 ms frame (half overlap) and the
+    harmonics' power averaged over frames. ``_nasal`` reads every harmonic at one f0 over the whole
+    stretch, which underreads a real player's top: harmonic k wanders k times the pitch's 1-4 c (found
+    2026-12-04: Philharmonia's A#3 -71.0 fixed, -55.9 framewise, -52.6 by its PSD; models unchanged).
+    Also the frames' pitch spread (cents, sd)."""
+    n = int(win_s * fs)
+    acc, f0s = None, []
+    for a in range(0, x.size - n, n // 2):
+        seg = x[a : a + n]
+        f0 = measured_f0(seg, fs, f0_guess)
+        f0s.append(f0)
+        h = np.abs(phasors(seg, fs, f0, int(16_000 // f0_guess))) ** 2
+        acc = h if acc is None else acc + h
+    db = 10 * np.log10(acc + 1e-300)
+    fk = f0_guess * np.arange(1, db.size + 1)
+    f0s = np.array(f0s)
+    return {"top_db": _r(_top(band_shape(fk, db))), "b2_3k_db": _r(band_shape(fk, db, NASAL_EDGES)[4]),
+            "jitter_c": _r(float(np.std(1200 * np.log2(f0s / np.median(f0s)))))}  # fmt: skip
+
+
 def _nasal(x: np.ndarray, fs: float, f0: float) -> dict:
     from oboe_smoothness import analyse_array
 
