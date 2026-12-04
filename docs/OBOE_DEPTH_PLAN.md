@@ -406,6 +406,100 @@ frame and its pitch 0 cents, Iowa's 0.1-0.2 dB and 0.7-1 c: the player's, after 
 comb abeam (G4's h7 / h9 notches), gone at a frontal listener with the bell's directivity (R-A + R-B, for later).
 The next session starts from [OBOE_SOURCE_HANDOFF.md](OBOE_SOURCE_HANDOFF.md).
 
+### The source: darker and smoother (2026-12-04, probes; nothing in the engine changed)
+
+`scripts/oboe_source.py t1 | t2 | t2-listen | t3 | t3-listen` -> `reports/woodwind/oboe_source/` (README: every
+table, the listening guide). From [OBOE_SOURCE_HANDOFF.md](OBOE_SOURCE_HANDOFF.md), its steps 1-3:
+- **Step 1, the low notes' noise: there is none in excess.** The "C4 +14 dB between the harmonics" was the
+  measure (`oboe_smoothness.py` masked only h1-h20 while summing to 8 kHz: C4's h21-h30 counted; fixed). Measured
+  properly the model's A#3-E4 are cleaner than Iowa's (-41 to -47 dB vs -37.6 to -40.2 at mf); their floor is the
+  breath noise; Iowa's extra energy is sidebands ~8-10 Hz off each harmonic (20 dB more aperiodic): the player's
+  motion. So "smoother" is the top's slope and the living sound, not less noise.
+- **Step 2, the cell held, the breath swept: the breath doesn't change the source's colour.** 0.2-0.6 dB of top
+  (4-16 kHz share) per dB of breath (E5 -1), +0.2 to +0.6 dB over Ob1's measured mf -> ff breath (+0.6-1.4 dB),
+  <= 3 dB over a note's whole speaking range; the plain cone alike. Iowa's top rises +10-14 dB mf -> ff. The reed
+  beats from its first speaking breath (shut 10-15 %), so its spectrum is set. Correction to the handoff: C4's and
+  G4's cells are the same at mf and ff; mf = ff because the measured breath barely rises, not because cells hold
+  gamma. The model darkens with dynamic only through G4 / E5's pp cells (heavy damping and smoothing: the patches).
+- **Step 3's probes (Python reference patched in a namespace; off = today's to 0.0):** Fig. 10's bitten opening is
+  itself only ~2 dB darker than the free one over h5-h15 (one digitized cycle each); a one-sided lip cushion reaching
+  the bitten overshoot (1.30-1.38 vs 1.28) moves the top -1.4 / +2.3 / -1.7 dB on C4 / G4 / E5 and lifts the reed's
+  ringing toward the real ~3 kHz (G4 1714 -> 1920 Hz, E5 2286 -> 3429); damping alone or the slit's viscosity
+  (Poiseuille, l provisional) darken a few dB but silence notes on today's cells; the lumped volume and the smoothing
+  cells can't go (+7 to +15 dB brighter, notes silent or 28-47 c sharp). **The reed's opening at the same gamma** (the
+  lips pinching or opening it: its area stiffness x0.6-3.0) is the one lever of the right size: pinched darker,
+  opened brighter on every note while it speaks (C4's radiated top -18.1 to -31.4 dB over x0.6-3.0, level -8 dB,
+  +35 c), but today's cells stop speaking or flip past x1.6 on G4 / E5 (x1.3 on D4). Today's mf is Iowa's ff in the
+  middle register (G4 -20.6 vs -20.1, A4 -24.1 vs -24.0); the low notes are brighter than Iowa's ff (C4 +9, A#3 +20).
+
+Options (the user's call; nothing built):
+- **S-A, the dynamic as the reed's opening** (recommended as the next probe): mf pinched, ff opened, at Ob1's breath.
+  No engine change (k_s per sample is in both engines; `Oboe.stiffness_at` per velocity, as `reed_opens` per note);
+  each note's cells re-searched at its openings (the pinched reed sharp 10-40 c and fragile on today's cells).
+  Measured 4-13 dB of top and 2.5-8 dB of level over x0.6-3.0 where notes speak; Iowa's mf -> ff asks +10-14 dB
+  of top, +1-5 of level. A hypothesis: no source found that oboists make dynamics with the opening (Hyperphysics:
+  breath and opening both change volume, pitch and timbre); Ob1's breath does rise a little. It leaves the low
+  register's absolute brightness (C4 / A#3 over Iowa's ff).
+- **S-B, the lips as a contact in both engines** (the handoff's step 3 proper): the bitten overshoot and a ringing
+  toward 3 kHz, the reed's motion closer to the measured; +-2 dB of tone. Worth it for the motion's fidelity, not
+  the darkness: not now, unless S-A's cells need it to speak.
+- **S-C, the slit's viscosity**: a physical rounding of the closure where the smoothing cells sit, a few dB; only
+  with S-A's re-search (it silences notes on today's cells); its viscous length needs a source.
+- **S-D, the living sound** (the player's motion, LISTENING_PLAYER_HANDOFF_2.md): Iowa's shimmer and jitter, the
+  other half of "smoother"; after the instrument, by the rule.
+
+**The user's ear (2026-12-04):** the breath's sweep sounds the same (C4 x1.35 the octave); today's G4 pp cell
+clearly darker than ff; the lip cushion not darker; the pinched reed darker (C4 x3.0 "a bit more nasal" than Iowa
+mf, "encouraging"), E5 pinched with the cushion "darkened nicely". **S-A's feasibility** (`oboe_source.py t4`, Rust):
+on 15 embouchures a pinch (resonance x0.7-1.4, damping x0.5-2) the low register stops speaking when pinched (C4 6 /
+2 / 1 of 15 at x1.6 / 2.2 / 3.0, D4 1 / 0 / 0, G4 7 / 2 / 0); E5 plays to x2.2, and x1.6 with resonance x0.85 and
+damping x2 reaches Iowa mf's top (-39.1 vs -40.1 dB, +7 c) with no engine change. The nasal band is today's: C4 at
+mf +13 dB at 2-3 kHz over Iowa mf, hidden under the bright top, untouched by pinching; only the reed's resonance at
+x0.7 removes it (48 c flat). So S-A works where the reed has room (the second register) and the low register needs
+more than the opening: the 2-3 kHz band and a reed that speaks pinched (the cells, the tube's pull or new physics).
+
+**The user's ear on t4:** C4's resonance x0.7 loses the nasal quality; the pinched E5 "much closer to the real thing,
+the harsh buzz is gone", Iowa's with more "high-frequency nasal energy": Iowa's E5 is carried by h2 (h1 18 dB under),
+ours has h1 level with h2. **t5** (A#3-G4 pinched with a lower resonance, the reed's volume giving the pitch back, within
+15 c of today's): per note D4, D#4, E4 reach Iowa mf's top and 2-3 kHz band, C4 / B3 / C#4 / G4 halfway, A#3 and F4 resist;
+no single setting beats today's on all nine. So the darker mf is an embouchure per note: a re-search of the mf cells
+(pinch, resonance, damping) with the reed's volume. Its open question (the user's): such a search would aim at Iowa's
+tone, where the cells were searched on playability; by the rule (never tuned to a sound) tone should be the check, not
+the target (a search on playability inside a sourced range of lipped openings, Almeida et al. 2007's ~1-2 mm^2).
+
+**Why the low end stays bright** (the user's question; `reports/woodwind/oboe_source/README.md` has the numbers): the
+darkening the real oboe has grows with the sounding air column. The bell's directivity is the same on every note (not
+it); a lossier bore darkens E5 more than A#3, goes 20-50 c flat and silences G4 (not it); the notes that resist are the
+ones Option 1 opened to make them speak (A#3 2.45 mm^2, F4 2.15, C#4 2.77, against ~1.25 on D4-E4, which reach Iowa
+pinched). So the low register's brightness and its speaking trouble look like one problem: the reed and tube coupling
+there (O3). Unmodelled candidates: a bell vent hole, the bell's shape, the player's airway.
+
+**The player's airway, tried** (the user: at the clarinet's depth): the clarinet's `tract.py` coupled in series with the
+double reed (`oboe_source.probe_simulate`, `tract=`; off = today's to 0.0). The oboe's narrow bore outweighs it: the
+tract's impedance 20-50 dB under the bore's at the staple (the clarinet's within 6-15 dB), the mouth's swing -45 dB
+re the staple's; the tone moves <= 1 dB on A#3-E5 with three tract shapes, pitch <= 6 c; it tips A#3 (on the edge)
+to its octave. Not the darkener. The bore's material: a rigid, smooth tube, the wood only in the wall loss, which
+didn't darken A#3 when raised; not the darkener either. Left: the reed and tube coupling on the low notes (their
+harmonicity, O3), the bell (a vent hole, its shape: sources needed).
+
+**The low register's coupling and colour** (`oboe_source.py t7`, `oboe_source_probes.py`; the README has the tables): **harmonicity
+is the playability gate**. On the A#3 cone a pinched reed (or the measured reed's ~3 kHz resonance) plays plain notes
+in f2/f1 ~2.007-2.03 and warbles exactly harmonic, squeaks / jumps from 2.05. The designed oboe's resisting low notes sit
+at exactly 2.000 (A#3 1.992, B3-C#4 2.000), the measured Strasser's at 2.05-2.10 (its old warble); neither in the
+window. But the window doesn't darken: inside it the source stays near -30 dB top at A#3 whatever the reed's resonance,
+damping, pinch or closure rounding, and the reed has no non-beating register. A second real player (the Philharmonia
+oboe, `real instrument samples/Philharmonia oboe/`) is 20-40 dB darker on top than the model at mf on every low note,
+like Iowa. Vergez et al.'s artificial-mouth reed is as bright as the model: what darkens the real oboe is the player's
+mouth on the reed, in a way none of the mechanisms modelled reproduces. Open, for the user:
+- the tube re-fit with the low notes' f2/f1 in the window (the playability prerequisite for any pinched or real-resonance
+  reed: `oboe_design`'s `harm2_c`, the cells re-searched after);
+- the lips as more than a damper: covering the tip and shaping the slit's flow (the reed's real motion near closure,
+  more than one mode); the literature on how lips change a double reed's motion (walled: Almeida's thesis);
+- a measured internal spectrum of a played oboe (separates the source from the path for good; none found).
+
+The user's call (2026-12-04): the lips, the mouth or the reed, in depth, with the most isolated experiment; the next
+session starts from [OBOE_LIPS_HANDOFF.md](OBOE_LIPS_HANDOFF.md).
+
 ### Options (the user's call; nothing is a default)
 
 1. **A lipped reed that keeps more of its opening, with the low notes' tube stretched** (O1's laws, then

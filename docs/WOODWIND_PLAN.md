@@ -1966,6 +1966,15 @@ engines changed). Found:
   step 4 next (R-C), keeping "why the real oboe is darker and smoother" on the plan; "smoother" measured once
   (`scripts/oboe_smoothness.py`): the top's slope, noise between the low notes' harmonics (C4 +14 dB), a frozen sound
   (the player's), the comb abeam. Next session: [OBOE_SOURCE_HANDOFF.md](OBOE_SOURCE_HANDOFF.md).
+- **The source** (2026-12-04; OBOE_DEPTH_PLAN.md "The source: darker and smoother", `scripts/oboe_source.py`, probes;
+  nothing in the engine changed): the low notes' "noise" was the measure counting h21-h30 (fixed; the model is cleaner
+  than Iowa, whose extra is the player's motion); with a note's cell held the breath moves the top only 0.2-0.6 dB per
+  dB (Iowa mf -> ff +10-14 dB on +0.6-1.4 dB of measured breath): the beating reed's spectrum is set; lips aimed at the
+  bitten reed's overshoot buy ~2 dB (Fig. 10's own difference too); the reed's opening at the same gamma (pinched darker,
+  opened brighter, 4-13 dB) is the one lever of the size, fragile on today's cells. Options S-A-S-D there (the user's).
+  Later the same day: harmonicity is the low register's playability gate (f2/f1 2.007-2.03 on the cone), a second real
+  player (Philharmonia) confirms the 20-40 dB, the artificial-mouth reed is as bright as ours: the darkener is the
+  player's mouth on the reed. Next: [OBOE_LIPS_HANDOFF.md](OBOE_LIPS_HANDOFF.md).
 
 ## Queued (the user's, 2026-11-29)
 

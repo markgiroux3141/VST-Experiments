@@ -1,0 +1,242 @@
+{
+ "A#3 piano": {
+  "b2_3k_db": -24.1,
+  "top_db": -61.6,
+  "jag_db": 17.6
+ },
+ "A#3 mezzo-forte": {
+  "b2_3k_db": -30.4,
+  "top_db": -72.0,
+  "jag_db": 12.6
+ },
+ "A#3 forte": {
+  "b2_3k_db": -33.8,
+  "top_db": -47.2,
+  "jag_db": 16.3
+ },
+ "A#3 fortissimo": {
+  "b2_3k_db": -22.0,
+  "top_db": -41.4,
+  "jag_db": 5.8
+ },
+ "B3 piano": {
+  "b2_3k_db": -28.1,
+  "top_db": -58.3,
+  "jag_db": 19.6
+ },
+ "B3 mezzo-forte": {
+  "b2_3k_db": -24.2,
+  "top_db": -62.0,
+  "jag_db": 9.8
+ },
+ "B3 forte": {
+  "b2_3k_db": -30.9,
+  "top_db": -50.7,
+  "jag_db": 7.9
+ },
+ "B3 fortissimo": {
+  "b2_3k_db": -29.3,
+  "top_db": -37.7,
+  "jag_db": 6.2
+ },
+ "C4 piano": {
+  "b2_3k_db": -19.0,
+  "top_db": -70.0,
+  "jag_db": 12.1
+ },
+ "C4 mezzo-forte": {
+  "b2_3k_db": -25.6,
+  "top_db": -55.9,
+  "jag_db": 13.1
+ },
+ "C4 forte": {
+  "b2_3k_db": -29.9,
+  "top_db": -58.5,
+  "jag_db": 10.0
+ },
+ "C4 fortissimo": {
+  "b2_3k_db": -26.1,
+  "top_db": -53.0,
+  "jag_db": 10.5
+ },
+ "C#4 piano": {
+  "b2_3k_db": -20.4,
+  "top_db": -58.5,
+  "jag_db": 9.6
+ },
+ "C#4 mezzo-forte": {
+  "b2_3k_db": -21.6,
+  "top_db": -61.7,
+  "jag_db": 12.1
+ },
+ "C#4 forte": {
+  "b2_3k_db": -33.3,
+  "top_db": -50.3,
+  "jag_db": 9.5
+ },
+ "C#4 fortissimo": {
+  "b2_3k_db": -29.2,
+  "top_db": -44.9,
+  "jag_db": 9.9
+ },
+ "D4 piano": {
+  "b2_3k_db": -18.3,
+  "top_db": -55.5,
+  "jag_db": 12.5
+ },
+ "D4 mezzo-forte": {
+  "b2_3k_db": -25.7,
+  "top_db": -53.3,
+  "jag_db": 15.8
+ },
+ "D4 forte": {
+  "b2_3k_db": -29.7,
+  "top_db": -50.2,
+  "jag_db": 12.8
+ },
+ "D4 fortissimo": {
+  "b2_3k_db": -22.3,
+  "top_db": -36.9,
+  "jag_db": 8.5
+ },
+ "D#4 piano": {
+  "b2_3k_db": -20.6,
+  "top_db": -59.7,
+  "jag_db": 10.4
+ },
+ "D#4 mezzo-forte": {
+  "b2_3k_db": -33.7,
+  "top_db": -47.4,
+  "jag_db": 11.3
+ },
+ "D#4 forte": {
+  "b2_3k_db": -30.7,
+  "top_db": -39.3,
+  "jag_db": 12.9
+ },
+ "D#4 fortissimo": {
+  "b2_3k_db": -31.6,
+  "top_db": -39.0,
+  "jag_db": 9.7
+ },
+ "E4 piano": {
+  "b2_3k_db": -24.4,
+  "top_db": -62.7,
+  "jag_db": 11.4
+ },
+ "E4 mezzo-forte": {
+  "b2_3k_db": -30.7,
+  "top_db": -58.1,
+  "jag_db": 10.6
+ },
+ "E4 forte": {
+  "b2_3k_db": -48.1,
+  "top_db": -53.7,
+  "jag_db": 10.2
+ },
+ "E4 fortissimo": {
+  "b2_3k_db": -30.7,
+  "top_db": -42.1,
+  "jag_db": 11.8
+ },
+ "F4 piano": {
+  "b2_3k_db": -23.2,
+  "top_db": -62.7,
+  "jag_db": 23.3
+ },
+ "F4 mezzo-forte": {
+  "b2_3k_db": -26.3,
+  "top_db": -50.1,
+  "jag_db": 10.8
+ },
+ "F4 forte": {
+  "b2_3k_db": -32.0,
+  "top_db": -49.2,
+  "jag_db": 10.6
+ },
+ "F4 fortissimo": {
+  "b2_3k_db": -27.2,
+  "top_db": -44.8,
+  "jag_db": 9.7
+ },
+ "F#4 piano": {
+  "b2_3k_db": -29.8,
+  "top_db": -56.7,
+  "jag_db": 13.1
+ },
+ "F#4 mezzo-forte": {
+  "b2_3k_db": -24.5,
+  "top_db": -47.3,
+  "jag_db": 13.1
+ },
+ "F#4 forte": {
+  "b2_3k_db": -31.0,
+  "top_db": -43.0,
+  "jag_db": 10.6
+ },
+ "F#4 fortissimo": {
+  "b2_3k_db": -29.3,
+  "top_db": -43.1,
+  "jag_db": 10.1
+ },
+ "G4 piano": {
+  "b2_3k_db": -25.8,
+  "top_db": -56.5,
+  "jag_db": 16.8
+ },
+ "G4 mezzo-forte": {
+  "b2_3k_db": -16.3,
+  "top_db": -65.4,
+  "jag_db": 12.4
+ },
+ "G4 forte": {
+  "b2_3k_db": -28.7,
+  "top_db": -50.7,
+  "jag_db": 13.8
+ },
+ "G4 fortissimo": {
+  "b2_3k_db": -23.2,
+  "top_db": -52.4,
+  "jag_db": 11.8
+ },
+ "G#4 piano": {
+  "b2_3k_db": -18.0,
+  "top_db": -56.6,
+  "jag_db": 9.9
+ },
+ "G#4 mezzo-forte": {
+  "b2_3k_db": -16.6,
+  "top_db": -50.7,
+  "jag_db": 10.1
+ },
+ "G#4 forte": {
+  "b2_3k_db": -13.1,
+  "top_db": -47.4,
+  "jag_db": 9.0
+ },
+ "G#4 fortissimo": {
+  "b2_3k_db": -5.2,
+  "top_db": -39.3,
+  "jag_db": 10.3
+ },
+ "A4 piano": {
+  "b2_3k_db": -21.9,
+  "top_db": -55.9,
+  "jag_db": 11.6
+ },
+ "A4 mezzo-forte": {
+  "b2_3k_db": -14.7,
+  "top_db": -53.6,
+  "jag_db": 11.7
+ },
+ "A4 forte": {
+  "b2_3k_db": -22.8,
+  "top_db": -46.1,
+  "jag_db": 8.0
+ },
+ "A4 fortissimo": {
+  "b2_3k_db": -19.0,
+  "top_db": -38.3,
+  "jag_db": 11.4
+ }
+}

@@ -583,6 +583,26 @@ WOODWIND_PLAN.md "The reeds' fixes"), **adopted by the user the same day**:
   "why the real oboe is darker and smoother" on the plan; "smoother" measured once (`scripts/oboe_smoothness.py`: the
   top's slope, noise between the low notes' harmonics, a frozen sound, the comb abeam). The next session starts from
   [docs/OBOE_SOURCE_HANDOFF.md](docs/OBOE_SOURCE_HANDOFF.md).
+  **Its steps 1-3 probed (2026-12-04, `scripts/oboe_source.py t1 | t2 | t3 [-listen]` -> `reports/woodwind/oboe_source/`;
+  nothing in the engine changed; OBOE_DEPTH_PLAN.md "The source: darker and smoother"):** the low notes' extra "noise" was
+  `oboe_smoothness.py` counting C4's h21-h30 (fixed: the model is cleaner than Iowa); the breath, the mf cell held, moves
+  the top 0.2-0.6 dB per dB (Iowa +10-14 dB mf -> ff on +0.6-1.4 dB of Ob1's breath): the beating reed's colour is set;
+  lips aimed at the bitten overshoot ~2 dB; the reed's opening (pinched darker, 4-13 dB) the one lever of the size,
+  fragile on today's cells. Options S-A (the dynamic as the opening, cells re-searched), S-B (the lip contact), S-C (the
+  slit's viscosity), S-D (the player's motion): the user's. The user's ear: pinched darker ("encouraging", C4 x3.0 a
+  bit nasal), the lip cushion not; `t4`: the low register stops speaking when pinched, E5 plays pinched at Iowa mf's
+  top; the nasal 2-3 kHz band (+13 dB on C4) is today's, hidden under the bright top.
+  A lower reed resonance removes it (the user's ear: C4's nasal gone; E5 pinched "much closer, the harsh buzz gone",
+  its h1 16 dB too strong); `t5`: per note D4 / D#4 / E4 reach Iowa mf pinched, A#3 / F4 resist, no uniform setting.
+  The low end: bell directivity, bore losses and a vocal tract (the clarinet's, coupled in series in
+  `oboe_source.probe_simulate`; the oboe's bore outweighs it by 20-50 dB) all ruled out; the resisting notes are the
+  ones Option 1 opened to speak (the reed and tube coupling, O3); the bell (a vent hole, its shape) unchecked.
+  Then (`t7`, probes): harmonicity is the low register's playability gate (the cone plays a pinched reed in f2/f1
+  2.007-2.03; the designed oboe's resisting notes sit at 2.000, the measured Strasser's at 2.05-2.10) but doesn't
+  darken; a second real player (`real instrument samples/Philharmonia oboe/`, extracted) is 20-40 dB darker than the
+  model at mf on every low note; the artificial-mouth reed (Vergez Fig. 12) is as bright as the model: the missing
+  darkener is the player's mouth on the reed, unmodelled. The next session starts from
+  [docs/OBOE_LIPS_HANDOFF.md](docs/OBOE_LIPS_HANDOFF.md) (the reed alone under an imposed pressure, then the lips).
   The clarinet's next session starts from [docs/CLARINET_DEPTH_HANDOFF.md](docs/CLARINET_DEPTH_HANDOFF.md).
   Editing `air.py` re-keys the oboe design's caches (some re-fit on next use).
 URMP's clarinet and oboe parts (separately recorded players in pieces, note annotations) are in

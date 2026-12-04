@@ -1,0 +1,2704 @@
+{
+ "model": [
+  {
+   "note": "C4",
+   "variant": "today",
+   "vel": 0.6666666666666666,
+   "p_mouth_pa": 3898,
+   "gamma": 0.3,
+   "level_db": 84.9,
+   "words": [
+    "note"
+   ],
+   "cents": -1.8,
+   "source_shape": [
+    -2.2,
+    -4.3,
+    -16.4,
+    -22.4,
+    -29.8,
+    -40.1,
+    -50.1
+   ],
+   "radiated_shape": [
+    -10.6,
+    -1.8,
+    -8.6,
+    -9.6,
+    -22.0,
+    NaN,
+    NaN
+   ],
+   "radiated_bands": [
+    -1.4,
+    -5.9,
+    -20.5,
+    -32.7
+   ],
+   "radiated_shape_all": [
+    -10.2,
+    -2.0,
+    -8.3,
+    -9.6,
+    -21.3,
+    -27.9,
+    -36.4
+   ],
+   "closed_share": 0.118,
+   "overshoot": 1.48,
+   "opening": {
+    "period_s": 0.0038,
+    "shut_share": 0.1226,
+    "plateau": 0.0,
+    "overshoot": 1.7047,
+    "ring_hz": 1371.4286,
+    "rise_s": 0.0003,
+    "fall_s": 0.0001,
+    "cycles": 156.0
+   }
+  },
+  {
+   "note": "C4",
+   "variant": "damp_x2",
+   "vel": 0.6666666666666666,
+   "p_mouth_pa": 3898,
+   "gamma": 0.3,
+   "level_db": 84.4,
+   "words": [
+    "note"
+   ],
+   "cents": -8.8,
+   "source_shape": [
+    -2.0,
+    -4.6,
+    -18.0,
+    -24.5,
+    -31.1,
+    -43.3,
+    -52.4
+   ],
+   "radiated_shape": [
+    -9.9,
+    -1.6,
+    -9.1,
+    -11.4,
+    -23.2,
+    NaN,
+    NaN
+   ],
+   "radiated_bands": [
+    -1.0,
+    -7.1,
+    -21.9,
+    -34.8
+   ],
+   "radiated_shape_all": [
+    -10.0,
+    -1.5,
+    -9.3,
+    -11.3,
+    -22.4,
+    -31.6,
+    -38.6
+   ],
+   "closed_share": 0.113,
+   "overshoot": 1.25,
+   "opening": {
+    "period_s": 0.0038,
+    "shut_share": 0.1165,
+    "plateau": 0.0,
+    "overshoot": 1.4586,
+    "ring_hz": 1200.0,
+    "rise_s": 0.0004,
+    "fall_s": 0.0002,
+    "cycles": 155.0
+   }
+  },
+  {
+   "note": "C4",
+   "variant": "damp_x4",
+   "vel": 0.6666666666666666,
+   "p_mouth_pa": 3898,
+   "gamma": 0.3,
+   "level_db": 34.0,
+   "words": [
+    "unpitched"
+   ],
+   "cents": -28.1,
+   "source_shape": [
+    -5.6,
+    -2.0,
+    -11.8,
+    -17.0,
+    -19.9,
+    -28.1,
+    -38.6
+   ],
+   "radiated_shape": [
+    -16.7,
+    -4.0,
+    -4.9,
+    -6.4,
+    -14.9,
+    NaN,
+    NaN
+   ],
+   "radiated_bands": [
+    -2.5,
+    -4.1,
+    -13.3,
+    -24.2
+   ],
+   "radiated_shape_all": [
+    -16.5,
+    -3.5,
+    -5.5,
+    -6.9,
+    -14.7,
+    -20.9,
+    -28.2
+   ],
+   "closed_share": 0.0,
+   "overshoot": 0.67,
+   "opening": null
+  },
+  {
+   "note": "C4",
+   "variant": "damp_x8",
+   "vel": 0.6666666666666666,
+   "p_mouth_pa": 3898,
+   "gamma": 0.3,
+   "level_db": 33.2,
+   "words": [
+    "unpitched"
+   ],
+   "cents": -27.9,
+   "source_shape": [
+    -5.8,
+    -2.5,
+    -9.4,
+    -14.0,
+    -18.0,
+    -25.8,
+    -34.3
+   ],
+   "radiated_shape": [
+    -18.1,
+    -3.8,
+    -6.2,
+    -5.5,
+    -13.4,
+    NaN,
+    NaN
+   ],
+   "radiated_bands": [
+    -2.8,
+    -3.8,
+    -12.6,
+    -23.4
+   ],
+   "radiated_shape_all": [
+    -18.6,
+    -4.9,
+    -4.8,
+    -5.6,
+    -13.5,
+    -20.8,
+    -25.4
+   ],
+   "closed_share": 0.0,
+   "overshoot": 0.67,
+   "opening": null
+  },
+  {
+   "note": "C4",
+   "variant": "lip_0.7_k1_g10k",
+   "vel": 0.6666666666666666,
+   "p_mouth_pa": 3898,
+   "gamma": 0.3,
+   "level_db": 83.7,
+   "words": [
+    "note"
+   ],
+   "cents": 0.3,
+   "source_shape": [
+    -2.1,
+    -4.5,
+    -17.7,
+    -22.9,
+    -31.2,
+    -42.3,
+    -51.4
+   ],
+   "radiated_shape": [
+    -9.5,
+    -1.9,
+    -9.1,
+    -9.7,
+    -22.5,
+    NaN,
+    NaN
+   ],
+   "radiated_bands": [
+    -1.1,
+    -6.6,
+    -21.8,
+    -33.1
+   ],
+   "radiated_shape_all": [
+    -9.5,
+    -1.8,
+    -9.3,
+    -9.9,
+    -22.5,
+    -29.6,
+    -37.2
+   ],
+   "closed_share": 0.109,
+   "overshoot": 1.02,
+   "opening": {
+    "period_s": 0.0038,
+    "shut_share": 0.1117,
+    "plateau": 0.0,
+    "overshoot": 1.3163,
+    "ring_hz": 1714.2857,
+    "rise_s": 0.0003,
+    "fall_s": 0.0002,
+    "cycles": 156.0
+   }
+  },
+  {
+   "note": "C4",
+   "variant": "lip_0.5_k2_g30k",
+   "vel": 0.6666666666666666,
+   "p_mouth_pa": 3898,
+   "gamma": 0.3,
+   "level_db": 31.3,
+   "words": [
+    "unpitched"
+   ],
+   "cents": 1.9,
+   "source_shape": [
+    -2.5,
+    -5.4,
+    -13.0,
+    -11.1,
+    -16.7,
+    -25.0,
+    -34.8
+   ],
+   "radiated_shape": [
+    -17.8,
+    -4.1,
+    -5.5,
+    -5.7,
+    -14.2,
+    NaN,
+    NaN
+   ],
+   "radiated_bands": [
+    -3.2,
+    -3.4,
+    -12.0,
+    -23.3
+   ],
+   "radiated_shape_all": [
+    -14.6,
+    -4.9,
+    -8.0,
+    -3.8,
+    -12.9,
+    -17.5,
+    -25.5
+   ],
+   "closed_share": 0.0,
+   "overshoot": 0.53,
+   "opening": null
+  },
+  {
+   "note": "C4",
+   "variant": "visc_l1",
+   "vel": 0.6666666666666666,
+   "p_mouth_pa": 3898,
+   "gamma": 0.3,
+   "level_db": 85.1,
+   "words": [
+    "note"
+   ],
+   "cents": 0.3,
+   "source_shape": [
+    -2.4,
+    -4.1,
+    -16.3,
+    -21.4,
+    -29.5,
+    -38.9,
+    -49.3
+   ],
+   "radiated_shape": [
+    -10.8,
+    -1.9,
+    -8.5,
+    -9.0,
+    -22.0,
+    NaN,
+    NaN
+   ],
+   "radiated_bands": [
+    -1.3,
+    -5.9,
+    -21.2,
+    -31.5
+   ],
+   "radiated_shape_all": [
+    -10.8,
+    -1.9,
+    -8.7,
+    -9.2,
+    -22.0,
+    -27.6,
+    -36.5
+   ],
+   "closed_share": 0.106,
+   "overshoot": 1.49,
+   "opening": {
+    "period_s": 0.0038,
+    "shut_share": 0.1117,
+    "plateau": 0.0,
+    "overshoot": 1.723,
+    "ring_hz": 1371.4286,
+    "rise_s": 0.0003,
+    "fall_s": 0.0001,
+    "cycles": 156.0
+   }
+  },
+  {
+   "note": "C4",
+   "variant": "visc_l2",
+   "vel": 0.6666666666666666,
+   "p_mouth_pa": 3898,
+   "gamma": 0.3,
+   "level_db": 84.8,
+   "words": [
+    "note"
+   ],
+   "cents": -0.3,
+   "source_shape": [
+    -2.4,
+    -4.1,
+    -16.6,
+    -21.7,
+    -29.7,
+    -39.2,
+    -51.1
+   ],
+   "radiated_shape": [
+    -11.0,
+    -1.8,
+    -8.7,
+    -9.1,
+    -22.4,
+    NaN,
+    NaN
+   ],
+   "radiated_bands": [
+    -1.3,
+    -6.1,
+    -21.4,
+    -32.2
+   ],
+   "radiated_shape_all": [
+    -10.8,
+    -1.8,
+    -8.8,
+    -9.4,
+    -22.2,
+    -27.8,
+    -38.3
+   ],
+   "closed_share": 0.104,
+   "overshoot": 1.49,
+   "opening": {
+    "period_s": 0.0038,
+    "shut_share": 0.1063,
+    "plateau": 0.0,
+    "overshoot": 1.7233,
+    "ring_hz": 1411.7647,
+    "rise_s": 0.0003,
+    "fall_s": 0.0001,
+    "cycles": 156.0
+   }
+  },
+  {
+   "note": "C4",
+   "variant": "visc_l4",
+   "vel": 0.6666666666666666,
+   "p_mouth_pa": 3898,
+   "gamma": 0.3,
+   "level_db": 84.4,
+   "words": [
+    "note"
+   ],
+   "cents": -1.0,
+   "source_shape": [
+    -2.5,
+    -3.9,
+    -17.0,
+    -22.0,
+    -30.9,
+    -41.4,
+    -53.9
+   ],
+   "radiated_shape": [
+    -11.6,
+    -1.5,
+    -9.4,
+    -10.0,
+    -24.2,
+    NaN,
+    NaN
+   ],
+   "radiated_bands": [
+    -1.1,
+    -6.5,
+    -23.1,
+    -35.3
+   ],
+   "radiated_shape_all": [
+    -11.0,
+    -1.6,
+    -9.3,
+    -9.8,
+    -23.8,
+    -30.6,
+    -41.1
+   ],
+   "closed_share": 0.093,
+   "overshoot": 1.49,
+   "opening": {
+    "period_s": 0.0038,
+    "shut_share": 0.0981,
+    "plateau": 0.0,
+    "overshoot": 1.7195,
+    "ring_hz": 1371.4286,
+    "rise_s": 0.0003,
+    "fall_s": 0.0002,
+    "cycles": 156.0
+   }
+  },
+  {
+   "note": "C4",
+   "variant": "smooth_meas",
+   "vel": 0.6666666666666666,
+   "p_mouth_pa": 3898,
+   "gamma": 0.3,
+   "level_db": 85.2,
+   "words": [
+    "note"
+   ],
+   "cents": -3.2,
+   "source_shape": [
+    -2.2,
+    -4.3,
+    -16.4,
+    -22.3,
+    -29.6,
+    -39.8,
+    -49.4
+   ],
+   "radiated_shape": [
+    -10.0,
+    -2.1,
+    -7.8,
+    -9.7,
+    -21.3,
+    NaN,
+    NaN
+   ],
+   "radiated_bands": [
+    -1.3,
+    -5.9,
+    -20.5,
+    -32.3
+   ],
+   "radiated_shape_all": [
+    -10.4,
+    -1.9,
+    -8.4,
+    -9.6,
+    -21.3,
+    -27.8,
+    -35.9
+   ],
+   "closed_share": 0.116,
+   "overshoot": 1.47,
+   "opening": {
+    "period_s": 0.0038,
+    "shut_share": 0.1223,
+    "plateau": 0.0,
+    "overshoot": 1.6819,
+    "ring_hz": 1371.4286,
+    "rise_s": 0.0003,
+    "fall_s": 0.0001,
+    "cycles": 156.0
+   }
+  },
+  {
+   "note": "C4",
+   "variant": "smooth_meas_visc_l2",
+   "vel": 0.6666666666666666,
+   "p_mouth_pa": 3898,
+   "gamma": 0.3,
+   "level_db": 85.1,
+   "words": [
+    "note"
+   ],
+   "cents": -1.8,
+   "source_shape": [
+    -2.4,
+    -4.1,
+    -16.5,
+    -21.6,
+    -29.6,
+    -39.4,
+    -50.7
+   ],
+   "radiated_shape": [
+    -11.3,
+    -1.6,
+    -9.2,
+    -9.5,
+    -22.9,
+    NaN,
+    NaN
+   ],
+   "radiated_bands": [
+    -1.3,
+    -6.1,
+    -21.5,
+    -32.2
+   ],
+   "radiated_shape_all": [
+    -10.9,
+    -1.8,
+    -8.9,
+    -9.4,
+    -22.3,
+    -28.3,
+    -37.9
+   ],
+   "closed_share": 0.104,
+   "overshoot": 1.48,
+   "opening": {
+    "period_s": 0.0038,
+    "shut_share": 0.1087,
+    "plateau": 0.0,
+    "overshoot": 1.6972,
+    "ring_hz": 1411.7647,
+    "rise_s": 0.0003,
+    "fall_s": 0.0001,
+    "cycles": 156.0
+   }
+  },
+  {
+   "note": "C4",
+   "variant": "smooth_meas_vol0",
+   "vel": 0.6666666666666666,
+   "p_mouth_pa": 3898,
+   "gamma": 0.3,
+   "level_db": 87.4,
+   "words": [
+    "note"
+   ],
+   "cents": 27.6,
+   "source_shape": [
+    -6.4,
+    -1.9,
+    -10.6,
+    -16.8,
+    -19.8,
+    -23.6,
+    -25.7
+   ],
+   "radiated_shape": [
+    -18.2,
+    -2.5,
+    -5.6,
+    -9.0,
+    -16.0,
+    NaN,
+    NaN
+   ],
+   "radiated_bands": [
+    -2.8,
+    -4.2,
+    -11.1,
+    -17.1
+   ],
+   "radiated_shape_all": [
+    -18.4,
+    -2.9,
+    -6.0,
+    -9.0,
+    -12.7,
+    -15.5,
+    -18.5
+   ],
+   "closed_share": 0.115,
+   "overshoot": 1.51,
+   "opening": {
+    "period_s": 0.0019,
+    "shut_share": 0.1765,
+    "plateau": 0.0,
+    "overshoot": 1.3134,
+    "ring_hz": 1263.1579,
+    "rise_s": 0.0003,
+    "fall_s": 0.0001,
+    "cycles": 318.0
+   }
+  },
+  {
+   "note": "C4",
+   "variant": "smooth_meas_vol0_visc_l2",
+   "vel": 0.6666666666666666,
+   "p_mouth_pa": 3898,
+   "gamma": 0.3,
+   "level_db": 87.5,
+   "words": [
+    "note"
+   ],
+   "cents": 18.5,
+   "source_shape": [
+    -8.1,
+    -1.5,
+    -11.6,
+    -13.5,
+    -19.3,
+    -21.8,
+    -29.2
+   ],
+   "radiated_shape": [
+    -21.8,
+    -1.5,
+    -10.6,
+    -7.5,
+    -17.0,
+    NaN,
+    NaN
+   ],
+   "radiated_bands": [
+    -1.7,
+    -5.8,
+    -12.5,
+    -21.7
+   ],
+   "radiated_shape_all": [
+    -21.8,
+    -1.7,
+    -10.6,
+    -7.6,
+    -16.7,
+    -15.0,
+    -23.7
+   ],
+   "closed_share": 0.063,
+   "overshoot": 1.53,
+   "opening": {
+    "period_s": 0.0008,
+    "shut_share": 0.1667,
+    "plateau": 0.0,
+    "overshoot": 1.0497,
+    "ring_hz": 1297.2973,
+    "rise_s": 0.0002,
+    "fall_s": 0.0002,
+    "cycles": 464.0
+   }
+  },
+  {
+   "note": "C4",
+   "variant": "pinch_ks1.6",
+   "vel": 0.6666666666666666,
+   "p_mouth_pa": 3898,
+   "gamma": 0.3,
+   "level_db": 81.8,
+   "words": [
+    "note"
+   ],
+   "cents": 11.5,
+   "source_shape": [
+    -2.6,
+    -3.8,
+    -17.2,
+    -23.2,
+    -35.4,
+    -44.8,
+    -53.9
+   ],
+   "radiated_shape": [
+    -8.9,
+    -1.9,
+    -9.3,
+    -9.9,
+    -26.7,
+    NaN,
+    NaN
+   ],
+   "radiated_bands": [
+    -1.0,
+    -7.1,
+    -25.0,
+    -36.0
+   ],
+   "radiated_shape_all": [
+    -9.5,
+    -1.6,
+    -9.7,
+    -10.6,
+    -25.9,
+    -31.3,
+    -40.4
+   ],
+   "closed_share": 0.096,
+   "overshoot": 1.4,
+   "opening": {
+    "period_s": 0.0038,
+    "shut_share": 0.1016,
+    "plateau": 0.0,
+    "overshoot": 1.7525,
+    "ring_hz": 1297.2973,
+    "rise_s": 0.0004,
+    "fall_s": 0.0001,
+    "cycles": 157.0
+   }
+  },
+  {
+   "note": "C4",
+   "variant": "open_ks0.6",
+   "vel": 0.6666666666666666,
+   "p_mouth_pa": 3898,
+   "gamma": 0.3,
+   "level_db": 88.5,
+   "words": [
+    "note"
+   ],
+   "cents": -24.7,
+   "source_shape": [
+    -2.1,
+    -4.5,
+    -15.7,
+    -22.8,
+    -26.2,
+    -37.9,
+    -47.0
+   ],
+   "radiated_shape": [
+    -12.4,
+    -1.3,
+    -8.9,
+    -12.2,
+    -20.0,
+    NaN,
+    NaN
+   ],
+   "radiated_bands": [
+    -1.1,
+    -7.0,
+    -18.1,
+    -33.6
+   ],
+   "radiated_shape_all": [
+    -12.6,
+    -1.4,
+    -8.8,
+    -11.6,
+    -18.6,
+    -28.2,
+    -35.9
+   ],
+   "closed_share": 0.125,
+   "overshoot": 1.51,
+   "opening": {
+    "period_s": 0.0039,
+    "shut_share": 0.1317,
+    "plateau": 0.0,
+    "overshoot": 1.6292,
+    "ring_hz": 1411.7647,
+    "rise_s": 0.0003,
+    "fall_s": 0.0001,
+    "cycles": 154.0
+   }
+  },
+  {
+   "note": "C4",
+   "variant": "pinch_ks1.6_visc_l2",
+   "vel": 0.6666666666666666,
+   "p_mouth_pa": 3898,
+   "gamma": 0.3,
+   "level_db": 74.6,
+   "words": [
+    "double"
+   ],
+   "cents": 9.1,
+   "source_shape": [
+    -19.0,
+    -0.1,
+    -33.9,
+    -46.1,
+    -52.2,
+    -59.4,
+    -70.5
+   ],
+   "radiated_shape": [
+    -57.8,
+    -0.2,
+    -13.6,
+    -38.6,
+    -63.0,
+    NaN,
+    NaN
+   ],
+   "radiated_bands": [
+    -0.2,
+    -12.9,
+    -54.8,
+    -66.8
+   ],
+   "radiated_shape_all": [
+    -29.7,
+    -0.0,
+    -25.9,
+    -37.4,
+    -44.7,
+    -50.1,
+    -59.9
+   ],
+   "closed_share": 0.0,
+   "overshoot": 0.96,
+   "opening": null
+  },
+  {
+   "note": "C4",
+   "variant": "open_ks0.6_visc_l2",
+   "vel": 0.6666666666666666,
+   "p_mouth_pa": 3898,
+   "gamma": 0.3,
+   "level_db": 88.6,
+   "words": [
+    "note"
+   ],
+   "cents": -21.5,
+   "source_shape": [
+    -2.2,
+    -4.4,
+    -15.5,
+    -22.0,
+    -25.5,
+    -35.4,
+    -46.4
+   ],
+   "radiated_shape": [
+    -13.2,
+    -1.3,
+    -9.1,
+    -10.8,
+    -19.2,
+    NaN,
+    NaN
+   ],
+   "radiated_bands": [
+    -1.1,
+    -6.7,
+    -18.1,
+    -29.5
+   ],
+   "radiated_shape_all": [
+    -12.8,
+    -1.4,
+    -8.9,
+    -10.8,
+    -18.7,
+    -25.8,
+    -35.3
+   ],
+   "closed_share": 0.118,
+   "overshoot": 1.51,
+   "opening": {
+    "period_s": 0.0039,
+    "shut_share": 0.1237,
+    "plateau": 0.0,
+    "overshoot": 1.6342,
+    "ring_hz": 1411.7647,
+    "rise_s": 0.0003,
+    "fall_s": 0.0001,
+    "cycles": 154.0
+   }
+  },
+  {
+   "note": "G4",
+   "variant": "today",
+   "vel": 0.6666666666666666,
+   "p_mouth_pa": 4315,
+   "gamma": 0.27,
+   "level_db": 80.1,
+   "words": [
+    "note"
+   ],
+   "cents": -8.4,
+   "source_shape": [
+    -3.7,
+    -3.0,
+    -11.8,
+    -26.2,
+    -36.2,
+    -45.4,
+    -60.1
+   ],
+   "radiated_shape": [
+    -8.8,
+    -4.3,
+    -4.5,
+    -8.7,
+    -21.2,
+    -29.8,
+    NaN
+   ],
+   "radiated_bands": [
+    -2.8,
+    -3.4,
+    -20.7,
+    -34.2
+   ],
+   "radiated_shape_all": [
+    -9.2,
+    -3.9,
+    -4.9,
+    -8.7,
+    -21.4,
+    -28.6,
+    -42.9
+   ],
+   "closed_share": 0.129,
+   "overshoot": 1.42,
+   "opening": {
+    "period_s": 0.0026,
+    "shut_share": 0.1382,
+    "plateau": 0.0,
+    "overshoot": 1.6091,
+    "ring_hz": 1714.2857,
+    "rise_s": 0.0003,
+    "fall_s": 0.0002,
+    "cycles": 233.0
+   }
+  },
+  {
+   "note": "G4",
+   "variant": "damp_x2",
+   "vel": 0.6666666666666666,
+   "p_mouth_pa": 4315,
+   "gamma": 0.27,
+   "level_db": 30.3,
+   "words": [
+    "unpitched"
+   ],
+   "cents": -18.7,
+   "source_shape": [
+    -20.4,
+    -0.9,
+    -8.1,
+    -17.3,
+    -23.5,
+    -36.3,
+    -42.5
+   ],
+   "radiated_shape": [
+    -23.4,
+    -7.5,
+    -2.7,
+    -6.5,
+    -13.2,
+    -21.4,
+    NaN
+   ],
+   "radiated_bands": [
+    -6.1,
+    -1.8,
+    -10.6,
+    -23.3
+   ],
+   "radiated_shape_all": [
+    -28.5,
+    -5.5,
+    -3.9,
+    -6.4,
+    -11.7,
+    -21.1,
+    -26.7
+   ],
+   "closed_share": 0.0,
+   "overshoot": 0.65,
+   "opening": null
+  },
+  {
+   "note": "G4",
+   "variant": "damp_x4",
+   "vel": 0.6666666666666666,
+   "p_mouth_pa": 4315,
+   "gamma": 0.27,
+   "level_db": 29.1,
+   "words": [
+    "unpitched"
+   ],
+   "cents": -8.4,
+   "source_shape": [
+    -12.2,
+    -0.5,
+    -18.7,
+    -15.6,
+    -25.8,
+    -32.0,
+    -42.9
+   ],
+   "radiated_shape": [
+    -20.8,
+    -10.4,
+    -2.7,
+    -5.5,
+    -11.7,
+    -19.7,
+    NaN
+   ],
+   "radiated_bands": [
+    -6.7,
+    -1.7,
+    -9.7,
+    -22.1
+   ],
+   "radiated_shape_all": [
+    -18.6,
+    -2.8,
+    -9.7,
+    -5.8,
+    -11.7,
+    -16.0,
+    -26.9
+   ],
+   "closed_share": 0.0,
+   "overshoot": 0.65,
+   "opening": null
+  },
+  {
+   "note": "G4",
+   "variant": "damp_x8",
+   "vel": 0.6666666666666666,
+   "p_mouth_pa": 4315,
+   "gamma": 0.27,
+   "level_db": 28.6,
+   "words": [
+    "unpitched"
+   ],
+   "cents": -8.1,
+   "source_shape": [
+    -12.2,
+    -0.6,
+    -14.8,
+    -13.9,
+    -24.2,
+    -33.1,
+    -40.1
+   ],
+   "radiated_shape": [
+    -19.9,
+    -11.3,
+    -2.7,
+    -5.3,
+    -11.4,
+    -19.2,
+    NaN
+   ],
+   "radiated_bands": [
+    -6.6,
+    -1.8,
+    -9.6,
+    -21.8
+   ],
+   "radiated_shape_all": [
+    -20.1,
+    -4.2,
+    -10.1,
+    -3.6,
+    -12.5,
+    -18.3,
+    -26.0
+   ],
+   "closed_share": 0.0,
+   "overshoot": 0.65,
+   "opening": null
+  },
+  {
+   "note": "G4",
+   "variant": "lip_0.7_k1_g10k",
+   "vel": 0.6666666666666666,
+   "p_mouth_pa": 4315,
+   "gamma": 0.27,
+   "level_db": 78.2,
+   "words": [
+    "note"
+   ],
+   "cents": -8.0,
+   "source_shape": [
+    -3.6,
+    -3.0,
+    -12.4,
+    -27.0,
+    -33.6,
+    -46.3,
+    -61.9
+   ],
+   "radiated_shape": [
+    -8.1,
+    -3.6,
+    -5.6,
+    -9.2,
+    -18.6,
+    -29.3,
+    NaN
+   ],
+   "radiated_bands": [
+    -2.1,
+    -4.3,
+    -18.8,
+    -35.8
+   ],
+   "radiated_shape_all": [
+    -8.5,
+    -3.3,
+    -6.0,
+    -9.1,
+    -19.2,
+    -29.1,
+    -43.1
+   ],
+   "closed_share": 0.109,
+   "overshoot": 0.96,
+   "opening": {
+    "period_s": 0.0026,
+    "shut_share": 0.1138,
+    "plateau": 0.0,
+    "overshoot": 1.2997,
+    "ring_hz": 1920.0,
+    "rise_s": 0.0002,
+    "fall_s": 0.0002,
+    "cycles": 233.0
+   }
+  },
+  {
+   "note": "G4",
+   "variant": "lip_0.5_k2_g30k",
+   "vel": 0.6666666666666666,
+   "p_mouth_pa": 4315,
+   "gamma": 0.27,
+   "level_db": 25.9,
+   "words": [
+    "unpitched"
+   ],
+   "cents": 13.7,
+   "source_shape": [
+    -2.1,
+    -4.8,
+    -15.4,
+    -18.7,
+    -23.7,
+    -31.7,
+    -40.0
+   ],
+   "radiated_shape": [
+    -18.3,
+    -8.7,
+    -4.5,
+    -3.8,
+    -11.7,
+    -20.2,
+    NaN
+   ],
+   "radiated_bands": [
+    -7.8,
+    -1.6,
+    -8.8,
+    -21.5
+   ],
+   "radiated_shape_all": [
+    -7.5,
+    -6.2,
+    -9.6,
+    -5.1,
+    -9.5,
+    -13.7,
+    -23.0
+   ],
+   "closed_share": 0.0,
+   "overshoot": 0.46,
+   "opening": null
+  },
+  {
+   "note": "G4",
+   "variant": "visc_l1",
+   "vel": 0.6666666666666666,
+   "p_mouth_pa": 4315,
+   "gamma": 0.27,
+   "level_db": 78.9,
+   "words": [
+    "note"
+   ],
+   "cents": 9.6,
+   "source_shape": [
+    -4.7,
+    -2.7,
+    -9.1,
+    -28.0,
+    -38.7,
+    -48.9,
+    -67.9
+   ],
+   "radiated_shape": [
+    -11.6,
+    -4.8,
+    -2.3,
+    -20.0,
+    -25.8,
+    -33.7,
+    NaN
+   ],
+   "radiated_bands": [
+    -3.8,
+    -2.3,
+    -25.2,
+    -46.4
+   ],
+   "radiated_shape_all": [
+    -10.9,
+    -4.8,
+    -2.4,
+    -19.8,
+    -25.8,
+    -33.6,
+    -50.0
+   ],
+   "closed_share": 0.0,
+   "overshoot": 1.13,
+   "opening": null
+  },
+  {
+   "note": "G4",
+   "variant": "visc_l2",
+   "vel": 0.6666666666666666,
+   "p_mouth_pa": 4315,
+   "gamma": 0.27,
+   "level_db": 32.2,
+   "words": [
+    "attack"
+   ],
+   "cents": -10.7,
+   "source_shape": [
+    -29.8,
+    -6.7,
+    -1.1,
+    -26.1,
+    -32.1,
+    -40.2,
+    -50.4
+   ],
+   "radiated_shape": [
+    -34.2,
+    -3.8,
+    -3.3,
+    -10.0,
+    -17.2,
+    -25.3,
+    NaN
+   ],
+   "radiated_bands": [
+    -6.8,
+    -1.4,
+    -11.8,
+    -24.6
+   ],
+   "radiated_shape_all": [
+    -37.3,
+    -7.3,
+    -1.6,
+    -9.6,
+    -20.1,
+    -25.4,
+    -35.8
+   ],
+   "closed_share": 0.0,
+   "overshoot": 0.72,
+   "opening": null
+  },
+  {
+   "note": "G4",
+   "variant": "visc_l4",
+   "vel": 0.6666666666666666,
+   "p_mouth_pa": 4315,
+   "gamma": 0.27,
+   "level_db": 31.1,
+   "words": [
+    "unpitched"
+   ],
+   "cents": 2.6,
+   "source_shape": [
+    -26.5,
+    -0.9,
+    -7.2,
+    -26.7,
+    -27.6,
+    -40.4,
+    -45.8
+   ],
+   "radiated_shape": [
+    -30.4,
+    -8.5,
+    -1.7,
+    -8.2,
+    -15.4,
+    -23.5,
+    NaN
+   ],
+   "radiated_bands": [
+    -9.9,
+    -0.9,
+    -11.0,
+    -23.7
+   ],
+   "radiated_shape_all": [
+    -35.3,
+    -3.2,
+    -3.9,
+    -10.4,
+    -17.4,
+    -27.5,
+    -30.8
+   ],
+   "closed_share": 0.0,
+   "overshoot": 0.75,
+   "opening": null
+  },
+  {
+   "note": "G4",
+   "variant": "smooth_meas",
+   "vel": 0.6666666666666666,
+   "p_mouth_pa": 4315,
+   "gamma": 0.27,
+   "level_db": 32.8,
+   "words": [
+    "unpitched"
+   ],
+   "cents": -25.0,
+   "source_shape": [
+    -22.7,
+    -3.1,
+    -3.1,
+    -22.8,
+    -23.4,
+    -35.6,
+    -41.5
+   ],
+   "radiated_shape": [
+    -29.2,
+    -9.5,
+    -1.9,
+    -7.2,
+    -14.1,
+    -21.4,
+    NaN
+   ],
+   "radiated_bands": [
+    -6.6,
+    -1.6,
+    -10.9,
+    -22.7
+   ],
+   "radiated_shape_all": [
+    -32.7,
+    -6.2,
+    -1.9,
+    -13.0,
+    -12.4,
+    -21.8,
+    -27.3
+   ],
+   "closed_share": 0.0,
+   "overshoot": 0.71,
+   "opening": null
+  },
+  {
+   "note": "G4",
+   "variant": "smooth_meas_visc_l2",
+   "vel": 0.6666666666666666,
+   "p_mouth_pa": 4315,
+   "gamma": 0.27,
+   "level_db": 32.4,
+   "words": [
+    "unpitched"
+   ],
+   "cents": -23.7,
+   "source_shape": [
+    -24.0,
+    -6.9,
+    -1.1,
+    -18.1,
+    -25.0,
+    -33.8,
+    -41.9
+   ],
+   "radiated_shape": [
+    -27.9,
+    -12.1,
+    -1.7,
+    -6.9,
+    -13.7,
+    -21.0,
+    NaN
+   ],
+   "radiated_bands": [
+    -9.4,
+    -1.0,
+    -10.3,
+    -22.0
+   ],
+   "radiated_shape_all": [
+    -34.8,
+    -10.9,
+    -1.2,
+    -9.2,
+    -14.2,
+    -21.8,
+    -29.0
+   ],
+   "closed_share": 0.0,
+   "overshoot": 0.74,
+   "opening": null
+  },
+  {
+   "note": "G4",
+   "variant": "smooth_meas_vol0",
+   "vel": 0.6666666666666666,
+   "p_mouth_pa": 4315,
+   "gamma": 0.27,
+   "level_db": 83.7,
+   "words": [
+    "note"
+   ],
+   "cents": 47.1,
+   "source_shape": [
+    -4.5,
+    -3.0,
+    -9.2,
+    -21.1,
+    -20.3,
+    -24.2,
+    -29.2
+   ],
+   "radiated_shape": [
+    -12.8,
+    -8.8,
+    -3.3,
+    -10.4,
+    -7.7,
+    -11.0,
+    NaN
+   ],
+   "radiated_bands": [
+    -7.3,
+    -2.6,
+    -6.6,
+    -13.5
+   ],
+   "radiated_shape_all": [
+    -12.1,
+    -9.0,
+    -3.3,
+    -10.8,
+    -8.1,
+    -10.8,
+    -16.2
+   ],
+   "closed_share": 0.103,
+   "overshoot": 1.31,
+   "opening": {
+    "period_s": 0.0025,
+    "shut_share": 0.1092,
+    "plateau": 0.0,
+    "overshoot": 1.4565,
+    "ring_hz": 1548.3871,
+    "rise_s": 0.0003,
+    "fall_s": 0.0001,
+    "cycles": 240.0
+   }
+  },
+  {
+   "note": "G4",
+   "variant": "smooth_meas_vol0_visc_l2",
+   "vel": 0.6666666666666666,
+   "p_mouth_pa": 4315,
+   "gamma": 0.27,
+   "level_db": 34.2,
+   "words": [
+    "unpitched"
+   ],
+   "cents": 8.0,
+   "source_shape": [
+    -18.0,
+    -1.1,
+    -7.2,
+    -17.7,
+    -26.5,
+    -27.9,
+    -33.9
+   ],
+   "radiated_shape": [
+    -29.3,
+    -13.2,
+    -1.5,
+    -7.5,
+    -13.1,
+    -17.9,
+    NaN
+   ],
+   "radiated_bands": [
+    -9.9,
+    -1.2,
+    -9.5,
+    -17.1
+   ],
+   "radiated_shape_all": [
+    -26.1,
+    -3.2,
+    -4.6,
+    -11.2,
+    -13.3,
+    -13.5,
+    -19.8
+   ],
+   "closed_share": 0.0,
+   "overshoot": 0.75,
+   "opening": null
+  },
+  {
+   "note": "G4",
+   "variant": "pinch_ks1.6",
+   "vel": 0.6666666666666666,
+   "p_mouth_pa": 4315,
+   "gamma": 0.27,
+   "level_db": 77.0,
+   "words": [
+    "note"
+   ],
+   "cents": 9.2,
+   "source_shape": [
+    -4.1,
+    -2.6,
+    -12.0,
+    -28.8,
+    -37.1,
+    -51.0,
+    -64.4
+   ],
+   "radiated_shape": [
+    -9.0,
+    -2.8,
+    -5.8,
+    -10.7,
+    -23.2,
+    -33.6,
+    NaN
+   ],
+   "radiated_bands": [
+    -1.7,
+    -5.0,
+    -23.0,
+    -40.7
+   ],
+   "radiated_shape_all": [
+    -8.3,
+    -2.8,
+    -6.1,
+    -11.2,
+    -23.4,
+    -33.3,
+    -44.8
+   ],
+   "closed_share": 0.1,
+   "overshoot": 1.3,
+   "opening": {
+    "period_s": 0.0025,
+    "shut_share": 0.1107,
+    "plateau": 0.0,
+    "overshoot": 1.5797,
+    "ring_hz": 1548.3871,
+    "rise_s": 0.0003,
+    "fall_s": 0.0002,
+    "cycles": 235.0
+   }
+  },
+  {
+   "note": "G4",
+   "variant": "open_ks0.6",
+   "vel": 0.6666666666666666,
+   "p_mouth_pa": 4315,
+   "gamma": 0.27,
+   "level_db": 82.4,
+   "words": [
+    "note"
+   ],
+   "cents": -36.9,
+   "source_shape": [
+    -3.8,
+    -3.1,
+    -10.4,
+    -25.5,
+    -31.6,
+    -39.6,
+    -51.6
+   ],
+   "radiated_shape": [
+    -10.8,
+    -4.5,
+    -3.4,
+    -10.5,
+    -17.4,
+    -25.5,
+    NaN
+   ],
+   "radiated_bands": [
+    -3.7,
+    -2.6,
+    -16.4,
+    -28.2
+   ],
+   "radiated_shape_all": [
+    -10.9,
+    -4.6,
+    -3.4,
+    -10.3,
+    -17.0,
+    -23.4,
+    -35.2
+   ],
+   "closed_share": 0.136,
+   "overshoot": 1.51,
+   "opening": {
+    "period_s": 0.0026,
+    "shut_share": 0.144,
+    "plateau": 0.0,
+    "overshoot": 1.647,
+    "ring_hz": 1846.1538,
+    "rise_s": 0.0002,
+    "fall_s": 0.0002,
+    "cycles": 229.0
+   }
+  },
+  {
+   "note": "G4",
+   "variant": "pinch_ks1.6_visc_l2",
+   "vel": 0.6666666666666666,
+   "p_mouth_pa": 4315,
+   "gamma": 0.27,
+   "level_db": 28.3,
+   "words": [
+    "unpitched"
+   ],
+   "cents": 18.4,
+   "source_shape": [
+    -13.4,
+    -14.1,
+    -0.4,
+    -24.6,
+    -29.9,
+    -40.3,
+    -47.5
+   ],
+   "radiated_shape": [
+    -29.2,
+    -11.9,
+    -1.4,
+    -7.7,
+    -15.0,
+    -24.0,
+    NaN
+   ],
+   "radiated_bands": [
+    -12.1,
+    -0.7,
+    -11.2,
+    -24.8
+   ],
+   "radiated_shape_all": [
+    -20.7,
+    -16.4,
+    -0.6,
+    -11.4,
+    -18.3,
+    -25.2,
+    -31.2
+   ],
+   "closed_share": 0.0,
+   "overshoot": 0.77,
+   "opening": null
+  },
+  {
+   "note": "G4",
+   "variant": "open_ks0.6_visc_l2",
+   "vel": 0.6666666666666666,
+   "p_mouth_pa": 4315,
+   "gamma": 0.27,
+   "level_db": 83.2,
+   "words": [
+    "note"
+   ],
+   "cents": -17.8,
+   "source_shape": [
+    -4.3,
+    -3.0,
+    -9.1,
+    -26.2,
+    -28.1,
+    -47.4,
+    -54.8
+   ],
+   "radiated_shape": [
+    -12.8,
+    -5.8,
+    -2.1,
+    -14.2,
+    -16.0,
+    -34.0,
+    NaN
+   ],
+   "radiated_bands": [
+    -5.0,
+    -1.8,
+    -16.1,
+    -34.6
+   ],
+   "radiated_shape_all": [
+    -12.3,
+    -6.0,
+    -2.0,
+    -14.1,
+    -16.2,
+    -32.2,
+    -38.8
+   ],
+   "closed_share": 0.045,
+   "overshoot": 1.27,
+   "opening": {
+    "period_s": 0.0026,
+    "shut_share": 0.0605,
+    "plateau": 0.0,
+    "overshoot": 1.4538,
+    "ring_hz": 1714.2857,
+    "rise_s": 0.0004,
+    "fall_s": 0.0002,
+    "cycles": 232.0
+   }
+  },
+  {
+   "note": "E5",
+   "variant": "today",
+   "vel": 0.6666666666666666,
+   "p_mouth_pa": 5263,
+   "gamma": 0.405,
+   "level_db": 78.4,
+   "words": [
+    "note"
+   ],
+   "cents": 7.4,
+   "source_shape": [
+    -1.1,
+    -6.6,
+    -20.4,
+    -30.1,
+    -38.3,
+    -52.1,
+    -63.9
+   ],
+   "radiated_shape": [
+    -3.7,
+    -3.7,
+    -12.5,
+    -10.9,
+    -23.1,
+    -33.6,
+    -44.2
+   ],
+   "radiated_bands": [
+    -0.7,
+    -8.6,
+    -22.7,
+    -42.7
+   ],
+   "radiated_shape_all": [
+    -3.7,
+    -3.7,
+    -12.5,
+    -10.8,
+    -23.0,
+    -33.5,
+    -44.0
+   ],
+   "closed_share": 0.227,
+   "overshoot": 1.39,
+   "opening": {
+    "period_s": 0.0015,
+    "shut_share": 0.2414,
+    "plateau": 0.0,
+    "overshoot": 1.7575,
+    "ring_hz": 2285.7143,
+    "rise_s": 0.0002,
+    "fall_s": 0.0002,
+    "cycles": 396.0
+   }
+  },
+  {
+   "note": "E5",
+   "variant": "damp_x2",
+   "vel": 0.6666666666666666,
+   "p_mouth_pa": 5263,
+   "gamma": 0.405,
+   "level_db": 77.9,
+   "words": [
+    "note"
+   ],
+   "cents": 0.6,
+   "source_shape": [
+    -1.1,
+    -6.8,
+    -20.1,
+    -32.9,
+    -43.2,
+    -55.8,
+    -68.2
+   ],
+   "radiated_shape": [
+    -3.2,
+    -3.9,
+    -11.7,
+    -13.4,
+    -26.9,
+    -36.8,
+    -49.6
+   ],
+   "radiated_bands": [
+    -0.6,
+    -8.9,
+    -26.5,
+    -44.3
+   ],
+   "radiated_shape_all": [
+    -3.4,
+    -3.9,
+    -11.4,
+    -12.4,
+    -26.9,
+    -36.9,
+    -48.6
+   ],
+   "closed_share": 0.21,
+   "overshoot": 1.17,
+   "opening": {
+    "period_s": 0.0015,
+    "shut_share": 0.2207,
+    "plateau": 0.0,
+    "overshoot": 1.4205,
+    "ring_hz": 1777.7778,
+    "rise_s": 0.0002,
+    "fall_s": 0.0002,
+    "cycles": 394.0
+   }
+  },
+  {
+   "note": "E5",
+   "variant": "damp_x4",
+   "vel": 0.6666666666666666,
+   "p_mouth_pa": 5263,
+   "gamma": 0.405,
+   "level_db": 76.8,
+   "words": [
+    "note"
+   ],
+   "cents": -12.2,
+   "source_shape": [
+    -1.0,
+    -7.3,
+    -20.2,
+    -35.8,
+    -48.7,
+    -59.1,
+    -73.9
+   ],
+   "radiated_shape": [
+    -3.2,
+    -4.2,
+    -9.9,
+    -14.7,
+    -29.3,
+    -42.5,
+    -56.1
+   ],
+   "radiated_bands": [
+    -0.6,
+    -8.7,
+    -29.7,
+    -50.9
+   ],
+   "radiated_shape_all": [
+    -2.7,
+    -4.8,
+    -9.9,
+    -15.0,
+    -29.9,
+    -42.2,
+    -56.1
+   ],
+   "closed_share": 0.177,
+   "overshoot": 0.96,
+   "opening": {
+    "period_s": 0.0015,
+    "shut_share": 0.1849,
+    "plateau": 0.0,
+    "overshoot": 1.1584,
+    "ring_hz": NaN,
+    "rise_s": 0.0003,
+    "fall_s": 0.0003,
+    "cycles": 391.0
+   }
+  },
+  {
+   "note": "E5",
+   "variant": "damp_x8",
+   "vel": 0.6666666666666666,
+   "p_mouth_pa": 5263,
+   "gamma": 0.405,
+   "level_db": 69.6,
+   "words": [
+    "note"
+   ],
+   "cents": -40.0,
+   "source_shape": [
+    -0.3,
+    -11.5,
+    -32.5,
+    -62.3,
+    -83.3,
+    -102.2,
+    -111.9
+   ],
+   "radiated_shape": [
+    -0.5,
+    -10.0,
+    -17.3,
+    -42.5,
+    -60.5,
+    -72.0,
+    -82.8
+   ],
+   "radiated_bands": [
+    -0.1,
+    -16.8,
+    -52.8,
+    -65.6
+   ],
+   "radiated_shape_all": [
+    -0.6,
+    -9.9,
+    -16.8,
+    -41.6,
+    -60.3,
+    -72.5,
+    -87.4
+   ],
+   "closed_share": 0.0,
+   "overshoot": 0.7,
+   "opening": null
+  },
+  {
+   "note": "E5",
+   "variant": "lip_0.7_k1_g10k",
+   "vel": 0.6666666666666666,
+   "p_mouth_pa": 5263,
+   "gamma": 0.405,
+   "level_db": 77.7,
+   "words": [
+    "note"
+   ],
+   "cents": 4.6,
+   "source_shape": [
+    -1.2,
+    -6.5,
+    -18.4,
+    -30.8,
+    -40.3,
+    -50.0,
+    -64.2
+   ],
+   "radiated_shape": [
+    -4.2,
+    -3.7,
+    -10.1,
+    -10.6,
+    -24.4,
+    -31.7,
+    -45.6
+   ],
+   "radiated_bands": [
+    -0.8,
+    -7.7,
+    -23.6,
+    -38.1
+   ],
+   "radiated_shape_all": [
+    -3.9,
+    -3.8,
+    -10.5,
+    -10.9,
+    -24.3,
+    -31.5,
+    -45.4
+   ],
+   "closed_share": 0.207,
+   "overshoot": 0.95,
+   "opening": {
+    "period_s": 0.0015,
+    "shut_share": 0.2138,
+    "plateau": 0.0,
+    "overshoot": 1.3823,
+    "ring_hz": 3428.5714,
+    "rise_s": 0.0002,
+    "fall_s": 0.0002,
+    "cycles": 395.0
+   }
+  },
+  {
+   "note": "E5",
+   "variant": "lip_0.5_k2_g30k",
+   "vel": 0.6666666666666666,
+   "p_mouth_pa": 5263,
+   "gamma": 0.405,
+   "level_db": 20.7,
+   "words": [
+    "unpitched"
+   ],
+   "cents": -2.2,
+   "source_shape": [
+    -9.7,
+    -1.9,
+    -10.6,
+    -10.2,
+    -14.5,
+    -16.6,
+    -26.7
+   ],
+   "radiated_shape": [
+    -17.6,
+    -6.5,
+    -9.8,
+    -2.5,
+    -11.4,
+    -18.7,
+    -23.0
+   ],
+   "radiated_bands": [
+    -6.4,
+    -2.2,
+    -8.1,
+    -20.1
+   ],
+   "radiated_shape_all": [
+    -25.4,
+    -11.3,
+    -13.7,
+    -1.5,
+    -10.3,
+    -11.6,
+    -22.8
+   ],
+   "closed_share": 0.0,
+   "overshoot": 0.37,
+   "opening": null
+  },
+  {
+   "note": "E5",
+   "variant": "visc_l1",
+   "vel": 0.6666666666666666,
+   "p_mouth_pa": 5263,
+   "gamma": 0.405,
+   "level_db": 71.7,
+   "words": [
+    "octave"
+   ],
+   "cents": 5.3,
+   "source_shape": [
+    -50.5,
+    -0.0,
+    -70.9,
+    -29.5,
+    -82.4,
+    -105.2,
+    -111.6
+   ],
+   "radiated_shape": [
+    -56.6,
+    -0.2,
+    -63.0,
+    -12.8,
+    -58.7,
+    -61.5,
+    -79.5
+   ],
+   "radiated_bands": [
+    -0.3,
+    -11.9,
+    -50.6,
+    -66.6
+   ],
+   "radiated_shape_all": [
+    -56.0,
+    -0.2,
+    -65.8,
+    -13.8,
+    -69.0,
+    -84.0,
+    -95.9
+   ],
+   "closed_share": 0.0,
+   "overshoot": 0.82,
+   "opening": null
+  },
+  {
+   "note": "E5",
+   "variant": "visc_l2",
+   "vel": 0.6666666666666666,
+   "p_mouth_pa": 5263,
+   "gamma": 0.405,
+   "level_db": 33.8,
+   "words": [
+    "unpitched"
+   ],
+   "cents": 14.9,
+   "source_shape": [
+    -2.8,
+    -3.5,
+    -15.4,
+    -24.3,
+    -31.3,
+    -40.9,
+    -50.3
+   ],
+   "radiated_shape": [
+    -19.7,
+    -0.3,
+    -19.0,
+    -14.4,
+    -28.5,
+    -38.3,
+    -43.3
+   ],
+   "radiated_bands": [
+    -3.0,
+    -3.3,
+    -15.9,
+    -31.1
+   ],
+   "radiated_shape_all": [
+    -7.9,
+    -3.0,
+    -10.4,
+    -6.3,
+    -18.9,
+    -26.9,
+    -32.6
+   ],
+   "closed_share": 0.0,
+   "overshoot": 0.64,
+   "opening": null
+  },
+  {
+   "note": "E5",
+   "variant": "visc_l4",
+   "vel": 0.6666666666666666,
+   "p_mouth_pa": 5263,
+   "gamma": 0.405,
+   "level_db": 30.0,
+   "words": [
+    "unpitched"
+   ],
+   "cents": 19.6,
+   "source_shape": [
+    -6.3,
+    -1.3,
+    -20.0,
+    -23.2,
+    -30.0,
+    -42.9,
+    -52.0
+   ],
+   "radiated_shape": [
+    -17.1,
+    -3.7,
+    -9.0,
+    -4.2,
+    -13.4,
+    -24.1,
+    -33.0
+   ],
+   "radiated_bands": [
+    -6.7,
+    -1.3,
+    -13.7,
+    -28.8
+   ],
+   "radiated_shape_all": [
+    -12.5,
+    -1.4,
+    -16.3,
+    -7.7,
+    -16.9,
+    -27.9,
+    -35.4
+   ],
+   "closed_share": 0.0,
+   "overshoot": 0.68,
+   "opening": null
+  },
+  {
+   "note": "E5",
+   "variant": "smooth_meas",
+   "vel": 0.6666666666666666,
+   "p_mouth_pa": 5263,
+   "gamma": 0.405,
+   "level_db": 82.0,
+   "words": [
+    "note"
+   ],
+   "cents": -27.8,
+   "source_shape": [
+    -1.7,
+    -5.5,
+    -13.7,
+    -25.1,
+    -32.7,
+    -38.2,
+    -47.3
+   ],
+   "radiated_shape": [
+    -6.8,
+    -6.2,
+    -4.6,
+    -7.7,
+    -16.1,
+    -24.6,
+    -31.1
+   ],
+   "radiated_bands": [
+    -3.4,
+    -2.8,
+    -16.1,
+    -28.0
+   ],
+   "radiated_shape_all": [
+    -6.2,
+    -6.7,
+    -4.5,
+    -7.9,
+    -16.6,
+    -24.4,
+    -31.0
+   ],
+   "closed_share": 0.209,
+   "overshoot": 1.42,
+   "opening": {
+    "period_s": 0.0015,
+    "shut_share": 0.2162,
+    "plateau": 0.0,
+    "overshoot": 1.5772,
+    "ring_hz": 2526.3158,
+    "rise_s": 0.0002,
+    "fall_s": 0.0001,
+    "cycles": 388.0
+   }
+  },
+  {
+   "note": "E5",
+   "variant": "smooth_meas_visc_l2",
+   "vel": 0.6666666666666666,
+   "p_mouth_pa": 5263,
+   "gamma": 0.405,
+   "level_db": 80.4,
+   "words": [
+    "note"
+   ],
+   "cents": -8.8,
+   "source_shape": [
+    -2.0,
+    -5.1,
+    -12.1,
+    -23.9,
+    -34.2,
+    -48.6,
+    -61.3
+   ],
+   "radiated_shape": [
+    -6.4,
+    -5.2,
+    -5.5,
+    -7.7,
+    -19.1,
+    -34.5,
+    -45.1
+   ],
+   "radiated_bands": [
+    -3.1,
+    -3.0,
+    -19.5,
+    -44.6
+   ],
+   "radiated_shape_all": [
+    -6.8,
+    -5.5,
+    -5.3,
+    -7.0,
+    -19.6,
+    -34.5,
+    -45.4
+   ],
+   "closed_share": 0.0,
+   "overshoot": 1.16,
+   "opening": null
+  },
+  {
+   "note": "E5",
+   "variant": "smooth_meas_vol0",
+   "vel": 0.6666666666666666,
+   "p_mouth_pa": 5263,
+   "gamma": 0.405,
+   "level_db": 87.3,
+   "words": [
+    "unpitched"
+   ],
+   "cents": 5.8,
+   "source_shape": [
+    -24.6,
+    -26.0,
+    -12.5,
+    -13.5,
+    -1.6,
+    -9.3,
+    -10.5
+   ],
+   "radiated_shape": [
+    -7.1,
+    -11.6,
+    -40.2,
+    -20.1,
+    -8.8,
+    -3.7,
+    -7.7
+   ],
+   "radiated_bands": [
+    -16.7,
+    -1.1,
+    -8.2,
+    -12.7
+   ],
+   "radiated_shape_all": [
+    -43.7,
+    -39.9,
+    -19.1,
+    -9.8,
+    -2.1,
+    -7.4,
+    -10.8
+   ],
+   "closed_share": 0.143,
+   "overshoot": 1.37,
+   "opening": {
+    "period_s": 0.0008,
+    "shut_share": 0.1485,
+    "plateau": 0.0,
+    "overshoot": 1.3121,
+    "ring_hz": 2666.6667,
+    "rise_s": 0.0002,
+    "fall_s": 0.0001,
+    "cycles": 740.0
+   }
+  },
+  {
+   "note": "E5",
+   "variant": "smooth_meas_vol0_visc_l2",
+   "vel": 0.6666666666666666,
+   "p_mouth_pa": 5263,
+   "gamma": 0.405,
+   "level_db": 86.9,
+   "words": [
+    "unpitched"
+   ],
+   "cents": 34.4,
+   "source_shape": [
+    -25.9,
+    -19.3,
+    -24.1,
+    -26.0,
+    -25.5,
+    -0.1,
+    -30.4
+   ],
+   "radiated_shape": [
+    -9.3,
+    -20.1,
+    -30.6,
+    -25.0,
+    -24.1,
+    -1.2,
+    -9.7
+   ],
+   "radiated_bands": [
+    -17.9,
+    -1.4,
+    -7.1,
+    -11.7
+   ],
+   "radiated_shape_all": [
+    -49.4,
+    -35.9,
+    -38.2,
+    -31.3,
+    -28.8,
+    -0.0,
+    -32.2
+   ],
+   "closed_share": 0.093,
+   "overshoot": 1.4,
+   "opening": {
+    "period_s": 0.0009,
+    "shut_share": 0.1,
+    "plateau": 0.0,
+    "overshoot": 1.6197,
+    "ring_hz": 2285.7143,
+    "rise_s": 0.0002,
+    "fall_s": 0.0001,
+    "cycles": 627.0
+   }
+  },
+  {
+   "note": "E5",
+   "variant": "pinch_ks1.6",
+   "vel": 0.6666666666666666,
+   "p_mouth_pa": 5263,
+   "gamma": 0.405,
+   "level_db": 75.9,
+   "words": [
+    "note"
+   ],
+   "cents": 20.0,
+   "source_shape": [
+    -1.0,
+    -7.0,
+    -26.2,
+    -33.0,
+    -42.1,
+    -60.2,
+    -81.7
+   ],
+   "radiated_shape": [
+    -3.5,
+    -3.0,
+    -18.1,
+    -14.7,
+    -24.3,
+    -43.2,
+    -60.6
+   ],
+   "radiated_bands": [
+    -0.2,
+    -13.2,
+    -25.8,
+    -53.7
+   ],
+   "radiated_shape_all": [
+    -3.4,
+    -3.1,
+    -18.7,
+    -14.8,
+    -24.7,
+    -43.5,
+    -60.7
+   ],
+   "closed_share": 0.172,
+   "overshoot": 1.12,
+   "opening": {
+    "period_s": 0.0015,
+    "shut_share": 0.1875,
+    "plateau": 0.0,
+    "overshoot": 1.5798,
+    "ring_hz": 1714.2857,
+    "rise_s": 0.0003,
+    "fall_s": 0.0002,
+    "cycles": 399.0
+   }
+  },
+  {
+   "note": "E5",
+   "variant": "open_ks0.6",
+   "vel": 0.6666666666666666,
+   "p_mouth_pa": 5263,
+   "gamma": 0.405,
+   "level_db": 81.1,
+   "words": [
+    "note"
+   ],
+   "cents": -15.0,
+   "source_shape": [
+    -1.6,
+    -5.7,
+    -14.6,
+    -26.8,
+    -35.8,
+    -43.2,
+    -53.4
+   ],
+   "radiated_shape": [
+    -5.0,
+    -5.2,
+    -6.2,
+    -9.0,
+    -19.9,
+    -26.0,
+    -37.2
+   ],
+   "radiated_bands": [
+    -2.3,
+    -4.0,
+    -19.0,
+    -30.5
+   ],
+   "radiated_shape_all": [
+    -5.3,
+    -5.3,
+    -6.1,
+    -8.3,
+    -19.7,
+    -26.2,
+    -36.7
+   ],
+   "closed_share": 0.227,
+   "overshoot": 1.57,
+   "opening": {
+    "period_s": 0.0015,
+    "shut_share": 0.2449,
+    "plateau": 0.0,
+    "overshoot": 1.8192,
+    "ring_hz": 2526.3158,
+    "rise_s": 0.0002,
+    "fall_s": 0.0001,
+    "cycles": 391.0
+   }
+  },
+  {
+   "note": "E5",
+   "variant": "pinch_ks1.6_visc_l2",
+   "vel": 0.6666666666666666,
+   "p_mouth_pa": 5263,
+   "gamma": 0.405,
+   "level_db": 25.1,
+   "words": [
+    "unpitched"
+   ],
+   "cents": 19.5,
+   "source_shape": [
+    -6.5,
+    -1.3,
+    -16.6,
+    -19.1,
+    -25.9,
+    -40.0,
+    -48.5
+   ],
+   "radiated_shape": [
+    -20.8,
+    -6.1,
+    -9.1,
+    -2.5,
+    -12.4,
+    -23.8,
+    -32.9
+   ],
+   "radiated_bands": [
+    -8.8,
+    -0.9,
+    -13.2,
+    -29.0
+   ],
+   "radiated_shape_all": [
+    -13.7,
+    -2.5,
+    -13.9,
+    -5.1,
+    -13.7,
+    -26.7,
+    -33.2
+   ],
+   "closed_share": 0.0,
+   "overshoot": 0.69,
+   "opening": null
+  },
+  {
+   "note": "E5",
+   "variant": "open_ks0.6_visc_l2",
+   "vel": 0.6666666666666666,
+   "p_mouth_pa": 5263,
+   "gamma": 0.405,
+   "level_db": 79.5,
+   "words": [
+    "note"
+   ],
+   "cents": 3.0,
+   "source_shape": [
+    -1.7,
+    -5.5,
+    -14.4,
+    -27.9,
+    -39.7,
+    -55.3,
+    -72.1
+   ],
+   "radiated_shape": [
+    -5.7,
+    -3.5,
+    -7.1,
+    -11.1,
+    -24.2,
+    -38.3,
+    -55.0
+   ],
+   "radiated_bands": [
+    -1.4,
+    -5.7,
+    -24.5,
+    -45.0
+   ],
+   "radiated_shape_all": [
+    -5.2,
+    -3.8,
+    -7.3,
+    -10.7,
+    -24.6,
+    -38.5,
+    -55.1
+   ],
+   "closed_share": 0.0,
+   "overshoot": 1.19,
+   "opening": null
+  }
+ ]
+}
