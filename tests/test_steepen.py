@@ -59,10 +59,10 @@ def test_a_tiny_nl_changes_nothing():
     from varimu.woodwind import trumpet_lab
 
     horn, net, ctl = _trumpet()
-    lin = lips.simulate(horn, ctl, trumpet_lab.LIP, net)["radiated"]
-    one = lips.simulate(horn, ctl, trumpet_lab.LIP, net, nl=1.0)["radiated"]
-    tiny = lips.simulate(horn, ctl, trumpet_lab.LIP, net, nl=1e-6)["radiated"]
-    tinier = lips.simulate(horn, ctl, trumpet_lab.LIP, net, nl=1e-8)["radiated"]
+    lin = lips.simulate(horn, ctl, trumpet_lab.LIP_2D, net)["radiated"]
+    one = lips.simulate(horn, ctl, trumpet_lab.LIP_2D, net, nl=1.0)["radiated"]
+    tiny = lips.simulate(horn, ctl, trumpet_lab.LIP_2D, net, nl=1e-6)["radiated"]
+    tinier = lips.simulate(horn, ctl, trumpet_lab.LIP_2D, net, nl=1e-8)["radiated"]
     effect = float(np.max(np.abs(one - lin)))
     d6 = float(np.max(np.abs(tiny - lin)))
     d8 = float(np.max(np.abs(tinier - lin)))

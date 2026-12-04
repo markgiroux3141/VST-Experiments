@@ -1,0 +1,19 @@
+device: trumpet (player GC, a professional orchestral trumpeter, standard Bb trumpet)
+curve: equivalent SPL at 1 m on axis (dB(A)) against the blowing pressure, per note
+document: "N. H. Fletcher and A. Tarnopolsky, Blowing pressure, power, and spectrum in trumpet playing, J. Acoust. Soc. Am. 105 (2), Pt. 1, 874-881"
+publisher: Acoustical Society of America
+date: 1999-02
+figure: "Fig. 1 (page 875)"
+scan_source: "cache/woodwind/sources/trumpet/fletcher_tarnopolsky_1999.pdf (sha256 b921065acd75e6882c8856112cd2695eb8855ae1352a1b03f51ed391c677f037)"
+digitized_with: "scripts/digitize_ft1999_fig1.py (pymupdf render at 400 dpi; markers read by eye, snapped to the dark pixels' centroid within 12 px)"
+digitized_by: Claude Opus 5.5
+digitized_on: 2026-12-03
+axis_calibration: "the frame's left edge = 1 kPa, the 10 kPa gridline (log axis); the frame's bottom = 60 dB(A), top = 120 (linear); the 2 / 3 / 5 / 20 / 30 kPa and 70-110 dB(A) lines fall within 2 px"
+estimated_error: "+-0.3 dB(A) and +-1.5 % in pressure per marker (snaps moved 0.2-3 px); overlapping markers (C4 / F3 at 3.3 kPa) read as two"
+covers: [fletcher_tarnopolsky_1999_fig1.csv]
+notes: >-
+  The note names are sounding pitch: Fig. 4 plots GC's same notes at ~175, 262, 350, 520, 700
+  and 1050 Hz (concert F3, C4, F4, C5, F5, C6). Each note was "played with increasing loudness
+  from pianissimo up to the fortissimo limit" (sec. I), so a curve's first and last points are
+  GC's pp and ff on that note. Anechoic chamber; levels "should not be compared between players
+  more closely than +-3 dB" (sec. I).

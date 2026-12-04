@@ -1,22 +1,26 @@
 {
  "base": {
-  "tongue_release_s": 0.004,
+  "tongue_release_s": 0.012,
   "tongue_close_s": 0.004,
-  "lead_s": 0.0,
+  "lead_s": 0.02,
   "breath_on_s": 0.02,
   "breath_lead_s": 0.02,
-  "onset_cents": 0.0,
+  "onset_cents": -30.0,
   "settle_s": 0.05,
-  "breath_release_s": 0.004,
+  "breath_release_s": 0.04,
   "sounding_share": 0.91,
-  "slur_s": 0.02,
+  "stop_s": 0.03,
+  "valve_margin_s": 0.002,
+  "slur_s": 0.065,
+  "slur_share": 0.33,
+  "slur_ease": 0.3,
   "legato_breath_s": 0.03,
-  "breath_wander": 0.0,
+  "breath_wander": 0.05,
   "wander_hz": 2.5,
   "breath_scatter": 0.0,
-  "swell_db": 0.0,
+  "swell_db": 0.8,
   "swell_min_s": 0.6,
-  "level_slope": 1.0
+  "tongue_depth": 1.0
  },
  "targets": {
   "wander_cents": "~4",
@@ -25,23 +29,23 @@
  "rows": [
   {
    "breath_wander": 0.0,
-   "wander_cents": 0.1,
-   "level_wander_db": 0.1
-  },
-  {
-   "breath_wander": 0.03,
-   "wander_cents": 1.2,
+   "wander_cents": 0.2,
    "level_wander_db": 0.2
   },
   {
+   "breath_wander": 0.03,
+   "wander_cents": 0.2,
+   "level_wander_db": 0.4
+  },
+  {
    "breath_wander": 0.06,
-   "wander_cents": 2.4,
-   "level_wander_db": 0.5
+   "wander_cents": 0.4,
+   "level_wander_db": 0.8
   },
   {
    "breath_wander": 0.1,
-   "wander_cents": 3.9,
-   "level_wander_db": 0.7
+   "wander_cents": 0.6,
+   "level_wander_db": 1.2
   }
  ]
 }

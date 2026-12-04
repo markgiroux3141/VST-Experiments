@@ -1,8 +1,8 @@
 """Brassiness: the trumpet's top against the breath, linear and nonlinear bore
 (docs/TRUMPET_PLAN.md, TP3), against Fletcher & Tarnopolsky 1999.
 
-Written C4, C5 and C6 held at breaths from threshold to ~20 kPa (the trumpet's lip, the player's
-lip tension per note from scripts/trumpet_phrases.py's table), with lips.simulate's ``nl`` 0 and
+Written C4, C5 and C6 held at breaths from threshold to ~20 kPa (the trumpet's lip at its tension
+per note, trumpet_tension.table), with lips.simulate's ``nl`` 0 and
 1. Per cell: the level at 1 m (dB SPL, and A-weighted), and F&T's Fig. 9 measure, the frequency
 above which every harmonic is more than 20 dB below the spectrum's peak.
 
@@ -19,10 +19,8 @@ On the trumpet's bell (the BEM's radiation, radiation.py) heard at F&T's point, 
 
 from __future__ import annotations
 
-import glob
 import json
 import math
-import re
 import sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -53,17 +51,11 @@ def fandt_khz(note: str, p_kpa: float) -> float:
 
 
 def ratio_table() -> dict[int, float]:
-    # the two_d lip's own tables (not another lip's, e.g. two_d_x15), the newest
-    paths = sorted(
-        (
-            q
-            for q in glob.glob(str(ROOT / "cache" / "woodwind" / "trumpet_phrases_two_d_*.json"))
-            if re.fullmatch(r"trumpet_phrases_two_d_[0-9a-f]{12}\.json", Path(q).name)
-        ),
-        key=lambda q: Path(q).stat().st_mtime,
-    )
-    d = json.loads(Path(paths[-1]).read_text(encoding="utf-8"))
-    return {int(k): v["ratio"] for k, v in d.items() if v["ratio"] is not None}
+    """The trumpet's lip tension per note (trumpet_tension.table: the door lip's, one for every
+    dynamic, since 2026-12-03)."""
+    from varimu.woodwind import trumpet_tension as tension
+
+    return {m: v["ratio"] for m, v in tension.table().items() if v.get("ratio") is not None}
 
 
 def a_weight_db(f: np.ndarray) -> np.ndarray:

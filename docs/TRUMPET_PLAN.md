@@ -565,6 +565,557 @@ Open: the endings (the lips' extinction), the onset's settling (the horn locks t
 the slurs' mechanism, the wander's compromise; then the interpretation (rules.interpret's timing,
 breaths and phrase dynamics on a score: URMP's MIDI scores need a reader, slurs from their PDFs).
 
+**Adopted (2026-12-03, fourth session; the user: "sounding pretty good").** `trumpet_phrases.py`
+plays only `trumpet_player` (the `brass.perform` and one-mode takes and their renders deleted); the
+per-note lip tension moved to `varimu/woodwind/trumpet_tension.py` (shared with the pieces and the
+bench; its cache key no longer includes a script, so editing a script doesn't re-run it); every take
+also as `_plate` (the EMT 140, 30 % wet, -20 LUFS like the dry: `common.finish`; the response was
+missing from this worktree's cache, so no plates had been written; the script now refuses to run
+without it). The re-rendered dry takes are the same as what the user heard on every measure
+(`check.json` identical to its precision: pitch 0.1 c, bands 0.1 dB, every habit; the lip-tension
+table identical) but not byte for byte: Iowa's sample crossfades, which run no model, changed bytes
+too, so it's the shared writer's or a library's last-bit rounding (the old files were overwritten
+before the difference could be measured; not pursued).
+
+#### Pieces: URMP's lyrical parts from their scores (2026-12-03, fourth session)
+
+`scripts/trumpet_pieces.py` -> `reports/woodwind/trumpet_pieces/` (README the listening guide).
+
+**The scores.** `varimu/performance/midi.py`, a standard MIDI file reader (no library installed).
+URMP's `Sco_*.mid` are **concert pitch**: the trumpet track's first notes equal the recordings'
+annotated pitches (Air G4 C5 Ab4 F4 Eb4 ..., Arioso D4 Eb4 F4 G4 C4 ..., the Arioso's track named
+"Trumpet in Bb" included), and the PDFs are C scores. They are a notation program's **playback
+export**: onsets on the grid, lengths humanized (legato overlaps of 4-86 ticks of 960, other notes
+short by 15-97), velocities varied with no dynamics in the print, and the written-out trills (Jesu
+bar 59's 32nd triplets, the Arioso's bar 12) played accelerating and slowing. The reader takes
+written lengths from the onsets (a gap under 1/8 of a quarter is no rest; before a rest the end is
+rounded up to that grid), drops the velocities, keeps the trills' timing. **The printed scores have
+no slurs**: every curve in the three PDFs (109) joins two noteheads at the same height (ties, which
+the MIDI merges). So every note is tongued as written, except the written-out trills
+(`rules.written_trills`: six or more notes under 0.2 q alternating between two pitches, slurred
+after the first, as `interpret` plays a marked trill; `trill_note` added to `analysis.ORNAMENTS`).
+`rules.interpret`: a breath in a written rest now takes only the time the rest doesn't give it (it
+added `breath_s` on top; BWV 1013's played movements have no rests, so no flute render moves).
+The trumpet's lyrical habits `trumpet_player.LYRICAL`: detached notes sound 0.97 of their spacing
+(URMP lyrical; on the annotations the held-out lyrical parts, Nocturne, Pavane, Chorale 1-2, and
+the three test parts both 0.98, articulated 0.93).
+
+**URMP's players, measured against the score** (`align` + `analysis`, all notes found):
+
+| | Air | Jesu | Arioso |
+|---|---|---|---|
+| s per quarter | 0.875 | 0.865 | 0.763 |
+| tempo arch (phrase end re middle) | 3.8 % | 6.5 % | 7.8 % |
+| final ritard | 3.2 % | -0.6 % | 8.4 % |
+| breaths (gaps > 0.1 s) / time each takes | 41 / 0.05 s | 94 / 0.03 s | 55 / 0.11 s |
+| playing between breaths | 5.5 s | 5.3 s | 4.1 s |
+| level contour / per note (rms) | 1.2 / 1.4 dB | 1.7 / 1.9 dB | 1.1 / 1.7 dB |
+
+The interpretation uses the flute's styles at these tempos (`style_for` -> the slow anchor, Goff's
+Sarabande: arch 0.28, final ritard 1.0, breath 0.64 s, phrases 8.2 s; the Arioso interpolated a
+little toward the fast one). URMP's players played to a guide: their breaths take almost no time.
+
+**Predictions, written before rendering** (the model measured as the recordings are):
+- tempo arch 12-18 % (the Sarabande's rules measured 15 %) against URMP's 4-8 %; final ritard
+  15-20 % against -1 to 8 %: **too much rubato** for these players;
+- breaths: 21-35, each taking 0.5-0.6 s against URMP's 0.03-0.11 s; playing between them 6-8 s
+  against 4-5.5 s; the Air ~25 s longer than URMP's;
+- the level: an arch of 2-3 dB (URMP -1.5 to +0.6), contour 1.5-2 dB (URMP 1.1-1.7);
+- articulation: attacks 6-9 ms (URMP 16-17 ms, its hall), endings ~20 ms (URMP 41-64 ms), every
+  transition "detached" or "start" (> 70 %; URMP lyrical 41 % detached, 36 % legato-tongued): the
+  model's tongue seals fully between notes where URMP's players often keep the air going;
+- pitch: the notes' spread (robust sd) ~15 c against URMP's ~10; no vibrato (URMP's analysis flags
+  2.8-5.5 c of movement on long notes, mostly wander);
+- the written trills: URMP's player slurs them (or blurs them: the hall).
+
+**Measured** (seed 1; `reports/woodwind/trumpet_pieces/<piece>.json`, the README's table; 18 min
+for the three on 6 workers, each piece ~1.4x slower than real time):
+
+| model / URMP | Air | Jesu | Arioso |
+|---|---|---|---|
+| tempo arch | 4.9 / 3.8 % | 8.8 / 6.5 % | 3.2 / 7.8 % |
+| final ritard | 28.7 / 3.2 % | 12.5 / -0.6 % | 14.9 / 8.4 % |
+| breaths, time each | 36, 0.65 s / 41, 0.05 s | 24, 0.70 / 94, 0.03 | 54, 0.28 / 55, 0.11 |
+| level contour, per note (rms) | 0.45, 2.1 / 1.2, 1.4 dB | 0.62, 1.9 / 1.7, 1.9 | 0.49, 1.8 / 1.1, 1.7 |
+| attack, ending | 6, 26 / 17, 42 ms | 7, 24 / 16, 49 | 6, 25 / 17, 64 |
+| detached / legato-tongued | 25 / 59 % vs 39 / 45 % | 47 / 40 vs 77 / 10 | 16 / 56 vs 25 / 46 |
+| intonation spread | 18.5 / 9.7 c | 11.8 / 9.3 | 16.9 / 8.7 |
+
+Against the predictions: **right** on the final ritard (too much: 12-29 % against -1 to 8 %), the
+breaths' time (0.28-0.70 s against 0.03-0.11; the Air 27 s longer), the attacks, the endings and the
+wider intonation. **Wrong** on the tempo arch (3-9 %, as URMP's 4-8 %, not 12-18: measured over the
+analysis's gap-delimited phrases it comes out small, as the flute's whole Sarabande did against
+Goff), on the level contour (flatter than URMP's: 0.5-0.6 dB against 1.1-1.7; the rules' 3.2 dB arch
+over 8 s phrases spreads thin, while URMP's players shape smaller groups), and on the transitions:
+not mostly detached but **mostly legato-tongued** (the lyrical 0.97 share keeps the dip under 15 dB),
+which is URMP's Air and Arioso; in Jesu URMP's player separates the quarters (77 % detached).
+The written trills: URMP's player plays them slurred or legato-tongued at ~80 ms a note (Jesu 16
+notes, the Arioso 7 then the held note, where 15 are written), as the model does.
+
+**The intonation is the lip-tension table's, not the horn's**: within a pitch the render's notes
+spread ~4 c, but each pitch's offset follows the table's (r 0.86-0.95): the table accepts any ratio
+within +-20 c and picks the best tone, so Bb3 / C4 sit ~20 c flat, Ab4 / Bb4 ~20 c sharp, D5 / E5
+~25 c sharp, every time. A trumpeter lips each note into tune.
+
+**Options (the user's):**
+1. **The table chooses by pitch** (within ~5 c on a finer ratio grid, then tone): cheap (~1 min, the
+   pieces 18 min), but it re-renders the phrases the user approved (the same notes, retuned).
+2. **A trumpeter's phrasing** in place of the flute's: the rules' amounts measured on URMP's held-out
+   lyrical parts (Pavane, Nocturne, Chorale) as a third anchor beside Goff's; it would take the
+   final ritard and the breaths' time toward URMP's (but those players followed a guide: a soloist
+   takes more time), and a smaller-scale dynamic shape.
+3. **Character from the score**: Jesu's separated quarters (a chorale melody over running triplets)
+   are the player's choice; the rules can't see it. A per-piece articulation (the sounding share) is
+   one number, measured on URMP's Jesu would be fitting the test.
+4. The known faults stay (endings ~25 ms, onsets locked at once: the lip model's; TP5).
+
+**The user's listening (2026-12-03): "very brassy compared to the reference", transitions "very
+loud and almost snappy".** URMP's recording set-up (Li et al. 2018, Sec. III-D, Fig. 4; the paper,
+not the dataset's doc): a treated 9 x 6 ft booth ("anechoic sound booth"), an AT2020 cardioid ~4 ft
+in front of the player on the bell's line, students and ensemble players (the Hatch Hall photos are
+the videos' backdrop: "recorded in a hall" above and in TP5's table is wrong; the ~70 ms "room
+decay" there is the booth's and the players'). Predicted: the room and mic at most ~3 dB.
+`scripts/trumpet_pieces_tone.py` -> `reports/woodwind/trumpet_pieces/tone.json`:
+
+| held notes, the shared pitches | 4-8 kHz re total | 8-16 kHz | h6 / h8 / h10 | nearest Iowa (h1-h10 rms) |
+|---|---|---|---|---|
+| model, Air / Jesu / Arioso | -28 / -24 / -30 dB | -48 / -47 / -48 | -10 / -17 / -23 | mf / ff, 5-7 dB |
+| URMP | -54 / -52 / -48 | -66 / -64 / -60 | -15..-22 / -29..-34 / -44..-51 | pp, 7 dB (mf / ff 14-16) |
+| Iowa pp / mf / ff | -49 / -29 / -25 | -70 / -61 / -51 | | |
+
+- **Mostly the dynamic**: URMP's students play these lines at an Iowa-pp top; the model at mf. A
+  breath sweep on held notes (C4 F4 G4 Bb4 C5 at their table tensions, the steepening and bell):
+  4-8 kHz -29.6 / -29.7 / -26.5 / -35.4 / -40.9 dB at 2.5 / 1.7 / 2.0 / 1.4 / 1.2x the threshold
+  breath, all speaking, the pitch -9..-27 c sinking to -59..-88 c at 1.2x (predicted ~11 dB lower
+  at 1.4x and no speech under 1.3x: the drop is right, the speech wrong).
+- **The rest is the lips**: at 1.2x the model's top is still 7-13 dB over URMP / Iowa pp (h8 / h10
+  -25 / -40 against Iowa pp's -33 / -54), and the linear bore gives the same 4-8 kHz there (-38.9
+  dB): the soft notes' excess is the lip source's waveform, not the steepening (at mf the
+  steepening adds ~3 dB at 4-8 kHz, ~6 dB at h6).
+- **The snap** (per note joined to the one before; the onset re the note's held middle): the model
+  overshoots +1.1 to +2.1 dB with a 2-8 kHz flash +2.6 to +4.3 dB; URMP -1.2 to +0.2 / -0.1 to +1.8;
+  PHENICX's dry professionals +3.0 / -0.1 (they accent, but their attacks aren't brighter than the
+  note). On the phrases the flash is 1.0-1.4 dB with the linear bore and 2.9-3.5 dB with the
+  steepening on the same attacks: the attack's overshoot, steepened.
+
+**Options (the user's):** (a) play the lyrical pieces softer (p), with a lip-tension table per
+dynamic so the pitch holds (it falls 50-90 c), cheap, ~11 dB of the 20-25 dB; (b) the lips' soft-note
+waveform (7-13 dB too bright at 4-8 kHz; the closure, TP2 / TP3's 16-24 kHz item): model work, a
+candidate Fable handoff; (c) the attack without overshoot: the breath built behind the tongue
+(`breath_lead_s`) and the tongue's release measured on the bench for overshoot and flash (the
+bench only measured rise times), cheap.
+
+#### Soft playing (2026-12-03, fourth session; the user: softer renditions, attacks or a
+continuous breath for these legato pieces, and lip physics work if ours are sharper than real)
+
+**What makes the soft notes bright** (held notes, concert C4 F4 G4 Bb4 C5, the steepening and
+bell, measured at the cup and 5 ft):
+
+| breath (x 7 Pa/Hz x f) | the lips close | 4-8 kHz | h6 / h8 / h10 | pitch (table tension) |
+|---|---|---|---|---|
+| 1.0 | never (0.07-0.68 mm) | -47.9 dB | -35 / -48 / -60 | -150 to -194 c |
+| 1.2 | 4 % of the cycle | -40.9 | -17 / -25 / -40 | -59 to -88 c |
+| 2.5 | 5 % | -29.6 | -16 / -23 / -27 | -9 to -27 c |
+
+The top jumps (7 dB at 4-8 kHz, 15-20 dB at h8-h10) when the lips start to collide; without
+collision the model's top is URMP's / Iowa pp's (Bromage 2007: "The lips close, or almost close,
+once during each cycle in all but a few cases (some very quiet notes)"; area exponent ~1.8 at p
+against ~0.95 at ff). The linear bore gives the same 4-8 kHz at 1.2x (-38.9 dB): at soft breath the
+excess is the lips', not the steepening.
+
+**The lip channel's air, built (opt-in, not adopted).** `Lip.chan_inert_m` and `Lip.chan_viscous`
+(both engines, Rust within 1e-9: `tests/test_trumpet_lips.py`; off = the quasi-static jet bit for
+bit): the unsteady Bernoulli equation along the channel with the jet's velocity a state, dp = rho/2
+v|v| + rho l dv/dt + 12 mu d / h^2 v (Boutin et al. JASA 137, 2015: the channel's inertance
+negligible at a trombone note's fundamental, "larger at higher frequency", and in the closing half
+of the open phase the measured drop exceeds Bernoulli's; Hirschberg et al. 1990's Poiseuille term,
+as air.py's reed). Estimated first: at 4 kHz the inertance (l 2 mm) is 0.6-1.4x the Bernoulli
+resistance; viscosity 4 % of it over the open phase, 25-41 % near closure. Predicted -3 dB at 4 kHz,
+-7 at 8 kHz; measured: 4-8 kHz -1.7 / -2.7 / +1.4 dB at 1.2 / 1.6 / 2.5x, h10 -6 dB at soft;
+viscosity 8-16 kHz -6 dB at soft, little else. Real, small, not the cause: left off.
+
+**The pitch moves 5-10x too much with the dynamic.** Iowa's trumpet (the same player at pp / mf /
+ff, 32 notes, `reference.notes`): pp - mf +2.3 c (quartiles -2.8 / +4.6), ff - mf +10 c (+6 / +12)
+(predicted within 10-15 c). The model: 40-60 c from 1.2 to 2.5x at the table's tension, 100-150 c
+from its quiet non-closing regime. Fable's lip handoff named it (TRUMPET_LIP_FABLE.md section 6:
+"15-50 c flat of the horn's peak and rising 40-70 c over a crescendo"; players within ~20 c).
+**Newton's measured layout** (Newton, Campbell & Gilbert, JASA EL 123, 2008: on trombone the
+dominant outward-striking resonance at ~0.55 of the note, an inward one at ~1.27, human lips' Q
+1.4-1.6), tried with the existing parameters (`scripts/trumpet_lip_layout.py` ->
+`reports/woodwind/trumpet/lip_layout/`: the opening's resonance 1.0-1.3x the note, the swing's
+0.5-0.6x, Q 1.5 / 3): **all 24 layouts silent up to 2.5x** on C4 / G4 / C5 (predicted: pitch locked
+to the bore). In this two-dimensional lip the opening is driven through the swing's lever, and a
+swing mass-controlled at the note barely moves: the model can't take the measured layout without
+restructuring (open; the Fable handoff below).
+
+**The soft table** (`trumpet_tension.soft_table`; breath 1.3-1.75x x tension 0.975-1.0875, 1550
+cells of 1 s, 30 min, cached): per note the quietest cell in tune within 15 c whose lips close at
+most 1 % of the cycle. A player's soft playing: firmer lips, less air (the search over breath x
+tension first found it: at 1.4-1.6x with the tension at 1.05-1.075 every note of C4 / G4 / C5 was
+within 2-20 c and didn't close). Concert E3-F5 (written G#3-A5) have cells, all at the grid's top
+tension 1.0875 (the firmest that speaks), breath 1.3-1.75x, 5-15 dB quieter in the cup than mf,
+-14 to +6 c; written F#3 / G3 and A#5-C6 none (the pieces don't use them). `trumpet_pieces.py
+--dynamic soft`.
+
+**Attacks and joins** (`scripts/trumpet_attack_bench.py` -> `reports/woodwind/trumpet/attack_bench/`;
+the Ode, every note tongued; the joins' dip / overshoot / flash re the held note, the 4-8 kHz band,
+the pitch spread; `Habits.tongue_depth`, a legato tongue, added: 1 = the seal, as before, bit for
+bit):
+
+| | dip | overshoot | flash | 4-8 kHz | pitch sd |
+|---|---|---|---|---|---|
+| mf, sealed (the pieces so far) | -13.9 dB | +2.5 | +5.3 | -31.7 | 12.7 c |
+| mf, one breath (slurred) | -4.7 | +1.5 | +3.9 | -31.8 | 12.7 |
+| soft, sealed | -10.6 | -2.1 | +7.3 | -42.6 | 5.9 |
+| soft, one breath | -1.1 | +2.7 | +5.9 | -38.1 | 17.0 |
+| legato tongue 0.3-0.7, mf or soft; soft with the breath rising with the tongue | | | | | 53-65 c |
+
+URMP's lyrical players: dip -10 to -14, overshoot ~0, flash 0-2 dB. Soft is 11 dB darker and in
+better tune, with no overshoot; one breath takes the dips away. The legato tongue (and, at soft,
+the breath rising with the tongue) knocks notes onto other resonances: not usable as is. **The
+flash stays** (+6-7 dB at soft: the note's steady part is dark, its first cycles still collide).
+Real brass attacks are the other way round: the upper harmonics build up later than the low ones
+(Risset & Mathews, "Analysis of musical-instrument tones", Physics Today 22, 1969; the trumpet).
+
+**Renders** (`trumpet_pieces.py --dynamic soft [--articulation breath]` -> `<piece>_soft*.wav`,
+~18 min each set; `trumpet_pieces_tone.py --tag _soft[_breath]` -> `tone_soft*.json`):
+
+| Air / Jesu / Arioso | 4-8 kHz | overshoot | flash | join dip | pitch sd | attack |
+|---|---|---|---|---|---|---|
+| mf (first renders) | -28 / -24 / -30 dB | +1.8 / +1.1 / +2.1 | +3.6 / +2.6 / +4.3 | -16 / -20 / -15 | 18.5 / 11.8 / 16.9 c | 6 ms |
+| soft | -40 / -40 / -43 | -0.6 / -3.4 / -0.6 | +2.0 / +1.8 / +3.4 | -20 / -20 / -16 | 23.4 / 26.0 / 15.8 | 55-57 ms |
+| soft, one breath | -38 / -39 / -40 | -0.3 / -4.0 / -0.2 | +2.2 / +2.8 / +3.7 | -6 / -10 / -6 | 22.0 / 24.3 / 16.4 | (few attacks) |
+| URMP | -54 / -52 / -48 | 0.0 / -1.2 / +0.2 | +0.5 / -0.1 / +1.8 | -14 / -39 / -10 | 9.7 / 9.3 / 8.7 | 16 ms |
+
+Soft takes 11-15 dB off the top and the overshoot away; the flash halves toward URMP's. Still 8-12
+dB over URMP at 4-8 kHz, with h2-h5 now weaker than URMP's (the model's soft held notes h1-h5 0 /
+-5..-10 / -10..-13 / -15..-17 / -19..-22 dB, URMP -3..-6 / 0..-3 / -5..-7 / -7..-8 / -12..-16:
+centroid 1.8-2.1 against 2.4-2.8 harmonics). The intonation got worse in the pieces (16-26 c, the
+Ode alone 5.9): the interpretation's dynamics (a 3 dB phrase arch, 1 dB per note, on the breath)
+move the pitch through the lips' too-steep pitch-breath dependence; the phrase dynamics now come
+through (level contour 2.9-3.4 dB against mf's 0.5 and URMP's 1.1-1.7). All notes found by the
+alignment (0 lost).
+
+**The user (2026-12-03): "the actual tone of the trumpet is good in the soft examples, but it's
+horribly inconsistent. A lot of the time, the notes don't even sound, and when they do there's a
+breaking up fluttering sound."** Measured per note (each note's middle 60 %: its level re the
+piece's median note, the envelope's 4-40 Hz modulation, the share of 10 ms frames periodic and
+within 50 c; the same on URMP; `trumpet_tension._note_health`):
+
+| Air / Jesu / Arioso | silent (< -20 dB) | not periodic on its pitch | modulated > 1.5 dB | modulation median |
+|---|---|---|---|---|
+| URMP | 0 / 2 / 0 | 3 / 0 / 3 | 6 / 8 / 4 | 0.4-0.5 dB |
+| mf | 0 / 3 / 0 | 9 / 3 / 4 | **92 / 54 / 129** | 1.0-1.2 |
+| soft | **58 / 44 / 59** | **77 / 48 / 52** | 7 / 5 / 17 | 0.5-0.8 |
+| soft, one breath | 76 / 51 / 72 | 70 / 48 / 62 | 29 / 10 / 37 | 0.8-1.0 |
+
+40-50 % of the soft notes fail; the failing ones sit only slightly lower in the dynamic (median
++0.0..+0.6 dB against +0.3..+0.4): predicted to concentrate at phrase ends, only partly right. And
+**the mf renders flutter too** (a third of their notes modulated over 1.5 dB, URMP's 1-4 %): not
+heard as such so far. The mechanism, on G4 (concert, 1.7x, tension 1.05, three tongued notes from
+the player): the lips oscillate on two horn resonances at once, 392 Hz and ~460 Hz, beating at
+65-70 Hz with 45-50 % amplitude modulation (f0/2 -30..-36 dB, so not period doubling); the note
+2 dB softer locks to 392 Hz alone. The firmer lips' own resonance (1.05 x 392 = 411 Hz) sits
+between the two.
+
+**Played as the player plays them** (`trumpet_tension.soft_check`; per note tension 1.0-1.075 x
+breath 1.5-2.1x, three tongued notes the middle one 2 dB down; passing = all three periodic on
+pitch and steady (modulation <= 1 dB, URMP's q90), the last in tune within 15 c and its lips closed
+<= 2 % of the cycle): **no cell passed on any note, concert G3-F5** (368 cells, 19 min). On C4 and
+G4 in detail: firmer lips (1.05-1.075) go quasi-periodic or jump to the next resonance (+270 to
++375 c); 1.0-1.025 are steady and on pitch only where the lips collide (4-5 % of the cycle, mf's
+edge, 5-6 dB under mf); C4 modulates 1.2-2 dB in every cell, its mf cell too (2-3.3 dB). The lips'
+Q toward Newton's human 1.4-1.6 (C4 / G4, tension 0.95-1.075 x breath 1.3-2.2x; predicted: steady
+cells, some not colliding): Q 1.5 silent everywhere, Q 2 speaks in 15-16 of 24 cells and none
+steady, Q 3 G4 3 steady in-tune cells (all colliding), C4 none. So the lip model has no stable dark
+soft regime: its soft tone exists only at the edge of speaking. Not a parameter to tune; the
+lip-physics handoff (`docs/fable/HANDOFF_TRUMPET_SOFT_LIP.md`; its write-up to `TRUMPET_SOFT_LIP_FABLE.md`). `trumpet_tension.soft_table` stays
+the held-note table the `_soft` renders were made with (their reference, recomputed on demand).
+
+**Open, the lips (a Fable handoff proposed, `docs/fable/`):** (1) the pitch's 5-10x too strong
+dependence on the breath, so that soft notes need a different tension and a tension table per
+dynamic (real players hold pitch within ~10 c pp-ff); (2) Newton's measured resonance layout,
+which this lip can't play; (3) the attack's bright first cycles (Risset & Mathews: upper harmonics
+late); (4) the legato tongue's mode hops. The targets are measured: Iowa's pitch by dynamic, URMP /
+Iowa pp's soft top, the transitions' flash, F&T's thresholds.
+
+**Answered by Fable** (`docs/fable/TRUMPET_SOFT_LIP_FABLE.md`, the door lip; the user adopts it as
+it is). Its section 1.1 shows the 4-40 Hz modulation measure above is wrong both ways (2 ms frames
+are shorter than a period: a steady bright note reads 1.7 dB, the 67 Hz beat reads steady), so
+"the mf renders flutter too" and "C4 modulates in every cell" are not established; the beat at
+firm tensions is. `lip_soft.steadiness` (cycle by cycle) replaces it.
+
+#### Noisy joins (2026-12-03, fifth session; the user: "the note changes ... very noisy, almost
+clicky. In the reference audio they're almost inaudible")
+
+`scripts/trumpet_diag/join_noise.py` (`pieces`, `sim`, `probe [valves]`) ->
+`reports/woodwind/trumpet/join_noise/`. Per note change: the energy above 500 Hz that lies off the
+harmonics of both notes (STFT 20 ms / 2 ms hop, +-3 % masks), its peak from -40 to +60 ms re the
+level of the held note after it (150-450 ms in); and the 8-16 kHz band's peak re the held note's
+own 8-16 kHz. Predicted before measuring: the tongue's closure (the mouth pressure cut in 4 ms, the
+lips left open as a conductance to a zero-pressure mouth), a click from the flow's reversal. Wrong.
+
+| | joins | off-harmonic peak re note | 8-16 kHz burst over the note's own |
+|---|---|---|---|
+| URMP Air excerpt / Arioso excerpt | 17 / 31 | -31.6 / -33.2 dB | +1.6 / +1.4 dB |
+| door soft / door mf (Air, Fable's) | 15 / 15 | -18.0 / -16.9 | +13.5 / +20.6 |
+| today's lip mf, Air / Arioso | 15 / 30 | -18.6 / -15.6 | +10.7 / +7.7 |
+
+The joins carry ~15 dB more energy between the harmonics than URMP's, and high-frequency bursts the
+players don't have; the door doesn't change it. Not noise in the stochastic sense (the model has no
+breath noise): the instrument plays two things at once for 20-40 ms. A tongued join traced on the
+door (concert F4 -> G4, valves 1+2, soft, the cup and lips at 96 kHz): the valves start 32 ms
+before the onset with the old note blown at full breath, valve 1 then valve 2 (through valve 1
+alone) over ~16 ms; the tongue then cuts the mouth pressure for only ~12 ms (sounding 0.97 of a
+0.6 s spacing), during which the horn still rings at 40-70 % of its level (its ring-down is ~30
+ms); the lips restart into that ringing, on the new valves.
+
+Two-note lines on the door (F4 <-> G4 with a valve change, F4 <-> Bb4 without; soft 1.5x / mf
+2.5x; off-harmonic peak re note, median of three joins):
+
+| variant | valve soft | valve mf | partial mf |
+|---|---|---|---|
+| tongued (LYRICAL) | -17.9 | -16.3 | -14.3 |
+| the tongue never closes (the breath alone) | -18.6 | -15.6 | -12.0 |
+| slurred | -22.2 | -21.0 | -23.0 |
+| legato tongue (depth 0.5) | -18.3 | -16.1 | -7.4 |
+| lips start on pitch (onset_cents 0) | -21.3 | -14.7 | -11.8 |
+| a gentler attack (release 25 ms, breath with it) | -22.2 | -21.2 | -16.7 |
+| linear bore (nl 0) | -18.4 | -19.9 | -15.0 (8-16 kHz 6 dB lower) |
+| valves together in 5 ms, inside the tongue's seal | -21.1 | -17.4 | -14.3 |
+| ... slurred (a 5 ms valve under a blown lip) | -17.9 | -18.4 | |
+| a longer gap (sounding 0.90) | **-27.0** | **-24.8** | -17.5 |
+| both | -24.0 | **-27.1** | -17.5 |
+
+- The tongue isn't the cause (never closing it changes nothing): it is too short to stop anything.
+- What helps most is letting the old note die before the new one starts (a gap 3x longer: 7-9 dB,
+  most of the way to URMP's -32) and the valves moving inside that silence. URMP's players sound
+  0.97-0.98 of their spacing and still join cleanly, so real players do this within a short gap:
+  their joins dip 10-14 dB (the door's 6, Fable 5.4).
+- A slow, staggered valve under a blown note is a half-valve smear; a sudden one under a blown note
+  (slurred, 5 ms) is a click. Valve timing is provisional (`brass.VALVE_*`, from flute keys).
+- The bore's steepening makes the bursts' top (6 dB of the 8-16 kHz at mf); a gentler attack takes
+  2-5 dB off.
+- Even the lip slur without valves (-23) is 9 dB over URMP: the glide's own transient, open.
+
+So the clicks are mostly the player's coordination (valves vs tongue vs breath, the gap's length
+against the horn's ring-down), partly the attack's speed (6 ms, URMP's 16), and the steepening on
+top. It belongs to the adopting session's player retune (Fable's section 7, step 3), with this
+measure as a check beside the dip / overshoot / flash. Sources wanted: measured valve stroke times
+and valve-tongue coordination in trumpet playing.
+
+#### The door lip adopted (2026-12-03, sixth session; Fable's section 7 from step 3)
+
+The user, of Fable's soft Air: "we can go ahead and adopt door fully", as it is. Done in this order
+(each value's source in its comment; `scripts/trumpet_door_fit.py`, results in
+`reports/woodwind/trumpet/door_fit/`):
+
+1. **The lip frozen**: `trumpet_lab.LIP` is the door (field for field `lip_soft.DOOR`, which is now
+   an alias, as `lip_soft.GEO` is of `trumpet_lab.GEO`); the two-dimensional lip is kept as the
+   record `trumpet_lab.LIP_2D` on `GEO_2D` (Fable's comparisons, the engine tests' fixture; nothing
+   plays it).
+2. **The breath's mapping** (before the slide and the table, because the table must hold at the
+   breaths the player uses): F&T's Fig. 1 digitized (`scripts/digitize_ft1999_fig1.py` ->
+   `data/datasheets/fletcher_tarnopolsky_1999_fig1.csv`, provenance beside it; the names are
+   sounding pitch, their Fig. 4 has the same notes at 175-1050 Hz). Each of GC's notes was played
+   "from pianissimo up to the fortissimo limit", so velocity 0 / 1 is his first / last point on a
+   note, the level between even in dB (below: equal steps of log pressure were tried first),
+   interpolated across his notes in log f; the door's breath for that level is read off its own
+   measured level against breath at F&T's point (1 m on axis, dB(A), the steepening on, every
+   note at its tension: `level`). `trumpet_lab.breath_pa(midi, vel, db)`; a phrase's dynamic and
+   a swell are dB through it (`Habits.level_slope` is gone); `trumpet_lab.dynamic_of` is its
+   inverse for studies that give the breath directly. `trumpet_lab.DYNAMICS` names the marks
+   (below). `brass.BREATH_OVER` stays the tuba's.
+3. **The slide** on the open notes' played pitch at the middle of their steady tension windows
+   (`trumpet.tune_slide`'s criterion: the lips centred in their slots), at the map's pp / mf / ff.
+4. **The tension table** (`lip_soft.table`'s rule, 0.025 steps then a fine pass at 0.00625 to the
+   coarse neighbours, kept inside a steady run), at each note's pp / mf / ff breath, frozen with
+   the slide and the map in `config/woodwind/trumpet.json` (`trumpet_door_fit.py write
+   [--check]`); `trumpet_tension.table()` reads it. The old mf table, `soft_table` and
+   `soft_check` are gone.
+5. **The steadiness measure**: `trumpet_tension.note_health` (level, on-pitch share,
+   `lip_soft.steadiness` with the cycles cut on the sound itself) in place of `_note_health`'s
+   4-40 Hz envelope.
+6. **The player**: the joins (below).
+
+**The joins, predicted before measuring** (`scripts/trumpet_join_bench.py`: two-note lines,
+valve / partial / three-valve changes, tongued and slurred, p and mf, against URMP's lyrical parts
+measured the same way). No published trumpet measurement of piston stroke times, finger
+asynchrony or valve-tongue timing was found (a search of JASA, Vienna Talk, ISMA, NIME, theses:
+the valve-sensing trumpets publish no player data; the synthesis papers set valve paths by hand),
+so `brass.VALVE_*` stays provisional. What was found: the tongue's contact in portato lasts
+25.5 ms (SD 4.1), independent of tempo (Hofmann & Goebl 2014, alto saxophone, sensor reed:
+https://www.frontiersin.org/articles/10.3389/fpsyg.2014.00690/full); a horn's valve slur has a
+~15 ms noise band between the notes (Widholm, Forum Acusticum 2005); one trumpeter's lips keep
+oscillating after the tone's end (Hruška et al., Vienna Talk 2015). The horn rings down with an
+amplitude time constant Q / (pi f), ~30 ms at 400 Hz for its Q of 36-38 (Fable 2.2).
+
+- A seal of 25 ms before the tongue opens (the saxophone's contact), the pistons moving inside it
+  and arriving 2 ms before it opens: the off-harmonic peak at the joins from about -17 dB (the door,
+  today's player) to about -25, between join_noise's "together" (-21 / -17) and its longer gap
+  (-27 / -25); the dip from -6 / -7 to about -10 dB (the ring decays ~9 dB in 25-30 ms); the
+  pitched share stays at or over 0.96 (the ringing horn is still periodic, which is how URMP's
+  joins dip 10-14 dB while sounding 0.97 of the spacing).
+- A 40 ms seal: about -28 dB and a -13 dB dip (URMP's), the pitched share about 0.95.
+- A slower tongue release (8 -> 16 ms): the rise toward URMP's 15 ms, the flash ~1 dB lower,
+  the off-harmonic peak 1-3 dB lower (join_noise's gentler attack: 2-5 dB).
+- Slurred valve changes don't move with any of these (the pistons can only move under the blown
+  note): they stay near -21 dB.
+- The new mapping puts mf at a higher breath on the low notes (Fable 5.6: the door is a dynamic
+  soft per breath), so mf's 8-16 kHz bursts grow by a few dB with the steepening.
+
+**What the fits found** (`reports/woodwind/trumpet/door_fit/`; `level.json`, `map.json`,
+`slide.json`, `table.json`; the first passes kept as `*_first.json`):
+
+- **Level against breath** (`level`, 31 notes x 0.8-8 x 7 Pa/Hz x f, the steepening on): the
+  door is 5-13 dB(A) under GC at the same pressure (most on the low notes, whose energy sits in a
+  fundamental the A curve discounts), and keeps growing past his saturation: 117-122 dB(A) at
+  25 kPa where GC tops out at 112. The lowest five notes jump to the regime above over ~5x.
+- **The map changed once.** Equal steps of log pressure along GC's curves put mf 18-24 dB over
+  pp (his curves rise steeply above threshold: concert C5 81 / 91 / 97 / 104.7 / 108 dB(A) at
+  pp / p / mp / mf / ff). Iowa's trumpeter plays mf 8.7 dB over pp (median of 32 notes, q25-q75
+  7.9-10.0; Iowa's ff files are levelled at mf, +0.3 dB, so they place nothing above mf). So the
+  velocity is even in level between GC's pp and ff (a keyboard's dB law) and mf is 0.35 of his
+  ~25 dB range: `DYNAMICS` pp 0, p 0.15, mp 0.25, mf 0.35, f 0.65, ff 1.0 (mf from Iowa; the rest
+  provisional). The door's breath: pp 0.9-1.4x, **mf 1.35-1.9x (2.2-2.4x on the six lowest
+  notes)**, ff 3.2-5x. The one measured trumpeter's mouth pressures agree: Fréour, Caussé &
+  Cossette (CFA 2010, subject 2) blew mf at 1.6x on Bb3 and 1.2x on Bb5 (2.63 / 7.75 kPa), which
+  the door, quieter per pascal, needs a little more breath to match. **So by level Fable's "mf"
+  (2.5x) was nearer a forte, and the new mf sounds darker than Fable's mf takes.**
+- The map never asks for a breath under the door's softest steady cell or over its loudest
+  (under ~1.0x the top notes double their period, Fable's soft edge; over ~4-5x the low notes
+  jump): the door's pp on A5-C6 is 1.0-1.4x, 0-4 dB over GC's pp; G#4, A5-C6 stop at 2-3.2x, so
+  A#5 / B5's ff is ~100 dB(A) against GC's 112.
+- **The slide**: the open notes at the middle of their steady windows played 8.8 c flat at
+  Fable's -3.9 mm (on the steepened bore; the linear bore reads 3-10 c sharper at mf); the secant
+  converged at **-9.18 mm** (mean +0.8 c), `trumpet_lab.SLIDE_DOOR_M`.
+- **The table**: steady at pp, mf and ff at one tension and closest to pitch at mf gave 26 notes
+  within 2 c but left G#5-C6 without a cell (pp's period doubling) and G3 / G#3 / C#4 / G#4 10-18 c
+  off. With the map's pp clamped, the grid down to 0.95, and ff preferred (15 c of cost) instead
+  of required: **31 of 31 notes, mf 4.2 c rms (Fable's 0.025 grid: 8.7), worst +12.6 (B5)**. G3 is
+  set by hand to the cell that keeps its ff (1.175: -17 c at mf; in tune at 1.24 it can't play
+  louder than mf, the regime above takes over at 2.5x): `table.json`'s `chosen`. A#5 / B5 are
+  insecure (their neighbours aren't steady) and have no steady ff.
+
+**The joins, measured** (`scripts/trumpet_join_bench.py`, `reports/woodwind/trumpet/join_bench/
+summary.json`; the F4 <-> G4 valve change and the F4 <-> Bb4 partial, tongued, p and mf averaged;
+the C4 <-> D4 three-valve pair reads -57 dB because at those pitches the two notes' harmonic masks
+cover nearly everything above 500 Hz, so it is left out):
+
+| variant (LYRICAL +) | valve: off-harmonic / burst / dip | partial: off-harmonic / burst / dip |
+|---|---|---|
+| before (a ~4 ms seal, the pistons under the blown note) | -18.5 / +4.8 / -11.6 | -17.4 / +7.1 / -9.0 |
+| a 25 ms seal | -21.9 / +7.2 / -19.4 | -24.3 / +6.7 / -19.1 |
+| 25 ms, the pistons inside it | -20.2 / +6.7 / -20.5 | -24.3 / +6.7 / -19.1 |
+| 40 ms, the pistons inside | -26.8 / +0.8 / -27.1 | -22.9 / +0.8 / -26.2 |
+| 40 ms inside, release 25 ms | -26.7 / +0.9 / -33.1 | -29.9 / -0.2 / -37.1 |
+| 8-16 ms seals inside, release 16-25 ms | -14.4 to -16.1 / +5-7 / -19 to -24 | -18.5 to -22.1 / +6-7 / -18 to -25 |
+| **30 ms inside, release 12 ms (adopted)** | **-26.1 / +3.0 / -24.0** | **-25.1 / +1.6 / -24.5** |
+| 35 ms inside, release 12 ms | -29.2 / +0.7 / -29.6 | -24.9 / +0.5 / -27.6 |
+| URMP's lyrical parts (whole parts, a treated booth) | -30 to -32 / +1.4 to +2.1 / -10 to -14 | |
+| PHENICX-Anechoic's professionals (dry, 8 parts, 347 joins) | -21.6 / +7.5 / -26.3 | |
+
+- The prediction for the off-harmonic peak held (-24 at 25 ms, about -27 at 40); for the dip it
+  was wrong: the silence the ear hears is the seal plus the new note's own build-up (15-20 ms
+  before it is audible), so the dip is -19 to -33 dB, not -10 to -13. Short seals don't help:
+  with 8-16 ms the pistons can't fit inside, and the valve change is noisier than before.
+- **Dry players' joins dip -26 dB and carry +7.5 dB bursts**: URMP's near-inaudible joins are
+  the booth and microphone filling the gaps (and the lyrical style; PHENICX's parts are
+  orchestral, articulated). The dry render is held to the dry players' dip, and is heard as URMP
+  was in a room (the `_plate` takes). The adopted coordination: off-harmonic 7-8 dB under before
+  and 4 dB under the dry players, bursts +2-3 dB, dip -24, flash ~0 (URMP 0-2), the rise 11-14 ms
+  (URMP 15, PHENICX 10), the attack's -20 dB point on the written onset (0 ms; `lead_s` 0.02
+  unchanged).
+- Slurred valve changes stay at -20 dB off-harmonic and +5 dB bursts in every variant (the
+  pistons move under the blown note), as predicted: Widholm measured a ~15 ms noise band in a
+  horn's valve slur, so some of it is real. Lip slurs without valves: -30 dB.
+- The pitched share of the spacing (the old note on its pitch, 10 ms frames): 0.93-0.96 in every
+  variant (URMP by the same pitch tracker 0.87-0.93, by its annotations 0.94-0.98; PHENICX 0.70).
+
+**The player's other habits on the door** (`scripts/trumpet_player_bench.py`; the old values
+were set on the two-dimensional lip):
+
+- The attack: `tongue_release_s` 0.008 -> 0.012 (the joins above; onset error 0 ms, rise 11.4).
+- `stop_s` 0.030, `valve_margin_s` 0.002 (new: the joins above).
+- The onset's scoop and settling: gone on the door (-30 c of lip offset leaves the pitch within
+  1 c: the horn locks it at once), as before; kept, it costs nothing.
+- The ending: 32-36 ms for any taper (players 40-45: the lips stop at threshold), as before.
+- Intonation: the door's pitch follows the lips' tension, not the breath (the breath's 5 %
+  wander moves it 0.2-0.6 c, players ~4; the spread note to note 3.5 c, players 10-12). New
+  habits on the tension: `lip_scatter_cents` 50 (a normal draw per note; 20 / 40 / 70 c gave a
+  spread of 4.3 / 7.3 / 9.5 c, held under the players' so each note stays well inside its
+  steady window of about +-0.0125 in ratio) and `lip_wander_cents` 30 (20 / 40 c: 2.9 / 5.6 c of
+  wander). The Ode: 6-7 c spread over three seeds, 30 of 30 notes clean in each.
+- **An upward lip slur's overshoot** (`slur_overshoot_cents` 60, `slur_settle_s` 0.04, new): the
+  open-horn slur E5 -> G5 at mf hung 75 c over E5 for the whole note with the lips moved straight
+  to G5's tension; 30 c still hung, 60 and 100 land at p, mf and f. Provisional (model knowledge:
+  a player lips up past the note; no measurement found).
+
+**Fable's "not run" checks** (`scripts/trumpet_door_checks.py`, `reports/woodwind/trumpet/
+door_checks/`; on pitch = 80 % of 10 ms frames within 50 c, steady = cycle sd under URMP's q90):
+
+- Lip slurs across partials (written C4-G4-C5-E5-G5 and back, 0.35 s): every note on pitch at p /
+  mf / f with the overshoot; **the ascending notes F4 / Bb4 / D5 / F5 read unsteady (cycle sd 1-2
+  dB) where the same notes descending are steady (0.2-0.6)**: open (whether it is a beat between
+  partials or the slur still settling in a 0.21 s middle).
+- Valve slurs through half-valve (written C5 down chromatically to F#4 and back, 0.3 s): 13 of 13
+  on pitch at every dynamic, 0-2 unsteady (cycle sd 0.7-0.9 dB).
+- The legato tongue (depth 0.5) on the same line: clean at p / mf, one F4 lost at f.
+- Three seeds of the Ode at mf: 30 / 30 / 30 notes clean.
+- Breaths above 3.2x (the level step): most notes steady to 5-8x; G#4 and A5-C6 to 2-3.2x.
+- The steadiness measure on real players: URMP's notes of 0.25 s or more read a cycle sd median of
+  0.18-0.27 dB, q90 0.67 / 0.71 dB on Jesu / Arioso (1.9 on the Air's trills), alternate cycles
+  q90 0.05-0.10 (`scripts/trumpet_steadiness.py`). Fable's 0.25 dB line, right for a dry
+  simulated held note, fails half of URMP's notes; a played note's line is URMP's q90, 0.7 dB
+  (`trumpet_tension.STEADY_SD_DB`); the table keeps 0.25 (`lip_soft.STEADY_SD_DB`).
+- F&T's Fig. 9 (`scripts/trumpet_brassiness.py`, the steepening on): the 20 dB bandwidth grows
+  with the breath, slower than F&T's at mid pressures (C4 at 4.1 kPa 2.3 kHz against their ~6.6;
+  C5 at 7.5 kPa 4.7 against ~7.3) and reaches theirs at the loudest (C4 10.6 kPa, C5 15.6 kPa:
+  19-20 kHz). Fig. 9 and Iowa's own notes disagree 3-4x (TP6): left as it is.
+
+**The renders** (2026-12-04; `reports/woodwind/trumpet_pieces/README.md`,
+`reports/woodwind/trumpet_phrases/README.md` the listening guides):
+
+- The pieces at mf and soft (p), whole parts against URMP's: joins between the harmonics -25 to
+  -30 dB (the two-dimensional lip's mf renders: -16 to -19; URMP -30 to -32), bursts +3 to +6
+  (were +8 to +21; URMP +1.4-2.1), dips -21 to -23 (URMP -10 to -14 in its booth; PHENICX dry
+  -26), flash 0.1-0.8; 0 notes lost and 99.5-100 % steady at both dynamics (the old soft takes
+  lost 40-50 %); attacks 12-14 ms (URMP 16-17); endings 32-38 ms (URMP 42-64); intonation 7-10 c
+  (URMP 9-10), wander 2-3 c (3-5). Tone: mf nearest Iowa mf (8.8-9.9 dB), soft nearest Iowa pp
+  (10.2-10.9; URMP's own player: pp, 6.6-7.6); soft's 4-8 kHz -45 dB re the whole (URMP -48 to
+  -54); the fundamental as strong as h2 (URMP's 3-6 dB under): the door's, Fable 5.5.
+- The phrases: the Ode 30 / 30 in tune (6.8 c rms), the bugle 21 / 21 at mf and at f; the study
+  57 / 64: its fast lip trill (written C5 / E5 at 12.5 notes a second) misses the upper note by
+  74-135 c, and one lip slur up arrives ~90 ms late (open: the upward lip slurs).
+- Files of the old lip not re-rendered (`trumpet_phrases/*_two_d_*`, `trumpet_pieces/
+  *_soft_breath*`) are marked in the READMEs for deletion (the session couldn't delete them).
+
+**The wider, freer door, an option for the user** (Fable's step 2, no longer a gate; not
+adopted): `$VARIMU_TRUMPET=wide` (`trumpet_lab.VARIANTS`: smooth_m 0.75 mm, swing_open 1.0) gives
+its lip, slide, `config/woodwind/trumpet_wide.json` and output folders (`door_fit_wide/`,
+`join_bench_wide/`, `reports/woodwind/trumpet/wide_door/`, README the listening guide). The same
+fits: its breath mf 1.0-1.65x / ff 2.7-4.2x (louder per pascal, as Fable found), the pp at the
+grid's softest breath (0.8x) on most notes, steady to 112-122 dB(A) on every note; the slide's
+secant bounced on the windows' grid (-9.18 mm -1.7 c, -11.18 +3.1, -9.89 +2.3, -6.06 -6.4) and the
+best measured, the adopted door's -9.18 mm, was kept; the table 31 / 31, mf 2.2 c rms, every ff
+steady. The pieces on it: h1 about 1 dB under h2 (the adopted door's level with it; URMP's 3-6
+under), nearest Iowa mf at mf (6.9-7.9 dB against 8.8-9.9), brighter (4-8 kHz -36 / -41.5 dB at mf
+/ soft against -42 / -45; URMP -48 to -54), joins 1-4 dB noisier, 0 notes lost. The user's call.
+
+**The wider door adopted (2026-12-04; the user: "this sounds much better, and I like wide door a
+lot, we can probably adopt this")**: `trumpet_lab.LIP` is it (`replace(LIP_DOOR, smooth_m=0.75e-3,
+swing_open=1.0)`), the door kept as the record `LIP_DOOR` (`lip_soft.DOOR`); its fits are the
+trumpet's (`reports/woodwind/trumpet/door_fit/`, the door's in `door_fit_door/`; the config written
+from them is byte for byte the variant's) and the slide unchanged; `VARIANTS` is empty. The pieces'
+renders are its (copied from `wide_door/`). The joins re-checked on it (`join_bench/`, the door's
+bench in `join_bench_door/`): the adopted coordination (30 ms stop, the pistons inside, 12 ms
+release) gives valve -25.1 / +7.0 / -25.9 and partial -22.6 / +3.6 / -24.2 (off-harmonic / burst /
+dip); a 35 ms stop -23.9 / +3.5 / -28.1 and -20.9 / 0.0 / -25.4; 40 ms with a 16 ms release -27.5 /
++2.1 / -31.2 and -18.4 / +2.1 / -29.8: longer stops trade noise against bursts within the bench's
+2-3 dB scatter, so the player is kept. Open (beside the above): the thresholds (1.6-1.9 Pa/Hz
+against F&T's 4-8: the wide lip speaks too easily at the bottom of the range), the top 6-12 dB
+brighter than URMP's booth recording at mf.
+
 ### If stuck
 
 A Fable 5.2 handoff in `docs/fable/` (the flute's pattern): the faults measured, what was tried,

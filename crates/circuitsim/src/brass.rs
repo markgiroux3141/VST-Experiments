@@ -45,7 +45,21 @@ pub struct Lip {
     pub chan_closed: f64,
     #[serde(default)]
     pub swing_sweep_m: f64,
+    // The air in the lip channel (lips.py's Lip: both 0, the quasi-static jet bit for bit).
+    #[serde(default)]
+    pub chan_inert_m: f64,
+    #[serde(default)]
+    pub chan_viscous: f64,
+    // The swing opens the aperture, a = h + swing_open (x - x_rest) (0: the opening alone, bit
+    // for bit), and the share kept of the lever (p_m - p) x on the opening (1: Adachi & Sato's).
+    #[serde(default)]
+    pub swing_open: f64,
+    #[serde(default = "one")]
+    pub lever: f64,
 }
+
+/// Air's dynamic viscosity, Pa s (air.py's AIR_VISCOSITY).
+const AIR_VISCOSITY: f64 = 1.8e-5;
 
 fn one() -> f64 {
     1.0
@@ -181,8 +195,13 @@ pub fn run(m: &BrassModel, inp: &BrassInputs) -> BrassOutputs {
     } else {
         lip.q
     };
+    let g_open = if two { lip.swing_open } else { 0.0 };
     let mut x = lip.x_rest_m;
     let mut x_prev = lip.x_rest_m;
+    let unsteady = lip.chan_inert_m > 0.0 || lip.chan_viscous > 0.0;
+    let inert = RHO * lip.chan_inert_m / dt;
+    let visc = lip.chan_viscous * 12.0 * AIR_VISCOSITY * lip.thick_m;
+    let mut v_jet = 0.0_f64;
     let mut mu = lip.mu;
     let e = m.end;
 
@@ -283,14 +302,26 @@ pub fn run(m: &BrassModel, inp: &BrassInputs) -> BrassOutputs {
             mu = lip.mu_hz / fl.max(1.0);
         }
         let mut force;
+        // The aperture at step i: the opening, and what the swing opens (swing_open).
+        let mut ap = if g_open == 0.0 {
+            h
+        } else {
+            h + g_open * (x - lip.x_rest_m)
+        };
         if two {
             // The swing, then the opening from the swing's position at step i.
             let wx = w * lip.swing_ratio;
-            let gx = 0.5 * (wx / qx) * dt;
-            let fx = (pm - p0) / mu - wx * wx * (x - lip.x_rest_m);
+            let mut gx = 0.5 * (wx / qx) * dt;
+            let mut fx = (pm - p0) / mu - wx * wx * (x - lip.x_rest_m);
+            if g_open != 0.0 && lip.contact_k > 0.0 && ap < 0.0 {
+                // The contact through the same geometry (damping on each coordinate's own
+                // velocity: the cross terms are left out).
+                fx -= g_open * lip.contact_k * w * w * ap;
+                gx += 0.5 * g_open * g_open * (w * lip.contact_k.sqrt() / lip.contact_q) * dt;
+            }
             let x_new = (2.0 * x - (1.0 - gx) * x_prev + dt * dt * fx) / (1.0 + gx);
-            let pch = if h > 0.0 { p0 } else { lip.chan_closed * p0 };
-            force = 2.0 * ((pm - p0) * x + lip.thick_m * pch) / (lip.swing_len_m * mu);
+            let pch = if ap > 0.0 { p0 } else { lip.chan_closed * p0 };
+            force = 2.0 * ((pm - p0) * x * lip.lever + lip.thick_m * pch) / (lip.swing_len_m * mu);
             force -= w * w * (h - hrest);
             x_prev = x;
             x = x_new;
@@ -298,20 +329,26 @@ pub fn run(m: &BrassModel, inp: &BrassInputs) -> BrassOutputs {
             force = (pm - p0) / mu - w * w * (h - hrest);
         }
         let mut hg = 0.5 * (w / lip.q) * dt;
-        if lip.q_closed > 0.0 && h < 0.0 {
+        if lip.q_closed > 0.0 && ap < 0.0 {
             hg = 0.5 * (w / lip.q_closed) * dt;
         }
         if lip.stiff_m > 0.0 {
             let xs = (h - hrest) / lip.stiff_m;
             force -= w * w * (h - hrest) * xs * xs;
         }
-        if lip.contact_k > 0.0 && h < 0.0 {
-            force -= lip.contact_k * w * w * h;
+        if lip.contact_k > 0.0 && ap < 0.0 {
+            force -= lip.contact_k * w * w * ap;
             hg += 0.5 * (w * lip.contact_k.sqrt() / lip.contact_q) * dt;
         }
         let h_new = (2.0 * h - (1.0 - hg) * h_prev + dt * dt * force) / (1.0 + hg);
         h_prev = h;
         h = h_new;
+        // ... and at step i + 1, for the flow.
+        ap = if g_open == 0.0 {
+            h
+        } else {
+            h + g_open * (x - lip.x_rest_m)
+        };
         // Pressures to step i + 1.
         let pn0 = p[e];
         // bincount(right) - bincount(left), as the reference sums them.
@@ -354,7 +391,7 @@ pub fn run(m: &BrassModel, inp: &BrassInputs) -> BrassOutputs {
             base += kp0 * swx * (x - x_prev);
         }
         let d = pm - base;
-        let mut hh = if h > 0.0 { h } else { 0.0 };
+        let mut hh = if ap > 0.0 { ap } else { 0.0 };
         if exp2 {
             if hs > 0.0 {
                 hh = hh * hh / (hh + hs);
@@ -362,7 +399,19 @@ pub fn run(m: &BrassModel, inp: &BrassInputs) -> BrassOutputs {
         } else if hh > 0.0 {
             hh *= (hh / (hh + hs)).powf(ex1);
         }
-        let u_lip = if hh > 1e-9 && d != 0.0 {
+        let u_lip = if unsteady {
+            // a v|v| + b v = c for the jet's velocity (a = rho / 2), implicit
+            if hh > 1e-9 {
+                let sa = lip.width_m * hh;
+                let b = kp0 * sa + inert + visc / (hh * hh);
+                let c = d + inert * v_jet;
+                v_jet = (2.0 * c.abs() / (b + (b * b + 2.0 * RHO * c.abs()).sqrt())).copysign(c);
+                sa * v_jet
+            } else {
+                v_jet = 0.0;
+                0.0
+            }
+        } else if hh > 1e-9 && d != 0.0 {
             let gg = gflow * hh;
             (2.0 * d.abs() / (kp0 + (kp0 * kp0 + 4.0 * d.abs() / (gg * gg)).sqrt())).copysign(d)
         } else {
@@ -371,7 +420,7 @@ pub fn run(m: &BrassModel, inp: &BrassInputs) -> BrassOutputs {
         p[0] = base + kp0 * u_lip;
         out.mouthpiece[i] = p[0];
         out.lips[i] = hh;
-        out.h[i] = h;
+        out.h[i] = ap;
         out.flow[i] = u_lip;
         out.swing[i] = x;
     }

@@ -1,22 +1,26 @@
 {
  "base": {
-  "tongue_release_s": 0.004,
+  "tongue_release_s": 0.012,
   "tongue_close_s": 0.004,
-  "lead_s": 0.0,
+  "lead_s": 0.02,
   "breath_on_s": 0.02,
   "breath_lead_s": 0.02,
-  "onset_cents": 0.0,
+  "onset_cents": -30.0,
   "settle_s": 0.05,
-  "breath_release_s": 0.004,
+  "breath_release_s": 0.04,
   "sounding_share": 0.91,
-  "slur_s": 0.02,
+  "stop_s": 0.03,
+  "valve_margin_s": 0.002,
+  "slur_s": 0.065,
+  "slur_share": 0.33,
+  "slur_ease": 0.3,
   "legato_breath_s": 0.03,
-  "wander_cents": 0.0,
-  "wander_hz": 1.0,
-  "intonation_cents": 0.0,
-  "swell_db": 0.0,
+  "breath_wander": 0.05,
+  "wander_hz": 2.5,
+  "breath_scatter": 0.0,
+  "swell_db": 0.8,
   "swell_min_s": 0.6,
-  "level_slope": 1.0
+  "tongue_depth": 1.0
  },
  "targets": {
   "onset_error_ms": "~0 (the -20 dB point re the written onset)",
@@ -25,18 +29,18 @@
  "rows": [
   {
    "lead_s": 0.0,
-   "onset_error_ms": 20.0,
-   "rise_ms": 6.6
+   "onset_error_ms": 22.5,
+   "rise_ms": 10.3
   },
   {
    "lead_s": 0.02,
-   "onset_error_ms": -0.0,
-   "rise_ms": 7.3
+   "onset_error_ms": 0.0,
+   "rise_ms": 11.4
   },
   {
    "lead_s": 0.04,
-   "onset_error_ms": -30.0,
-   "rise_ms": 6.9
+   "onset_error_ms": -20.0,
+   "rise_ms": 11.3
   }
  ]
 }

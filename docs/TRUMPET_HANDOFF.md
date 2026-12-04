@@ -194,6 +194,61 @@ beside it (don't edit brass.py).
   model's (not the player's); then the interpretation on a score (URMP's pieces).
 - The 16-24 kHz rest of the sizzle (TP3's soft notes) is the bell-independent open item.
 
+## Fourth session (2026-12-03)
+
+- The player adopted (the user: "sounding pretty good"): `trumpet_phrases.py` plays only
+  `trumpet_player`, the old takes deleted; every take also `_plate` (the EMT 140); the lip tension
+  table moved to `varimu/woodwind/trumpet_tension.py`.
+- URMP's Air, Jesu and Arioso played from their scores (`varimu/performance/midi.py`, an SMF
+  reader; the scores are concert pitch and have no slurs; `rules.written_trills`; a breath in a rest
+  takes no extra time; `trumpet_player.LYRICAL`): `scripts/trumpet_pieces.py` ->
+  `reports/woodwind/trumpet_pieces/` (README the listening guide). TRUMPET_PLAN.md TP5 "Pieces" has
+  the predictions, the measurements against URMP's recordings and the options: the lip-tension table
+  picks tone over pitch within +-20 c (the pieces' intonation spread 12-19 c against URMP's 9-10),
+  the flute's phrasing (too much final ritard, slow breaths) against these guide-following players.
+
+## Fifth session (2026-12-03): the door lip adopted, noisy joins
+
+- The soft lip went to Fable (`docs/fable/HANDOFF_TRUMPET_SOFT_LIP.md`), which answered with the
+  door lip (`docs/fable/TRUMPET_SOFT_LIP_FABLE.md`, `varimu/woodwind/lip_soft.py`); the user
+  listened and adopts it as it is. Its section 7 from step 3 is the next work.
+- The user: the note changes are "very noisy, almost clicky", URMP's "almost inaudible". Measured
+  (TRUMPET_PLAN.md TP5 "Noisy joins", `scripts/trumpet_diag/join_noise.py`): ~15 dB more energy
+  between the harmonics at the joins than URMP's, and 8-16 kHz bursts; mostly the player's
+  coordination (valves sliding under the blown note, a 12 ms tongue gap against a ~30 ms horn
+  ring-down), partly the 6 ms attack and the steepening. Part of the player's retune.
+
+## Sixth session (2026-12-03/04): the door lip adopted, the joins retuned
+
+Fable's section 7 from step 3, done; every number in TRUMPET_PLAN.md TP5 "The door lip adopted".
+
+- `trumpet_lab.LIP` is the door (the two-dimensional lip kept as `LIP_2D` / `GEO_2D`, the record
+  and the engine tests' fixture); `lip_soft.DOOR` / `GEO` are aliases.
+- The trumpet's own breath map, `trumpet_lab.breath_pa(midi, vel, db)` (and `dynamic_of`, its
+  inverse): F&T's Fig. 1 digitized (`scripts/digitize_ft1999_fig1.py`), velocity even in level
+  between GC's pp and ff, mf placed by Iowa's mf - pp (8.7 dB); `trumpet_lab.DYNAMICS`.
+  `brass.BREATH_OVER` is untouched (the tuba's).
+- The slide -9.18 mm re GEO_2D's (`SLIDE_DOOR_M`), the tension table on a 0.00625 grid (31 of
+  31, mf 4.2 c rms), both fitted on the steepened bore, frozen with the map in
+  `config/woodwind/trumpet.json` (`scripts/trumpet_door_fit.py level map slide table write
+  [--check]`; ~2 h in all). `trumpet_tension.table()` reads it; the old tables are gone.
+- `trumpet_tension.note_health` (cycle by cycle) replaces `_note_health`; URMP re-measured with
+  it (`scripts/trumpet_steadiness.py`).
+- The player: the joins' coordination (`Habits.stop_s` 30 ms, `valve_margin_s` 2 ms: the pistons
+  inside the tongue's stop; `tongue_release_s` 12 ms; `scripts/trumpet_join_bench.py` against URMP
+  and PHENICX's dry players), an upward slur's overshoot (60 c), the intonation on the tension
+  (`lip_scatter_cents` 50, `lip_wander_cents` 30). No measured trumpet valve timing exists that a
+  web search could find: `brass.VALVE_*` stays provisional.
+- Fable's not-run checks: `scripts/trumpet_door_checks.py`.
+- **Then the wider, freer door adopted (2026-12-04, the user: "I like wide door a lot")**:
+  `trumpet_lab.LIP` = `replace(LIP_DOOR, smooth_m=0.75e-3, swing_open=1.0)`, the door kept as the
+  record `LIP_DOOR`; its fits are the trumpet's (`door_fit/`; the door's `door_fit_door/`), table
+  31 / 31 at mf 2.2 c rms with every ff steady; the pieces rendered on it; the joins re-checked,
+  the player kept. `$VARIMU_TRUMPET` remains for future variants (none now).
+- Open: the ascending notes of a lip slur read unsteady; the joins are about dry players' but URMP's
+  booth is the reference the user hears; the wide lip's thresholds (1.6-1.9 Pa/Hz against F&T's
+  4-8); its top 6-12 dB brighter than URMP's booth recording at mf.
+
 ## Rules (CLAUDE.md's Hard rules apply; the user's standing preferences)
 
 - Every value sourced (`web:`, a paper's table / figure, or `provisional: model knowledge (...)`).

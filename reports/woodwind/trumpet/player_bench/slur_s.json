@@ -1,22 +1,26 @@
 {
  "base": {
-  "tongue_release_s": 0.004,
+  "tongue_release_s": 0.012,
   "tongue_close_s": 0.004,
-  "lead_s": 0.0,
+  "lead_s": 0.02,
   "breath_on_s": 0.02,
   "breath_lead_s": 0.02,
-  "onset_cents": 0.0,
+  "onset_cents": -30.0,
   "settle_s": 0.05,
-  "breath_release_s": 0.004,
+  "breath_release_s": 0.04,
   "sounding_share": 0.91,
-  "slur_s": 0.02,
+  "stop_s": 0.03,
+  "valve_margin_s": 0.002,
+  "slur_s": 0.065,
+  "slur_share": 0.33,
+  "slur_ease": 0.3,
   "legato_breath_s": 0.03,
-  "wander_cents": 0.0,
-  "wander_hz": 1.0,
-  "intonation_cents": 0.0,
-  "swell_db": 0.0,
+  "breath_wander": 0.05,
+  "wander_hz": 2.5,
+  "breath_scatter": 0.0,
+  "swell_db": 0.8,
   "swell_min_s": 0.6,
-  "level_slope": 1.0
+  "tongue_depth": 1.0
  },
  "targets": {
   "slur_ms": "35-40",
@@ -25,23 +29,23 @@
  "rows": [
   {
    "slur_s": 0.02,
-   "slur_ms": 2.0,
-   "slur_dip_db": 2.3
+   "slur_ms": 18.0,
+   "slur_dip_db": 3.4
   },
   {
    "slur_s": 0.035,
-   "slur_ms": 9.7,
-   "slur_dip_db": 1.9
+   "slur_ms": 41.4,
+   "slur_dip_db": 3.5
   },
   {
    "slur_s": 0.05,
-   "slur_ms": 27.1,
-   "slur_dip_db": 0.7
+   "slur_ms": 53.4,
+   "slur_dip_db": 2.0
   },
   {
    "slur_s": 0.07,
-   "slur_ms": 37.7,
-   "slur_dip_db": 0.6
+   "slur_ms": 20.6,
+   "slur_dip_db": 3.4
   }
  ]
 }

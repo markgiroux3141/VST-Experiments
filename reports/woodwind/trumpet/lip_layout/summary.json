@@ -1,0 +1,1018 @@
+{
+ "now (table 0.95, s 1, Q 3)": {
+  "lip": {
+   "mu": 9.090909090909092,
+   "q": 3.0,
+   "width_m": 0.01,
+   "k_m_hz": 0.0,
+   "h_max_m": 0.001,
+   "smooth_m": 0.0001,
+   "h_offset_m": 0.0002,
+   "area_exp": 1.5,
+   "contact_k": 100.0,
+   "contact_q": 3.0,
+   "swept_m": 0.0,
+   "stiff_m": 0.0,
+   "mu_hz": 678.0,
+   "swing_len_m": 0.004,
+   "thick_m": 0.002,
+   "x_rest_m": 0.001,
+   "swing_ratio": 1.0,
+   "q_swing": 0.0,
+   "q_closed": 0.0,
+   "chan_closed": 0.0,
+   "swing_sweep_m": 0.004,
+   "chan_inert_m": 0.0,
+   "chan_viscous": 0.0
+  },
+  "ratio": 0.95,
+  "notes": {
+   "60": {
+    "threshold_x": 1.0,
+    "cents_at_threshold": -134.3,
+    "cents_at_2p5": -0.0,
+    "drift_c": 134.3,
+    "closed_at_threshold": 0.0,
+    "band_at_threshold_db": -41.8,
+    "band_at_2p5_db": -36.2,
+    "cells": {
+     "0.5": {
+      "speaks": false
+     },
+     "0.65": {
+      "speaks": false
+     },
+     "0.8": {
+      "speaks": false
+     },
+     "1.0": {
+      "speaks": true,
+      "cents": -134.3,
+      "closed": 0.0,
+      "band_4_8k_db": -41.8,
+      "cup_db_spl": 153.8
+     },
+     "1.3": {
+      "speaks": true,
+      "cents": -36.5,
+      "closed": 0.041,
+      "band_4_8k_db": -39.3,
+      "cup_db_spl": 161.5
+     },
+     "1.7": {
+      "speaks": true,
+      "cents": -17.5,
+      "closed": 0.045,
+      "band_4_8k_db": -34.5,
+      "cup_db_spl": 164.3
+     },
+     "2.5": {
+      "speaks": true,
+      "cents": -0.0,
+      "closed": 0.05,
+      "band_4_8k_db": -36.2,
+      "cup_db_spl": 167.7
+     }
+    }
+   },
+   "67": {
+    "threshold_x": 1.0,
+    "cents_at_threshold": -146.5,
+    "cents_at_2p5": -3.4,
+    "drift_c": 143.1,
+    "closed_at_threshold": 0.0,
+    "band_at_threshold_db": -49.1,
+    "band_at_2p5_db": -37.7,
+    "cells": {
+     "0.5": {
+      "speaks": false
+     },
+     "0.65": {
+      "speaks": false
+     },
+     "0.8": {
+      "speaks": false
+     },
+     "1.0": {
+      "speaks": true,
+      "cents": -146.5,
+      "closed": 0.0,
+      "band_4_8k_db": -49.1,
+      "cup_db_spl": 157.0
+     },
+     "1.3": {
+      "speaks": true,
+      "cents": -53.7,
+      "closed": 0.04,
+      "band_4_8k_db": -38.2,
+      "cup_db_spl": 163.9
+     },
+     "1.7": {
+      "speaks": true,
+      "cents": -26.9,
+      "closed": 0.045,
+      "band_4_8k_db": -31.3,
+      "cup_db_spl": 166.6
+     },
+     "2.5": {
+      "speaks": true,
+      "cents": -3.4,
+      "closed": 0.05,
+      "band_4_8k_db": -37.7,
+      "cup_db_spl": 169.9
+     }
+    }
+   },
+   "72": {
+    "threshold_x": 1.0,
+    "cents_at_threshold": -153.0,
+    "cents_at_2p5": 4.1,
+    "drift_c": 157.1,
+    "closed_at_threshold": 0.0,
+    "band_at_threshold_db": -47.2,
+    "band_at_2p5_db": -17.5,
+    "cells": {
+     "0.5": {
+      "speaks": false
+     },
+     "0.65": {
+      "speaks": false
+     },
+     "0.8": {
+      "speaks": false
+     },
+     "1.0": {
+      "speaks": true,
+      "cents": -153.0,
+      "closed": 0.0,
+      "band_4_8k_db": -47.2,
+      "cup_db_spl": 156.4
+     },
+     "1.3": {
+      "speaks": true,
+      "cents": -65.6,
+      "closed": 0.04,
+      "band_4_8k_db": -32.4,
+      "cup_db_spl": 165.3
+     },
+     "1.7": {
+      "speaks": true,
+      "cents": -27.6,
+      "closed": 0.046,
+      "band_4_8k_db": -29.9,
+      "cup_db_spl": 167.9
+     },
+     "2.5": {
+      "speaks": true,
+      "cents": 4.1,
+      "closed": 0.05,
+      "band_4_8k_db": -17.5,
+      "cup_db_spl": 171.4
+     }
+    }
+   }
+  },
+  "drift_c_mean": 144.8,
+  "cents_2p5_rms": 3.1
+ },
+ "r 1.0 s 0.5 Q 1.5": {
+  "lip": {
+   "mu": 9.090909090909092,
+   "q": 1.5,
+   "width_m": 0.01,
+   "k_m_hz": 0.0,
+   "h_max_m": 0.001,
+   "smooth_m": 0.0001,
+   "h_offset_m": 0.0002,
+   "area_exp": 1.5,
+   "contact_k": 100.0,
+   "contact_q": 3.0,
+   "swept_m": 0.0,
+   "stiff_m": 0.0,
+   "mu_hz": 678.0,
+   "swing_len_m": 0.004,
+   "thick_m": 0.002,
+   "x_rest_m": 0.001,
+   "swing_ratio": 0.5,
+   "q_swing": 1.5,
+   "q_closed": 0.0,
+   "chan_closed": 0.0,
+   "swing_sweep_m": 0.004,
+   "chan_inert_m": 0.0,
+   "chan_viscous": 0.0
+  },
+  "ratio": 1.0,
+  "notes": {
+   "60": null,
+   "67": null,
+   "72": null
+  },
+  "drift_c_mean": null,
+  "cents_2p5_rms": null
+ },
+ "r 1.0 s 0.55 Q 1.5": {
+  "lip": {
+   "mu": 9.090909090909092,
+   "q": 1.5,
+   "width_m": 0.01,
+   "k_m_hz": 0.0,
+   "h_max_m": 0.001,
+   "smooth_m": 0.0001,
+   "h_offset_m": 0.0002,
+   "area_exp": 1.5,
+   "contact_k": 100.0,
+   "contact_q": 3.0,
+   "swept_m": 0.0,
+   "stiff_m": 0.0,
+   "mu_hz": 678.0,
+   "swing_len_m": 0.004,
+   "thick_m": 0.002,
+   "x_rest_m": 0.001,
+   "swing_ratio": 0.55,
+   "q_swing": 1.5,
+   "q_closed": 0.0,
+   "chan_closed": 0.0,
+   "swing_sweep_m": 0.004,
+   "chan_inert_m": 0.0,
+   "chan_viscous": 0.0
+  },
+  "ratio": 1.0,
+  "notes": {
+   "60": null,
+   "67": null,
+   "72": null
+  },
+  "drift_c_mean": null,
+  "cents_2p5_rms": null
+ },
+ "r 1.0 s 0.6 Q 1.5": {
+  "lip": {
+   "mu": 9.090909090909092,
+   "q": 1.5,
+   "width_m": 0.01,
+   "k_m_hz": 0.0,
+   "h_max_m": 0.001,
+   "smooth_m": 0.0001,
+   "h_offset_m": 0.0002,
+   "area_exp": 1.5,
+   "contact_k": 100.0,
+   "contact_q": 3.0,
+   "swept_m": 0.0,
+   "stiff_m": 0.0,
+   "mu_hz": 678.0,
+   "swing_len_m": 0.004,
+   "thick_m": 0.002,
+   "x_rest_m": 0.001,
+   "swing_ratio": 0.6,
+   "q_swing": 1.5,
+   "q_closed": 0.0,
+   "chan_closed": 0.0,
+   "swing_sweep_m": 0.004,
+   "chan_inert_m": 0.0,
+   "chan_viscous": 0.0
+  },
+  "ratio": 1.0,
+  "notes": {
+   "60": null,
+   "67": null,
+   "72": null
+  },
+  "drift_c_mean": null,
+  "cents_2p5_rms": null
+ },
+ "r 1.1 s 0.5 Q 1.5": {
+  "lip": {
+   "mu": 9.090909090909092,
+   "q": 1.5,
+   "width_m": 0.01,
+   "k_m_hz": 0.0,
+   "h_max_m": 0.001,
+   "smooth_m": 0.0001,
+   "h_offset_m": 0.0002,
+   "area_exp": 1.5,
+   "contact_k": 100.0,
+   "contact_q": 3.0,
+   "swept_m": 0.0,
+   "stiff_m": 0.0,
+   "mu_hz": 678.0,
+   "swing_len_m": 0.004,
+   "thick_m": 0.002,
+   "x_rest_m": 0.001,
+   "swing_ratio": 0.45454545454545453,
+   "q_swing": 1.5,
+   "q_closed": 0.0,
+   "chan_closed": 0.0,
+   "swing_sweep_m": 0.004,
+   "chan_inert_m": 0.0,
+   "chan_viscous": 0.0
+  },
+  "ratio": 1.1,
+  "notes": {
+   "60": null,
+   "67": null,
+   "72": null
+  },
+  "drift_c_mean": null,
+  "cents_2p5_rms": null
+ },
+ "r 1.1 s 0.55 Q 1.5": {
+  "lip": {
+   "mu": 9.090909090909092,
+   "q": 1.5,
+   "width_m": 0.01,
+   "k_m_hz": 0.0,
+   "h_max_m": 0.001,
+   "smooth_m": 0.0001,
+   "h_offset_m": 0.0002,
+   "area_exp": 1.5,
+   "contact_k": 100.0,
+   "contact_q": 3.0,
+   "swept_m": 0.0,
+   "stiff_m": 0.0,
+   "mu_hz": 678.0,
+   "swing_len_m": 0.004,
+   "thick_m": 0.002,
+   "x_rest_m": 0.001,
+   "swing_ratio": 0.5,
+   "q_swing": 1.5,
+   "q_closed": 0.0,
+   "chan_closed": 0.0,
+   "swing_sweep_m": 0.004,
+   "chan_inert_m": 0.0,
+   "chan_viscous": 0.0
+  },
+  "ratio": 1.1,
+  "notes": {
+   "60": null,
+   "67": null,
+   "72": null
+  },
+  "drift_c_mean": null,
+  "cents_2p5_rms": null
+ },
+ "r 1.1 s 0.6 Q 1.5": {
+  "lip": {
+   "mu": 9.090909090909092,
+   "q": 1.5,
+   "width_m": 0.01,
+   "k_m_hz": 0.0,
+   "h_max_m": 0.001,
+   "smooth_m": 0.0001,
+   "h_offset_m": 0.0002,
+   "area_exp": 1.5,
+   "contact_k": 100.0,
+   "contact_q": 3.0,
+   "swept_m": 0.0,
+   "stiff_m": 0.0,
+   "mu_hz": 678.0,
+   "swing_len_m": 0.004,
+   "thick_m": 0.002,
+   "x_rest_m": 0.001,
+   "swing_ratio": 0.5454545454545454,
+   "q_swing": 1.5,
+   "q_closed": 0.0,
+   "chan_closed": 0.0,
+   "swing_sweep_m": 0.004,
+   "chan_inert_m": 0.0,
+   "chan_viscous": 0.0
+  },
+  "ratio": 1.1,
+  "notes": {
+   "60": null,
+   "67": null,
+   "72": null
+  },
+  "drift_c_mean": null,
+  "cents_2p5_rms": null
+ },
+ "r 1.2 s 0.5 Q 1.5": {
+  "lip": {
+   "mu": 9.090909090909092,
+   "q": 1.5,
+   "width_m": 0.01,
+   "k_m_hz": 0.0,
+   "h_max_m": 0.001,
+   "smooth_m": 0.0001,
+   "h_offset_m": 0.0002,
+   "area_exp": 1.5,
+   "contact_k": 100.0,
+   "contact_q": 3.0,
+   "swept_m": 0.0,
+   "stiff_m": 0.0,
+   "mu_hz": 678.0,
+   "swing_len_m": 0.004,
+   "thick_m": 0.002,
+   "x_rest_m": 0.001,
+   "swing_ratio": 0.4166666666666667,
+   "q_swing": 1.5,
+   "q_closed": 0.0,
+   "chan_closed": 0.0,
+   "swing_sweep_m": 0.004,
+   "chan_inert_m": 0.0,
+   "chan_viscous": 0.0
+  },
+  "ratio": 1.2,
+  "notes": {
+   "60": null,
+   "67": null,
+   "72": null
+  },
+  "drift_c_mean": null,
+  "cents_2p5_rms": null
+ },
+ "r 1.2 s 0.55 Q 1.5": {
+  "lip": {
+   "mu": 9.090909090909092,
+   "q": 1.5,
+   "width_m": 0.01,
+   "k_m_hz": 0.0,
+   "h_max_m": 0.001,
+   "smooth_m": 0.0001,
+   "h_offset_m": 0.0002,
+   "area_exp": 1.5,
+   "contact_k": 100.0,
+   "contact_q": 3.0,
+   "swept_m": 0.0,
+   "stiff_m": 0.0,
+   "mu_hz": 678.0,
+   "swing_len_m": 0.004,
+   "thick_m": 0.002,
+   "x_rest_m": 0.001,
+   "swing_ratio": 0.45833333333333337,
+   "q_swing": 1.5,
+   "q_closed": 0.0,
+   "chan_closed": 0.0,
+   "swing_sweep_m": 0.004,
+   "chan_inert_m": 0.0,
+   "chan_viscous": 0.0
+  },
+  "ratio": 1.2,
+  "notes": {
+   "60": null,
+   "67": null,
+   "72": null
+  },
+  "drift_c_mean": null,
+  "cents_2p5_rms": null
+ },
+ "r 1.2 s 0.6 Q 1.5": {
+  "lip": {
+   "mu": 9.090909090909092,
+   "q": 1.5,
+   "width_m": 0.01,
+   "k_m_hz": 0.0,
+   "h_max_m": 0.001,
+   "smooth_m": 0.0001,
+   "h_offset_m": 0.0002,
+   "area_exp": 1.5,
+   "contact_k": 100.0,
+   "contact_q": 3.0,
+   "swept_m": 0.0,
+   "stiff_m": 0.0,
+   "mu_hz": 678.0,
+   "swing_len_m": 0.004,
+   "thick_m": 0.002,
+   "x_rest_m": 0.001,
+   "swing_ratio": 0.5,
+   "q_swing": 1.5,
+   "q_closed": 0.0,
+   "chan_closed": 0.0,
+   "swing_sweep_m": 0.004,
+   "chan_inert_m": 0.0,
+   "chan_viscous": 0.0
+  },
+  "ratio": 1.2,
+  "notes": {
+   "60": null,
+   "67": null,
+   "72": null
+  },
+  "drift_c_mean": null,
+  "cents_2p5_rms": null
+ },
+ "r 1.3 s 0.5 Q 1.5": {
+  "lip": {
+   "mu": 9.090909090909092,
+   "q": 1.5,
+   "width_m": 0.01,
+   "k_m_hz": 0.0,
+   "h_max_m": 0.001,
+   "smooth_m": 0.0001,
+   "h_offset_m": 0.0002,
+   "area_exp": 1.5,
+   "contact_k": 100.0,
+   "contact_q": 3.0,
+   "swept_m": 0.0,
+   "stiff_m": 0.0,
+   "mu_hz": 678.0,
+   "swing_len_m": 0.004,
+   "thick_m": 0.002,
+   "x_rest_m": 0.001,
+   "swing_ratio": 0.3846153846153846,
+   "q_swing": 1.5,
+   "q_closed": 0.0,
+   "chan_closed": 0.0,
+   "swing_sweep_m": 0.004,
+   "chan_inert_m": 0.0,
+   "chan_viscous": 0.0
+  },
+  "ratio": 1.3,
+  "notes": {
+   "60": null,
+   "67": null,
+   "72": null
+  },
+  "drift_c_mean": null,
+  "cents_2p5_rms": null
+ },
+ "r 1.3 s 0.55 Q 1.5": {
+  "lip": {
+   "mu": 9.090909090909092,
+   "q": 1.5,
+   "width_m": 0.01,
+   "k_m_hz": 0.0,
+   "h_max_m": 0.001,
+   "smooth_m": 0.0001,
+   "h_offset_m": 0.0002,
+   "area_exp": 1.5,
+   "contact_k": 100.0,
+   "contact_q": 3.0,
+   "swept_m": 0.0,
+   "stiff_m": 0.0,
+   "mu_hz": 678.0,
+   "swing_len_m": 0.004,
+   "thick_m": 0.002,
+   "x_rest_m": 0.001,
+   "swing_ratio": 0.4230769230769231,
+   "q_swing": 1.5,
+   "q_closed": 0.0,
+   "chan_closed": 0.0,
+   "swing_sweep_m": 0.004,
+   "chan_inert_m": 0.0,
+   "chan_viscous": 0.0
+  },
+  "ratio": 1.3,
+  "notes": {
+   "60": null,
+   "67": null,
+   "72": null
+  },
+  "drift_c_mean": null,
+  "cents_2p5_rms": null
+ },
+ "r 1.3 s 0.6 Q 1.5": {
+  "lip": {
+   "mu": 9.090909090909092,
+   "q": 1.5,
+   "width_m": 0.01,
+   "k_m_hz": 0.0,
+   "h_max_m": 0.001,
+   "smooth_m": 0.0001,
+   "h_offset_m": 0.0002,
+   "area_exp": 1.5,
+   "contact_k": 100.0,
+   "contact_q": 3.0,
+   "swept_m": 0.0,
+   "stiff_m": 0.0,
+   "mu_hz": 678.0,
+   "swing_len_m": 0.004,
+   "thick_m": 0.002,
+   "x_rest_m": 0.001,
+   "swing_ratio": 0.4615384615384615,
+   "q_swing": 1.5,
+   "q_closed": 0.0,
+   "chan_closed": 0.0,
+   "swing_sweep_m": 0.004,
+   "chan_inert_m": 0.0,
+   "chan_viscous": 0.0
+  },
+  "ratio": 1.3,
+  "notes": {
+   "60": null,
+   "67": null,
+   "72": null
+  },
+  "drift_c_mean": null,
+  "cents_2p5_rms": null
+ },
+ "r 1.0 s 0.5 Q 3.0": {
+  "lip": {
+   "mu": 9.090909090909092,
+   "q": 3.0,
+   "width_m": 0.01,
+   "k_m_hz": 0.0,
+   "h_max_m": 0.001,
+   "smooth_m": 0.0001,
+   "h_offset_m": 0.0002,
+   "area_exp": 1.5,
+   "contact_k": 100.0,
+   "contact_q": 3.0,
+   "swept_m": 0.0,
+   "stiff_m": 0.0,
+   "mu_hz": 678.0,
+   "swing_len_m": 0.004,
+   "thick_m": 0.002,
+   "x_rest_m": 0.001,
+   "swing_ratio": 0.5,
+   "q_swing": 3.0,
+   "q_closed": 0.0,
+   "chan_closed": 0.0,
+   "swing_sweep_m": 0.004,
+   "chan_inert_m": 0.0,
+   "chan_viscous": 0.0
+  },
+  "ratio": 1.0,
+  "notes": {
+   "60": null,
+   "67": null,
+   "72": null
+  },
+  "drift_c_mean": null,
+  "cents_2p5_rms": null
+ },
+ "r 1.0 s 0.55 Q 3.0": {
+  "lip": {
+   "mu": 9.090909090909092,
+   "q": 3.0,
+   "width_m": 0.01,
+   "k_m_hz": 0.0,
+   "h_max_m": 0.001,
+   "smooth_m": 0.0001,
+   "h_offset_m": 0.0002,
+   "area_exp": 1.5,
+   "contact_k": 100.0,
+   "contact_q": 3.0,
+   "swept_m": 0.0,
+   "stiff_m": 0.0,
+   "mu_hz": 678.0,
+   "swing_len_m": 0.004,
+   "thick_m": 0.002,
+   "x_rest_m": 0.001,
+   "swing_ratio": 0.55,
+   "q_swing": 3.0,
+   "q_closed": 0.0,
+   "chan_closed": 0.0,
+   "swing_sweep_m": 0.004,
+   "chan_inert_m": 0.0,
+   "chan_viscous": 0.0
+  },
+  "ratio": 1.0,
+  "notes": {
+   "60": null,
+   "67": null,
+   "72": null
+  },
+  "drift_c_mean": null,
+  "cents_2p5_rms": null
+ },
+ "r 1.0 s 0.6 Q 3.0": {
+  "lip": {
+   "mu": 9.090909090909092,
+   "q": 3.0,
+   "width_m": 0.01,
+   "k_m_hz": 0.0,
+   "h_max_m": 0.001,
+   "smooth_m": 0.0001,
+   "h_offset_m": 0.0002,
+   "area_exp": 1.5,
+   "contact_k": 100.0,
+   "contact_q": 3.0,
+   "swept_m": 0.0,
+   "stiff_m": 0.0,
+   "mu_hz": 678.0,
+   "swing_len_m": 0.004,
+   "thick_m": 0.002,
+   "x_rest_m": 0.001,
+   "swing_ratio": 0.6,
+   "q_swing": 3.0,
+   "q_closed": 0.0,
+   "chan_closed": 0.0,
+   "swing_sweep_m": 0.004,
+   "chan_inert_m": 0.0,
+   "chan_viscous": 0.0
+  },
+  "ratio": 1.0,
+  "notes": {
+   "60": null,
+   "67": null,
+   "72": null
+  },
+  "drift_c_mean": null,
+  "cents_2p5_rms": null
+ },
+ "r 1.1 s 0.5 Q 3.0": {
+  "lip": {
+   "mu": 9.090909090909092,
+   "q": 3.0,
+   "width_m": 0.01,
+   "k_m_hz": 0.0,
+   "h_max_m": 0.001,
+   "smooth_m": 0.0001,
+   "h_offset_m": 0.0002,
+   "area_exp": 1.5,
+   "contact_k": 100.0,
+   "contact_q": 3.0,
+   "swept_m": 0.0,
+   "stiff_m": 0.0,
+   "mu_hz": 678.0,
+   "swing_len_m": 0.004,
+   "thick_m": 0.002,
+   "x_rest_m": 0.001,
+   "swing_ratio": 0.45454545454545453,
+   "q_swing": 3.0,
+   "q_closed": 0.0,
+   "chan_closed": 0.0,
+   "swing_sweep_m": 0.004,
+   "chan_inert_m": 0.0,
+   "chan_viscous": 0.0
+  },
+  "ratio": 1.1,
+  "notes": {
+   "60": null,
+   "67": null,
+   "72": null
+  },
+  "drift_c_mean": null,
+  "cents_2p5_rms": null
+ },
+ "r 1.1 s 0.55 Q 3.0": {
+  "lip": {
+   "mu": 9.090909090909092,
+   "q": 3.0,
+   "width_m": 0.01,
+   "k_m_hz": 0.0,
+   "h_max_m": 0.001,
+   "smooth_m": 0.0001,
+   "h_offset_m": 0.0002,
+   "area_exp": 1.5,
+   "contact_k": 100.0,
+   "contact_q": 3.0,
+   "swept_m": 0.0,
+   "stiff_m": 0.0,
+   "mu_hz": 678.0,
+   "swing_len_m": 0.004,
+   "thick_m": 0.002,
+   "x_rest_m": 0.001,
+   "swing_ratio": 0.5,
+   "q_swing": 3.0,
+   "q_closed": 0.0,
+   "chan_closed": 0.0,
+   "swing_sweep_m": 0.004,
+   "chan_inert_m": 0.0,
+   "chan_viscous": 0.0
+  },
+  "ratio": 1.1,
+  "notes": {
+   "60": null,
+   "67": null,
+   "72": null
+  },
+  "drift_c_mean": null,
+  "cents_2p5_rms": null
+ },
+ "r 1.1 s 0.6 Q 3.0": {
+  "lip": {
+   "mu": 9.090909090909092,
+   "q": 3.0,
+   "width_m": 0.01,
+   "k_m_hz": 0.0,
+   "h_max_m": 0.001,
+   "smooth_m": 0.0001,
+   "h_offset_m": 0.0002,
+   "area_exp": 1.5,
+   "contact_k": 100.0,
+   "contact_q": 3.0,
+   "swept_m": 0.0,
+   "stiff_m": 0.0,
+   "mu_hz": 678.0,
+   "swing_len_m": 0.004,
+   "thick_m": 0.002,
+   "x_rest_m": 0.001,
+   "swing_ratio": 0.5454545454545454,
+   "q_swing": 3.0,
+   "q_closed": 0.0,
+   "chan_closed": 0.0,
+   "swing_sweep_m": 0.004,
+   "chan_inert_m": 0.0,
+   "chan_viscous": 0.0
+  },
+  "ratio": 1.1,
+  "notes": {
+   "60": null,
+   "67": null,
+   "72": null
+  },
+  "drift_c_mean": null,
+  "cents_2p5_rms": null
+ },
+ "r 1.2 s 0.5 Q 3.0": {
+  "lip": {
+   "mu": 9.090909090909092,
+   "q": 3.0,
+   "width_m": 0.01,
+   "k_m_hz": 0.0,
+   "h_max_m": 0.001,
+   "smooth_m": 0.0001,
+   "h_offset_m": 0.0002,
+   "area_exp": 1.5,
+   "contact_k": 100.0,
+   "contact_q": 3.0,
+   "swept_m": 0.0,
+   "stiff_m": 0.0,
+   "mu_hz": 678.0,
+   "swing_len_m": 0.004,
+   "thick_m": 0.002,
+   "x_rest_m": 0.001,
+   "swing_ratio": 0.4166666666666667,
+   "q_swing": 3.0,
+   "q_closed": 0.0,
+   "chan_closed": 0.0,
+   "swing_sweep_m": 0.004,
+   "chan_inert_m": 0.0,
+   "chan_viscous": 0.0
+  },
+  "ratio": 1.2,
+  "notes": {
+   "60": null,
+   "67": null,
+   "72": null
+  },
+  "drift_c_mean": null,
+  "cents_2p5_rms": null
+ },
+ "r 1.2 s 0.55 Q 3.0": {
+  "lip": {
+   "mu": 9.090909090909092,
+   "q": 3.0,
+   "width_m": 0.01,
+   "k_m_hz": 0.0,
+   "h_max_m": 0.001,
+   "smooth_m": 0.0001,
+   "h_offset_m": 0.0002,
+   "area_exp": 1.5,
+   "contact_k": 100.0,
+   "contact_q": 3.0,
+   "swept_m": 0.0,
+   "stiff_m": 0.0,
+   "mu_hz": 678.0,
+   "swing_len_m": 0.004,
+   "thick_m": 0.002,
+   "x_rest_m": 0.001,
+   "swing_ratio": 0.45833333333333337,
+   "q_swing": 3.0,
+   "q_closed": 0.0,
+   "chan_closed": 0.0,
+   "swing_sweep_m": 0.004,
+   "chan_inert_m": 0.0,
+   "chan_viscous": 0.0
+  },
+  "ratio": 1.2,
+  "notes": {
+   "60": null,
+   "67": null,
+   "72": null
+  },
+  "drift_c_mean": null,
+  "cents_2p5_rms": null
+ },
+ "r 1.2 s 0.6 Q 3.0": {
+  "lip": {
+   "mu": 9.090909090909092,
+   "q": 3.0,
+   "width_m": 0.01,
+   "k_m_hz": 0.0,
+   "h_max_m": 0.001,
+   "smooth_m": 0.0001,
+   "h_offset_m": 0.0002,
+   "area_exp": 1.5,
+   "contact_k": 100.0,
+   "contact_q": 3.0,
+   "swept_m": 0.0,
+   "stiff_m": 0.0,
+   "mu_hz": 678.0,
+   "swing_len_m": 0.004,
+   "thick_m": 0.002,
+   "x_rest_m": 0.001,
+   "swing_ratio": 0.5,
+   "q_swing": 3.0,
+   "q_closed": 0.0,
+   "chan_closed": 0.0,
+   "swing_sweep_m": 0.004,
+   "chan_inert_m": 0.0,
+   "chan_viscous": 0.0
+  },
+  "ratio": 1.2,
+  "notes": {
+   "60": null,
+   "67": null,
+   "72": null
+  },
+  "drift_c_mean": null,
+  "cents_2p5_rms": null
+ },
+ "r 1.3 s 0.5 Q 3.0": {
+  "lip": {
+   "mu": 9.090909090909092,
+   "q": 3.0,
+   "width_m": 0.01,
+   "k_m_hz": 0.0,
+   "h_max_m": 0.001,
+   "smooth_m": 0.0001,
+   "h_offset_m": 0.0002,
+   "area_exp": 1.5,
+   "contact_k": 100.0,
+   "contact_q": 3.0,
+   "swept_m": 0.0,
+   "stiff_m": 0.0,
+   "mu_hz": 678.0,
+   "swing_len_m": 0.004,
+   "thick_m": 0.002,
+   "x_rest_m": 0.001,
+   "swing_ratio": 0.3846153846153846,
+   "q_swing": 3.0,
+   "q_closed": 0.0,
+   "chan_closed": 0.0,
+   "swing_sweep_m": 0.004,
+   "chan_inert_m": 0.0,
+   "chan_viscous": 0.0
+  },
+  "ratio": 1.3,
+  "notes": {
+   "60": null,
+   "67": null,
+   "72": null
+  },
+  "drift_c_mean": null,
+  "cents_2p5_rms": null
+ },
+ "r 1.3 s 0.55 Q 3.0": {
+  "lip": {
+   "mu": 9.090909090909092,
+   "q": 3.0,
+   "width_m": 0.01,
+   "k_m_hz": 0.0,
+   "h_max_m": 0.001,
+   "smooth_m": 0.0001,
+   "h_offset_m": 0.0002,
+   "area_exp": 1.5,
+   "contact_k": 100.0,
+   "contact_q": 3.0,
+   "swept_m": 0.0,
+   "stiff_m": 0.0,
+   "mu_hz": 678.0,
+   "swing_len_m": 0.004,
+   "thick_m": 0.002,
+   "x_rest_m": 0.001,
+   "swing_ratio": 0.4230769230769231,
+   "q_swing": 3.0,
+   "q_closed": 0.0,
+   "chan_closed": 0.0,
+   "swing_sweep_m": 0.004,
+   "chan_inert_m": 0.0,
+   "chan_viscous": 0.0
+  },
+  "ratio": 1.3,
+  "notes": {
+   "60": null,
+   "67": null,
+   "72": null
+  },
+  "drift_c_mean": null,
+  "cents_2p5_rms": null
+ },
+ "r 1.3 s 0.6 Q 3.0": {
+  "lip": {
+   "mu": 9.090909090909092,
+   "q": 3.0,
+   "width_m": 0.01,
+   "k_m_hz": 0.0,
+   "h_max_m": 0.001,
+   "smooth_m": 0.0001,
+   "h_offset_m": 0.0002,
+   "area_exp": 1.5,
+   "contact_k": 100.0,
+   "contact_q": 3.0,
+   "swept_m": 0.0,
+   "stiff_m": 0.0,
+   "mu_hz": 678.0,
+   "swing_len_m": 0.004,
+   "thick_m": 0.002,
+   "x_rest_m": 0.001,
+   "swing_ratio": 0.4615384615384615,
+   "q_swing": 3.0,
+   "q_closed": 0.0,
+   "chan_closed": 0.0,
+   "swing_sweep_m": 0.004,
+   "chan_inert_m": 0.0,
+   "chan_viscous": 0.0
+  },
+  "ratio": 1.3,
+  "notes": {
+   "60": null,
+   "67": null,
+   "72": null
+  },
+  "drift_c_mean": null,
+  "cents_2p5_rms": null
+ }
+}

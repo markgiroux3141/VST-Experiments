@@ -36,6 +36,7 @@ from varimu.performance import articulation as art  # noqa: E402
 from varimu.woodwind import lips, study  # noqa: E402
 from varimu.woodwind import trumpet_lab as lab  # noqa: E402
 from varimu.woodwind import trumpet_player as tp  # noqa: E402
+from varimu.woodwind import trumpet_tension as tension  # noqa: E402
 
 _spec = importlib.util.spec_from_file_location("ph", ROOT / "scripts" / "trumpet_phrases.py")
 ph = importlib.util.module_from_spec(_spec)
@@ -73,6 +74,8 @@ SWEEPS = {
     "breath_scatter": (0.0, 0.05, 0.1, 0.15),
     "swell_db": (0.0, 1.0, 2.0),
     "lead_s": (0.0, 0.02, 0.04),
+    "lip_scatter_cents": (0.0, 20.0, 40.0, 70.0),
+    "lip_wander_cents": (0.0, 10.0, 20.0, 40.0),
 }
 WHICH = {  # the phrase and the measures each habit is read on
     "tongue_release_s": ("tongued", ("rise_ms", "onset_error_ms")),
@@ -86,6 +89,8 @@ WHICH = {  # the phrase and the measures each habit is read on
     "breath_scatter": ("tongued", ("cents_sd", "level_sd_db")),
     "swell_db": ("long", ("swell_db",)),
     "lead_s": ("tongued", ("onset_error_ms", "rise_ms")),
+    "lip_scatter_cents": ("tongued", ("cents_sd", "level_sd_db")),
+    "lip_wander_cents": ("long", ("wander_cents", "level_wander_db")),
 }
 
 
@@ -107,8 +112,8 @@ def phrases() -> dict[str, list[tp.LineNote]]:
 def render(args) -> dict:
     name, habits, seed = args
     line = phrases()[name]
-    table = ph.slots("two_d", 1)
-    chart = ph.chart(table)
+    table = tension.table(1, verbose=False)
+    chart = tension.chart(table)
     seconds = tp.seconds_of(line)
     ctl = tp.controls(line, chart, seconds, habits, seed)
     horn, net = lab.net_for()
@@ -144,7 +149,7 @@ def main() -> None:
     for kv in a.base:
         k, v = kv.split("=")
         base = replace(base, **{k: float(v)})
-    ph.slots("two_d", a.workers)  # the lip tensions once (cached), before the workers
+    tension.table(a.workers)  # the lip tensions once (cached), before the workers
     OUT.mkdir(parents=True, exist_ok=True)
     for name in a.sweep or list(SWEEPS):
         phrase, keys = WHICH[name]

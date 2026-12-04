@@ -1,23 +1,24 @@
-"""Phrases on the trumpet with the one-mode lip and Fable's two-dimensional lip
-(docs/TRUMPET_PLAN.md; docs/fable/TRUMPET_LIP_FABLE.md). The user: single notes are hard to
-judge, phrases aren't.
+"""Phrases on the trumpet, played by its player (docs/TRUMPET_PLAN.md, TP5: the habits measured
+on URMP's and PHENICX's trumpeters, ``varimu.woodwind.trumpet_player``). The user: single notes
+are hard to judge, phrases aren't.
 
-1. Per lip, a player's lip tension per note (the flute's cells in miniature): the lips' ratio swept
-   0.70-1.20 at one breath (OVER x 7 Pa/Hz x f); the chosen ratio is in tune within 20 c, has both
-   ratio neighbours speaking (secure), and is closest to Iowa mf's radiated h1-h8 (else the ratio
-   nearest in pitch). The player lips each note into tune, as a trumpeter does; the horn and its
-   slide are unchanged. Cached in cache/woodwind/trumpet_phrases_<lip>_<key>.json.
-2. Three passages, each played by both lips (the same player, valves, tongue and breath):
+1. Per note, a player's lip tension (``varimu.woodwind.trumpet_tension``, cached).
+2. Three passages:
    - ``study``: the 2026-11-29 study's phrase (tongued fanfare, lip slurs on the open horn, a
      legato chromatic scale, a lip trill, a valve trill, leaps);
    - ``ode``: the Ode to Joy theme (Beethoven, Symphony No. 9), tongued, mostly stepwise on the
      valves;
    - ``bugle``: an open-horn call in the style of Taps (written G4 / C5 / E5 / G5, tongued).
+   Each with the linear bore (``_two_d_player``) and the steepening (``_two_d_nl_player``); the
+   bugle also as a forte (``_two_d_nl_f_player``).
 3. The same passages as Iowa's mf notes crossfaded (the real tone on the same notes; the
    articulation is a sample player's, not a trumpeter's).
 
-Writes reports/woodwind/trumpet_phrases/<passage>_<lip>.wav (dry and _plate, -20 LUFS) and
-summary.json (the chosen ratios, their pitch and tone per note).
+The old player (``brass.perform``) and its takes are gone since 2026-12-03 (the user, of the new
+player: "sounding pretty good"; the better one becomes the default).
+
+Writes reports/woodwind/trumpet_phrases/<passage>_<take>.wav, <take>_plate.wav (through the EMT
+140, 30 % wet), both at -20 LUFS, and summary.json (the lip tensions, per note).
 
     uv run --extra fast --extra listen python scripts/trumpet_phrases.py [--only ode ...]
 """
@@ -25,12 +26,8 @@ summary.json (the chosen ratios, their pitch and tone per note).
 from __future__ import annotations
 
 import argparse
-import hashlib
-import importlib.util
 import json
 import sys
-from concurrent.futures import ProcessPoolExecutor
-from dataclasses import asdict
 from pathlib import Path
 
 import numpy as np
@@ -40,104 +37,33 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from varimu.invented import common  # noqa: E402
-from varimu.woodwind import bell, brass, lips, study  # noqa: E402
+from varimu.woodwind import lips, study  # noqa: E402
 from varimu.woodwind import reference as ref  # noqa: E402
 from varimu.woodwind import trumpet as tr  # noqa: E402
 from varimu.woodwind import trumpet_lab as lab  # noqa: E402
 from varimu.woodwind import trumpet_player as tp  # noqa: E402
-from varimu.woodwind.brass import hz  # noqa: E402
+from varimu.woodwind import trumpet_tension as tension  # noqa: E402
 
-_spec = importlib.util.spec_from_file_location("lip2d", ROOT / "scripts" / "trumpet_lip2d_study.py")
-lip2d = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(lip2d)
-
-LIPS: dict[str, lips.Lip] = {
-    "one_mode": lips.Lip(mu=lab.GEO.lip_mu),
-    "two_d": lab.LIP,
-}  # both on the trumpet's bell (the BEM's radiation, TP6; adopted 2026-12-03)
-RATIOS = tuple(round(0.70 + 0.025 * k, 3) for k in range(25))  # 0.70 .. 1.30
-OVER = 2.5  # the breath, x 7 Pa/Hz x f (brass.BREATH_OVER maps velocity VEL to it)
-VEL = (OVER - brass.BREATH_OVER[0]) / (brass.BREATH_OVER[1] - brass.BREATH_OVER[0])
-IN_TUNE_C = 20.0
+VEL = tension.VEL
 NAME = "trumpet_phrases"
-CACHE = ROOT / "cache" / "woodwind"
+# (take suffix, nonlinear bore, velocity): the trumpet (the door lip since 2026-12-03) with the
+# linear bore and with nonlinear propagation (TP3), at mf; the bugle call also at f, where the
+# steepening shows most.
+TAKES = (("linear", 0.0, VEL), ("nl", 1.0, VEL))
+LOUD = (("nl_f", 1.0, lab.DYNAMICS["f"]),)
 
 
 def W(name: str) -> int:  # noqa: N802  (written -> concert MIDI)
     return tr.midi_of(name) - tr.WRITTEN_SHIFT
 
 
-def _cell(args):
-    name, m, r = args
-    h = lab.blow(LIPS[name], m, r, OVER * 7.0 * hz(m), seconds=0.5, rad=lab.RAD)
-    return m, r, h.speaks, h.cents, h.rad.harmonics_db[:8].tolist()
-
-
-def slots(name: str, workers: int) -> dict[int, dict]:
-    """Per concert note: the chosen ratio, its pitch and tone (cached on the lip and the code)."""
-    srcs = b"".join(
-        (ROOT / p).read_bytes()
-        for p in (
-            "varimu/woodwind/lips.py",
-            "varimu/woodwind/trumpet_lab.py",
-            "scripts/trumpet_phrases.py",
+def require_plate() -> None:
+    """The plate versions need the EMT 140's cached response (common.plate_response)."""
+    if not common.plate_response().size:
+        raise SystemExit(
+            "no EMT 140 response in cache/drums/: run scripts/drum_study.py once (its "
+            "plate_response(96000)) so the _plate versions can be written"
         )
-    )
-    tag = asdict(LIPS[name]) | {"rad": asdict(lab.RAD)}
-    # the bell's code too (its BEM keys on its syntax tree)
-    srcs += (ROOT / "varimu/woodwind/radiation.py").read_bytes() + bell.code_key().encode()
-    key = hashlib.sha256(srcs + json.dumps(tag, sort_keys=True).encode()).hexdigest()
-    path = CACHE / f"trumpet_phrases_{name}_{key[:12]}.json"
-    if path.exists():
-        return {int(k): v for k, v in json.loads(path.read_text(encoding="utf-8")).items()}
-    jobs = [(name, m, r) for m in tr.NOTES for r in RATIOS]
-    with ProcessPoolExecutor(workers) as ex:
-        rows = list(ex.map(_cell, jobs, chunksize=4))
-    real = lab.iowa("mf")
-    out = {}
-    for m in tr.NOTES:
-        cells = [x for x in rows if x[0] == m]
-        speaks = [x[2] for x in cells]
-        best = None
-        for k, (_m, r, ok, c, harm) in enumerate(cells):
-            if not ok:
-                continue
-            secure = 0 < k < len(cells) - 1 and speaks[k - 1] and speaks[k + 1]
-            if abs(c) <= IN_TUNE_C and m in real:
-                tone = float(np.sqrt(np.mean((np.array(harm) - real[m].harmonics_db[:8]) ** 2)))
-                cost = tone + (0.0 if secure else 5.0)
-            else:
-                cost = 100.0 + abs(c) + (0.0 if secure else 5.0)
-            if best is None or cost < best[0]:
-                best = (cost, r, c, secure)
-        out[m] = (
-            {"ratio": None}
-            if best is None
-            else {
-                "ratio": best[1],
-                "cents": round(best[2], 1),
-                "secure": best[3],
-                "cost": round(best[0], 2),
-            }
-        )
-        print(f"  {name} written {tr.name_of(m + 2):4s}: {out[m]}", flush=True)
-    CACHE.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(out, indent=1), encoding="utf-8")
-    return out
-
-
-def chart(table: dict[int, dict]) -> brass.Chart:
-    def note(m: int):
-        entry = tr.CHART.get(m + tr.WRITTEN_SHIFT)
-        row = table.get(m)
-        if entry is None or row is None or row["ratio"] is None:
-            return None
-        valves = np.zeros(tr.N_VALVES)
-        for v in entry[0]:
-            valves[v - 1] = 1.0
-        return valves, row["ratio"] * hz(m)
-
-    return brass.Chart(tr.N_VALVES, note, "trumpet valves")
 
 
 def passages() -> dict[str, study.Phrase]:
@@ -209,54 +135,35 @@ def main() -> None:
     ap.add_argument("--only", nargs="*", choices=["study", "ode", "bugle"])
     ap.add_argument("--workers", type=int, default=6)
     args = ap.parse_args()
+    require_plate()
     root = study.ROOT
-    summary: dict = {"over": OVER, "velocity": round(VEL, 3), "lips": {}, "takes": []}
-    tables = {}
-    for name in LIPS:
-        print(f"lip tensions for {name}:", flush=True)
-        tables[name] = slots(name, args.workers)
-        rows = [v for v in tables[name].values() if v["ratio"] is not None]
-        cents = [v["cents"] for v in rows]
-        summary["lips"][name] = {
-            "lip": asdict(LIPS[name]),
+    print("lip tensions:", flush=True)
+    table = tension.table()
+    rows = [v for v in table.values() if v["ratio"] is not None]
+    cents = [v["cents"] for v in rows]
+    summary: dict = {
+        "velocity": round(VEL, 3),
+        "lip": {
             "notes_playing": len(rows),
             "of": len(tr.NOTES),
             "cents_rms": round(float(np.sqrt(np.mean(np.square(cents)))), 1),
-            "per_note": {tr.name_of(m + 2): v for m, v in tables[name].items()},
-        }
+            "per_note": {tr.name_of(m + 2): v for m, v in table.items()},
+        },
+        "takes": [],
+    }
     horn, net = lab.net_for()
-    phrases = passages()
-    # (take suffix, lip, nonlinear bore, breath scale, player): the one-mode lip as before, the
-    # trumpet's lip linear and with nonlinear propagation (TP3); the bugle call also at 1.4x the
-    # breath (a forte: written G4-G5 ~8-17 kPa), where steepening shows most. At 2x the upper
-    # notes reach 15-24 kPa, past where the bore's scheme holds (docs/TRUMPET_PLAN.md TP3).
-    # player: "perform" (brass.perform) or "player" (trumpet_player, TP5: the measured habits).
-    takes = [
-        ("one_mode", "one_mode", 0.0, 1.0, "perform"),
-        ("two_d", "two_d", 0.0, 1.0, "perform"),
-        ("two_d_nl", "two_d", 1.0, 1.0, "perform"),
-        ("two_d_player", "two_d", 0.0, 1.0, "player"),
-        ("two_d_nl_player", "two_d", 1.0, 1.0, "player"),
-    ]
-    loud = [
-        ("two_d_f", "two_d", 0.0, 1.4, "perform"),
-        ("two_d_nl_f", "two_d", 1.0, 1.4, "perform"),
-        ("two_d_nl_f_player", "two_d", 1.0, 1.4, "player"),
-    ]
-    for pname, phrase in phrases.items():
+    chart = tension.chart(table)
+    for pname, phrase in passages().items():
         if args.only and pname not in args.only:
             continue
         notes = phrase.notes
         seconds = notes[-1][0] + notes[-1][1] + 0.4
-        ev = phrase.keys()
-        for suffix, name, nl, scale, who in takes + (loud if pname == "bugle" else []):
-            if who == "player":
-                line = tp.from_phrase(notes)
-                ctl = tp.controls(line, chart(tables[name]), seconds, seed=1)
-            else:
-                ctl = brass.perform(chart(tables[name]), ev, seconds, seed=1)
-            ctl.mouth_pa = ctl.mouth_pa * scale
-            y = lips.simulate(horn, ctl, LIPS[name], net, nl=nl, radiation=lab.RAD)["radiated"]
+        for suffix, nl, vel in TAKES + (LOUD if pname == "bugle" else ()):
+            line = tp.from_phrase(notes)
+            for n in line:
+                n.vel = vel
+            ctl = tp.controls(line, chart, seconds, seed=1)
+            y = lips.simulate(horn, ctl, lab.LIP, net, nl=nl, radiation=lab.RAD)["radiated"]
             take = f"{pname}_{suffix}"
             summary["takes"].append(common.finish(NAME, take, study.to48(y), root=root))
             print(f"  {take}", flush=True)

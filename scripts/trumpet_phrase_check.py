@@ -87,10 +87,8 @@ def check(y: np.ndarray, fs: int, phrase) -> dict:
 def main() -> None:
     res = {}
     for pname, phrase in ph.passages().items():
-        for lip in (
-            "one_mode", "two_d", "two_d_nl", "two_d_f", "two_d_nl_f",
-            "two_d_player", "two_d_nl_player", "two_d_nl_f_player", "iowa_samples",
-        ):  # fmt: skip
+        takes = [t for t, _nl, _s in ph.TAKES + ph.LOUD] + ["iowa_samples"]
+        for lip in takes:
             path = OUT / f"{pname}_{lip}.wav"
             if not path.exists():
                 continue

@@ -44,6 +44,7 @@ import numpy as np
 from scipy import signal
 
 from . import brass, steepen
+from .air import AIR_VISCOSITY
 from .brass import FS_SIM, LOSS_CORNERS_HZ, LOSS_REF_RADIUS_M, RHO, C, loss_terms
 
 ENGINE = "rust"
@@ -83,6 +84,27 @@ class Lip:
     q_closed: float = 0.0  # the opening's Q while the lips touch (0: unchanged)
     chan_closed: float = 1.0  # the channel pressure's share of its force while they touch
     swing_sweep_m: float = 0.0  # the swing's swept flow, width x this x dx/dt
+    # The air in the lip channel (both 0: the quasi-static Bernoulli jet, bit for bit). The
+    # unsteady Bernoulli equation along the channel, the jet's velocity v = U / S a state:
+    #   dp = rho / 2 v |v| + rho chan_inert_m dv/dt + chan_viscous 12 mu thick_m / hh^2 v,
+    # the second term the inertia of the air between the lips (Boutin, Fletcher, Smith & Wolfe,
+    # JASA 137, 2015: negligible at a trombone note's fundamental, "larger at higher frequency";
+    # Elliott & Bowsher, JSV 83, 1982), the third Poiseuille friction along the channel, which
+    # takes over as the lips close (Hirschberg et al., Acustica 70, 1990, as air.py's reed).
+    chan_inert_m: float = 0.0  # the channel's effective length for its air's inertia
+    chan_viscous: float = 0.0  # x the Poiseuille loss over thick_m (1: plane slit flow)
+    # The swing opens the aperture (docs/fable/TRUMPET_SOFT_LIP_FABLE.md): the channel's height is
+    # a = h + swing_open (x - x_rest), lips that part as they swing downstream (Helmholtz's
+    # outward-striking door), so the swing is a resonance of the aperture itself, as measured on
+    # players (Newton, Campbell & Gilbert, JASA 123, 2008: the opening's dominant resonance is
+    # outward striking and well below the note, a weaker inward one above it). The area law, the
+    # contact (its force on the swing too, x swing_open: the same geometry) and the channel's
+    # force then go by a; 'h' in the outputs is a. 0: the opening alone, bit for bit.
+    swing_open: float = 0.0
+    # The share kept of Adachi & Sato's lever (p_m - p) x on the opening (1: theirs). With
+    # swing_open the swing reaches the aperture directly; the lever's part grows with the breath
+    # and carries the pitch with it.
+    lever: float = 1.0
 
 
 def setup(horn: brass.Horn, ctl: brass.Controls, net: brass.Network) -> dict:
@@ -207,7 +229,12 @@ def _run_python(net: brass.Network, ctl: brass.Controls, lip: Lip, s: dict) -> d
     two = lip.swing_len_m > 0.0
     swx = lip.width_m * lip.swing_sweep_m / dt
     qx = lip.q_swing if lip.q_swing > 0.0 else lip.q
+    g_open = lip.swing_open if two else 0.0
     x = x_prev = lip.x_rest_m
+    unsteady = lip.chan_inert_m > 0.0 or lip.chan_viscous > 0.0
+    inert = RHO * lip.chan_inert_m / dt
+    visc = lip.chan_viscous * 12 * AIR_VISCOSITY * lip.thick_m
+    v_jet = 0.0
     nl = s.get("nl", 0.0)
     steep = steepen.Steepener(s["nl_layout"], nl, dt) if nl != 0.0 else None
     load = s.get("load")
@@ -253,31 +280,40 @@ def _run_python(net: brass.Network, ctl: brass.Controls, lip: Lip, s: dict) -> d
         pm = pm_arr[i] * (1.0 - tg_arr[i])
         if lip.mu_hz > 0.0:
             mu = lip.mu_hz / max(fl, 1.0)
+        # The aperture at step i: the opening, and what the swing opens (swing_open).
+        ap = h if g_open == 0.0 else h + g_open * (x - lip.x_rest_m)
         if two:
             # The swing (along the flow): the mouth-minus-cup pressure on the lip's face.
             wx = w * lip.swing_ratio
             gx = 0.5 * (wx / qx) * dt
             fx = (pm - p0) / mu - wx * wx * (x - lip.x_rest_m)
+            if g_open != 0.0 and lip.contact_k > 0.0 and ap < 0.0:
+                # the contact through the same geometry (its damping on each coordinate's own
+                # velocity: the cross terms are left out)
+                fx -= g_open * lip.contact_k * w * w * ap
+                gx += 0.5 * g_open * g_open * (w * math.sqrt(lip.contact_k) / lip.contact_q) * dt
             x_new = (2 * x - (1 - gx) * x_prev + dt * dt * fx) / (1 + gx)
             # The opening (two lips): that pressure's lever as the tip swings past the joint,
             # and the channel's pressure on the lips' facing sides.
-            pch = p0 if h > 0.0 else lip.chan_closed * p0
-            force = 2 * ((pm - p0) * x + lip.thick_m * pch) / (lip.swing_len_m * mu)
+            pch = p0 if ap > 0.0 else lip.chan_closed * p0
+            force = 2 * ((pm - p0) * x * lip.lever + lip.thick_m * pch) / (lip.swing_len_m * mu)
             force -= w * w * (h - hrest)
             x_prev, x = x, x_new
         else:
             force = (pm - p0) / mu - w * w * (h - hrest)
         hg = 0.5 * (w / lip.q) * dt
-        if lip.q_closed > 0.0 and h < 0.0:
+        if lip.q_closed > 0.0 and ap < 0.0:
             hg = 0.5 * (w / lip.q_closed) * dt
         if lip.stiff_m > 0.0:
             xs = (h - hrest) / lip.stiff_m
             force -= w * w * (h - hrest) * xs * xs
-        if lip.contact_k > 0.0 and h < 0.0:
-            force -= lip.contact_k * w * w * h
+        if lip.contact_k > 0.0 and ap < 0.0:
+            force -= lip.contact_k * w * w * ap
             hg += 0.5 * (w * math.sqrt(lip.contact_k) / lip.contact_q) * dt
         h_new = (2 * h - (1 - hg) * h_prev + dt * dt * force) / (1 + hg)
         h_prev, h = h, h_new
+        # ... and at step i + 1, for the flow
+        ap = h if g_open == 0.0 else h + g_open * (x - lip.x_rest_m)
         pn0 = p[e]
         div = bincount(right, q, nn) - bincount(left, q, nn)
         p += kp * div
@@ -298,13 +334,24 @@ def _run_python(net: brass.Network, ctl: brass.Controls, lip: Lip, s: dict) -> d
         if swx != 0.0:
             base = base + kp0 * swx * (x - x_prev)
         d = pm - base
-        hh = h if h > 0 else 0.0
+        hh = ap if ap > 0 else 0.0
         if exp2:
             if hs > 0:
                 hh = hh * hh / (hh + hs)
         elif hh > 0.0:
             hh = hh * (hh / (hh + hs)) ** ex1
-        if hh > 1e-9 and d != 0.0:
+        if unsteady:
+            # a v|v| + b v = c for the jet's velocity (a = rho / 2), implicit
+            if hh > 1e-9:
+                sa = lip.width_m * hh
+                b = kp0 * sa + inert + visc / (hh * hh)
+                c = d + inert * v_jet
+                v_jet = math.copysign(2 * abs(c) / (b + math.sqrt(b * b + 2 * RHO * abs(c))), c)
+                u_lip = sa * v_jet
+            else:
+                v_jet = 0.0
+                u_lip = 0.0
+        elif hh > 1e-9 and d != 0.0:
             gg = gflow * hh
             u_lip = math.copysign(
                 2 * abs(d) / (kp0 + math.sqrt(kp0 * kp0 + 4 * abs(d) / (gg * gg))), d
@@ -322,7 +369,7 @@ def _run_python(net: brass.Network, ctl: brass.Controls, lip: Lip, s: dict) -> d
                 f"|v| max {np.nanmax(np.abs(vc)):.3g} m/s at cell {jv}"
             )
         out_h[i] = hh
-        out_x[i] = h
+        out_x[i] = ap
         out_u[i] = u_lip
         out_s[i] = x
     return {

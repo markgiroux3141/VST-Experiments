@@ -1,0 +1,55 @@
+{
+ "base": {
+  "tongue_release_s": 0.012,
+  "tongue_close_s": 0.004,
+  "lead_s": 0.02,
+  "breath_on_s": 0.02,
+  "breath_lead_s": 0.02,
+  "onset_cents": -30.0,
+  "settle_s": 0.05,
+  "breath_release_s": 0.04,
+  "sounding_share": 0.91,
+  "stop_s": 0.03,
+  "valve_margin_s": 0.002,
+  "slur_s": 0.065,
+  "slur_share": 0.33,
+  "slur_ease": 0.3,
+  "legato_breath_s": 0.03,
+  "breath_wander": 0.05,
+  "wander_hz": 2.5,
+  "breath_scatter": 0.0,
+  "swell_db": 0.8,
+  "swell_min_s": 0.6,
+  "tongue_depth": 1.0,
+  "slur_overshoot_cents": 0.0,
+  "slur_settle_s": 0.04,
+  "lip_scatter_cents": 0.0,
+  "lip_wander_cents": 0.0
+ },
+ "targets": {
+  "cents_sd": "10-12",
+  "level_sd_db": "(URMP 4.4-4.9 with the pieces' dynamics: an upper bound)"
+ },
+ "rows": [
+  {
+   "lip_scatter_cents": 0.0,
+   "cents_sd": 3.5,
+   "level_sd_db": 0.6
+  },
+  {
+   "lip_scatter_cents": 20.0,
+   "cents_sd": 4.3,
+   "level_sd_db": 0.8
+  },
+  {
+   "lip_scatter_cents": 40.0,
+   "cents_sd": 7.3,
+   "level_sd_db": 0.8
+  },
+  {
+   "lip_scatter_cents": 70.0,
+   "cents_sd": 9.5,
+   "level_sd_db": 1.0
+  }
+ ]
+}
