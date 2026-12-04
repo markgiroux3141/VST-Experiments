@@ -1,0 +1,145 @@
+{
+ "mass x1.5, gap -0.2": {
+  "60": {
+   "threshold_pa_hz": 5.64,
+   "cells": [
+    {
+     "over": 0.8,
+     "pa": 1465,
+     "dba": 44.0,
+     "gc_dba": null,
+     "minus_gc": null
+    },
+    {
+     "over": 1.2,
+     "pa": 2198,
+     "dba": 68.2,
+     "gc_dba": 76.5,
+     "minus_gc": -8.3
+    },
+    {
+     "over": 1.7,
+     "pa": 3113,
+     "dba": 75.8,
+     "gc_dba": 88.0,
+     "minus_gc": -12.2
+    },
+    {
+     "over": 2.5,
+     "pa": 4578,
+     "dba": 87.4,
+     "gc_dba": 95.7,
+     "minus_gc": -8.3
+    },
+    {
+     "over": 3.5,
+     "pa": 6410,
+     "dba": 96.1,
+     "gc_dba": 100.9,
+     "minus_gc": -4.8
+    },
+    {
+     "over": 5.0,
+     "pa": 9157,
+     "dba": 105.8,
+     "gc_dba": null,
+     "minus_gc": null
+    }
+   ]
+  },
+  "72": {
+   "threshold_pa_hz": 5.39,
+   "cells": [
+    {
+     "over": 0.8,
+     "pa": 2930,
+     "dba": 64.4,
+     "gc_dba": null,
+     "minus_gc": null
+    },
+    {
+     "over": 1.2,
+     "pa": 4395,
+     "dba": 80.6,
+     "gc_dba": 91.5,
+     "minus_gc": -10.9
+    },
+    {
+     "over": 1.7,
+     "pa": 6227,
+     "dba": 91.0,
+     "gc_dba": 104.4,
+     "minus_gc": -13.4
+    },
+    {
+     "over": 2.5,
+     "pa": 9157,
+     "dba": 99.9,
+     "gc_dba": 107.6,
+     "minus_gc": -7.7
+    },
+    {
+     "over": 3.5,
+     "pa": 12820,
+     "dba": 106.5,
+     "gc_dba": null,
+     "minus_gc": null
+    },
+    {
+     "over": 5.0,
+     "pa": 18314,
+     "dba": 115.2,
+     "gc_dba": null,
+     "minus_gc": null
+    }
+   ]
+  },
+  "77": {
+   "threshold_pa_hz": 5.68,
+   "cells": [
+    {
+     "over": 0.8,
+     "pa": 3911,
+     "dba": null,
+     "gc_dba": null,
+     "minus_gc": null
+    },
+    {
+     "over": 1.2,
+     "pa": 5867,
+     "dba": 87.8,
+     "gc_dba": 96.9,
+     "minus_gc": -9.1
+    },
+    {
+     "over": 1.7,
+     "pa": 8312,
+     "dba": 95.9,
+     "gc_dba": 104.1,
+     "minus_gc": -8.2
+    },
+    {
+     "over": 2.5,
+     "pa": 12223,
+     "dba": 103.7,
+     "gc_dba": 108.5,
+     "minus_gc": -4.8
+    },
+    {
+     "over": 3.5,
+     "pa": 17112,
+     "dba": 109.9,
+     "gc_dba": 110.2,
+     "minus_gc": -0.3
+    },
+    {
+     "over": 5.0,
+     "pa": 24446,
+     "dba": 115.6,
+     "gc_dba": null,
+     "minus_gc": null
+    }
+   ]
+  }
+ }
+}

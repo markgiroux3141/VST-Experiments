@@ -3,7 +3,7 @@
  "lip": {
   "notes_playing": 31,
   "of": 31,
-  "cents_rms": 2.2,
+  "cents_rms": 2.9,
   "per_note": {
    "F#3": {
     "ratio": 1.175,
@@ -69,22 +69,22 @@
     "coarse": 1.05
    },
    "C#4": {
-    "ratio": 0.96875,
-    "cents_pp": -0.7,
-    "cents": -0.4,
-    "cents_ff": -19.9,
-    "ff_steady": true,
-    "secure": false,
-    "coarse": 0.975
-   },
-   "D4": {
-    "ratio": 1.0375,
-    "cents_pp": 0.7,
-    "cents": 0.1,
-    "cents_ff": -12.3,
+    "ratio": 1.075,
+    "cents_pp": -0.1,
+    "cents": -0.2,
+    "cents_ff": -3.8,
     "ff_steady": true,
     "secure": true,
-    "coarse": 1.05
+    "coarse": 1.075
+   },
+   "D4": {
+    "ratio": 1.075,
+    "cents_pp": 8.8,
+    "cents": 8.8,
+    "cents_ff": 3.3,
+    "ff_steady": true,
+    "secure": true,
+    "coarse": 1.075
    },
    "D#4": {
     "ratio": 1.06875,
@@ -258,19 +258,19 @@
     "coarse": 1.175
    },
    "A#5": {
-    "ratio": 1.225,
-    "cents_pp": -9.8,
-    "cents": 1.1,
-    "cents_ff": 43.6,
+    "ratio": 1.21875,
+    "cents_pp": -11.6,
+    "cents": 0.4,
+    "cents_ff": 16.1,
     "ff_steady": true,
     "secure": true,
     "coarse": 1.225
    },
    "B5": {
-    "ratio": 1.23125,
-    "cents_pp": -12.0,
-    "cents": -0.3,
-    "cents_ff": 43.7,
+    "ratio": 1.21875,
+    "cents_pp": -15.0,
+    "cents": -4.9,
+    "cents_ff": 24.5,
     "ff_steady": true,
     "secure": true,
     "coarse": 1.225
@@ -290,14 +290,14 @@
   {
    "take": "study_linear",
    "seconds": 11.47,
-   "peak_dbfs_dry": -5.433910312957922,
-   "peak_dbfs_plate": -5.01081747370438
+   "peak_dbfs_dry": -5.469080378669927,
+   "peak_dbfs_plate": -5.23154117559674
   },
   {
    "take": "study_nl",
    "seconds": 11.47,
-   "peak_dbfs_dry": -5.647455212336139,
-   "peak_dbfs_plate": -5.425644837185195
+   "peak_dbfs_dry": -4.112487552384227,
+   "peak_dbfs_plate": -3.849481661070656
   },
   {
    "take": "study_iowa_samples",
@@ -308,14 +308,14 @@
   {
    "take": "ode_linear",
    "seconds": 14.0,
-   "peak_dbfs_dry": -5.993924577178373,
-   "peak_dbfs_plate": -5.834910008387651
+   "peak_dbfs_dry": -5.838941854325589,
+   "peak_dbfs_plate": -6.145367279352122
   },
   {
    "take": "ode_nl",
    "seconds": 14.0,
-   "peak_dbfs_dry": -5.140456248067158,
-   "peak_dbfs_plate": -4.208583661104704
+   "peak_dbfs_dry": -5.046521694017324,
+   "peak_dbfs_plate": -4.228080326830558
   },
   {
    "take": "ode_iowa_samples",
@@ -326,20 +326,20 @@
   {
    "take": "bugle_linear",
    "seconds": 14.36,
-   "peak_dbfs_dry": -7.889579469564052,
-   "peak_dbfs_plate": -6.733393325856314
+   "peak_dbfs_dry": -7.9285743376129325,
+   "peak_dbfs_plate": -6.778707014170826
   },
   {
    "take": "bugle_nl",
    "seconds": 14.36,
-   "peak_dbfs_dry": -6.986852512219775,
-   "peak_dbfs_plate": -6.131235004518762
+   "peak_dbfs_dry": -7.013075547731068,
+   "peak_dbfs_plate": -6.315005596640114
   },
   {
    "take": "bugle_nl_f",
    "seconds": 14.36,
-   "peak_dbfs_dry": -4.644512913581525,
-   "peak_dbfs_plate": -4.911073158867922
+   "peak_dbfs_dry": -4.94814189751653,
+   "peak_dbfs_plate": -4.935017490891863
   },
   {
    "take": "bugle_iowa_samples",

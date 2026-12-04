@@ -53,7 +53,7 @@ def impedance(
     the loop plays (the bell's load when ``rad``; None: brass.py's L || R). ``geo``: the horn
     (None: the door's, ``GEO``; ``trumpet_lab.GEO`` the trumpet's)."""
     geo = geo or GEO
-    valves, _ = tr.note(geo, midi)
+    valves, _ = lab.note(geo, midi)
     key = (tuple(valves.tolist()), freqs.tobytes(), rad, geo)
     if key in _Z:
         return _Z[key]
@@ -356,8 +356,8 @@ def held(
     from . import brass
 
     geo = geo or GEO
-    valves, _ = tr.note(geo, midi)
-    chart = brass.Chart(tr.N_VALVES, lambda _m: (valves, ratio * hz(midi)), "soft lip")
+    valves, _ = lab.note(geo, midi)
+    chart = brass.Chart(lab.n_valves(geo), lambda _m: (valves, ratio * hz(midi)), "soft lip")
     ev = [brass.Event(0.01, midi, True, 0.5), brass.Event(seconds + 1.0, midi, False)]
     ctl = brass.perform(chart, ev, seconds, ideal=True)
     ctl.mouth_pa = ctl.mouth_pa / max(float(ctl.mouth_pa.max()), 1e-9) * over * 7.0 * hz(midi)
@@ -381,9 +381,9 @@ def swell(
     from .brass import FS_SIM
 
     geo = geo or GEO
-    valves, _ = tr.note(geo, midi)
+    valves, _ = lab.note(geo, midi)
     seconds = 0.05 + len(overs) * (hold_s + ramp_s)
-    chart = brass.Chart(tr.N_VALVES, lambda _m: (valves, ratio * hz(midi)), "soft lip")
+    chart = brass.Chart(lab.n_valves(geo), lambda _m: (valves, ratio * hz(midi)), "soft lip")
     ev = [brass.Event(0.01, midi, True, 0.5), brass.Event(seconds + 1.0, midi, False)]
     ctl = brass.perform(chart, ev, seconds, ideal=True)
     n = ctl.mouth_pa.size
@@ -482,9 +482,9 @@ def chart(tab: dict[int, dict], geo: tr.Geometry | None = None):
 
     def note(m: int):
         row = tab.get(m)
-        got = tr.note(geo or GEO, m)
+        got = lab.note(geo or GEO, m)
         if got is None or row is None or row["ratio"] is None:
             return None
         return got[0], row["ratio"] * hz(m)
 
-    return brass.Chart(tr.N_VALVES, note, "trumpet valves, door lip")
+    return brass.Chart(lab.n_valves(geo or GEO), note, "trumpet valves, door lip")

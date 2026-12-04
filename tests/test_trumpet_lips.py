@@ -127,7 +127,7 @@ def test_stability_analysis_finds_the_time_domain_threshold():
     m = lab.written("C4")
     f0 = brass.hz(m)
     horn, net = lab.net_for()
-    valves, _ = tr.note(lab.GEO, m)
+    valves, _ = lab.note(lab.GEO, m)
     freqs = np.arange(0.6 * f0, 1.5 * f0, 0.5)
     z, _ = la.horn_response(horn, valves, freqs, net)
     pth, f = la.threshold(lip, f0, z, freqs)

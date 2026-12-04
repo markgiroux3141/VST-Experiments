@@ -30,7 +30,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from trumpet_lip2d_study import BENADE, K_PA_HZ, OPTIONS, H, rms  # noqa: E402
 
 from varimu.woodwind import lip_analysis as la  # noqa: E402
-from varimu.woodwind import trumpet as tr  # noqa: E402
 from varimu.woodwind import trumpet_lab as lab  # noqa: E402
 from varimu.woodwind.brass import hz  # noqa: E402
 
@@ -77,7 +76,7 @@ def floor() -> dict:
     out = {}
     for nt in ("C4", "G4", "C5", "G5"):
         m = lab.written(nt)
-        valves, _ = tr.note(lab.GEO, m)
+        valves, _ = lab.note(lab.GEO, m)
         z, t = la.horn_response(horn, valves, hz(m) * np.arange(1, H + 1), net)
         target = real[m].harmonics_db[:H]
         zdb = 20 * np.log10(np.abs(z))

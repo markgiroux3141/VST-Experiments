@@ -1116,6 +1116,245 @@ dip); a 35 ms stop -23.9 / +3.5 / -28.1 and -20.9 / 0.0 / -25.4; 40 ms with a 16
 against F&T's 4-8: the wide lip speaks too easily at the bottom of the range), the top 6-12 dB
 brighter than URMP's booth recording at mf.
 
+#### Upward lip slurs (2026-12-04, seventh session; TRUMPET_HANDOFF.md task A)
+
+`scripts/trumpet_slur_study.py` (-> `reports/woodwind/trumpet/slur_study/`): lines played alone or
+the whole study phrase, any `Habits` field set (`--set`), several seeds; per note the cup's cycles
+band-passed 0.75-1.3 f0 (each cycle's period in cents, 5 ms bins, the time until they stay within
+50 c), the phrase check's own reading (`trumpet_phrase_check.py`: the radiated d/3-5d/6,
+`pitch_hz`), `note_health`, the cup's two strongest lines, each note's drawn lip offset, the level
+at the start of `note_health`'s window.
+
+**Predictions, written before measuring** (the handoff's suspects): the trill's upper notes read
+flat because the D5 regime builds late (the lips' 26 ms move plus the horn's ~20 ms ring,
+Q / (pi f)), a mixture of the dying Bb4 and the growing D5 in the window, not because of the
+overshoot (that would read sharp); the closing leap E3 -> F5 locks on the 5th partial while the lips
+sweep up through it (the old E5 -> G5 hang); the ascending notes' unsteadiness either the overshoot
+still settling (descending slurs have the same breath ease but no overshoot) or a beat with the old
+partial.
+
+**What it was**:
+
+- **The leap**: in isolation it landed (+7 c); in the phrase its F5 drew a lip offset of -68 c
+  (`lip_scatter_cents` 50, per note), which cancelled the +60 c overshoot: the regime stayed on the
+  5th partial pulled sharp (614 Hz, -225 c). With the scatter off it landed (-0.6 c). Across six
+  seeds the same draws, taken into the slur itself, sent notes to the partial above (draws of +74
+  to +91 c) or below, where tongued notes, already speaking, hold against the same draws. The
+  prediction (a hang while the lips sweep through) was half right: the hang, but from the draw.
+- **The trill**: the upper note switches ~30 ms after its onset (the lower ~20), then alternates
+  +-40-60 c cycle to cycle while the old regime dies (a beat); the radiated sound arrives a few ms
+  later, so the check's 27-67 ms window straddles the switch (as predicted). The scatter isn't it
+  (off: still -49 to -77 c); `slur_ease` 0 and a 20 ms settle barely move it; a faster lip move
+  does (`slur_share` 0.15: -15 to +43 c).
+- **The ascending notes' unsteadiness**: no second line (one partial and its h2), so no beat: the
+  new note was still building in `note_health`'s window (-11 dB re its middle at 70 ms on F4, a
+  3 dB residual in the window's first 20 ms, 0.1-0.4 after). Smaller overshoots (30 / 40 c) and a
+  shorter settle left it (up 0.9-1.3 dB); so did `slur_ease` 0 (my prediction that the eased
+  breath starved upward slurs was wrong); the lips' retune over 40 ms instead of 65 removed it.
+
+**Adopted** (`trumpet_player`):
+
+- The lips find a slurred note's partial at its own tension (past it on an upward slur), then
+  settle to the note's intonation draw over `slur_settle_s` (the draw no longer rides the slur).
+- `slur_share` 0.33 -> 0.2: 0.33 was URMP's *sound* (a slur after a note under 0.2 s takes a median
+  0.33 of it), but this is the lips' move, and the partial speaks after it.
+- `slur_s` 0.065 -> 0.04: on the 0.35 s lip slurs the sound's slur (10 -> 90 %, as URMP's) 31 ms,
+  upward 35 (was 43), the dip 2.8 dB (was 2.0); URMP's lyrical / articulated medians 41.5 / 36.3 ms,
+  q25-q75 26-66, dips 2.5-3.1. Valve slurs 14.5 ms (20).
+
+| the study phrase (64 notes), off by 50 c by the phrase check's reading | seeds 1 / 2 / 3 / 4 / 5 / 6 |
+|---|---|
+| before (7713dca) | 6 / 8 / 5 / 4 / 6 / 9 (38 of 384) |
+| the slur's aim re-centred, `slur_share` 0.33 | 5 / 4 / 7 |
+| re-centred, `slur_share` 0.2 (and with `slur_s` 0.04, adopted) | 0 / 1 / 1 / 1 / 0 / 0 (3 of 384) |
+| re-centred on lip slurs only (valve slurs to the draw), `slur_share` 0.2 / 0.15 | 8 / 13 of 384 |
+
+The three left are valve slurs and the valve trill (written G#4 and E5 landing the partial above,
+the second on a +82 c draw; written C#4 with a -100 c draw, 57 c flat), not lip slurs. The slur line
+(`trumpet_door_checks.py slurs`, 0.35 s): unsteady 0 / 0 / 0 at p / mf / f (was 4 / 2 / 2); on
+three seeds of the slur study the ascending notes' cycle sd 0.21-0.33 dB, the descending 0.09-0.14
+(was 0.9-1.3 / 0.3-0.5). Valve slurs 0 unsteady; the legato tongue and the Ode as before (one
+legato F#4 at f, one Ode note at seed 1: the same in 7713dca's checks). The renders
+(`trumpet_phrases.py`): the study 64 / 64 in tune (was 58), the linear take 63 / 64; the Ode and the
+bugle bit for bit as before (tongued). The study's 4-8 kHz rose 3.9 dB re the whole: every section
+within 0.4 dB of before except the closing leap, whose G5 now sounds as written, held 1 s. The
+pieces (re-rendered at mf and soft; only their written trills are slurred): the trill notes within
+50 c 43 / 43 at mf, 42 / 43 soft (Jesu's last, concert A4 0.11 s, +84 c; the committed player
+missed two there, +72 and +131); the rest of the pieces' measures as before, 0 notes lost.
+
+#### The lip near its threshold (2026-12-04, seventh session; TRUMPET_HANDOFF.md task B, cheap checks)
+
+`scripts/trumpet_threshold_study.py` (`sweep`, `sens`, `cands`, `levels` -> `reports/woodwind/
+trumpet/threshold_study/`), `scripts/trumpet_onset_cycles.py` (-> `reports/woodwind/trumpet/
+onset_cycles.json`). Nothing in the lip changed.
+
+**Predictions**: a supercritical start (onset and extinction within 10 %, near the time-domain
+1.6-1.9 Pa/Hz, ~13-20 dB over the first doubling); the threshold about linear in the lip's mass and
+in 1 / Q, raised by lips held shut at rest, little moved by the eye; the model's onsets within
++-5 c from ~5 ms.
+
+**The bifurcation** (a held note, the tongue open, the breath 0.12 -> 3 x 7 Pa/Hz x f over 4 s and
+back, the player's breath turbulence; the cup's band at the note, 10 ms frames): the note starts on
+the way up at 2.34 / 2.13 / 3.92 Pa/Hz (concert Bb3 / Bb4 / Bb5) and dies on the way down at
+**1.61 / 1.67 / 3.31**, which is the linear threshold (1.63 / 1.72 / 3.38): supercritical (nothing
+plays below the linear threshold; the gap on the way up is the slow sweep's bifurcation delay), the
+level continuous from zero, ~10-11 dB per doubling near threshold and ~8 above (F&T: "rises sharply
+from zero as the blowing pressure exceeds the threshold value p0, and settles down to a slope of
+about 5 to 15 dB per doubling", their players ~15). So the fault is where the threshold sits, not
+its kind: at the map's pp (0.9-1.4 x 7 Pa/Hz x f, GC's own threshold region) the lip blows 4-6 x its
+threshold, at mf 2.5-5.4 x.
+
+**What sets it** (`lip_soft.threshold`, Pa/Hz at concert Bb3 / Bb4 / Bb5; one change at a time):
+
+| the trumpet's lip and | threshold |
+|---|---|
+| as it is | 1.63 / 1.72 / 3.38 |
+| the opening's Q 4 -> 2 / 8 | 2.99 / 3.15 / 4.50 ; 0.94 / 1.00 / 2.95 |
+| the swing's Q 1.7 -> 0.85 / 3.4 | 1.86 / 1.94 / 4.76 ; 1.35 / 1.39 / 2.27 |
+| the eye 0.75 -> 1.5 mm (the door's) / 0.4 | 2.48 / 2.61 / 4.98 ; 1.12 / 1.19 / 2.41 |
+| swing_open 1.0 -> 0.8 (the door's) | 1.90 / 2.01 / 4.13 |
+| the mass law x0.5 / x2 | 0.83 / 0.95 / 1.77 ; 3.50 / 3.42 / 7.21 |
+| lips held shut at rest by 0.1 / 0.3 mm | 2.40 / 2.49 / 4.14 ; 4.49 / 4.60 / 6.27 |
+| a rest gap of +0.1 mm | 1.30 / 1.39 / 2.97 |
+| the width x0.5 / x2 | 2.31 / 2.25 / 4.89 ; 1.27 / 1.45 / 2.65 |
+
+F&T's players: 4 (KB), 7 (GC), 8 (NH) Pa/Hz, proportional to the note. The lips held shut (F&T's
+own account: "if it is assumed that the lips are initially held closed, then ... this pressure will
+be that which is needed to force the lips open against the lip tension"), a lossier opening (Q 2
+is inside Newton, Campbell & Gilbert 2008's 2-5) and a heavier lip reach their range.
+
+**The onsets, cycle by cycle** (tongued notes after a 40 ms gap, 0.25 s or more; the start at
+-20 dB re the note's middle in its band, after the gap's minimum; cents re its own steady pitch;
+medians):
+
+| ms from the start | 0 | 5 | 10 | 15 | 20 | 25 | 30 | 35 | 40 | 45 | 50 | 55 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| URMP (281 notes): cents | +59 | +31 | +42 | -17 | -15 | -13 | -14 | -14 | -8 | -5 | -4 | -1 |
+| URMP: level re the middle (dB) | -13.5 | -9.2 | -5.6 | -3.8 | -4.0 | -2.5 | -2.3 | -1.9 | -1.7 | -1.4 | -1.1 | -1.0 |
+| the model (the Ode, 3 seeds, 54 notes): cents | -71 | +15 | +31 | +5 | +6 | +1 | +2 | 0 | -1 | -1 | -1 | -1 |
+| the model: level (dB) | -13.6 | -7.0 | -2.5 | -1.1 | -0.6 | -0.2 | -0.1 | 0 | -0.1 | -0.1 | -0.2 | -0.2 |
+
+URMP's first 15 ms are the attack's noise; then the players sit 13-17 c flat to 40 ms and come up
+over the next 15-20 ms, their level building over ~50 ms. The model's note is up in 15 ms (-1 dB)
+and on pitch from 15 ms (within 10 c: 35 ms median, URMP's 156 including their wander). The analyzer
+wasn't missing it. One cause fits all three faults: far above threshold the oscillation grows fast
+(the growth rate rises with the distance above it) and the nonlinear regime locks its pitch at once.
+
+**Candidate lips** (`cands`, `levels`; one tongued 0.6 s note with the player's attack and ending
+at the breath that gives the trumpet's mf level in the cup's fundamental, the trumpet's tension
+table unrefitted, so the pitch isn't meaningful; the levels dB(A) at F&T's point against GC's
+at the same pressure, F&T Fig. 1, at 1.2-2.5 x 7 Pa/Hz x f; the notes concert Bb3 / Bb4 / Bb5,
+the levels at C4 / C5 / F5):
+
+| lip | threshold (Pa/Hz) | dB per doubling | mf re threshold | rise (ms) | ending (ms) | level re GC (dB) |
+|---|---|---|---|---|---|---|
+| the trumpet | 1.6 / 1.7 / 3.3 | 11 | 5.4 / 4.5 / 2.5 x | 16 / 8 / 6 | 42 / 21 / 18 | -5 to +4 |
+| lips shut by 0.2 mm | 3.4 / 3.5 / 5.0 | 14-15 | 2.8 / 2.3 / 1.9 x | 20 / 11 / 6 | 50 / 29 / 18 | -7 to -1 |
+| lips shut by 0.3 mm | 4.5 / 4.7 / 6.1 | 15-16 | 2.3 / 2.0 / 1.7 x | 18 / 13 / 6 | 53 / 32 / 19 | -8 to -1.5 |
+| shut 0.3 mm, the mouth x1.4 wide | 4.4 / 4.6 / 5.9 | 14-15 | 2.2 / 1.9 / 1.7 x | 16 / 12 / 4 | 49 / 27 / 18 | -6 to +0.4 |
+| shut 0.3 mm, the eye 0.5 mm | 4.3 / 4.5 / 5.7 | 14-15 | 2.2 / 1.9 / 1.8 x | 28 / 13 / 5 | 51 / 29 / 21 | -7 to -1 |
+| the opening's Q 2 | 2.4 / 2.7 / 4.3 | 11-12 | 3.8 / 2.9 / 2.0 x | 31 / 17 / 11 | 42 / 20 / 17 | (unsteady: cycle sd 1.0-1.5 dB on Bb3 / Bb4) |
+| the mass law x2 | 2.8 / 2.9 / 6.5 | 11-12 | 4.1 / 3.4 / 1.7 x | 25 / 16 / 23 | 51 / 28 / 20 | (Bb5 unsteady, 0.8 dB) |
+| the mass law x1.5, shut 0.2 mm | 4.8 / 5.0 / 7.4 | 15-17 | 2.3 / 2.0 / 1.7 x | 24 / 15 / 10 | 65 / 37 / 22 | -13 to -5 |
+| URMP / F&T / PHENICX | 4-8 (F&T) | ~15 (F&T) | | 16-17 (URMP) | 42-64 (URMP), 40-45 (PHENICX) | 0 |
+
+Onsets: only the heavier lips start flat (the mass x2 -30 c for 20 ms on Bb3, -20 c for 10 ms on
+Bb4; x1.5 shut 0.2 mm -31 / -20 c over the first 10 ms on Bb3) and build like URMP's (x1.5 shut
+0.2 mm on Bb4: -16 / -10 / -5 / -3 dB at 0 / 5 / 10 / 15 ms, URMP -13.5 / -9 / -6 / -4); the
+shut lips alone build as fast as the trumpet. None makes URMP's 15-40 ms plateau 13-17 c flat;
+none lengthens the top's endings (Bb5 18-22 ms). Options for the user in the handoff.
+
+#### The warbling B3 (2026-12-04, seventh session; the user, of `jesu_soft_excerpt`: "the 4th note
+#### ... sounds bad and warbly")
+
+The note is concert B3 (written C#4, 1-2-3). Across Jesu (notes of 0.25 s or more) it is the only
+unsteady pitch: 12 of 14 at soft and at mf, cycle sd 1.7-1.9 dB, **alternate cycles 3-4 dB apart (a
+period doubling)**, where every other pitch reads 0.1-0.3 (B4 / C#5's unsteady notes are the 0.11 s
+trills). It predates this session's player changes (tongued notes).
+
+- The table's cell is an island: B3 is the one note `secure: False`. Per ratio at pp / mf / ff
+  (`door_fit/table.json` coarse): 0.95 doubled at mf; 0.975 steady +2 c; 1.0-1.025 doubled at pp;
+  1.05-1.125 steady everywhere but +24 to +40 c. The fine pass chose 0.969 (in tune) beside the
+  doubled cells; its neighbours play at 1.04-1.075.
+- My prediction (the attack's -30 c and the intonation draws push the lips into the doubled region,
+  which then persists) was wrong: with the dip, the scatter and the wander all off, B3 between
+  F#4s (Jesu's figure, the lyrical player, three seeds) still doubles 12 / 12 soft, 10 / 12 mf, at
+  -15 c: the table's cell was steady only from silence. At 1.05 it doubles 3 / 24 (+18 c), at 1.075
+  0 / 24 (+24 c).
+- The horn plays 1-2-3 ~24 c sharp, as a trumpet does (its valve loops each tuned alone); URMP's
+  players play B3 in tune with their other notes (16 notes: 0.0 c re their median, the parts
+  themselves ~16 c above A440): a trumpeter kicks the third slide out (or lips it down) without the
+  note breaking. The model can't lip it down 24 c without doubling, and its horn has no movable
+  slide (the loops are fixed per horn build; brass.py and trumpet.py stay untouched).
+
+Options (the user's): (1) B3's tension at 1.075 by hand, as G3's was (steady, 24 c sharp; the
+pieces re-rendered, ~30 min); (2) a third-slide kick on 1-2-3 (and 1-3): a movable loop in the horn
+and the engine, the fits re-run (~2.5 h) and B3 tuned in at a robust tension, as players do. **The
+user chose (2)**, "the proper thing to do".
+
+#### The third slide (2026-12-04, seventh session; the user's option 2)
+
+**Built** (`trumpet_lab.Kicked`, `KICK_NOTES`, `KICK_M`, `note`, `n_valves`;
+`radiation.without_casing`; `scripts/trumpet_kick_fit.py`; brass.py, trumpet.py and the engines
+untouched):
+
+- The kick as tube in series with the bore: a fourth "piston" just after valve 3 (in the
+  cylinder, `KICK_SPAN_M`), its loop its 30 mm windway plus `kick_m`, pressed with the fingers on
+  the kicked notes, unpressed elsewhere. Only concert B3 (written C#4) is kicked: E3 (the other
+  1-2-3 note), F3 and C4 (1-3) play in tune at their neighbours' tension unkicked. The slide's move
+  is a piston's stroke from the kick's own random stream (`trumpet_player`: the three fingers'
+  draws unchanged): provisional, a third slide's ring is moved by a finger, unmeasured.
+- **A piston has a casing, a slide doesn't**: brass.build keeps half a loop cell's air at each
+  junction, so the unpressed kick lowered the open horn's resonances 0-5 c (by position, so no
+  slide move could cancel it; its docstring's "1e-4" holds for the impedance's size, not its
+  peaks). `radiation.without_casing` takes that air off again for valves named `slide: ...`, in
+  `radiation.prepare` and `trumpet_lab.net_for`: unpressed, the impedance is the three-valve
+  horn's to 1e-9 at every fingering (a test). In the time domain the kick's two open port cells
+  skip the bore's wall losses (lips.py's port cells), a difference the oscillating lips amplify as
+  they amplify any: the Ode on the kicked horn against the three-valve horn differs per note by up
+  to 11.8 c / 1.5 dB (rms 2.2 c), and a 1e-6 change of the lip's mass on the same horn by 11.4 c /
+  1.6 dB (rms 2.1 c): a different realization of the same playing, the instrument unchanged.
+- **The kick's length** by the main slide's criterion (B3's mf pitch at the middle of its longest
+  steady window at the map's pp / mf / ff; predicted 35-45 mm: the window's middle at +33 c, 30 mm
+  lowering it ~24 c): 30 mm +8.7 c, 40 mm +1.5, **42.1 mm -0.2 c** (`door_fit/kick.json`), B3's
+  window 1.025-1.125, its middle 1.075, its neighbours' tension. 42 mm of tube is the slide out by
+  ~21 mm (provisional: plausible for a kick, unmeasured).
+- **B3's tension refitted** (`trumpet_kick_fit.py table`, B3 only; `door_fit/table_before_kick.json`
+  the record): 1.075, secure, -0.1 / -0.2 / -3.8 c at pp / mf / ff (was 0.969, insecure, -0.7 /
+  -0.4 / -19.9); the table 31 / 31, mf 2.2 c rms; config/woodwind/trumpet.json rewritten (only B3's
+  row changed, `kick_m` recorded). B3's breath map kept (fitted unkicked).
+
+**Checked**: B3 in Jesu's figure (F#4 B3 tongued, 0.82 s, the lyrical player, three seeds) 0 / 24
+unsteady at soft and mf (was 23 / 24), cycle sd 0.09-0.25 dB, -6 c median (-13 to +4, the
+player's intonation spread); Fable's checks as before (the slur and valve lines 0 unsteady, the
+legato F#4 at f and the Ode's one note as in 7713dca); the phrases 64 / 64 (both takes), the Ode
+30 / 30, the bugle 21 / 21; the study over six seeds 4 of 384 off (3 before the kick): one new, B3
+itself in the 0.12 s chromatic valve slur at seed 6, which jumps a partial up for ~50 ms while all
+four pistons move and settles in tune by 70 ms (open: the transition, not the note).
+
+**The table's margin** (the pieces re-rendered on the kick: B3 0 of 14 unsteady in Jesu at soft
+and mf, was 12 / 12; but concert C4, written D4 on 1-3, doubled on 4 of 17 soft notes, alternate
+cycles 3.7-3.9 dB, where it had 2 before: a different realization of the same fault). C4's table
+tension 1.0375 sat at its steady window's (1.025-1.1) low edge, 64 c from the doubled 1.0 cell,
+and the player moves the lips about it (a 50 c sd draw per note, 30 c of wander, the attack 30 c
+low); `secure` asked only that the next coarse cells be steady. Across the table, the margin to the
+nearest unsteady coarse cell at pp or mf: written B5 60 c, D4 64, A#5 69, every other note 95 or
+more. **The rule** (`trumpet_door_fit.MARGIN_C` 75 c, 1.5 x the draw's sd: each cent short costs a
+cent of pitch) and those three refitted (`table --notes 60 80 81`; `door_fit/table_before_margin.json`
+the record): C4 1.075, +8.8 c at pp and mf, +3.3 at ff (1.0375: +0.1); A#5 1.219 +0.4 c; B5 1.219
+-4.9 c (was +12.6, the table's worst); the table 31 / 31, mf 2.9 c rms (2.2). C4 in context (from
+D5, A4 and E4, as in Jesu; soft and mf, three seeds): 0 / 36 unsteady, +6 c median. C4's 1-3 is
+nearly in tune (+6 c at its window's middle), so it isn't kicked. Rows changed this session: B3,
+C4, A#5, B5.
+
+**The renders** (the phrases and the pieces at mf and soft on the kick and the margin): the study
+64 / 64 (`study_nl`; the linear take 63, its chromatic F#4 a partial high), the Ode 30 / 30, the
+bugle 21 / 21; the pieces' trills as before (43 / 43 at mf, 42 / 43 soft). Notes of 0.25 s or more
+unsteady (all period-doubled): Jesu 0 / 190 at soft and mf; the Air 7 / 249 soft (written E4 x3, D4
+x2, C4, A4) and 1 at mf (D5); the Arioso 4 / 310 soft (E4, B3, C4 x2), 0 at mf. The committed
+renders read the Air soft 97 % and the Arioso soft 99 % steady: those are the low register's
+intermittent doubling at soft, not this fault's (open).
+
 ### If stuck
 
 A Fable 5.2 handoff in `docs/fable/` (the flute's pattern): the faults measured, what was tried,

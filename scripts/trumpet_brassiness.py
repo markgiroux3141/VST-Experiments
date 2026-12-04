@@ -32,7 +32,6 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from varimu.woodwind import brass, lips, radiation, steepen  # noqa: E402
-from varimu.woodwind import trumpet as tr  # noqa: E402
 from varimu.woodwind import trumpet_lab as lab  # noqa: E402
 from varimu.woodwind.brass import FS_SIM, Event, hz  # noqa: E402
 
@@ -92,8 +91,8 @@ def cell(args):
     if flux:
         steepen.FLUX = flux
     m = lab.written(note)
-    valves, _ = tr.note(lab.GEO, m)
-    chart = brass.Chart(tr.N_VALVES, lambda _m: (valves, ratio * hz(m)), "brassiness")
+    valves, _ = lab.note(lab.GEO, m)
+    chart = brass.Chart(lab.n_valves(lab.GEO), lambda _m: (valves, ratio * hz(m)), "brassiness")
     ctl = brass.perform(chart, [Event(0.01, m, True, 0.5), Event(2.0, m, False)], 0.7, ideal=True)
     ctl.mouth_pa = ctl.mouth_pa / max(float(ctl.mouth_pa.max()), 1e-9) * p_kpa * 1e3
     horn, net = lab.net_for()

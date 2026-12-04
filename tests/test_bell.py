@@ -89,8 +89,8 @@ def _load_case():
     from varimu.woodwind.brass import Event, hz
 
     m = lab.written("C4")
-    valves = np.zeros(3)
-    chart = brass.Chart(3, lambda _m: (valves, 0.9 * hz(m)), "test")
+    valves = np.zeros(lab.n_valves(lab.GEO))  # the third slide's kick among them
+    chart = brass.Chart(valves.size, lambda _m: (valves, 0.9 * hz(m)), "test")
     ctl = brass.perform(chart, [Event(0.01, m, True, 0.5), Event(1.0, m, False)], 0.08, ideal=True)
     ctl.mouth_pa = ctl.mouth_pa / ctl.mouth_pa.max() * 4000.0
     horn, _ = lab.net_for()

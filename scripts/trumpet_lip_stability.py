@@ -28,7 +28,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from trumpet_lip2d_study import OPTIONS  # noqa: E402
 
 from varimu.woodwind import lip_analysis as la  # noqa: E402
-from varimu.woodwind import trumpet as tr  # noqa: E402
 from varimu.woodwind import trumpet_lab as lab  # noqa: E402
 from varimu.woodwind.brass import hz  # noqa: E402
 
@@ -48,7 +47,7 @@ def main() -> None:
     for nt in NOTES:
         m = lab.written(nt)
         f0 = hz(m)
-        valves, _ = tr.note(lab.GEO, m)
+        valves, _ = lab.note(lab.GEO, m)
         freqs = np.arange(0.6 * f0, 1.5 * f0, 0.25)
         z, _ = la.horn_response(horn, valves, freqs, net)
         near = (freqs > 0.9 * f0) & (freqs < 1.1 * f0)

@@ -37,8 +37,8 @@
   "sounding_share": 0.97,
   "stop_s": 0.03,
   "valve_margin_s": 0.002,
-  "slur_s": 0.065,
-  "slur_share": 0.33,
+  "slur_s": 0.04,
+  "slur_share": 0.2,
   "slur_ease": 0.3,
   "legato_breath_s": 0.03,
   "breath_wander": 0.05,
@@ -94,21 +94,21 @@
  "analysis": {
   "model": {
    "s_per_quarter": 0.79,
-   "tempo_wander_pct": 10.527,
-   "tempo_arch_pct": 3.387,
-   "final_ritard_pct": 13.357,
-   "note_timing_robust_pct": 9.828,
-   "note_timing_lag1": -0.477,
-   "breaths": 46,
-   "breath_taken_s_median": 0.49,
-   "breath_gap_s_median": 0.562,
+   "tempo_wander_pct": 10.142,
+   "tempo_arch_pct": 2.961,
+   "final_ritard_pct": 13.194,
+   "note_timing_robust_pct": 9.577,
+   "note_timing_lag1": -0.486,
+   "breaths": 45,
+   "breath_taken_s_median": 0.517,
+   "breath_gap_s_median": 0.56,
    "phrase_s_median": 5.005,
-   "level_contour_rms_db": 0.37,
-   "level_note_rms_db": 1.177,
-   "level_arch_db": 0.52,
-   "level_end_vs_start_db": 0.579,
-   "vibrato_notes": 133,
-   "vibrato_cents_rms": 1.883
+   "level_contour_rms_db": 0.343,
+   "level_note_rms_db": 1.175,
+   "level_arch_db": 0.581,
+   "level_end_vs_start_db": 0.576,
+   "vibrato_notes": 132,
+   "vibrato_cents_rms": 1.782
   },
   "urmp": {
    "s_per_quarter": 0.763,
@@ -131,23 +131,23 @@
  },
  "articulation": {
   "model": {
-   "rise_ms": 10.8,
-   "rise3_ms": 18.6,
+   "rise_ms": 11.1,
+   "rise3_ms": 18.5,
    "release_ms": 33.3,
    "wander_cents": 2.1,
    "level_wander_db": 0.3,
    "swell_db": 1.1,
-   "settle_from_cents": 1.9,
+   "settle_from_cents": 2.3,
    "settle_ms": 10.0,
-   "scoop_cents": 1.2,
+   "scoop_cents": 1.3,
    "transitions": {
     "start": 0.131,
     "detached": 0.73,
-    "tongued": 0.063,
-    "slurred": 0.076,
+    "tongued": 0.068,
+    "slurred": 0.071,
     "repeat": 0.0
    },
-   "cents_sd": 11.0,
+   "cents_sd": 12.1,
    "level_sd_db": 3.2
   },
   "urmp": {
@@ -182,12 +182,12 @@
   ],
   "model_s": [
    0.51,
-   26.8
+   26.79
   ],
   "urmp_s": [
    6.96,
    32.06
   ]
  },
- "compute_s": 332.3
+ "compute_s": 362.4
 }

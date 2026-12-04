@@ -116,9 +116,65 @@ LIP_DOOR = lips.Lip(
 # h1 about 1 dB under h2 (LIP_DOOR: level with it; URMP's players 3-6 under); every note steady at
 # ff. The cost: thresholds 1.6-1.9 Pa/Hz against F&T's players' 4-8 (Fable 5.6; open).
 LIP = replace(LIP_DOOR, smooth_m=0.75e-3, swing_open=1.0)
+# The third slide kicked (2026-12-04; docs/TRUMPET_PLAN.md TP5 "The third slide"): the horn plays
+# 1-2-3 ~24 c sharp, as a trumpet does (each loop tuned alone: trumpet.py's docstring), and the
+# table could pull concert B3 (written C#4) into tune only onto a narrow lip-tension island between
+# period-doubled cells, where it doubled in a line (12 of 14 notes in Jesu). A trumpeter kicks the
+# third slide out on it (URMP's players: their B3 in tune with their other notes). Modelled as tube
+# in series with the bore, as the slide's extension is: a fourth piston just after valve 3 whose
+# loop is its windway plus the extension, pressed with the fingers on the kicked notes (the
+# slide's move as a piston's stroke: provisional), unpressed elsewhere (a sealed loop on the bore,
+# without the air a piston's casing keeps: radiation.without_casing; unpressed, the horn's
+# impedance is the three-valve horn's). Its place on the bore: provisional, in the cylinder after
+# valve 3 (which ends at 0.799 m, before the slide's shift).
+KICK_SPAN_M = (0.74, 0.77)
+KICK_NOTES = frozenset({59})  # concert B3 (written C#4); E3, F3, C4 play in tune unkicked
+
+
+@dataclass(frozen=True)
+class Kicked(tr.Geometry):
+    """``trumpet.Geometry`` with the third slide's kick as a fourth piston (``kick_m`` of tube
+    added when pressed; 0: no fourth piston, ``trumpet.Geometry``'s horn exactly)."""
+
+    kick_m: float = 0.0
+
+    def horn(self) -> brass.Horn:
+        h = super().horn()
+        if self.kick_m <= 0:
+            return h
+        # named as a slide: radiation.without_casing takes off the air brass.build keeps at a
+        # piston's junctions (a slide has no casing; kept, the unpressed kick moved the open
+        # horn's resonances 0-5 c flat)
+        a, b = (x + 2 * self.slide_m if x > tr.SLIDE_AT_M else x for x in KICK_SPAN_M)
+        loop = brass.Profile((0.0, (b - a) + self.kick_m), (tr.BORE_R_M, tr.BORE_R_M))
+        kick = brass.Valve(f"{radiation.SLIDE_PREFIX} third slide kick", a, b, loop, tr.BORE_R_M)
+        return brass.Horn(h.main, (*h.valves, kick))
+
+
+def n_valves(geo: tr.Geometry) -> int:
+    return tr.N_VALVES + (1 if getattr(geo, "kick_m", 0.0) > 0 else 0)
+
+
+def note(geo: tr.Geometry, concert_midi: int) -> tuple[np.ndarray, float] | None:
+    """``trumpet.note`` on a horn with or without the kick: the pistons (the kick pressed on
+    ``KICK_NOTES``) and the geometry's own lip resonance."""
+    got = tr.note(geo, concert_midi)
+    if got is None or n_valves(geo) == tr.N_VALVES:
+        return got
+    valves, f = got
+    return np.append(valves, 1.0 if concert_midi in KICK_NOTES else 0.0), f
+
+
+# The kick's extension: the length at which B3, its lips at the middle of its steady tension
+# window, plays in tune at mf (the main slide's criterion; scripts/trumpet_kick_fit.py kick,
+# reports/woodwind/trumpet/door_fit/kick.json: 30 mm +8.7 c, 40 mm +1.5, 42.08 mm -0.2; B3's window
+# 1.025-1.125, its middle 1.075, its neighbours' tension; unkicked 1.05-1.125 at +33 c). 42 mm of
+# tube is a third slide pulled ~21 mm (provisional: plausible for a kick, unmeasured).
+KICK_M = 0.04208
+
 # The horn the trumpet plays since 2026-12-03: the main slide re-tuned on the played pitch
-# (SLIDE_DOOR_M above).
-GEO = replace(GEO_2D, slide_m=GEO_2D.slide_m + SLIDE_DOOR_M)
+# (SLIDE_DOOR_M above); since 2026-12-04 with the third slide's kick.
+GEO = Kicked(**{**vars(GEO_2D), "slide_m": GEO_2D.slide_m + SLIDE_DOOR_M}, kick_m=KICK_M)
 
 # A variant of the trumpet for a study, by $VARIMU_TRUMPET (unset: the trumpet): its lip fields and
 # slide move, its config (config/woodwind/trumpet_<name>.json) and its scripts' output folders
@@ -128,7 +184,7 @@ VARIANT = os.environ.get("VARIMU_TRUMPET", "")
 if VARIANT:
     _kw, _slide = VARIANTS[VARIANT]
     LIP = replace(LIP, **_kw)
-    GEO = replace(GEO_2D, slide_m=GEO_2D.slide_m + _slide)
+    GEO = replace(GEO, slide_m=GEO_2D.slide_m + _slide)
 
 
 def tag() -> str:
@@ -206,7 +262,7 @@ def dynamic_of(midi: int, over: float) -> tuple[float, float]:
 def net_for(geo: tr.Geometry = GEO) -> tuple[brass.Horn, brass.Network]:
     horn = geo.horn()
     if horn not in _NET:
-        _NET[horn] = brass.build(horn)
+        _NET[horn] = radiation.without_casing(horn, brass.build(horn))
     return horn, _NET[horn]
 
 
@@ -251,9 +307,9 @@ def blow(
 ) -> Held:
     """One note held: tongued at 10 ms, the breath ``mouth_pa``, the lips' resonance ``ratio``
     times the note; measured from ``t0`` (default: the second half) to the end."""
-    valves, _ = tr.note(geo, midi)
+    valves, _ = note(geo, midi)
     ev = [Event(0.01, midi, True, 0.5), Event(seconds + 1.0, midi, False)]
-    chart = brass.Chart(tr.N_VALVES, lambda m: (valves, ratio * hz(midi)), "trumpet lab")
+    chart = brass.Chart(n_valves(geo), lambda m: (valves, ratio * hz(midi)), "trumpet lab")
     ctl = brass.perform(chart, ev, seconds, ideal=True)
     ctl.mouth_pa = ctl.mouth_pa / max(float(ctl.mouth_pa.max()), 1e-9) * mouth_pa
     horn, net = net_for(geo)

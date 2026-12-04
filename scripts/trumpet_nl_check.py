@@ -31,7 +31,6 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from varimu.woodwind import brass, lips, radiation  # noqa: E402
-from varimu.woodwind import trumpet as tr  # noqa: E402
 from varimu.woodwind import trumpet_lab as lab  # noqa: E402
 from varimu.woodwind.brass import FS_SIM, Event, hz  # noqa: E402
 
@@ -56,8 +55,8 @@ def ratio_table() -> dict[int, float]:
 
 
 def held(midi: int, ratio: float, p_pa: float, nl: float, seconds: float = 0.6) -> dict:
-    valves, _ = tr.note(lab.GEO, midi)
-    chart = brass.Chart(tr.N_VALVES, lambda _m: (valves, ratio * hz(midi)), "nl check")
+    valves, _ = lab.note(lab.GEO, midi)
+    chart = brass.Chart(lab.n_valves(lab.GEO), lambda _m: (valves, ratio * hz(midi)), "nl check")
     ev = [Event(0.01, midi, True, 0.5), Event(seconds + 1.0, midi, False)]
     ctl = brass.perform(chart, ev, seconds, ideal=True)
     ctl.mouth_pa = ctl.mouth_pa / max(float(ctl.mouth_pa.max()), 1e-9) * p_pa

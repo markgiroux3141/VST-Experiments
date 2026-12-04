@@ -34,7 +34,6 @@ sys.path.insert(0, str(ROOT))
 
 from varimu.woodwind import brass, lips  # noqa: E402
 from varimu.woodwind import reference as ref  # noqa: E402
-from varimu.woodwind import trumpet as tr  # noqa: E402
 from varimu.woodwind import trumpet_lab as lab  # noqa: E402
 from varimu.woodwind.air import Event  # noqa: E402
 from varimu.woodwind.brass import FS_SIM, hz  # noqa: E402
@@ -45,8 +44,8 @@ BREATHS = (0.5, 0.65, 0.8, 1.0, 1.3, 1.7, 2.5)
 
 
 def held(lip: lips.Lip, m: int, ratio: float, over: float) -> dict:
-    valves, _ = tr.note(lab.GEO, m)
-    chart = brass.Chart(tr.N_VALVES, lambda _m: (valves, ratio * hz(m)), "layout")
+    valves, _ = lab.note(lab.GEO, m)
+    chart = brass.Chart(lab.n_valves(lab.GEO), lambda _m: (valves, ratio * hz(m)), "layout")
     ctl = brass.perform(chart, [Event(0.01, m, True, 0.5), Event(3.0, m, False)], 1.5, ideal=True)
     ctl.mouth_pa = ctl.mouth_pa / ctl.mouth_pa.max() * over * 7.0 * hz(m)
     horn, net = lab.net_for()

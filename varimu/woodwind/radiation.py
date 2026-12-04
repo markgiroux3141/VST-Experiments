@@ -66,6 +66,27 @@ class Radiation:
 # --- the cut horn -----------------------------------------------------------------------
 
 
+SLIDE_PREFIX = "slide:"  # a "valve" that is a slide's extension (trumpet_lab.Kicked): no casing
+
+
+def without_casing(horn: brass.Horn, net: brass.Network) -> brass.Network:
+    """``net`` with the air brass.build keeps at a piston's junctions (half its loop's end cells:
+    the piston's casing) taken off again for the valves named ``SLIDE_PREFIX...``: a slide's
+    extension in series with the bore has no casing, so unpressed it leaves the horn as it was
+    (with the air kept, a kick after valve 3 moved the open horn's resonances 0-5 c flat)."""
+    slides = [v for v in horn.valves if v.name.startswith(SLIDE_PREFIX)]
+    if not slides:
+        return net
+    vol = np.array(net.volume, dtype=float)
+    dx = C / FS_SIM / brass.COURANT
+    for v in slides:  # as brass.build lays the loop
+        length = v.loop.length_m
+        dxs = length / max(int(length / dx), 3)
+        vol[int(round(v.entry_m / dx))] -= v.loop.volume(0.0, dxs / 2)
+        vol[int(round(v.exit_m / dx))] -= v.loop.volume(length - dxs / 2, length)
+    return replace(net, volume=vol)
+
+
 def cut_horn(horn: brass.Horn, body: bell.Body) -> brass.Horn:
     """The horn's main bore truncated at the body's cut (the mouth at its last point)."""
     x = np.array(horn.main.x_m)
@@ -335,7 +356,7 @@ def prepare(horn: brass.Horn, rad: Radiation) -> Prepared:
     body = rad.body_obj()
     r = bem(rad)
     hc = cut_horn(horn, body)
-    net = brass.build(hc)
+    net = without_casing(hc, brass.build(hc))
     if abs(net.end_r_m - body.radius(body.z_cut_m)) > 1e-6:
         raise ValueError("the cut horn's end isn't the bell's cut")
     length = hc.main.length_m

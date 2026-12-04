@@ -23,6 +23,29 @@ are the trumpet as it now is:
   tongue stops the air for 30 ms before each tongued note and the pistons move inside that stop,
   not under the sounding note; the tongue opens over 12 ms; an intonation spread like a player's.
 
+**Re-rendered 2026-12-04 (seventh session) with the upward lip slurs fixed** (docs/TRUMPET_PLAN.md
+TP5 "Upward lip slurs"): slurred notes find their partial at their own lip tension before the
+intonation spread applies, and the lips move faster through a slur. In these pieces only the
+written trills are slurred (every other note is tongued, as URMP's scores have no slurs), so that
+is where to listen: Jesu bar 59, the Arioso's bars 12 and 25. At mf all 43 trill notes land within
+50 c (Jesu 13, the Arioso 30); soft, 42 of 43: Jesu's last trill note (concert A4, 0.11 s) sits
+84 c sharp (before this change two of Jesu's soft trill notes missed, +72 and +131 c). Everything
+else plays as before (the numbers below unchanged).
+
+**Then re-rendered with the third slide** (your "the 4th note ... sounds bad and warbly" in
+`jesu_soft_excerpt`; docs/TRUMPET_PLAN.md TP5 "The warbling B3", "The third slide"). The warble was
+concert B3 (written C#4, fingered 1-2-3): every other cycle 3-4 dB louder than the next (a period
+doubling), on 12 of its 14 notes in Jesu, soft and mf alike. Like a real trumpet the horn plays 1-2-3
+about 24 c sharp, and the lips had been pulled into tune onto a fragile tension. Now the player
+**kicks the third slide out** on it (42 mm of tube), as trumpeters do, and plays it at its neighbours'
+tension: 0 of 14 warbling, in tune. Concert C4 (written D4) had the same fault on a few notes; its
+tension moved off the edge of its stable range (it now plays ~8 c sharp, inside a player's spread).
+Where to listen: `jesu_soft_excerpt.wav`'s 4th and 8th notes, and Jesu as a whole: **no warbling
+note left in Jesu** (0 of 190 longer notes, soft and mf). Still there, as before: a few period-doubled
+low notes at soft in the Air (7 of 249: written E4, D4, C4, A4) and the Arioso (4 of 310), and 1 at mf
+in the Air. Tongued notes elsewhere are a different random realization of the same playing (the horn
+changed by the kick's piston), not a different player.
+
 | file | what it is |
 |---|---|
 | `<piece>_excerpt.wav` / `<piece>_urmp_excerpt.wav` | **start here**: the first bars (Air 1-6, Jesu 1-8, Arioso 1-8), model mf / URMP |
@@ -32,8 +55,6 @@ are the trumpet as it now is:
 | `<piece>_urmp.wav` | URMP's recording of the whole part |
 | `<piece>.json`, `<piece>_soft.json` | the interpretation and both performances measured the same way |
 
-The `*_soft_breath*` files are the old lip's (one breath per phrase) and match nothing here any
-more: they weren't re-rendered and can be deleted.
 
 ## What to listen for
 

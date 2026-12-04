@@ -3,8 +3,8 @@
   "summary": {
    "notes": 9,
    "off_pitch": 0,
-   "unsteady": 4,
-   "cents_mean": 1.8,
+   "unsteady": 0,
+   "cents_mean": 1.9,
    "cents_sd": 9.2
   },
   "notes": [
@@ -12,73 +12,73 @@
     "midi": 58,
     "on_pitch": 1.0,
     "steady": true,
-    "cyc_sd_db": 0.08,
+    "cyc_sd_db": 0.077,
     "level_db": -20.4,
     "cents": 9.3
    },
    {
     "midi": 65,
-    "on_pitch": 0.9,
-    "steady": false,
-    "cyc_sd_db": 1.112,
-    "level_db": -10.6,
+    "on_pitch": 1.0,
+    "steady": true,
+    "cyc_sd_db": 0.429,
+    "level_db": -10.3,
     "cents": 0.9
    },
    {
     "midi": 70,
-    "on_pitch": 0.95,
-    "steady": false,
-    "cyc_sd_db": 1.176,
-    "level_db": -13.1,
-    "cents": 15.9
-   },
-   {
-    "midi": 74,
     "on_pitch": 1.0,
-    "steady": false,
-    "cyc_sd_db": 1.101,
-    "level_db": -9.6,
-    "cents": 7.2
-   },
-   {
-    "midi": 77,
-    "on_pitch": 1.0,
-    "steady": false,
-    "cyc_sd_db": 0.89,
-    "level_db": -5.5,
-    "cents": -7.4
+    "steady": true,
+    "cyc_sd_db": 0.409,
+    "level_db": -13.0,
+    "cents": 16.2
    },
    {
     "midi": 74,
     "on_pitch": 1.0,
     "steady": true,
-    "cyc_sd_db": 0.469,
-    "level_db": -8.5,
-    "cents": -10.7
+    "cyc_sd_db": 0.176,
+    "level_db": -9.5,
+    "cents": 6.7
+   },
+   {
+    "midi": 77,
+    "on_pitch": 1.0,
+    "steady": true,
+    "cyc_sd_db": 0.201,
+    "level_db": -5.4,
+    "cents": -7.2
+   },
+   {
+    "midi": 74,
+    "on_pitch": 1.0,
+    "steady": true,
+    "cyc_sd_db": 0.139,
+    "level_db": -8.6,
+    "cents": -10.5
    },
    {
     "midi": 70,
     "on_pitch": 1.0,
     "steady": true,
-    "cyc_sd_db": 0.424,
+    "cyc_sd_db": 0.082,
     "level_db": -12.9,
-    "cents": 10.7
+    "cents": 11.1
    },
    {
     "midi": 65,
     "on_pitch": 1.0,
     "steady": true,
-    "cyc_sd_db": 0.57,
+    "cyc_sd_db": 0.176,
     "level_db": -9.0,
-    "cents": -11.0
+    "cents": -10.5
    },
    {
     "midi": 58,
     "on_pitch": 1.0,
     "steady": true,
-    "cyc_sd_db": 0.18,
-    "level_db": -18.8,
-    "cents": 1.3
+    "cyc_sd_db": 0.122,
+    "level_db": -18.5,
+    "cents": 1.4
    }
   ]
  },
@@ -86,7 +86,7 @@
   "summary": {
    "notes": 9,
    "off_pitch": 0,
-   "unsteady": 2,
+   "unsteady": 0,
    "cents_mean": -0.3,
    "cents_sd": 9.5
   },
@@ -95,73 +95,73 @@
     "midi": 58,
     "on_pitch": 1.0,
     "steady": true,
-    "cyc_sd_db": 0.047,
+    "cyc_sd_db": 0.051,
     "level_db": -16.0,
-    "cents": 10.2
+    "cents": 10.0
    },
    {
     "midi": 65,
-    "on_pitch": 0.9,
-    "steady": false,
-    "cyc_sd_db": 1.305,
-    "level_db": -6.8,
+    "on_pitch": 1.0,
+    "steady": true,
+    "cyc_sd_db": 0.385,
+    "level_db": -6.6,
     "cents": 1.1
    },
    {
     "midi": 70,
-    "on_pitch": 0.95,
-    "steady": false,
-    "cyc_sd_db": 1.036,
+    "on_pitch": 1.0,
+    "steady": true,
+    "cyc_sd_db": 0.317,
     "level_db": -8.5,
-    "cents": 11.8
+    "cents": 12.6
    },
    {
     "midi": 74,
     "on_pitch": 1.0,
     "steady": true,
-    "cyc_sd_db": 0.525,
-    "level_db": -5.1,
-    "cents": 4.2
+    "cyc_sd_db": 0.194,
+    "level_db": -5.2,
+    "cents": 3.6
    },
    {
     "midi": 77,
     "on_pitch": 1.0,
     "steady": true,
-    "cyc_sd_db": 0.418,
+    "cyc_sd_db": 0.196,
     "level_db": -1.0,
-    "cents": -10.4
+    "cents": -9.5
    },
    {
     "midi": 74,
     "on_pitch": 1.0,
     "steady": true,
-    "cyc_sd_db": 0.321,
-    "level_db": -4.1,
-    "cents": -15.3
+    "cyc_sd_db": 0.108,
+    "level_db": -3.8,
+    "cents": -15.7
    },
    {
     "midi": 70,
     "on_pitch": 1.0,
     "steady": true,
-    "cyc_sd_db": 0.262,
+    "cyc_sd_db": 0.098,
     "level_db": -8.4,
-    "cents": 7.5
+    "cents": 6.8
    },
    {
     "midi": 65,
     "on_pitch": 1.0,
     "steady": true,
-    "cyc_sd_db": 0.55,
-    "level_db": -5.3,
-    "cents": -12.6
+    "cyc_sd_db": 0.105,
+    "level_db": -5.2,
+    "cents": -12.4
    },
    {
     "midi": 58,
     "on_pitch": 1.0,
     "steady": true,
-    "cyc_sd_db": 0.184,
-    "level_db": -14.2,
-    "cents": 0.6
+    "cyc_sd_db": 0.124,
+    "level_db": -14.0,
+    "cents": 0.7
    }
   ]
  },
@@ -169,9 +169,9 @@
   "summary": {
    "notes": 9,
    "off_pitch": 0,
-   "unsteady": 2,
-   "cents_mean": -4.5,
-   "cents_sd": 10.2
+   "unsteady": 0,
+   "cents_mean": -4.4,
+   "cents_sd": 10.3
   },
   "notes": [
    {
@@ -179,72 +179,72 @@
     "on_pitch": 1.0,
     "steady": true,
     "cyc_sd_db": 0.05,
-    "level_db": -9.3,
-    "cents": 9.6
+    "level_db": -9.2,
+    "cents": 9.9
    },
    {
     "midi": 65,
-    "on_pitch": 0.86,
-    "steady": false,
-    "cyc_sd_db": 1.145,
-    "level_db": -1.4,
-    "cents": -0.0
+    "on_pitch": 0.95,
+    "steady": true,
+    "cyc_sd_db": 0.585,
+    "level_db": -0.8,
+    "cents": 0.7
    },
    {
     "midi": 70,
-    "on_pitch": 0.95,
-    "steady": false,
-    "cyc_sd_db": 0.775,
-    "level_db": -1.5,
-    "cents": 6.3
+    "on_pitch": 1.0,
+    "steady": true,
+    "cyc_sd_db": 0.262,
+    "level_db": -1.4,
+    "cents": 6.7
    },
    {
     "midi": 74,
-    "on_pitch": 0.95,
+    "on_pitch": 1.0,
     "steady": true,
-    "cyc_sd_db": 0.374,
-    "level_db": 2.1,
-    "cents": -0.0
+    "cyc_sd_db": 0.176,
+    "level_db": 2.0,
+    "cents": 0.2
    },
    {
     "midi": 77,
     "on_pitch": 1.0,
     "steady": true,
-    "cyc_sd_db": 0.383,
+    "cyc_sd_db": 0.154,
     "level_db": 5.5,
-    "cents": -13.4
+    "cents": -14.2
    },
    {
     "midi": 74,
     "on_pitch": 1.0,
     "steady": true,
-    "cyc_sd_db": 0.258,
-    "level_db": 3.4,
-    "cents": -23.3
+    "cyc_sd_db": 0.086,
+    "level_db": 3.5,
+    "cents": -22.9
    },
    {
     "midi": 70,
     "on_pitch": 1.0,
     "steady": true,
-    "cyc_sd_db": 0.309,
-    "level_db": -1.2,
-    "cents": -0.4
+    "cyc_sd_db": 0.103,
+    "level_db": -1.3,
+    "cents": -0.8
    },
    {
     "midi": 65,
     "on_pitch": 1.0,
     "steady": true,
-    "cyc_sd_db": 0.482,
-    "level_db": 0.3,
-    "cents": -16.2
+    "cyc_sd_db": 0.283,
+    "level_db": 0.5,
+    "cents": -15.9
    },
    {
     "midi": 58,
     "on_pitch": 1.0,
     "steady": true,
-    "cyc_sd_db": 0.164,
-    "level_db": -7.2,
-    "cents": -3.0
+    "cyc_sd_db": 0.127,
+    "level_db": -6.9,
+    "cents": -3.2
    }
   ]
  }

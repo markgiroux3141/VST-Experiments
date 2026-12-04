@@ -25,6 +25,7 @@ def test_the_config_is_the_fit_and_covers_the_trumpet():
     assert out.returncode == 0, out.stdout + out.stderr
     cfg = lab.config()
     assert cfg["slide_m"] == pytest.approx(lab.GEO.slide_m)
+    assert cfg["kick_m"] == pytest.approx(lab.GEO.kick_m)
     assert cfg["lip"] == json.loads(json.dumps(lab.LIP.__dict__))
     tab = tension.table()
     assert set(tab) == set(tr.NOTES) and all(v["ratio"] for v in tab.values())
@@ -55,3 +56,23 @@ def test_note_health_reads_steady_and_beating_notes():
     beating = tension.note_health(beat, FS_SIM, notes)[0]
     assert steady["steady"] and steady["cyc_sd_db"] < 0.05 and steady["on_pitch"] > 0.9
     assert not beating["steady"] and beating["cyc_sd_db"] > 1.0
+
+
+def test_the_third_slide_kick_is_only_where_it_is_pressed():
+    # docs/TRUMPET_PLAN.md TP5 "The third slide": unpressed, the kick leaves the horn's input
+    # impedance the three-valve horn's (radiation.without_casing); pressed, it lowers 1-2-3's
+    # resonances; only B3 (written C#4) presses it
+    from dataclasses import replace
+
+    from varimu.woodwind import lip_soft as ls
+
+    three = replace(lab.GEO, kick_m=0.0)
+    assert lab.n_valves(lab.GEO) == 4 and lab.n_valves(three) == 3
+    for m in tr.NOTES:
+        v = lab.note(lab.GEO, m)[0]
+        assert v[3] == (1.0 if m in lab.KICK_NOTES else 0.0), m
+    for m in (58, 64):  # open, and valve 2
+        z, z3 = ls.impedance(m, geo=lab.GEO), ls.impedance(m, geo=three)
+        assert np.max(np.abs(z - z3) / np.abs(z3)) < 1e-9
+    p, p3 = ls.peaks(ls.impedance(59, geo=lab.GEO)), ls.peaks(ls.impedance(59, geo=three))
+    assert p[2][0] < p3[2][0] * 2 ** (-10 / 1200)  # B3's own (third) resonance lowered

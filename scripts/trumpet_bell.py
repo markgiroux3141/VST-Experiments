@@ -54,7 +54,7 @@ def warped(load: radiation.Load):
 def chain(horn, net0, rad: radiation.Radiation, fq: np.ndarray):
     """Cup -> point transfers (Pa / Pa at 1 m equivalent, open valves): brass.py's bell and the
     BEM's."""
-    v = np.zeros(3)
+    v = np.zeros(len(horn.valves))
     y_old = radiation.old_end_admittance(net0)
     _, rat = radiation.horn_response(horn, v, fq, net0, y_old)
     wc = C / net0.end_r_m
@@ -115,7 +115,7 @@ def main() -> None:
     print("load fit", prep.report)
     # input impedance
     f = np.arange(20.0, 3000.0, 0.5)
-    v = np.zeros(3)
+    v = np.zeros(len(horn.valves))
     z_old = impedance.input_impedance(horn, v, f, net0)
     exact = radiation.exact_end_admittance(rad, horn)  # the BEM's load, no fit: the physics
     z_new, _ = radiation.horn_response(prep.horn, v, f, prep.net, exact)

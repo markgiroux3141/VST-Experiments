@@ -85,12 +85,23 @@ class Habits:
     # joins, inside the stop +2 / +3; URMP +1.4-2.1). Their strokes are brass.VALVE_* (provisional:
     # no measured trumpet piston timing was found). Design: calibrated.
     valve_margin_s: float | None = 0.002
-    slur_s: float = 0.065  # the slur's pitch move 10 -> 90 %: 35 ms (URMP 35-40; calibrated)
-    # ... at most this share of the note it leaves (URMP: a slur after a note under 0.2 s takes a
-    # median 0.33 of it). 0: always slur_s. On fast slurred runs a 65 ms glide leaves the model's
-    # lips mistuned for most of a 0.12 s note, and with the steepening that turned to hiss
-    # (8-24 kHz +7-16 dB on the study phrase; bench 2026-12-03)
-    slur_share: float = 0.33
+    # The lips' retune over a slur. 40 ms (was 65; scripts/trumpet_slur_study.py,
+    # docs/TRUMPET_PLAN.md TP5 "Upward lip slurs"): with 65 ms an upward lip slur's new partial
+    # spoke ~55 ms in and was still building through note_health's window (the ascending notes'
+    # cycle sd 0.9-1.3 dB at p / mf, the descending 0.3-0.5); with 40 ms 0.2-0.33 against
+    # 0.1-0.14, and the sound's slur, 10 -> 90 % as URMP's were measured, 31 ms on the lip slurs
+    # (upward 35; was 43) with a 2.8 dB dip (was 2.0): URMP 36-41.5 ms median, q25-q75 26-66, the
+    # dip 2.5-3.1. Valve slurs 14.5 ms (was 20). Design: calibrated.
+    slur_s: float = 0.04
+    # ... at most this share of the note it leaves. 0: always slur_s. On fast slurred runs a 65 ms
+    # glide leaves the model's lips mistuned for most of a 0.12 s note, and with the steepening
+    # that turned to hiss (8-24 kHz +7-16 dB on the study phrase; bench 2026-12-03). 0.33 was
+    # URMP's sound (a slur after a note under 0.2 s takes a median 0.33 of it), but this is the
+    # lips' move, and the horn's new partial speaks after it: at 0.33 the study phrase's lip trill
+    # (0.08 s notes) switched up ~30 ms in and read 50-90 c flat over the note's middle; 0.2
+    # (16 ms) lands it on six seeds (scripts/trumpet_slur_study.py, docs/TRUMPET_PLAN.md TP5
+    # "Upward lip slurs"; 0.15 the same; design: calibrated).
+    slur_share: float = 0.2
     # The breath eased through a slur by this share and back over its length: players' slurs dip
     # 2.5-3 dB (URMP); the model's lips give none (they glide without a dip), and kept at full
     # pressure, upward slurs spiked the cup to 25-59 kPa (the steepening's hiss). 0.3 gives the
@@ -177,7 +188,13 @@ def controls(
     breath = _Track(n, 0.0)
     tongue = _Track(n, 1.0)
     lips = _Track(n, first[1])
-    bias = g.uniform(0.0, brass.VALVE_BIAS_S, chart.n_valves)
+    # The three fingers' draws from the player's stream; a piston past them (the third slide's
+    # kick, trumpet_lab.Kicked) from its own, so a line without a kicked note plays bit for bit
+    # as on the three-valve horn and the other draws stay where they were.
+    gk = rng(seed, "trumpet player kick")
+    bias = g.uniform(0.0, brass.VALVE_BIAS_S, min(chart.n_valves, 3))
+    if chart.n_valves > 3:
+        bias = np.append(bias, gk.uniform(0.0, brass.VALVE_BIAS_S, chart.n_valves - 3))
     target = np.asarray(first[0], dtype=float).copy()
     scatter = 1 + (g.normal(0.0, h.breath_scatter, len(line)) if h.breath_scatter else 0.0)
     scatter = np.broadcast_to(scatter, (len(line),))
@@ -202,9 +219,10 @@ def controls(
         new = np.asarray(valves, dtype=float)
         for k in np.flatnonzero(new != target):
             press = new[k] > 0
-            late = bias[k] + brass.VALVE_JITTER_S * g.standard_normal()
+            gg = g if k < 3 else gk
+            late = bias[k] + brass.VALVE_JITTER_S * gg.standard_normal()
             base = brass.VALVE_PRESS_S if press else brass.VALVE_RELEASE_S
-            dur = base * max(0.3, 1 + brass.VALVE_SPEED_SPREAD * g.standard_normal())
+            dur = base * max(0.3, 1 + brass.VALVE_SPEED_SPREAD * gg.standard_normal())
             if arrive:
                 start = t - dur + late - 0.5 * brass.VALVE_BIAS_S
             else:
@@ -214,8 +232,8 @@ def controls(
 
     sounding = False
     for k, note in enumerate(line):
-        valves, f_l = chart.note(note.midi)
-        f_l = f_l * float(lip_off[k])
+        valves, f_nom = chart.note(note.midi)
+        f_l = f_nom * float(lip_off[k])
         nxt = line[k + 1] if k + 1 < len(line) else None
         end = note.onset_s + note.dur_s
         rest_after = nxt is None or nxt.onset_s - end > REST_S
@@ -226,11 +244,18 @@ def controls(
             spacing = note.onset_s - line[k - 1].onset_s
             slur = min(h.slur_s, h.slur_share * spacing) if h.slur_share else h.slur_s
             up = note.midi > line[k - 1].midi
+            # The lips find the new partial at its own tension (past it on an upward slur), then
+            # settle where this note's intonation draw puts them, inside the partial's slot: the
+            # draw (lip_scatter_cents, sd 50 c) taken into the slur itself took the lips out of
+            # the partial's window (draws of +74 to +91 c: the partial above; -68 c under the
+            # overshoot: the partial below), where a tongued note, already speaking, holds against
+            # the same draws. The study phrase over six seeds: 38 of 384 notes off by 50 c before,
+            # 3 with this and slur_share 0.2 (docs/TRUMPET_PLAN.md TP5 "Upward lip slurs")
             if h.slur_overshoot_cents and up:
-                lips.ramp(note.onset_s, slur, f_l * 2 ** (h.slur_overshoot_cents / 1200))
-                lips.ramp(note.onset_s + slur, h.slur_settle_s, f_l)
+                lips.ramp(note.onset_s, slur, f_nom * 2 ** (h.slur_overshoot_cents / 1200))
             else:
-                lips.ramp(note.onset_s, slur, f_l)
+                lips.ramp(note.onset_s, slur, f_nom)
+            lips.ramp(note.onset_s + slur, h.slur_settle_s, f_l)
             if h.slur_ease:
                 breath.ramp(note.onset_s, 0.5 * slur, pa(note) * (1 - h.slur_ease))
                 breath.ramp(note.onset_s + 0.5 * slur, slur, pa(note))

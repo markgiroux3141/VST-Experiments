@@ -248,6 +248,132 @@ Fable's section 7 from step 3, done; every number in TRUMPET_PLAN.md TP5 "The do
 - Open: the ascending notes of a lip slur read unsteady; the joins are about dry players' but URMP's
   booth is the reference the user hears; the wide lip's thresholds (1.6-1.9 Pa/Hz against F&T's
   4-8); its top 6-12 dB brighter than URMP's booth recording at mf.
+- Committed on `trumpet` as 7713dca (2026-12-04). Left uncommitted on purpose, don't commit them:
+  `docs/ANALOG_MAGIC_FABLE.md`, `docs/INSTRUMENT_REALISM_FABLE.md`, `docs/SEPARATION_FABLE.md`,
+  `scripts/violin_rubato.py`, `scripts/violin_rubato_cnsm.py`, `tests/test_clavinet_live.py`
+  (reformatted by an accidental whole-repo `ruff format`, nothing else). The many `M config/...`
+  entries in `git status` are line endings only (`git diff --ignore-cr-at-eol` shows nothing).
+
+## Seventh session: where notes start, end and change (the user: "let's tackle it ourselves and
+## if we get stuck, then we can ask fable for help")
+
+Two tasks, in this order. Both are ours to solve; a Fable 5.2 handoff (`docs/fable/`, the pattern
+of `HANDOFF_TRUMPET_SOFT_LIP.md`) only if a task is stuck after its cheap checks: say so to the
+user with the measurements first.
+
+### Task A: upward lip slurs (the player, probably; check the lip)
+
+What is measured (TRUMPET_PLAN.md TP5 "The door lip adopted"; the wide lip):
+- `scripts/trumpet_phrase_check.py`, the study phrase (`trumpet_phrases.py`): 58 / 64 in tune.
+  The fast lip trill (written C5 / E5, 0.08 s notes, 12.5 a second, legato) misses its upper note
+  by 61-89 c; the closing leap up to written G5 (concert F5, 77) lands a partial low (-227 c).
+- `scripts/trumpet_door_checks.py slurs` (written C4-G4-C5-E5-G5 and back, 0.35 s, p / mf / f):
+  every note on pitch, but the ascending F4 / Bb4 / D5 (concert 65, 70, 74) read unsteady (cycle
+  sd 1.0-1.3 dB; URMP's q90 0.7) where the same notes descending are steady (0.2-0.6).
+- Without `Habits.slur_overshoot_cents` (60 c, settling over `slur_settle_s` 40 ms) the E5 -> G5
+  slur at mf hung 75 c over E5 for the whole note; 30 c still hung.
+
+Suspects to test, each with a prediction written down first:
+- the overshoot and its settling don't scale with the note: on a 0.08 s trill the slur is
+  `min(slur_s, slur_share x spacing)` = 26 ms, plus 40 ms of settling, longer than half the note;
+- `Habits.slur_ease` (the breath eased 30 % through every slur, set for downward / valve slurs'
+  2.5-3 dB dip) may starve the upward ones: players push air into an upward slur;
+- the ascending notes' unsteadiness: a beat between two regimes (two lines in the cup's spectrum,
+  `lip_soft.cycle_levels` / `measure` on the cup, the checks only keep the radiated sound) or the
+  slur still settling inside the 0.21 s middle that `note_health` reads;
+- the lip itself: `lip_soft.modes` at the upper note's tension and breath, with the lips coming
+  from the lower partial (does the lower regime stay stable at the new tension?).
+References: URMP's slurs 35-40 ms with a 2.5-3.1 dB dip (`reports/woodwind/trumpet/performance/
+summary.json`); Hruška et al., Vienna Talk 2015 (a trumpeter's F4 -> Bb4 slur: the lips don't fully
+close for 0.2-0.25 s); Widholm (a horn's valve slur: a ~15 ms noise band); Boutin, Smith & Wolfe
+2020 (`cache/woodwind/sources/trumpet/boutin_2020_lipping.pdf`, lipping up and down: background).
+Done when: the study phrase's lip trill and leaps land (within 50 c, the check's line) and the
+slurs' ascending notes are as steady as the descending, with the pieces' written trills (Jesu bar
+59, Arioso 12 and 25: slurred) still clean; then re-render the phrases and pieces.
+
+### Task B: the lip near its threshold (the lip)
+
+Three faults, probably one cause (a lip whose oscillation starts and stops the wrong way):
+- **thresholds** 1.6-1.9 Pa/Hz (the wide door; the narrower door 3.1-3.8) against Fletcher &
+  Tarnopolsky's players' 4-8 (their Fig. 4: GC 7, NH 8, KB 4 Pa/Hz; it could be digitized like
+  Fig. 1, `scripts/digitize_ft1999_fig1.py`), and no hard onset;
+- **endings** 29-36 ms (70 -> 10 %) against URMP's 42-64 and PHENICX's dry 40-45 (the player's
+  `breath_release_s` taper changes nothing: the lips stop at once at their threshold);
+- **onsets** lock onto pitch at once (`settle_ms` 10, scoop +2 c) where URMP's players come in a
+  few cents flat and settle over 25-130 ms (scoop -2 to -9 c); the player's `onset_cents` can't
+  move it (the horn locks the pitch).
+Fable found that in this lip levels and thresholds pull against each other (its write-up 5.6:
+everything that makes it louder per pascal lowers its threshold; lips pressed shut at rest raised
+the threshold but made low pressures quieter still). Cheap checks first, predictions first:
+- the bifurcation: sweep the breath slowly up and then down on a held note (`lip_soft.swell`) and
+  read the amplitude: a jump at onset and a different, lower extinction (subcritical, hysteresis)
+  or a continuous start (supercritical)? Real players' soft attacks and fades suggest which;
+- what sets the threshold in the linear analysis (`lip_soft.threshold`): the opening's Q (4),
+  the swing's (1.7), the eye's width, the mass law (678 / f): a sensitivity table at three notes,
+  then the time domain (`trumpet_lab.threshold_pa`) on the candidates;
+- the onset's first 50 ms at 1 ms resolution (the cup's period cycle by cycle) against URMP's
+  onsets measured the same way: is the model's onset really on pitch, or does the analyzer miss it?
+Any lip change re-keys the fits: `scripts/trumpet_door_fit.py level map slide table level map write`
+(~2.5 h; the slide's secant can bounce on the windows' grid: keep the best measured point), then
+the join bench, the checks, the renders. Bring options with numbers before changing the lip (the
+user's rule: options before model changes that invalidate renders); a candidate can be tried as a
+variant (`trumpet_lab.VARIANTS`, `$VARIMU_TRUMPET`: its own config and folders).
+
+### Working notes
+
+- Worktree `D:\Claude Code Projects\VST-Experiments-trumpet`, branch `trumpet`. At most 6 worker
+  processes; `uv run --no-sync` (the circuitsim build is current; `--extra fast --extra listen`
+  after a Rust edit).
+- Long runs: `run_in_background` and a notification, never a trailing `&` (it detaches and
+  notifies at once); stop a pool's parent and its workers keep running (stop them by pid).
+- Measures: `trumpet_tension.note_health` (cycle by cycle; played notes steady under 0.7 dB,
+  URMP's q90), `scripts/trumpet_join_bench.py` (joins; `--renders` on the pieces),
+  `scripts/trumpet_door_checks.py`, `scripts/trumpet_phrase_check.py`,
+  `scripts/trumpet_pieces_tone.py`, `scripts/trumpet_steadiness.py`, `scripts/trumpet_player_bench.py`.
+- Targeted tests: `tests/test_trumpet_door.py tests/test_trumpet_lips.py tests/test_trumpet_player.py`
+  (+ `test_trumpet.py test_tuba.py test_bell.py test_steepen.py` when the engine is touched).
+
+### Where the seventh session stopped (2026-12-04)
+
+Every number in TRUMPET_PLAN.md TP5 "Upward lip slurs" and "The lip near its threshold".
+
+- **Task A is done** (the player only; the lip untouched): a slurred note's lips aim at the note's
+  own tension (past it going up) and settle to its intonation draw afterwards; `slur_share` 0.2;
+  `slur_s` 0.04. The study phrase 64 / 64 in tune (was 58); over six seeds 3 of 384 notes off (was
+  38), all valve slurs; the slur line's ascending notes as steady as the descending (unsteady
+  0 / 0 / 0 at p / mf / f, was 4 / 2 / 2); the pieces' written trill notes within 50 c 43 / 43 at
+  mf, 42 / 43 soft (Jesu's last +84 c; the committed player missed two there); the Ode
+  and bugle bit for bit. Phrases and pieces re-rendered, READMEs updated; the old lip's
+  `*_two_d_*` / `*_soft_breath*` files deleted. Tool: `scripts/trumpet_slur_study.py`.
+- **Task B: cheap checks done, the lip not changed; the decision is the user's.** The lip starts
+  supercritically (extinction = the linear threshold); the fault is where the threshold sits
+  (1.6-3.4 Pa/Hz, a quarter of F&T's players'), so at mf it blows 2.5-5.4 x threshold and grows in
+  15 ms where URMP's players build over ~50 ms coming in 13-17 c flat (both measured cycle by
+  cycle: `scripts/trumpet_onset_cycles.py`). Options measured (`scripts/trumpet_threshold_study.py
+  cands levels`; unrefitted, one note each):
+  1. **lips held shut at rest by 0.3 mm with a 1.4x wider mouth** (F&T's own account of the
+     threshold): thresholds 4.4-5.9 Pa/Hz, 14-15 dB per doubling (F&T ~15), level 0-6 dB under GC's
+     (the map blows a little more); endings 49 / 27 / 18 ms (now 42 / 21 / 18; URMP 42-64); the
+     onset as fast as now;
+  2. **a 1.5x heavier lip held shut by 0.2 mm**: thresholds 4.8-7.4 (on GC's 7), 15-17 dB per
+     doubling, endings 65 / 37 / 22, the mid register's build-up URMP's, a 10 ms flat start; but
+     5-13 dB quieter per pascal than GC (the old narrow door was 8-10), so the map blows it 1.6-2x
+     harder: a different tone, unheard;
+  3. **leave the lip**, and give the player the onset (a tension that rises through the attack).
+  None makes URMP's 15-40 ms flat plateau or lengthens the top's endings (Bb5 18-22 ms). Any lip
+  change: a variant (`trumpet_lab.VARIANTS`), its fits (`trumpet_door_fit.py level map slide
+  table level map write`, ~2.5 h), the join bench, the checks, the renders, the user's ear.
+
+- **The third slide** (the user, of `jesu_soft_excerpt`: the 4th note "warbly"; their choice of
+  the proper fix): concert B3 (written C#4, 1-2-3) period-doubled on 12 of 14 notes in Jesu, its
+  table tension a fragile island between doubled cells. `trumpet_lab.Kicked` (a fourth piston after
+  valve 3 = the kicked slide's 42.1 mm, pressed only on B3; `radiation.without_casing` so the
+  unpressed kick leaves the impedance unchanged), `scripts/trumpet_kick_fit.py` (kick length by the
+  main slide's criterion; B3 refitted at its neighbours' tension), and the table's margin rule
+  (`trumpet_door_fit.MARGIN_C` 75 c; C4, A#5, B5 refitted). Jesu now 0 of 190 notes unsteady at soft
+  and mf. Open: a few period-doubled low notes at soft remain in the Air (7 / 249) and the Arioso
+  (4 / 310), as before the kick (the committed renders: 97 / 99 % steady); B3 in a 0.12 s chromatic
+  valve slur can jump a partial for ~50 ms while four pistons move (1 of 6 seeds).
 
 ## Rules (CLAUDE.md's Hard rules apply; the user's standing preferences)
 

@@ -130,8 +130,8 @@ def test_a_low_note_at_25_kpa_stays_finite():
     from varimu.woodwind import trumpet_lab as lab
 
     m = 52  # concert E3, written F#3: the lips drive the cup past an atmosphere here
-    valves, _ = tr.note(lab.GEO, m)
-    chart = brass.Chart(tr.N_VALVES, lambda _m: (valves, 0.95 * brass.hz(m)), "test")
+    valves, _ = lab.note(lab.GEO, m)
+    chart = brass.Chart(lab.n_valves(lab.GEO), lambda _m: (valves, 0.95 * brass.hz(m)), "test")
     ctl = brass.perform(chart, [brass.Event(0.01, m, True, 0.5)], 0.3, ideal=True)
     ctl.mouth_pa = ctl.mouth_pa / float(ctl.mouth_pa.max()) * 25e3
     horn, net = lab.net_for()

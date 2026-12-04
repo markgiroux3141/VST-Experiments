@@ -293,11 +293,26 @@ def soft_ok(r: list[dict]) -> bool:
 
 
 FF_MISS_C = 15.0  # the cost of a tension whose ff isn't steady (its ff then stops lower: map)
+# The margin a tension keeps from the nearest coarse cell not steady at pp and mf (cents of the
+# opening's resonance), each cent short of it costing a cent of pitch: the player moves the lips
+# about the table's tension (trumpet_player.Habits: an intonation draw per note, sd 50 c, a 30 c
+# wander, the attack 30 c low), so a tension at the edge of its window doubles in a line where
+# its tongued cells from silence were steady (concert C4 at 1.0375, 64 c from a doubled cell:
+# 4 of 17 notes in Jesu soft; docs/TRUMPET_PLAN.md TP5 "The third slide"). 1.5 x the draw's sd
+# (design: calibrated).
+MARGIN_C = 75.0
+
+
+def margin_c(ry: float, by: dict[float, list[dict]]) -> float:
+    """Cents from ``ry`` to the nearest coarse cell of ``by`` not steady at pp and mf."""
+    bad = [x for x in by if not soft_ok(by[x])]
+    return min((abs(1200 * math.log2(ry / x)) for x in bad), default=1e9)
 
 
 def step_table(mp: dict, geo=None, notes=None) -> dict:
     """Per note the tension, lip_soft.table's rule on the coarse grid: steady at pp and mf,
-    closest to pitch at mf and half that weight at pp, ff steady too or FF_MISS_C more, its coarse
+    closest to pitch at mf and half that weight at pp, ff steady too or FF_MISS_C more, MARGIN_C
+    from an unsteady cell or the shortfall more, its coarse
     neighbours steady at pp and mf (``secure``) or 30 more; then a fine pass at FINE steps out to
     the coarse neighbours, kept only inside a steady run. ``notes``: refit these only, the rest
     kept from the last table."""
@@ -305,9 +320,10 @@ def step_table(mp: dict, geo=None, notes=None) -> dict:
     notes = tuple(notes or tr.NOTES)
     coarse = cells(notes, lambda _m: RYS, mp, geo)
 
-    def cost(r, secure):
+    def cost(r, secure, ry, by):
         return (abs(r[1]["cents"]) + 0.5 * abs(r[0]["cents"]) + (0.0 if secure else 30.0)
-                + (0.0 if ls.steady(r[2]) else FF_MISS_C))  # fmt: skip
+                + (0.0 if ls.steady(r[2]) else FF_MISS_C)
+                + max(0.0, MARGIN_C - margin_c(ry, by)))  # fmt: skip
 
     pick = {}
     for m in notes:
@@ -318,7 +334,7 @@ def step_table(mp: dict, geo=None, notes=None) -> dict:
             if not soft_ok(by[ry]):
                 continue
             secure = 0 < k < len(rs) - 1 and soft_ok(by[rs[k - 1]]) and soft_ok(by[rs[k + 1]])
-            c = cost(by[ry], secure)
+            c = cost(by[ry], secure, ry, by)
             if best is None or c < best[0]:
                 best = (c, ry, secure)
         pick[m] = best
@@ -351,7 +367,7 @@ def step_table(mp: dict, geo=None, notes=None) -> dict:
             hi = [x for x in rs if x > ry]
             inside = bool(lo and hi and soft_ok(by[lo[-1]]) and soft_ok(by[hi[0]]))
             if inside or ry == ry0:
-                cands.append((cost(by[ry], secure), ry))
+                cands.append((cost(by[ry], secure, ry, by), ry))
         _c, ry = min(cands)
         r = by[ry]
         res[str(m)] = {"ratio": ry, "cents_pp": r[0]["cents"], "cents": r[1]["cents"],
@@ -388,6 +404,7 @@ def step_write(check: bool) -> None:
         "docs/TRUMPET_PLAN.md, The door lip adopted)",
         "lip": asdict(lab.LIP),
         "slide_m": lab.GEO.slide_m,
+        "kick_m": getattr(lab.GEO, "kick_m", 0.0),  # the third slide's kick (trumpet_lab.Kicked)
         "table": {m: {k: v for k, v in r.items() if k != "overs"} for m, r in tab.items()},
         "breath": breath,
     }

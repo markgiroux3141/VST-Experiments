@@ -21,7 +21,6 @@ from __future__ import annotations
 import numpy as np
 
 from . import brass
-from . import trumpet as tr
 from . import trumpet_lab as lab
 from .brass import hz
 
@@ -41,16 +40,13 @@ def chart(tab: dict[int, dict] | None = None) -> brass.Chart:
     tab = table() if tab is None else tab
 
     def note(m: int):
-        entry = tr.CHART.get(m + tr.WRITTEN_SHIFT)
+        got = lab.note(lab.GEO, m)  # the pistons, the third slide's kick among them
         row = tab.get(m)
-        if entry is None or row is None or row.get("ratio") is None:
+        if got is None or row is None or row.get("ratio") is None:
             return None
-        valves = np.zeros(tr.N_VALVES)
-        for v in entry[0]:
-            valves[v - 1] = 1.0
-        return valves, row["ratio"] * hz(m)
+        return got[0], row["ratio"] * hz(m)
 
-    return brass.Chart(tr.N_VALVES, note, "trumpet valves")
+    return brass.Chart(lab.n_valves(lab.GEO), note, "trumpet valves")
 
 
 # A played note's checks (the same on a render and on a recording): sounding on its pitch (a
