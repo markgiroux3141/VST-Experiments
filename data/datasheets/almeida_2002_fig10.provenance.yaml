@@ -1,0 +1,20 @@
+device: "an oboe reed (cane) blown by an artificial mouth (a 90 deg tube with windows), the reed free
+  ('unbitten') or clamped by a wire around a sponge in place of the lips ('bitten')"
+curve: "Fig. 10: the slit's opening area (m^2) against time (s), image analysis of stroboscopic films"
+document: "Physical study of double-reed instruments for application to sound-synthesis (International
+  Symposium on Musical Acoustics, Mexico, Dec 2002; HAL hal-01161426)"
+publisher: "Almeida, Vergez, Causse, Rodet (IRCAM / LMA Marseille)"
+date: 2002
+figure: "Fig. 10 (p. 5): top 'Unbitten reed', bottom 'Bitten reed'; also Fig. 11 (area = 5.18e-3 m x
+  width - 6.25e-8 m^2 unbitten, 5.35e-3 x width - 1.04e-7 bitten; the slit's length 5.3-5.9 mm, gamma
+  0.8-0.9) and Sec. V.D (the closed time 'usually does not vary with the period length')"
+scan_source: "user-supplied PDF from HAL (cache/woodwind/sources/oboe/, sha256 ef5126dd5d3382eea4f7f19ee13d1dc262c8a782b62e29efa68f6dd6f2384334)"
+digitized_with: "scripts/digitize_double_reed_motion.py (the PDF's vector paths, pymupdf)"
+digitized_by: "Claude (Opus 5.5)"
+digitized_on: 2026-12-04
+axis_calibration: "tick-label centres, a straight-line fit per axis: {'unbitten': {'x_ticks': 7, 'x_resid_s': 4.447379277593144e-07, 'y_ticks': 4, 'y_resid_m2': 1.0584020897850269e-11}, 'bitten': {'x_ticks': 6, 'x_resid_s': 5.284171422756563e-07, 'y_ticks': 5, 'y_resid_m2': 5.613643535670877e-10}}"
+estimated_error: "the vertices are the plotted samples (one per film frame, ~35 us apart); calibration
+  residuals as above"
+files: [almeida_2002_fig10.csv]
+notes: "columns kind (unbitten / bitten), t_s, area_m2; one row per plotted vertex in time order. The note
+  played is not stated; the periods read ~2.65 ms unbitten (~377 Hz), ~2.95 ms bitten (~340 Hz)."

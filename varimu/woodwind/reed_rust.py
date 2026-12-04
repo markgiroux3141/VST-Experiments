@@ -212,6 +212,9 @@ def simulate_double(bore, ctl, reed) -> dict[str, np.ndarray]:
         "inv_sc2": dr.C_P / (dr.S_C_M2 * dr.S_C_M2), "recovery_floor": dr.RECOVERY_FLOOR,
         "swept_length_m": dr.SWEPT_LENGTH_M, "rho": dr.RHO,
     }  # fmt: skip
+    if dr.SIDE_SHARE > 0:  # the measured closure (absent: off, the old model's JSON)
+        model["side_share"] = dr.SIDE_SHARE
+        model["side_stiffness"] = dr.SIDE_STIFFNESS
     area = np.ascontiguousarray(np.asarray(ctl.hole_area_m2, dtype=float)).ravel()
     holes, bell, mp, s, q = circuitsim.double_reed_run(
         json.dumps(model),

@@ -133,3 +133,42 @@ def test_a_notes_reed_opening_sets_its_stiffness():
     cfg = json.loads(od.MAIN_CONFIG.read_text(encoding="utf-8"))
     cfg["reed"]["opens"] = {"A#3": 1.75e-6}
     assert od.main_oboe_from(cfg).reed_opens == ((58, 1.75e-6),)
+
+
+def _measured_closure(base: dd.DoubleParams) -> dd.DoubleParams:
+    return replace(
+        base,
+        side_share=dr.MEASURED_SIDE_SHARE,
+        side_stiffness=dr.MEASURED_SIDE_STIFFNESS,
+        smooth=dr.MEASURED_SMOOTH_S,
+    )
+
+
+def test_the_measured_closure_follows_the_markers_past_closing():
+    """double_reed.SIDE_SHARE (the reed physics' step 1): on Fig. 13's markers it beats today's
+    smoothing near and past closing on the fitted rising branch and on the held-out falling one,
+    and keeps the sides' leak (~0.02-0.03 l/s) where today's law has sealed."""
+    d = _digitized()
+    for br, base in (("rising", dd.ALMEIDA_RISING), ("falling", dd.ALMEIDA_FALLING)):
+        m = d[("measured", br)]
+        near = m[(m[:, 0] > 0.7 * base.p_m_pa) & (m[:, 0] < 1.35 * base.p_m_pa)]
+        rms = {
+            k: float(np.sqrt(np.mean((dd.flow_at(near[:, 0], r) - near[:, 1]) ** 2)))
+            for k, r in (("today", base), ("measured", _measured_closure(base)))
+        }
+        assert rms["measured"] < 0.6 * rms["today"], rms
+        past = m[m[:, 0] > 1.05 * base.p_m_pa]
+        q = dd.flow_at(past[:, 0], _measured_closure(base))
+        assert 0.6 < float(np.mean(q)) / float(np.mean(past[:, 1])) < 1.5
+        assert float(np.max(dd.flow_at(past[:, 0], base))) == 0.0
+
+
+def test_the_measured_closure_driven_slowly_is_its_static_law():
+    r = _measured_closure(dd.ALMEIDA_RISING)
+    assert dd.static_curve(r)["single_valued"]
+    n = int(2.0 * dr.FS_SIM)
+    mouth = np.linspace(0, 40e3, n)
+    out = dd.drive(mouth, np.zeros(n), r)
+    q = dd.flow_at(mouth, r)
+    m = (mouth > 1e3) & (mouth < 0.95 * r.p_m_pa)
+    assert np.max(np.abs(out["q"][m] - q[m])) < 1e-4 * q.max()

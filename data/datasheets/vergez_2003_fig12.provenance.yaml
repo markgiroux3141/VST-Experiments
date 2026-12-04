@@ -1,0 +1,21 @@
+device: "an oboe blown by an artificial mouth (the ISMSA 2002 paper's set-up)"
+curve: "Fig. 12: 'experimental results obtained with an oboe ([1])': the reed's opening area / S0 (S0 the
+  area at rest) and the pressure at the beginning of the bore, two periods, no time scale"
+document: "Toward a simple physical model of double-reed musical instruments: influence of aero-dynamical
+  losses in the embouchure on the coupling between the reed and the bore of the resonator (authors'
+  preprint of Acta Acustica united with Acustica 89, 2003, 964-973)"
+publisher: "Vergez, Almeida, Causse, Rodet (LMA Marseille / IRCAM)"
+date: 2003
+figure: "Fig. 12 (preprint p. 13), two embedded raster images (xrefs 252: opening, 251: pressure)"
+scan_source: "user-supplied PDF (cache/woodwind/sources/oboe/, sha256 379b94ef651509d594466b734ff3b704d011c7fe0f3f942eeba668d0ae49caca)"
+digitized_with: "scripts/digitize_double_reed_motion.py (the blue line's centre per pixel column)"
+digitized_by: "Claude (Opus 5.5)"
+digitized_on: 2026-12-04
+axis_calibration: "the plots' own tick marks: {'opening_over_s0': {'tick_rows': [283.5, 647.5, 1012.5, 1376.5, 1740.5, 2104.5], 'bottom_row': 2471, 'px_per_s0': 1456.0, 'tick_spacing_sd_px': 0.4}, 'pressure_as_labelled': {'tick_rows': [170.5, 364.5, 559.5, 753.5], 'resid': 0.0027459686595363575}}"
+estimated_error: "~1 px of a ~1500 px period / 1456 px per S0 for the opening and ~108 px per 1.78 units
+  for the pressure; steep stretches read as the column's centre"
+files: [vergez_2003_fig12.csv]
+notes: "columns kind (opening_over_s0 / pressure_as_labelled), x_frac (x across the plot, 0-1: two
+  periods), value. The pressure's label reads 'x 10^5 Pa', ticks +-1.78 / -3.56: implausible as Pa
+  for a mouthpiece (a calibration printed in other units); use its shape and harmonics only. Which
+  note and dynamic is not stated."

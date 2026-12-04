@@ -1945,6 +1945,20 @@ engines changed). Found:
   octave, warble / flutter, in-between, note, slow) and `scripts/sound_describe.py [--plots] [--real]`, for
   screening any woodwind render between listens (28 of 36 labelled stretches; Iowa's low notes clean on 27 of
   35, the rest onset hints). OBOE_DEPTH_PLAN.md "Reading the ear from the audio".
+- **The reed and mouth in depth, step 0** (2026-12-04; OBOE_DEPTH_PLAN.md "The reed physics, step 0"): the
+  brightness over 4 kHz is mostly the model's mf beating like its ff (Iowa brightens 5-16 dB from mf to ff, the
+  model not at all); the closure's sharpness moves it, the measured closure is no rounder than today's.
+- **Step 1, the measured closure** (2026-12-04, off by default; OBOE_DEPTH_PLAN.md "The reed physics, step 1"):
+  `double_reed.SIDE_SHARE` / `SIDE_STIFFNESS`, the tip's slit and the blades' leaking sides fitted to Almeida et al.'s
+  Fig. 13. On the instrument with today's embouchure cells: more faults (48 of 480 takes, bench 96 of 688 bad), 1-3 dB
+  darker only where the cells smooth most; without the smoothing cells 2-5 dB brighter: those cells are patches.
+- **Step 2, the channel and the staple** (2026-12-04, probes, nothing built): the reed's lumped volume (0.0756 cm^3)
+  is today's darkener (+11 / +13 dB over 4 / 8 kHz without it); its physical form, the blades' swept flow, is far
+  brighter, as is the slit's air inertia; the channel's flat walls do nothing. The missing darkener is at the reed.
+- **Step 3's reference** (2026-12-04; OBOE_DEPTH_PLAN.md "step 3's reference"): a played reed's opening and the
+  pressure at the bore's beginning measured (Almeida et al. 2002, Vergez et al. 2003, digitized). The reed's motion is
+  close; the model's source is 10-40 dB *darker* than the measured one from h8 up; its bore-to-listener path is
+  31-38 dB brighter than reality's from ~3.7 kHz: the radiation is the prime suspect for the brightness.
 
 ## Queued (the user's, 2026-11-29)
 

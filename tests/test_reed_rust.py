@@ -154,3 +154,30 @@ def test_the_bare_double_reed_runs_alike():
     bare = air.Controls(ctl.mouth_pa, ctl.tongue, ctl.hole_area_m2)
     reed = dr.Reed(volume_m3=geo.reed().volume_m3)
     _close(reed_rust.simulate_double(geo.bore(), bare, reed), dr.simulate(geo.bore(), bare, reed))
+
+
+@pytest.mark.parametrize("smooth_cells", [True, False])
+def test_the_measured_closure_runs_alike(monkeypatch, smooth_cells):
+    """double_reed.SIDE_SHARE (docs/OBOE_DEPTH_PLAN.md "The reed physics, step 1"): the tip's slit
+    and the sides' leak, tongued, re-attacked and slurred, with the embouchure's smoothing cells or
+    without them, in both engines; the sides act."""
+    monkeypatch.setattr(dr, "SIDE_SHARE", dr.MEASURED_SIDE_SHARE)
+    monkeypatch.setattr(dr, "SIDE_STIFFNESS", dr.MEASURED_SIDE_STIFFNESS)
+    monkeypatch.setattr(dr, "SMOOTH_S", dr.MEASURED_SMOOTH_S)
+    geo = od.main_oboe()
+    ev = [
+        dr.Event(0.02, 60, True, 2 / 3),
+        dr.Event(0.10, 60, False),
+        dr.Event(0.12, 60, True, 1.0),
+        dr.Event(0.20, 72, True, 2 / 3),
+        dr.Event(0.21, 60, False),
+        dr.Event(0.28, 72, False),
+    ]
+    ctl = od.perform(geo, ev, 0.30, seed=2)
+    if not smooth_cells:
+        ctl.smooth_s = None
+    a = od.simulate(geo, ctl, engine="rust")
+    _close(a, od.simulate(geo, ctl, engine="python"))
+    monkeypatch.setattr(dr, "SIDE_SHARE", 0.0)
+    b = od.simulate(geo, ctl, engine="rust")
+    assert np.max(np.abs(a["mouthpiece"] - b["mouthpiece"])) > 1.0  # the sides act

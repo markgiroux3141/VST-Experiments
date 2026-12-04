@@ -23,7 +23,9 @@ double-reed instruments" (JASA 121, 2007, 536-546; arXiv:physics/0607011):
   Applied as a lump at the slit: the quasistatic curve between the mouth and the staple's
   output is then their measured one.
 - **Closure**: the flow's area is S^2 / (S + S_s) near closure, smooth (a rigid corner
-  made buzz on the clarinet and the trumpet).
+  made buzz on the clarinet and the trumpet). Switched on (SIDE_SHARE), the measured reed's
+  closure: the tip's slit (the oscillator, S) closes first and the blades' sides, a share of the
+  opening with their own, larger stiffness, keep leaking (``side_area``).
 - **The reed's volume**: the cane channel and the blades' compliance as one lumped volume
   at the bore's first node (Plitnik & Strong's "reed cavity", JASA 65, 1979): the one
   value an oboe module tunes on played pitch, as an oboist chooses and places a reed.
@@ -32,6 +34,7 @@ double-reed instruments" (JASA 121, 2007, 536-546; arXiv:physics/0607011):
 from __future__ import annotations
 
 import math
+import os
 from collections.abc import Callable
 from dataclasses import dataclass
 
@@ -88,6 +91,48 @@ REED_F_HZ = 2500.0
 REED_DAMPING_S = 3000.0
 CONTACT_STIFFNESS = 20.0  # the blades beating together, x the reed's (numerics: stiff)
 SMOOTH_S = 0.1  # S_s, the closure's smoothing area, x S0 (provisional)
+# The measured closure (2026-12-04, docs/OBOE_DEPTH_PLAN.md "The reed physics, step 1"; 0: off, bit
+# for bit). Almeida, Vergez & Causse 2007's Fig. 13 markers, inverted for the slit's area, close
+# faster than their linear law from ~0.6 p_M, then hold a small area that shrinks slowly to 47 kPa
+# (0.136 -> 0.098 mm^2 over 36-46 kPa): the blades meet at the tip first and the sides keep leaking
+# ("very hard to completely close the reed", their Sec. III). Two slits in parallel: the tip's,
+# the reed's oscillator S at rest (1 - SIDE_SHARE) S0, and the sides', at rest SIDE_SHARE S0 and
+# closing quasi-statically at SIDE_STIFFNESS x k_s under the same pressure difference. Both x the
+# lipped opening (an assumption: no lipped reed was measured); a tongue on the tip shuts the sides
+# too. Fitted to the rising branch by ``scripts/oboe_reed_physics.py s1``.
+SIDE_SHARE = 0.0
+SIDE_STIFFNESS = 0.0
+# The fit (reports/woodwind/oboe_reed/s1_fit.json): the sides' stiffness from the markers' area
+# declining past p_M (53 markers), then their share and the tip's smoothing by least squares on
+# the rising branch; the falling branch held out (rms 0.010 l/s, today's smoothing 0.018).
+MEASURED_SIDE_SHARE = 0.0778
+MEASURED_SIDE_STIFFNESS = 29.7
+MEASURED_SMOOTH_S = 0.0655
+
+
+def use_measured_closure(on: bool = True) -> None:
+    """The measured closure on (the fit's three values) or off (today's: no sides, SMOOTH_S 0.1);
+    module state, so pool workers must call it too. The embouchure's per-note smoothing (a
+    ``ReedControls.smooth_s``) still overrides SMOOTH_S."""
+    global SIDE_SHARE, SIDE_STIFFNESS, SMOOTH_S
+    if on:
+        SIDE_SHARE, SIDE_STIFFNESS = MEASURED_SIDE_SHARE, MEASURED_SIDE_STIFFNESS
+        SMOOTH_S = MEASURED_SMOOTH_S
+    else:
+        SIDE_SHARE, SIDE_STIFFNESS, SMOOTH_S = 0.0, 0.0, 0.1
+
+
+# ``$VARIMU_OBOE_CLOSURE=measured``: the measured closure on at import (so pool workers and scripts
+# such as reed_phrases.py play it too; a candidate to listen to, like ``$VARIMU_OBOE``).
+if os.environ.get("VARIMU_OBOE_CLOSURE") == "measured":
+    use_measured_closure()
+
+
+def side_area(s0: float, dpc: float, ks: float, tongue: float = 0.0) -> float:
+    """The sides' leak (m^2) at the constriction's pressure difference ``dpc`` (SIDE_SHARE > 0)."""
+    return max(SIDE_SHARE * s0 - dpc / (SIDE_STIFFNESS * ks), 0.0) * max(1.0 - tongue, 0.0)
+
+
 # The blades' swept flow: as the slit's area S moves, the blades displace L_b dS of air into
 # the staple (L_b their effective length; 0: off). Below the reed's resonance it is the
 # reed's compliance, a volume rho c^2 L_b / k_s at the staple's top; toward the resonance it
@@ -273,7 +318,7 @@ def simulate(
     u_hist = np.zeros((n, nh))
     bell_hist = np.zeros(n)
     u_bell = 0.0
-    s = s_prev = float(s0_arr[0])
+    s = s_prev = float(s0_arr[0]) * (1.0 - SIDE_SHARE)
     dpc = 0.0  # the pressure difference at the constriction, last step
     out_flow = np.zeros(n)
     out_mp = np.zeros(n)
@@ -310,7 +355,8 @@ def simulate(
         w2_c = CONTACT_STIFFNESS * w2
         g_c = 2 * math.sqrt(w2_c)
         ks = K_S_PA_M2 if ks_ctl is None else ks_arr[i]
-        force = -(w2 / ks) * dpc - w2 * (s - s0)
+        s0_tip = s0 * (1.0 - SIDE_SHARE) if SIDE_SHARE > 0 else s0
+        force = -(w2 / ks) * dpc - w2 * (s - s0_tip)
         g = damping if damp_ctl is None else damp_ctl[i]
         if s < 0:
             force -= w2_c * s
@@ -336,6 +382,8 @@ def simulate(
         d = pm - base
         sm = smooth if smooth_ctl is None else smooth_ctl[i]
         se = s * s / (s + sm * s0) if s > 0 else 0.0
+        if SIDE_SHARE > 0:
+            se += side_area(s0, dpc, ks, tg)
         if se > 1e-13 and d != 0:
             inv_s2 = 1.0 / (se * se)
             gq = max(inv_s2 - inv_sc2, RECOVERY_FLOOR * inv_s2) if d > 0 else inv_s2

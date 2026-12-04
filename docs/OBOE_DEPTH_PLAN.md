@@ -283,6 +283,85 @@ The ladder (sensitivity check, the closure, the channel and staple, the reed's d
 turbulence at the slit, the airway, then re-search the embouchures) and everything a fresh session needs:
 [OBOE_REED_PHYSICS_HANDOFF.md](OBOE_REED_PHYSICS_HANDOFF.md). The options below predate it.
 
+### The reed physics, step 0: where the brightness comes from (2026-12-03/04)
+
+`scripts/oboe_reed_physics.py s0 | s0-listen` -> `reports/woodwind/oboe_reed/` (README: the table, the
+listening guide). Eight notes A#3-E5 at mf and ff, one existing reed value changed at a time:
+- **The closure's sharpness moves the top by many dB** (its smoothing x3: -7 dB at 4-8 kHz, -13 at
+  8-16 kHz, but 10 of 16 takes faulted); the staple's recovery (C_P 0), the lips' damping (x2, x4) and
+  breath noise move nothing; the reed's resonance x0.7 -1.4 / -4 dB; a leak of the measured size (5 %
+  of S0) 0.3 dB, 20 % 0.6-3 dB.
+- **The model's mf is an ff.** Iowa's oboe is 5-16 dB brighter over 4 kHz at ff than at mf; the model's
+  mouthpiece spectrum is the same at both (gamma 0.30 -> 0.32, the reed closed ~12 % of the period at
+  both: the cone's Helmholtz-like motion, the closed share ~ the truncation 0.11). About 9 of the +13.5 dB
+  at mf is this; the rest, +4 / +7 dB at ff, bounds what radiation (monopoles abeam vs a KM 84 at 5 ft),
+  the listener's place or the closure could add. Radiation can't depend on level.
+- **The measured closure won't supply it**: Fig. 13's markers inverted for the slit's area (C_P 0.8, S_c
+  4 mm^2) close linearly to ~0.4 mm^2 (12 % of S0), then hold a floor of 0.09-0.10 mm^2 (~3 % of S0) to
+  47 kPa: about as sharp as today's smoothing (0.1 S0), and a leak that size does nothing to the tone.
+  So step 1 (the closure) is not where the brightness lives; what makes a real oboe darker at mf with the
+  breath nearly constant (Fuks & Sundberg) has to be the reed's motion and the lips (steps 3-4), i.e.
+  how far and how sharply the played reed closes at each dynamic. The reference for that is Almeida et
+  al.'s image analysis of a played reed (hal-00109075, or Almeida's 2006 thesis): walled. The user
+  tried both (2026-12-04): HAL had nothing to download, the thesis is paywalled; work without them.
+
+### The reed physics, step 1: the measured closure (2026-12-04, built behind a switch, off)
+
+The user's call: build it for completeness. `double_reed.SIDE_SHARE` / `SIDE_STIFFNESS` (0 = off, bit for
+bit; both engines, Rust within 1e-9: `tests/test_reed_rust.py`), `use_measured_closure()`,
+`$VARIMU_OBOE_CLOSURE=measured`; `depth.double`'s `static_curve`, `flow_at`, `drive` know it
+(`tests/test_oboe_depth.py`). Two slits in parallel: the tip's (the oscillator, at rest (1 - share) S0)
+and the sides' (a share of S0 closing quasi-statically at their own stiffness; a tongue shuts both).
+Fit (`scripts/oboe_reed_physics.py s1`): the sides' stiffness 29.7 x k_s from the markers' area declining
+past p_M alone, then share 0.078 and the tip's smoothing 0.0655 (today's provisional 0.1) on the rising
+branch: flow rms 0.016 l/s (today 0.018), near closing 0.011 (0.025); the falling branch held out 0.010
+(0.018), near closing 0.006; the leak past p_M 0.033 / 0.023 l/s against the measured 0.028 / 0.024
+(today's law seals). On the plain cone (`s1-cone`): thresholds 0.009 lower, windows the same, the source's
+spectrum at a given regime unchanged; at gamma 0.29 the attacks land on the 5x regime or a weak first.
+On the instrument (`oboe_option1.py screen`, 3 seeds; README in `reports/woodwind/oboe_reed/`): with
+today's embouchure cells 48 of 480 takes faulted (today 3), 21 soft takes near silent (6), 1-3 dB darker
+over 4 kHz where the cells smooth most, mf - pp of the speaking notes 6.7 dB (5.7); with every smoothing
+cell at the fitted 0.0655 (the patches removed) 95 faulted and 2-5 dB *brighter*. The phrase bench: 96 of
+688 notes bad (today 70; breaks 12 -> 21, squeaks 17 -> 27). The user's ear (2026-12-04): "not much difference
+except that I hear some bad notes with closure" (A#3 ff off, a couple of others): as predicted; it stays off.
+[DIFFERENTIABLE_TUNING_PLAN.md](DIFFERENTIABLE_TUNING_PLAN.md) (regime maps by harmonic balance) is slotted into
+step 7 (the handoff's ladder).
+
+### The reed physics, step 2: the channel and the staple (2026-12-04, probes; nothing built)
+
+`scripts/oboe_reed_physics.py s0 --name s2_probe | s2_channel | s2_slit`, `s2-listen` (README in
+`reports/woodwind/oboe_reed/`). Vergez et al. 2003 (the aerodynamic loss from geometry) is walled, and
+Almeida et al. 2007's measured recovery, already in the engine, is its successor and moves nothing (step 0):
+not rebuilt. The channel's flat walls (up to 2.5x a round duct's losses): <= 0.9 dB. **The reed's lumped
+volume (0.0756 cm^3, tuned on pitch) is today's darkener**: without it +11 / +13 dB over 4 / 8 kHz at mf;
+the blades' swept flow at the same compliance (its physical form) +12 / +26 dB; the slit's air inertia
+(unsteady Bernoulli, l 1-4 mm) +5-11 dB and more faults. Every physical addition so far brightens; the
+model's darkness comes from the lump and the smoothing cells, both patches. The missing darkener is
+level-dependent and at the reed: its motion and the lips (steps 3-4).
+
+### The reed physics, step 3's reference: a played reed measured, and the radiation (2026-12-04)
+
+The user found Vergez, Almeida, Causse & Rodet 2003 (the preprint) and Almeida et al.'s ISMSA 2002 paper
+(HAL hal-01161426); digitized by `scripts/digitize_double_reed_motion.py` ->
+`data/datasheets/almeida_2002_fig10.csv` (a played reed's opening over time, free and "bitten" by a
+sponge) and `vergez_2003_fig12.csv` (the opening and the pressure at the bore's beginning). Compared by
+`scripts/oboe_reed_physics.py s3-ref | s3-probe | s3-transfer` (README in `reports/woodwind/oboe_reed/`):
+- **The reed's motion is close**: shut 0.10-0.15 of the period (measured 0.12-0.13), overshoot 1.6-1.8
+  (1.69 free, 1.28 bitten), fall 0.12-0.16 ms (0.10-0.14). F#4 / G4 open half as far (0.9 vs 1.7 mm^2)
+  and ring at ~1.7 kHz where the real reed rings at ~3 kHz.
+- **The source is darker than the measurement**: the model's pressure at the staple's end is 10-40 dB
+  under Fig. 12's from h8 up (h10 -43 vs -30 dB, h15 -78 vs -36 at G4 mf).
+- **The bore-to-listener path is far brighter than reality's**: model minus real (Iowa over Fig. 12),
+  h10-h15 +31 to +38 dB on G4 / F#4 at mf and ff; the real path levels off above the tone holes'
+  cutoff, the model's keeps climbing, and its radiated harmonics carry a monopole comb. The radiation
+  (each hole and the bell a monopole without directivity, heard abeam at 1 m) is now the prime suspect
+  for the brightness; step 0's bound on it assumed a right source. The flatness with dynamic stays the
+  source's (the lips). Caveat: the real path pairs another oboe, reed and dynamic (Iowa) with Fig. 12's.
+ So the per-note
+smoothing cells (0.3-1.0 x S0) are patches darkening the instrument, and the real reed's closure is no
+rounder than 0.07 x S0: what they stand in for is in the reed's motion or the lips (steps 3-4). Not a
+default; listening in `reports/woodwind/oboe_reed/s1_listen/`.
+
 ### Options (the user's call; nothing is a default)
 
 1. **A lipped reed that keeps more of its opening, with the low notes' tube stretched** (O1's laws, then

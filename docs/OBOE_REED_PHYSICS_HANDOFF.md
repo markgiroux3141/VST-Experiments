@@ -61,6 +61,13 @@ phrases. A part is kept only if it moves a measure toward reality or the user pr
 6. **The airway**: the clarinet's vocal tract (`varimu/woodwind/tract.py`, Fritz & Wolfe 2005).
 7. **Re-search the embouchures and openings on the new reed**, see which patches are no longer needed,
    then the user listens. If the soft range is still short, its own work (Broy's) on top.
+   **The tool for it (slotted 2026-12-04, the user's call): [DIFFERENTIABLE_TUNING_PLAN.md](DIFFERENTIABLE_TUNING_PLAN.md).**
+   RT0 (the smooth tube fit: poles, not picked peaks; aims A#3-D4's f2/f1 at ~2.007, O3's stretch) and RT1-RT3
+   (harmonic balance + continuation on the reed as it stands after steps 1-6; RT3 asks whether *any* physically
+   bounded reed and lips hold the low notes' first register alone from pp to ff) come here, replacing
+   `find_slots`' grid; RT4 only if RT3 says yes. Not before: the solver re-implements the reed's equations, so
+   it waits until steps 2-6 have settled them. RT4's tone term (harmonics against Iowa) must stay inside sourced
+   physical bounds, or it is tuning to a sound.
 
 ## Tools (all built)
 

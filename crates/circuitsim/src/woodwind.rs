@@ -98,6 +98,12 @@ pub struct DoubleReed {
     pub recovery_floor: f64,
     pub swept_length_m: f64,
     pub rho: f64,
+    /// The measured closure (`double_reed.SIDE_SHARE` / `SIDE_STIFFNESS`): the sides' share of
+    /// the opening and their stiffness x k_s; 0 = off, as before.
+    #[serde(default)]
+    pub side_share: f64,
+    #[serde(default)]
+    pub side_stiffness: f64,
 }
 
 impl Tube {
@@ -442,7 +448,11 @@ pub fn run_double(r: &DoubleReed, inp: &DoubleInputs) -> Outputs {
         extra: vec![0.0; n],
     };
     let kp0 = t.kp[0];
-    let mut s = if n > 0 { inp.s0[0] } else { 0.0 };
+    let mut s = if n > 0 {
+        inp.s0[0] * (1.0 - r.side_share)
+    } else {
+        0.0
+    };
     let mut s_prev = s;
     let mut dpc = 0.0f64;
     for i in 0..n {
@@ -457,7 +467,12 @@ pub fn run_double(r: &DoubleReed, inp: &DoubleInputs) -> Outputs {
             Some(k) => k[i],
             None => r.k_s,
         };
-        let mut force = -(w2 / ks) * dpc - w2 * (s - s0);
+        let s0_tip = if r.side_share > 0.0 {
+            s0 * (1.0 - r.side_share)
+        } else {
+            s0
+        };
+        let mut force = -(w2 / ks) * dpc - w2 * (s - s0_tip);
         let mut g = inp.damping[i];
         if s < 0.0 {
             force -= w2_c * s;
@@ -476,7 +491,12 @@ pub fn run_double(r: &DoubleReed, inp: &DoubleInputs) -> Outputs {
         let base = st.p[0] + kp0 * (u_swept - st.q[0]);
         let d = pm - base;
         let sm = inp.smooth[i];
-        let se = if s > 0.0 { s * s / (s + sm * s0) } else { 0.0 };
+        let mut se = if s > 0.0 { s * s / (s + sm * s0) } else { 0.0 };
+        if r.side_share > 0.0 {
+            // the sides' leak (`double_reed.side_area`), at the last step's pressure difference
+            se +=
+                (r.side_share * s0 - dpc / (r.side_stiffness * ks)).max(0.0) * (1.0 - tg).max(0.0);
+        }
         let qr = if se > 1e-13 && d != 0.0 {
             let inv_s2 = 1.0 / (se * se);
             let gq = if d > 0.0 {

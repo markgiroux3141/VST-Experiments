@@ -549,7 +549,32 @@ WOODWIND_PLAN.md "The reeds' fixes"), **adopted by the user the same day**:
   re-attacks landed a semitone flat, the describer's new word **off-pitch**, against the same note elsewhere in the take):
   phrase bench 70 of 688 bad; listening `reports/woodwind/oboe_depth/option1_listen/`. A#3 has no dynamics (Ob1's breath
   equal at pp and mf). **Pivot (the user, 2026-12-03): the reed and mouth in depth, at least the clarinet's** (too bright,
-  too many patches): the next session starts from [docs/OBOE_REED_PHYSICS_HANDOFF.md](docs/OBOE_REED_PHYSICS_HANDOFF.md). The clarinet's next session starts from [docs/CLARINET_DEPTH_HANDOFF.md](docs/CLARINET_DEPTH_HANDOFF.md).
+  too many patches): the next session starts from [docs/OBOE_REED_PHYSICS_HANDOFF.md](docs/OBOE_REED_PHYSICS_HANDOFF.md). **Its step 0 run (2026-12-04,
+  `scripts/oboe_reed_physics.py s0 | s0-listen` -> `reports/woodwind/oboe_reed/`; nothing in the engine changed):** the closure's
+  sharpness moves the top by many dB, recovery / damping / a measured-size leak don't; the model's mf is an ff (Iowa brightens
+  5-16 dB over 4 kHz mf -> ff, the model not at all: ~9 of the +13.5 dB); the measured closure (Fig. 13 inverted: linear to ~12 %
+  of S0, then a ~3 % floor) is as sharp as today's, so step 1 won't darken it (OBOE_DEPTH_PLAN.md "The reed physics, step 0").
+  **Step 1 built behind a switch (2026-12-04, the user's call; off by default):** the measured closure,
+  `double_reed.SIDE_SHARE` / `SIDE_STIFFNESS` (the tip's slit and the blades' sides leaking, both engines;
+  `use_measured_closure()`, `$VARIMU_OBOE_CLOSURE=measured`), fitted to Fig. 13 (sides 0.078 of S0 at 29.7 x k_s, the
+  tip's smoothing 0.0655; near closing 2-3x closer than today, held-out branch too). On the instrument with today's
+  cells: 48 of 480 takes faulted (3), bench 96 of 688 bad (70), 1-3 dB darker only where cells smooth most; with the
+  smoothing cells removed 2-5 dB brighter: the cells (0.3-1.0 x S0) are patches, the real closure is no rounder than
+  0.07 x S0 (`scripts/oboe_reed_physics.py s1 | s1-cone | s1-listen`; OBOE_DEPTH_PLAN.md "step 1"). The user's ear: little
+  difference but bad notes with it (stays off). [docs/DIFFERENTIABLE_TUNING_PLAN.md](docs/DIFFERENTIABLE_TUNING_PLAN.md)
+  (regime maps by harmonic balance, RT0-RT6) is slotted into the ladder's step 7, after steps 2-6.
+  **Step 2 probed (2026-12-04, nothing built):** the reed's lumped volume (0.0756 cm^3, tuned on pitch) is today's
+  darkener (+11 / +13 dB over 4 / 8 kHz without it); the blades' swept flow in its place and the slit's air inertia
+  (unsteady Bernoulli) are brighter still, the channel's flat walls nothing; Vergez 2003 walled, not rebuilt. The
+  missing darkener is level-dependent and at the reed (steps 3-4).
+  **Step 3's reference (2026-12-04):** the user found Vergez et al. 2003 (preprint) and Almeida et al.'s ISMSA 2002
+  (hal-01161426), digitized by `scripts/digitize_double_reed_motion.py` -> `data/datasheets/almeida_2002_fig10.csv`
+  (a played reed's opening, free and sponge-"bitten") and `vergez_2003_fig12.csv` (opening + pressure at the bore's
+  beginning); `oboe_reed_physics.py s3-ref | s3-probe | s3-transfer`. The reed's motion is close (shut 12-14 %,
+  overshoot ~1.7); the model's source is 10-40 dB darker than the measured from h8 up, and its bore-to-listener path
+  31-38 dB brighter than reality's above ~3.7 kHz: the radiation (monopoles abeam, no directivity) is the prime
+  suspect for the brightness. The next session starts from [docs/OBOE_RADIATION_HANDOFF.md](docs/OBOE_RADIATION_HANDOFF.md).
+  The clarinet's next session starts from [docs/CLARINET_DEPTH_HANDOFF.md](docs/CLARINET_DEPTH_HANDOFF.md).
   Editing `air.py` re-keys the oboe design's caches (some re-fit on next use).
 URMP's clarinet and oboe parts (separately recorded players in pieces, note annotations) are in
 `real instrument samples/URMP_woodwinds/` (README; from `DataDryad/Dataset.tar.gz`).

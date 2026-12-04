@@ -50,6 +50,9 @@ class DoubleParams:
     damping_s: float = dr.REED_DAMPING_S
     floor: float = dr.RECOVERY_FLOOR
     volume_m3: float = 0.0  # the reed's lumped volume at the bore's first node
+    # The measured closure (``double_reed.SIDE_SHARE`` / ``SIDE_STIFFNESS``; 0: off).
+    side_share: float = 0.0
+    side_stiffness: float = 0.0
 
     @property
     def s0_m2(self) -> float:
@@ -100,14 +103,32 @@ LIP_LAWS = ("shrink", "open2", "free", "scaled_sc")
 # --- the reed alone, quasi-static -------------------------------------------------------------
 
 
-def static_curve(r: DoubleParams, n: int = 4000) -> dict[str, np.ndarray]:
-    """The engine's quasi-static characteristic, parametrized by the slit's area S from S0 to 0:
-    'dp' (Pa, mouth - reed output), 'q' (m^3/s), 'S', 'se', 'dpc'. Ordered by rising dp when the
-    curve is single valued (``single_valued`` says)."""
-    s0 = r.s0_m2
-    big_s = np.linspace(s0, 0.0, n)
-    dpc = r.k_s * (s0 - big_s)
+def closure(big_s: np.ndarray, s0: float, r: DoubleParams, dpc=None) -> np.ndarray:
+    """The engine's flow area: the tip's slit ``big_s`` smoothed, plus the sides' leak at the
+    pressure difference ``dpc`` when the measured closure is on."""
     se = np.where(big_s > 0, big_s * big_s / np.maximum(big_s + r.smooth * s0, 1e-30), 0.0)
+    if r.side_share > 0:
+        se = se + np.maximum(r.side_share * s0 - np.asarray(dpc) / (r.side_stiffness * r.k_s), 0.0)
+    return se
+
+
+def static_curve(r: DoubleParams, n: int = 4000) -> dict[str, np.ndarray]:
+    """The engine's quasi-static characteristic, parametrized by the slit's area S from S0 to 0
+    (with the measured closure on, by the pressure difference at the constriction up to the sides'
+    closing, the tip held shut by the contact meanwhile): 'dp' (Pa, mouth - reed output), 'q'
+    (m^3/s), 'S' (the tip's slit), 'se', 'dpc'. Ordered by rising dp when the curve is single valued
+    (``single_valued`` says)."""
+    s0 = r.s0_m2
+    if r.side_share > 0:
+        s0_tip = (1 - r.side_share) * s0
+        dpc_end = 1.02 * max(r.k_s * s0_tip, r.side_share * s0 * r.side_stiffness * r.k_s)
+        dpc = np.linspace(0.0, dpc_end, n)
+        big_s = s0_tip - dpc / r.k_s
+        big_s = np.where(big_s < 0, big_s / (1 + dr.CONTACT_STIFFNESS), big_s)
+    else:
+        big_s = np.linspace(s0, 0.0, n)
+        dpc = r.k_s * (s0 - big_s)
+    se = closure(big_s, s0, r, dpc)
     rec = np.maximum(1.0 - r.c_p * se * se / (r.s_c_m2 * r.s_c_m2), r.floor)
     dp = dpc * rec
     q = se * np.sqrt(2.0 * dpc / air.RHO)
@@ -129,8 +150,8 @@ def flow_at(dp_pa: np.ndarray, r: DoubleParams) -> np.ndarray:
     q = np.interp(dp, c["dp"], c["q"], left=0.0, right=0.0)
     neg = dp < 0  # a backward jet: no recovery, S = S0 + |dp| / k_s
     if np.any(neg):
-        s = r.s0_m2 - dp[neg] / r.k_s
-        se = s * s / (s + r.smooth * r.s0_m2)
+        s = r.s0_m2 * (1 - r.side_share) - dp[neg] / r.k_s
+        se = closure(s, r.s0_m2, r, dp[neg])
         q[neg] = -se * np.sqrt(2 * np.abs(dp[neg]) / air.RHO)
     return q
 
@@ -171,8 +192,13 @@ def engine_double(r: DoubleParams):
         "REED_F_HZ",
         "REED_DAMPING_S",
         "RECOVERY_FLOOR",
+        "SIDE_SHARE",
+        "SIDE_STIFFNESS",
     )
-    vals = (r.k_s, r.c_p, r.s_c_m2, r.smooth, r.f_hz, r.damping_s, r.floor)
+    vals = (
+        r.k_s, r.c_p, r.s_c_m2, r.smooth, r.f_hz, r.damping_s, r.floor,
+        r.side_share, r.side_stiffness,
+    )  # fmt: skip
     keep = [getattr(dr, k) for k in names]
     try:
         for k, v in zip(names, vals, strict=True):
@@ -196,11 +222,12 @@ def drive(
     w2_c = dr.CONTACT_STIFFNESS * w2
     g_c = 2 * math.sqrt(w2_c)
     inv_sc2 = r.c_p / (r.s_c_m2 * r.s_c_m2)
-    s = s_prev = s0
+    s = s_prev = s0 * (1 - r.side_share)
+    s0_tip = s
     dpc = 0.0
     out = {k: np.zeros(n) for k in ("S", "se", "q", "dpc")}
     for i in range(n):
-        force = -(w2 / r.k_s) * dpc - w2 * (s - s0)
+        force = -(w2 / r.k_s) * dpc - w2 * (s - s0_tip)
         g = r.damping_s
         if s < 0:
             force -= w2_c * s
@@ -210,6 +237,8 @@ def drive(
         s_prev, s = s, s_new
         d = mouth_pa[i] - downstream_pa[i]
         se = s * s / (s + r.smooth * s0) if s > 0 else 0.0
+        if r.side_share > 0:
+            se += max(r.side_share * s0 - dpc / (r.side_stiffness * r.k_s), 0.0)
         if se > 1e-13 and d != 0:
             inv_s2 = 1.0 / (se * se)
             gq = max(inv_s2 - inv_sc2, r.floor * inv_s2) if d > 0 else inv_s2

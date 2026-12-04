@@ -210,4 +210,10 @@ asks for a stability analysis first) on the same solver. Not before RT1-RT3 have
 
 ## Status
 
-2026-12-04: planned; nothing built.
+2026-12-04: planned; nothing built. **Slotted** (the user's call) into the reed physics' step 7
+(docs/OBOE_REED_PHYSICS_HANDOFF.md: re-search the embouchures and openings on the new reed), after
+steps 2-6 have settled the reed's equations the solver must copy. Notes from that session: step 1's
+screen found the embouchure cells' closure smoothing (0.3-1.0 x S0) are patches (the measured reed's
+closure is no rounder than 0.07 x S0), exactly what RT2's maps and RT3's question should expose; the
+reed now has a measured closure behind a switch (`double_reed.SIDE_SHARE`, two slits in parallel), a
+non-smooth point (the sides' clamp) RT1 must list.

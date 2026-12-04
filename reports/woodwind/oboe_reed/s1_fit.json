@@ -1,0 +1,150 @@
+{
+ "source": "Almeida, Vergez & Causse 2007 (arXiv physics/0607011) Fig. 13 markers",
+ "side_stiffness_from_decline": 29.67,
+ "decline_markers": 53,
+ "fit (rising branch)": {
+  "values": {
+   "side_share": 0.07782,
+   "smooth": 0.06549
+  },
+  "sd": {
+   "side_share": 0.00211,
+   "smooth": 0.00206
+  }
+ },
+ "rows": {
+  "rising: today (smoothing 0.1)": {
+   "all": 0.0181,
+   "below 0.9 p_M": 0.0164,
+   "closure (0.7-1.35 p_M)": 0.0246,
+   "flow past p_M: model / measured (l/s)": [
+    0.0,
+    0.0284
+   ]
+  },
+  "falling: today (smoothing 0.1)": {
+   "all": 0.0176,
+   "below 0.9 p_M": 0.0146,
+   "closure (0.7-1.35 p_M)": 0.0182,
+   "flow past p_M: model / measured (l/s)": [
+    0.0,
+    0.0238
+   ]
+  },
+  "rising: no smoothing": {
+   "all": 0.0297,
+   "below 0.9 p_M": 0.0301,
+   "closure (0.7-1.35 p_M)": 0.0271,
+   "flow past p_M: model / measured (l/s)": [
+    0.0,
+    0.0284
+   ]
+  },
+  "falling: no smoothing": {
+   "all": 0.0252,
+   "below 0.9 p_M": 0.0262,
+   "closure (0.7-1.35 p_M)": 0.0272,
+   "flow past p_M: model / measured (l/s)": [
+    0.0,
+    0.0238
+   ]
+  },
+  "rising: measured closure": {
+   "all": 0.0159,
+   "below 0.9 p_M": 0.0167,
+   "closure (0.7-1.35 p_M)": 0.0105,
+   "flow past p_M: model / measured (l/s)": [
+    0.0331,
+    0.0284
+   ]
+  },
+  "falling: measured closure": {
+   "all": 0.0102,
+   "below 0.9 p_M": 0.0116,
+   "closure (0.7-1.35 p_M)": 0.0059,
+   "flow past p_M: model / measured (l/s)": [
+    0.0234,
+    0.0238
+   ]
+  }
+ },
+ "area_mm2": [
+  {
+   "dpc_kpa": 21.1,
+   "measured": 1.215,
+   "today (smoothing 0.1)": 1.066,
+   "no smoothing": 1.335,
+   "measured closure": 1.083
+  },
+  {
+   "dpc_kpa": 23.7,
+   "measured": 0.923,
+   "today (smoothing 0.1)": 0.833,
+   "no smoothing": 1.09,
+   "measured closure": 0.839
+  },
+  {
+   "dpc_kpa": 26.3,
+   "measured": 0.67,
+   "today (smoothing 0.1)": 0.601,
+   "no smoothing": 0.841,
+   "measured closure": 0.596
+  },
+  {
+   "dpc_kpa": 28.8,
+   "measured": 0.44,
+   "today (smoothing 0.1)": 0.38,
+   "no smoothing": 0.595,
+   "measured closure": 0.369
+  },
+  {
+   "dpc_kpa": 31.3,
+   "measured": 0.27,
+   "today (smoothing 0.1)": 0.184,
+   "no smoothing": 0.358,
+   "measured closure": 0.19
+  },
+  {
+   "dpc_kpa": 33.6,
+   "measured": 0.171,
+   "today (smoothing 0.1)": 0.04,
+   "no smoothing": 0.137,
+   "measured closure": 0.153
+  },
+  {
+   "dpc_kpa": 36.2,
+   "measured": 0.136,
+   "today (smoothing 0.1)": 0.0,
+   "no smoothing": 0.0,
+   "measured closure": 0.145
+  },
+  {
+   "dpc_kpa": 38.6,
+   "measured": 0.116,
+   "today (smoothing 0.1)": 0.0,
+   "no smoothing": 0.0,
+   "measured closure": 0.137
+  },
+  {
+   "dpc_kpa": 41.2,
+   "measured": 0.108,
+   "today (smoothing 0.1)": 0.0,
+   "no smoothing": 0.0,
+   "measured closure": 0.129
+  },
+  {
+   "dpc_kpa": 43.7,
+   "measured": 0.102,
+   "today (smoothing 0.1)": 0.0,
+   "no smoothing": 0.0,
+   "measured closure": 0.12
+  },
+  {
+   "dpc_kpa": 46.1,
+   "measured": 0.098,
+   "today (smoothing 0.1)": 0.0,
+   "no smoothing": 0.0,
+   "measured closure": 0.113
+  }
+ ]
+}
