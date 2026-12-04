@@ -1,0 +1,63 @@
+{
+ "periodic": {
+  "-3.0 dB/harmonic 261.6 Hz": 0.69,
+  "-3.0 dB/harmonic 388.0 Hz": 0.54,
+  "-3.0 dB/harmonic 392.0 Hz": 0.54,
+  "-3.0 dB/harmonic 523.3 Hz": 0.58,
+  "-6.0 dB/harmonic 261.6 Hz": 0.7,
+  "-6.0 dB/harmonic 388.0 Hz": 0.61,
+  "-6.0 dB/harmonic 392.0 Hz": 0.62,
+  "-6.0 dB/harmonic 523.3 Hz": 0.68,
+  "-12.0 dB/harmonic 261.6 Hz": 0.43,
+  "-12.0 dB/harmonic 388.0 Hz": 0.48,
+  "-12.0 dB/harmonic 392.0 Hz": 0.5,
+  "-12.0 dB/harmonic 523.3 Hz": 0.6
+ },
+ "cells": {
+  "now G4 r1.05 1.7x (beats)": {
+   "envelope_4_40_db": 0.71,
+   "cycle_sd_db": 2.554,
+   "cycle_pp_db": 8.23,
+   "alternate_db": 0.009,
+   "cents": 7.6,
+   "strongest_other_line_hz": 461.0,
+   "its_level_db": -7.5
+  },
+  "now C4 r0.95 2.5x (mf)": {
+   "envelope_4_40_db": 1.68,
+   "cycle_sd_db": 0.114,
+   "cycle_pp_db": 0.65,
+   "alternate_db": 0.007,
+   "cents": 2.4,
+   "strongest_other_line_hz": 598.5,
+   "its_level_db": -57.0
+  },
+  "now G4 r0.95 2.5x (mf)": {
+   "envelope_4_40_db": 0.73,
+   "cycle_sd_db": 0.077,
+   "cycle_pp_db": 0.51,
+   "alternate_db": 0.001,
+   "cents": -3.0,
+   "strongest_other_line_hz": 370.0,
+   "its_level_db": -52.9
+  },
+  "door G4 r1.15 1.5x": {
+   "envelope_4_40_db": 0.17,
+   "cycle_sd_db": 0.052,
+   "cycle_pp_db": 0.29,
+   "alternate_db": 0.001,
+   "cents": 5.5,
+   "strongest_other_line_hz": 471.0,
+   "its_level_db": -52.3
+  },
+  "door C4 r1.1 2.5x": {
+   "envelope_4_40_db": 0.77,
+   "cycle_sd_db": 0.055,
+   "cycle_pp_db": 0.27,
+   "alternate_db": 0.004,
+   "cents": 12.3,
+   "strongest_other_line_hz": 601.5,
+   "its_level_db": -57.0
+  }
+ }
+}

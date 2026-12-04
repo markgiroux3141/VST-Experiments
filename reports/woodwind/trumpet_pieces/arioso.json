@@ -1,0 +1,193 @@
+{
+ "piece": "arioso",
+ "dynamic": "mf",
+ "variant": {
+  "articulation": "written",
+  "tongue_depth": 1.0
+ },
+ "score": "42_Arioso_tpt_tpt_hn_tbn_tba",
+ "notes": 368,
+ "trill_notes": 30,
+ "bar_q": 4.0,
+ "style": {
+  "s_per_quarter": 0.7629,
+  "tempo_arch": 0.2344,
+  "final_ritard": 0.8511,
+  "tempo_drift": 0.048,
+  "onset_jitter": 0.1,
+  "level_arch_db": 2.6741,
+  "level_tilt_db": -1.6701,
+  "level_note_db": 1.0,
+  "breath_s": 0.5686,
+  "phrase_s": 7.5649,
+  "vibrato_hz": 5.8786,
+  "vibrato_cents": 8.5954,
+  "vibrato_min_s": 0.25,
+  "source": "interpolated (x 0.80) between measured: Goff, BWV 1013 Allemande / Corrente and measured: Goff, BWV 1013 Sarabande"
+ },
+ "habits": {
+  "tongue_release_s": 0.012,
+  "tongue_close_s": 0.004,
+  "lead_s": 0.02,
+  "breath_on_s": 0.02,
+  "breath_lead_s": 0.02,
+  "onset_cents": -30.0,
+  "settle_s": 0.05,
+  "breath_release_s": 0.04,
+  "sounding_share": 0.97,
+  "stop_s": 0.03,
+  "valve_margin_s": 0.002,
+  "slur_s": 0.04,
+  "slur_share": 0.2,
+  "slur_ease": 0.3,
+  "legato_breath_s": 0.03,
+  "breath_wander": 0.05,
+  "wander_hz": 2.5,
+  "breath_scatter": 0.0,
+  "swell_db": 0.8,
+  "swell_min_s": 0.6,
+  "tongue_depth": 1.0,
+  "slur_overshoot_cents": 60.0,
+  "slur_settle_s": 0.04,
+  "lip_scatter_cents": 50.0,
+  "lip_wander_cents": 30.0
+ },
+ "seed": 1,
+ "breaths_after": [
+  11,
+  20,
+  25,
+  33,
+  45,
+  65,
+  77,
+  86,
+  91,
+  99,
+  111,
+  131,
+  135,
+  137,
+  143,
+  161,
+  165,
+  168,
+  187,
+  200,
+  212,
+  226,
+  236,
+  249,
+  253,
+  255,
+  261,
+  279,
+  283,
+  286,
+  305,
+  318,
+  330,
+  344,
+  354
+ ],
+ "seconds": 262.29,
+ "analysis": {
+  "model": {
+   "s_per_quarter": 0.79,
+   "tempo_wander_pct": 10.142,
+   "tempo_arch_pct": 2.961,
+   "final_ritard_pct": 13.194,
+   "note_timing_robust_pct": 9.577,
+   "note_timing_lag1": -0.486,
+   "breaths": 45,
+   "breath_taken_s_median": 0.517,
+   "breath_gap_s_median": 0.56,
+   "phrase_s_median": 5.005,
+   "level_contour_rms_db": 0.343,
+   "level_note_rms_db": 1.175,
+   "level_arch_db": 0.581,
+   "level_end_vs_start_db": 0.576,
+   "vibrato_notes": 132,
+   "vibrato_cents_rms": 1.782
+  },
+  "urmp": {
+   "s_per_quarter": 0.763,
+   "tempo_wander_pct": 7.93,
+   "tempo_arch_pct": 7.829,
+   "final_ritard_pct": 8.434,
+   "note_timing_robust_pct": 8.637,
+   "note_timing_lag1": -0.462,
+   "breaths": 55,
+   "breath_taken_s_median": 0.106,
+   "breath_gap_s_median": 0.41,
+   "phrase_s_median": 4.115,
+   "level_contour_rms_db": 1.102,
+   "level_note_rms_db": 1.658,
+   "level_arch_db": 0.1,
+   "level_end_vs_start_db": -0.627,
+   "vibrato_notes": 180,
+   "vibrato_cents_rms": 2.77
+  }
+ },
+ "articulation": {
+  "model": {
+   "rise_ms": 11.1,
+   "rise3_ms": 18.5,
+   "release_ms": 33.3,
+   "wander_cents": 2.1,
+   "level_wander_db": 0.3,
+   "swell_db": 1.1,
+   "settle_from_cents": 2.3,
+   "settle_ms": 10.0,
+   "scoop_cents": 1.3,
+   "transitions": {
+    "start": 0.131,
+    "detached": 0.73,
+    "tongued": 0.068,
+    "slurred": 0.071,
+    "repeat": 0.0
+   },
+   "cents_sd": 12.1,
+   "level_sd_db": 3.2
+  },
+  "urmp": {
+   "rise_ms": 17.2,
+   "rise3_ms": 25.7,
+   "release_ms": 63.5,
+   "wander_cents": 3.3,
+   "level_wander_db": 0.9,
+   "swell_db": 0.7,
+   "settle_from_cents": -2.6,
+   "settle_ms": 25.0,
+   "scoop_cents": -2.1,
+   "transitions": {
+    "start": 0.099,
+    "detached": 0.25,
+    "tongued": 0.463,
+    "slurred": 0.176,
+    "repeat": 0.011
+   },
+   "cents_sd": 8.7,
+   "level_sd_db": 4.1
+  }
+ },
+ "lost_notes": {
+  "model": 0,
+  "urmp": 0
+ },
+ "excerpt": {
+  "bars": [
+   1,
+   8
+  ],
+  "model_s": [
+   0.51,
+   26.79
+  ],
+  "urmp_s": [
+   6.96,
+   32.06
+  ]
+ },
+ "compute_s": 362.4
+}

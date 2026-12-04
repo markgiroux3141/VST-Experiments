@@ -1020,6 +1020,7 @@ fn circuitsim(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(flute_run, m)?)?;
     m.add_function(wrap_pyfunction!(single_reed_run, m)?)?;
     m.add_function(wrap_pyfunction!(double_reed_run, m)?)?;
+    crate::brass::register(m)?;
     m.add_class::<PyStream>()?;
     Ok(())
 }

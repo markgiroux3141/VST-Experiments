@@ -1,0 +1,655 @@
+{
+ "render_mf": {
+  "air": {
+   "joins": 226,
+   "inharmonic_peak_db": -24.1,
+   "burst_8_16k_db": 7.65,
+   "dip_db": -23.9,
+   "overshoot_db": 1.2,
+   "flash_db": 1.2,
+   "pitched_share": 0.9011757592195957
+  },
+  "jesu": {
+   "joins": 166,
+   "inharmonic_peak_db": -25.5,
+   "burst_8_16k_db": 4.45,
+   "dip_db": -23.5,
+   "overshoot_db": 0.7,
+   "flash_db": 1.0,
+   "pitched_share": 0.942968350724102
+  },
+  "arioso": {
+   "joins": 302,
+   "inharmonic_peak_db": -24.15,
+   "burst_8_16k_db": 5.7,
+   "dip_db": -22.2,
+   "overshoot_db": 1.2,
+   "flash_db": 1.2,
+   "pitched_share": 0.8849686516901488
+  }
+ },
+ "render_soft": {
+  "air": {
+   "joins": 226,
+   "inharmonic_peak_db": -24.6,
+   "burst_8_16k_db": 7.15,
+   "dip_db": -22.8,
+   "overshoot_db": 0.9,
+   "flash_db": 0.7,
+   "pitched_share": 0.9191583686808409
+  },
+  "jesu": {
+   "joins": 166,
+   "inharmonic_peak_db": -25.85,
+   "burst_8_16k_db": 5.0,
+   "dip_db": -22.5,
+   "overshoot_db": 0.6,
+   "flash_db": 0.5,
+   "pitched_share": 0.947625087572451
+  },
+  "arioso": {
+   "joins": 302,
+   "inharmonic_peak_db": -24.8,
+   "burst_8_16k_db": 5.25,
+   "dip_db": -21.1,
+   "overshoot_db": 1.0,
+   "flash_db": 1.1,
+   "pitched_share": 0.8930159943804954
+  }
+ },
+ "_base": {
+  "tongue_release_s": 0.012,
+  "tongue_close_s": 0.004,
+  "lead_s": 0.02,
+  "breath_on_s": 0.02,
+  "breath_lead_s": 0.02,
+  "onset_cents": -30.0,
+  "settle_s": 0.05,
+  "breath_release_s": 0.04,
+  "sounding_share": 0.97,
+  "stop_s": 0.03,
+  "valve_margin_s": 0.002,
+  "slur_s": 0.065,
+  "slur_share": 0.33,
+  "slur_ease": 0.3,
+  "legato_breath_s": 0.03,
+  "breath_wander": 0.05,
+  "wander_hz": 2.5,
+  "breath_scatter": 0.0,
+  "swell_db": 0.8,
+  "swell_min_s": 0.6,
+  "tongue_depth": 1.0,
+  "slur_overshoot_cents": 60.0,
+  "slur_settle_s": 0.04,
+  "lip_scatter_cents": 50.0,
+  "lip_wander_cents": 30.0
+ },
+ "urmp": {
+  "air": {
+   "joins": 243,
+   "inharmonic_peak_db": -31.2,
+   "burst_8_16k_db": 2.1,
+   "dip_db": -13.8,
+   "overshoot_db": -0.0,
+   "flash_db": 0.5,
+   "pitched_share_annotations": 0.9823399558498934,
+   "pitched_share": 0.9306930693069261
+  },
+  "jesu": {
+   "joins": 171,
+   "inharmonic_peak_db": -29.9,
+   "burst_8_16k_db": 1.5,
+   "dip_db": -39.2,
+   "overshoot_db": -1.2,
+   "flash_db": -0.1,
+   "pitched_share_annotations": 0.9374999999999645,
+   "pitched_share": 0.8713692946058104
+  },
+  "arioso": {
+   "joins": 294,
+   "inharmonic_peak_db": -32.0,
+   "burst_8_16k_db": 1.4,
+   "dip_db": -9.9,
+   "overshoot_db": 0.2,
+   "flash_db": 1.8,
+   "pitched_share_annotations": 0.9830508474576082,
+   "pitched_share": 0.9251526813973794
+  }
+ },
+ "phenicx": {
+  "inharmonic_peak_db": -21.58,
+  "burst_8_16k_db": 7.45,
+  "dip_db": -26.3,
+  "flash_db": 0.3,
+  "pitched_share": 0.7,
+  "parts": 8,
+  "joins": 347
+ },
+ "before": {
+  "habits": {},
+  "median": {
+   "tongued inharmonic_peak_db": -25.7,
+   "tongued burst_8_16k_db": 5.05,
+   "tongued dip_db": -23.35,
+   "tongued overshoot_db": 0.05,
+   "tongued flash_db": 0.4,
+   "tongued pitched_share": 0.9,
+   "tongued rise_ms": 14.0,
+   "slurred inharmonic_peak_db": -26.35,
+   "slurred burst_8_16k_db": 10.65,
+   "slurred dip_db": -5.95,
+   "slurred overshoot_db": 0.0,
+   "slurred flash_db": -3.35,
+   "slurred pitched_share": 0.84,
+   "slurred rise_ms": 16.6
+  },
+  "cells": {
+   "valve tongued p": {
+    "inharmonic_peak_db": -22.5,
+    "burst_8_16k_db": 5.1,
+    "dip_db": -24.5,
+    "overshoot_db": -0.4,
+    "flash_db": -0.1,
+    "pitched_share": 0.8888888888888891,
+    "rise_ms": 13.3
+   },
+   "valve tongued mf": {
+    "inharmonic_peak_db": -27.8,
+    "burst_8_16k_db": 9.0,
+    "dip_db": -27.2,
+    "overshoot_db": 0.0,
+    "flash_db": 2.7,
+    "pitched_share": 0.8888888888888891,
+    "rise_ms": 11.2
+   },
+   "valve slurred p": {
+    "inharmonic_peak_db": -17.7,
+    "burst_8_16k_db": 10.7,
+    "dip_db": -8.7,
+    "overshoot_db": 0.0,
+    "flash_db": -3.3,
+    "pitched_share": 0.8444444444444441,
+    "rise_ms": 16.6
+   },
+   "valve slurred mf": {
+    "inharmonic_peak_db": -20.6,
+    "burst_8_16k_db": 14.2,
+    "dip_db": -10.2,
+    "overshoot_db": 0.0,
+    "flash_db": -5.5,
+    "pitched_share": 0.8222222222222223,
+    "rise_ms": 15.2
+   },
+   "partial tongued p": {
+    "inharmonic_peak_db": -21.7,
+    "burst_8_16k_db": 4.1,
+    "dip_db": -22.2,
+    "overshoot_db": 0.1,
+    "flash_db": 1.0,
+    "pitched_share": 0.9111111111111113,
+    "rise_ms": 14.7
+   },
+   "partial tongued mf": {
+    "inharmonic_peak_db": -23.6,
+    "burst_8_16k_db": 3.2,
+    "dip_db": -26.3,
+    "overshoot_db": -0.3,
+    "flash_db": 0.0,
+    "pitched_share": 0.9333333333333333,
+    "rise_ms": 10.7
+   },
+   "partial slurred p": {
+    "inharmonic_peak_db": -27.2,
+    "burst_8_16k_db": -8.8,
+    "dip_db": -6.0,
+    "overshoot_db": -0.3,
+    "flash_db": -1.3,
+    "pitched_share": 0.8444444444444441,
+    "rise_ms": 16.6
+   },
+   "partial slurred mf": {
+    "inharmonic_peak_db": -25.5,
+    "burst_8_16k_db": -19.6,
+    "dip_db": -5.8,
+    "overshoot_db": -0.2,
+    "flash_db": 0.7,
+    "pitched_share": 0.8,
+    "rise_ms": 15.2
+   },
+   "valve3 tongued p": {
+    "inharmonic_peak_db": -58.4,
+    "burst_8_16k_db": 5.7,
+    "dip_db": -17.8,
+    "overshoot_db": 1.0,
+    "flash_db": 0.5,
+    "pitched_share": 0.9333333333333329,
+    "rise_ms": 16.2
+   },
+   "valve3 tongued mf": {
+    "inharmonic_peak_db": -62.1,
+    "burst_8_16k_db": 5.0,
+    "dip_db": -19.0,
+    "overshoot_db": 1.4,
+    "flash_db": 0.3,
+    "pitched_share": 0.8666666666666667,
+    "rise_ms": 17.1
+   },
+   "valve3 slurred p": {
+    "inharmonic_peak_db": -57.6,
+    "burst_8_16k_db": 10.6,
+    "dip_db": -4.5,
+    "overshoot_db": 0.8,
+    "flash_db": -3.4,
+    "pitched_share": 0.9111111111111113,
+    "rise_ms": 17.4
+   },
+   "valve3 slurred mf": {
+    "inharmonic_peak_db": -52.7,
+    "burst_8_16k_db": 11.8,
+    "dip_db": -5.9,
+    "overshoot_db": 1.1,
+    "flash_db": -4.5,
+    "pitched_share": 0.9111111111111113,
+    "rise_ms": 17.2
+   }
+  }
+ },
+ "stop35_valves_r12": {
+  "habits": {
+   "stop_s": 0.035,
+   "valve_margin_s": 0.002,
+   "tongue_release_s": 0.012
+  },
+  "median": {
+   "tongued inharmonic_peak_db": -23.95,
+   "tongued burst_8_16k_db": 3.45,
+   "tongued dip_db": -25.45,
+   "tongued overshoot_db": 0.0,
+   "tongued flash_db": 0.15,
+   "tongued pitched_share": 0.92,
+   "tongued rise_ms": 13.9,
+   "slurred inharmonic_peak_db": -26.35,
+   "slurred burst_8_16k_db": 10.65,
+   "slurred dip_db": -5.95,
+   "slurred overshoot_db": 0.0,
+   "slurred flash_db": -3.35,
+   "slurred pitched_share": 0.84,
+   "slurred rise_ms": 16.6
+  },
+  "cells": {
+   "valve tongued p": {
+    "inharmonic_peak_db": -23.5,
+    "burst_8_16k_db": 3.2,
+    "dip_db": -27.0,
+    "overshoot_db": -0.3,
+    "flash_db": -0.3,
+    "pitched_share": 0.9333333333333329,
+    "rise_ms": 14.4
+   },
+   "valve tongued mf": {
+    "inharmonic_peak_db": -24.4,
+    "burst_8_16k_db": 3.7,
+    "dip_db": -29.2,
+    "overshoot_db": -0.1,
+    "flash_db": -0.1,
+    "pitched_share": 0.8888888888888891,
+    "rise_ms": 12.9
+   },
+   "valve slurred p": {
+    "inharmonic_peak_db": -17.7,
+    "burst_8_16k_db": 10.7,
+    "dip_db": -8.7,
+    "overshoot_db": 0.0,
+    "flash_db": -3.3,
+    "pitched_share": 0.8444444444444441,
+    "rise_ms": 16.6
+   },
+   "valve slurred mf": {
+    "inharmonic_peak_db": -20.6,
+    "burst_8_16k_db": 14.2,
+    "dip_db": -10.2,
+    "overshoot_db": 0.0,
+    "flash_db": -5.5,
+    "pitched_share": 0.8222222222222223,
+    "rise_ms": 15.2
+   },
+   "partial tongued p": {
+    "inharmonic_peak_db": -23.2,
+    "burst_8_16k_db": 0.1,
+    "dip_db": -24.5,
+    "overshoot_db": -0.2,
+    "flash_db": -0.2,
+    "pitched_share": 0.9333333333333333,
+    "rise_ms": 13.4
+   },
+   "partial tongued mf": {
+    "inharmonic_peak_db": -18.6,
+    "burst_8_16k_db": -0.1,
+    "dip_db": -26.4,
+    "overshoot_db": 0.1,
+    "flash_db": 1.1,
+    "pitched_share": 0.9111111111111109,
+    "rise_ms": 11.7
+   },
+   "partial slurred p": {
+    "inharmonic_peak_db": -27.2,
+    "burst_8_16k_db": -8.8,
+    "dip_db": -6.0,
+    "overshoot_db": -0.3,
+    "flash_db": -1.3,
+    "pitched_share": 0.8444444444444441,
+    "rise_ms": 16.6
+   },
+   "partial slurred mf": {
+    "inharmonic_peak_db": -25.5,
+    "burst_8_16k_db": -19.6,
+    "dip_db": -5.8,
+    "overshoot_db": -0.2,
+    "flash_db": 0.7,
+    "pitched_share": 0.8,
+    "rise_ms": 15.2
+   },
+   "valve3 tongued p": {
+    "inharmonic_peak_db": -58.5,
+    "burst_8_16k_db": 8.3,
+    "dip_db": -20.0,
+    "overshoot_db": 1.0,
+    "flash_db": 0.6,
+    "pitched_share": 0.9333333333333329,
+    "rise_ms": 15.8
+   },
+   "valve3 tongued mf": {
+    "inharmonic_peak_db": -59.5,
+    "burst_8_16k_db": 7.4,
+    "dip_db": -21.8,
+    "overshoot_db": 1.4,
+    "flash_db": 0.4,
+    "pitched_share": 0.888888888888889,
+    "rise_ms": 17.0
+   },
+   "valve3 slurred p": {
+    "inharmonic_peak_db": -57.6,
+    "burst_8_16k_db": 10.6,
+    "dip_db": -4.5,
+    "overshoot_db": 0.8,
+    "flash_db": -3.4,
+    "pitched_share": 0.9111111111111113,
+    "rise_ms": 17.4
+   },
+   "valve3 slurred mf": {
+    "inharmonic_peak_db": -52.7,
+    "burst_8_16k_db": 11.8,
+    "dip_db": -5.9,
+    "overshoot_db": 1.1,
+    "flash_db": -4.5,
+    "pitched_share": 0.9111111111111113,
+    "rise_ms": 17.2
+   }
+  }
+ },
+ "stop40_valves_r16": {
+  "habits": {
+   "stop_s": 0.04,
+   "valve_margin_s": 0.002,
+   "tongue_release_s": 0.016
+  },
+  "median": {
+   "tongued inharmonic_peak_db": -27.55,
+   "tongued burst_8_16k_db": 3.4,
+   "tongued dip_db": -29.3,
+   "tongued overshoot_db": 0.0,
+   "tongued flash_db": 0.8,
+   "tongued pitched_share": 0.89,
+   "tongued rise_ms": 12.95,
+   "slurred inharmonic_peak_db": -26.9,
+   "slurred burst_8_16k_db": 7.45,
+   "slurred dip_db": -6.2,
+   "slurred overshoot_db": -0.1,
+   "slurred flash_db": -3.2,
+   "slurred pitched_share": 0.83,
+   "slurred rise_ms": 15.8
+  },
+  "cells": {
+   "valve tongued p": {
+    "inharmonic_peak_db": -26.4,
+    "burst_8_16k_db": 2.4,
+    "dip_db": -30.8,
+    "overshoot_db": -0.2,
+    "flash_db": -0.4,
+    "pitched_share": 0.8888888888888891,
+    "rise_ms": 13.7
+   },
+   "valve tongued mf": {
+    "inharmonic_peak_db": -28.7,
+    "burst_8_16k_db": 1.8,
+    "dip_db": -31.7,
+    "overshoot_db": -0.0,
+    "flash_db": 0.7,
+    "pitched_share": 0.8888888888888886,
+    "rise_ms": 11.9
+   },
+   "valve slurred p": {
+    "inharmonic_peak_db": -18.4,
+    "burst_8_16k_db": 10.3,
+    "dip_db": -9.7,
+    "overshoot_db": -0.1,
+    "flash_db": -3.7,
+    "pitched_share": 0.8444444444444441,
+    "rise_ms": 16.9
+   },
+   "valve slurred mf": {
+    "inharmonic_peak_db": -20.7,
+    "burst_8_16k_db": 4.6,
+    "dip_db": -9.4,
+    "overshoot_db": -0.1,
+    "flash_db": -2.4,
+    "pitched_share": 0.8222222222222223,
+    "rise_ms": 15.7
+   },
+   "partial tongued p": {
+    "inharmonic_peak_db": -19.2,
+    "burst_8_16k_db": 4.4,
+    "dip_db": -27.8,
+    "overshoot_db": -0.0,
+    "flash_db": 2.7,
+    "pitched_share": 0.9333333333333329,
+    "rise_ms": 12.9
+   },
+   "partial tongued mf": {
+    "inharmonic_peak_db": -17.7,
+    "burst_8_16k_db": -0.3,
+    "dip_db": -31.7,
+    "overshoot_db": -0.1,
+    "flash_db": 0.9,
+    "pitched_share": 0.9111111111111112,
+    "rise_ms": 11.2
+   },
+   "partial slurred p": {
+    "inharmonic_peak_db": -29.0,
+    "burst_8_16k_db": -8.9,
+    "dip_db": -5.8,
+    "overshoot_db": -0.2,
+    "flash_db": -2.8,
+    "pitched_share": 0.8222222222222223,
+    "rise_ms": 16.9
+   },
+   "partial slurred mf": {
+    "inharmonic_peak_db": -24.8,
+    "burst_8_16k_db": -19.6,
+    "dip_db": -6.6,
+    "overshoot_db": -0.1,
+    "flash_db": 0.8,
+    "pitched_share": 0.8222222222222219,
+    "rise_ms": 15.7
+   },
+   "valve3 tongued p": {
+    "inharmonic_peak_db": -56.9,
+    "burst_8_16k_db": 7.6,
+    "dip_db": -22.3,
+    "overshoot_db": 1.2,
+    "flash_db": -0.2,
+    "pitched_share": 0.8888888888888891,
+    "rise_ms": 15.7
+   },
+   "valve3 tongued mf": {
+    "inharmonic_peak_db": -59.8,
+    "burst_8_16k_db": 4.6,
+    "dip_db": -23.7,
+    "overshoot_db": 1.3,
+    "flash_db": 1.5,
+    "pitched_share": 0.8666666666666667,
+    "rise_ms": 13.0
+   },
+   "valve3 slurred p": {
+    "inharmonic_peak_db": -51.5,
+    "burst_8_16k_db": 12.8,
+    "dip_db": -4.3,
+    "overshoot_db": 0.8,
+    "flash_db": -3.6,
+    "pitched_share": 0.9333333333333333,
+    "rise_ms": 15.9
+   },
+   "valve3 slurred mf": {
+    "inharmonic_peak_db": -55.2,
+    "burst_8_16k_db": 12.1,
+    "dip_db": -5.2,
+    "overshoot_db": 0.8,
+    "flash_db": -4.3,
+    "pitched_share": 0.9333333333333333,
+    "rise_ms": 14.8
+   }
+  }
+ },
+ "stop25_valves": {
+  "habits": {
+   "stop_s": 0.025,
+   "valve_margin_s": 0.002
+  },
+  "median": {
+   "tongued inharmonic_peak_db": -22.4,
+   "tongued burst_8_16k_db": 9.3,
+   "tongued dip_db": -18.85,
+   "tongued overshoot_db": 0.25,
+   "tongued flash_db": 1.55,
+   "tongued pitched_share": 0.91,
+   "tongued rise_ms": 14.3,
+   "slurred inharmonic_peak_db": -26.35,
+   "slurred burst_8_16k_db": 10.65,
+   "slurred dip_db": -5.95,
+   "slurred overshoot_db": 0.0,
+   "slurred flash_db": -3.35,
+   "slurred pitched_share": 0.84,
+   "slurred rise_ms": 16.6
+  },
+  "cells": {
+   "valve tongued p": {
+    "inharmonic_peak_db": -21.7,
+    "burst_8_16k_db": 6.5,
+    "dip_db": -25.7,
+    "overshoot_db": -0.3,
+    "flash_db": 0.6,
+    "pitched_share": 0.9111111111111113,
+    "rise_ms": 15.1
+   },
+   "valve tongued mf": {
+    "inharmonic_peak_db": -23.1,
+    "burst_8_16k_db": 9.3,
+    "dip_db": -26.0,
+    "overshoot_db": -0.0,
+    "flash_db": 1.8,
+    "pitched_share": 0.9111111111111113,
+    "rise_ms": 12.5
+   },
+   "valve slurred p": {
+    "inharmonic_peak_db": -17.7,
+    "burst_8_16k_db": 10.7,
+    "dip_db": -8.7,
+    "overshoot_db": 0.0,
+    "flash_db": -3.3,
+    "pitched_share": 0.8444444444444441,
+    "rise_ms": 16.6
+   },
+   "valve slurred mf": {
+    "inharmonic_peak_db": -20.6,
+    "burst_8_16k_db": 14.2,
+    "dip_db": -10.2,
+    "overshoot_db": 0.0,
+    "flash_db": -5.5,
+    "pitched_share": 0.8222222222222223,
+    "rise_ms": 15.2
+   },
+   "partial tongued p": {
+    "inharmonic_peak_db": -21.0,
+    "burst_8_16k_db": 10.7,
+    "dip_db": -18.1,
+    "overshoot_db": 0.0,
+    "flash_db": 2.1,
+    "pitched_share": 0.9333333333333333,
+    "rise_ms": 13.5
+   },
+   "partial tongued mf": {
+    "inharmonic_peak_db": -19.2,
+    "burst_8_16k_db": 2.8,
+    "dip_db": -19.6,
+    "overshoot_db": 0.5,
+    "flash_db": 1.9,
+    "pitched_share": 0.9333333333333329,
+    "rise_ms": 12.7
+   },
+   "partial slurred p": {
+    "inharmonic_peak_db": -27.2,
+    "burst_8_16k_db": -8.8,
+    "dip_db": -6.0,
+    "overshoot_db": -0.3,
+    "flash_db": -1.3,
+    "pitched_share": 0.8444444444444441,
+    "rise_ms": 16.6
+   },
+   "partial slurred mf": {
+    "inharmonic_peak_db": -25.5,
+    "burst_8_16k_db": -19.6,
+    "dip_db": -5.8,
+    "overshoot_db": -0.2,
+    "flash_db": 0.7,
+    "pitched_share": 0.8,
+    "rise_ms": 15.2
+   },
+   "valve3 tongued p": {
+    "inharmonic_peak_db": -55.9,
+    "burst_8_16k_db": 9.3,
+    "dip_db": -15.8,
+    "overshoot_db": 0.9,
+    "flash_db": 1.3,
+    "pitched_share": 0.9111111111111112,
+    "rise_ms": 17.4
+   },
+   "valve3 tongued mf": {
+    "inharmonic_peak_db": -54.1,
+    "burst_8_16k_db": 12.0,
+    "dip_db": -17.2,
+    "overshoot_db": 1.2,
+    "flash_db": 0.9,
+    "pitched_share": 0.8888888888888891,
+    "rise_ms": 17.5
+   },
+   "valve3 slurred p": {
+    "inharmonic_peak_db": -57.6,
+    "burst_8_16k_db": 10.6,
+    "dip_db": -4.5,
+    "overshoot_db": 0.8,
+    "flash_db": -3.4,
+    "pitched_share": 0.9111111111111113,
+    "rise_ms": 17.4
+   },
+   "valve3 slurred mf": {
+    "inharmonic_peak_db": -52.7,
+    "burst_8_16k_db": 11.8,
+    "dip_db": -5.9,
+    "overshoot_db": 1.1,
+    "flash_db": -4.5,
+    "pitched_share": 0.9111111111111113,
+    "rise_ms": 17.2
+   }
+  }
+ }
+}

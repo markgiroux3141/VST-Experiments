@@ -310,7 +310,33 @@ trumpet/`), `tests/test_trumpet.py`. Found: the 3rd partial's valve combinations
 sharp as on real trumpets (C#4 +53 c, D4 +33); piston changes glide through half-valve in
 32-49 ms; lip slurs and attacks regrow too slowly (180-350 ms) and the low notes' fundamental
 is 15-20 dB strong (the one-mode lip; Q 15 halves the times, `reports/woodwind/trumpet_q15/`,
-a preview). Open (the user's): listen, Q 15 or a two-mode lip. **The oboe** (same day; the
+a preview). Open (the user's): listen, Q 15 or a two-mode lip. **The trumpet since (merged to main
+2026-12-04 from branch `trumpet`; docs/TRUMPET_HANDOFF.md, docs/TRUMPET_PLAN.md)**:
+`lips.py` / circuitsim's `brass.rs` (a configurable lip, Rust within 1e-9), the bore's steepening
+(`steepen.py`), the bell's BEM radiation (`bell.py`, `radiation.py`), a measured player
+(`trumpet_player.py`), URMP's lyrical pieces from their scores (`scripts/trumpet_pieces.py`). **The
+door lip adopted (2026-12-03/04, the user: "adopt door fully"; Fable's
+docs/fable/TRUMPET_SOFT_LIP_FABLE.md):** `trumpet_lab.LIP` (the two-dimensional lip the record
+`LIP_2D`), the slide -9.18 mm re it, one tension per note for every dynamic (31 / 31, mf 4.2 c
+rms), the breath by loudness (`trumpet_lab.breath_pa`: F&T's Fig. 1 digitized, velocity even in
+level between their player's pp and ff, mf by Iowa's mf - pp; `DYNAMICS`), all frozen in
+`config/woodwind/trumpet.json` (`scripts/trumpet_door_fit.py ... write [--check]`); the joins
+retuned (`Habits.stop_s` 30 ms, the pistons inside the tongue's stop, release 12 ms:
+`scripts/trumpet_join_bench.py` against URMP and PHENICX's dry players), an upward slur's
+overshoot, intonation on the lips; `trumpet_tension.note_health` (cycle by cycle) replaces the
+4-40 Hz measure; Fable's not-run checks `scripts/trumpet_door_checks.py`; tests
+`tests/test_trumpet_door.py`. **Since 2026-12-04 the lip is Fable's wider, freer door** (the
+user: "I like wide door a lot"): `trumpet_lab.LIP` = `replace(LIP_DOOR, smooth_m=0.75e-3,
+swing_open=1.0)` (the door the record `LIP_DOOR`), its fits the trumpet's (table 31 / 31, mf 2.2 c
+rms, every ff steady); `$VARIMU_TRUMPET` selects a study variant (none now). **Seventh session (2026-12-04; TRUMPET_PLAN.md
+TP5 "Upward lip slurs", "The third slide"):** upward lip slurs fixed in the player (`scripts/trumpet_slur_study.py`);
+concert B3 (1-2-3) period-doubled until the player kicked the third slide (`trumpet_lab.Kicked`, `KICK_M`
+42 mm fitted by `scripts/trumpet_kick_fit.py`, `lab.note` / `lab.n_valves`; slides' casing air removed,
+`radiation.without_casing`), the table keeps a 75 c margin (`trumpet_door_fit.MARGIN_C`). The lip near its
+threshold measured (`scripts/trumpet_threshold_study.py`): options for F&T's 4-8 Pa/Hz, flat onsets and
+longer endings, the user's. The user parks the trumpet here: the orchestral instruments move to their own
+repo (ORCHESTRA_REPO_PLAN.md); what's left (the 4-8 kHz top 6-12 dB over URMP, h1 vs h2, soft low-note
+doubling, a trumpeter's phrasing, mutes, techniques, range, the airway) is in TRUMPET_HANDOFF.md. **The oboe** (same day; the
 doc's "The oboe"): `double_reed.py` (`air.py`'s bore and holes with Almeida, Vergez & Caussé
 2007's double reed, pressure recovery in the staple included; beside `air.py`, not in it, so
 the other fits' caches stay; `Keys` with interlocks and perforated plates; a measured attack

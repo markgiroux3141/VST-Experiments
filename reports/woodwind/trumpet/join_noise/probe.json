@@ -1,0 +1,782 @@
+{
+ "valve_tongued_soft_together": [
+  {
+   "t_s": 0.9,
+   "inharmonic": {
+    "peak_db": -21.1,
+    "held_db": -47.4,
+    "excess_db": 26.4,
+    "at_ms": -12.0
+   },
+   "band_2_8k": {
+    "peak_db": -18.6,
+    "held_db": -20.4,
+    "excess_db": 1.9,
+    "at_ms": 46.0
+   },
+   "band_8_16k": {
+    "peak_db": -43.4,
+    "held_db": -55.0,
+    "excess_db": 11.6,
+    "at_ms": -12.0
+   }
+  },
+  {
+   "t_s": 1.5,
+   "inharmonic": {
+    "peak_db": -20.3,
+    "held_db": -47.4,
+    "excess_db": 27.1,
+    "at_ms": -16.0
+   },
+   "band_2_8k": {
+    "peak_db": -14.9,
+    "held_db": -20.0,
+    "excess_db": 5.1,
+    "at_ms": -28.0
+   },
+   "band_8_16k": {
+    "peak_db": -39.7,
+    "held_db": -55.6,
+    "excess_db": 15.9,
+    "at_ms": -26.0
+   }
+  },
+  {
+   "t_s": 2.1,
+   "inharmonic": {
+    "peak_db": -22.6,
+    "held_db": -46.8,
+    "excess_db": 24.2,
+    "at_ms": -12.0
+   },
+   "band_2_8k": {
+    "peak_db": -17.9,
+    "held_db": -17.9,
+    "excess_db": -0.1,
+    "at_ms": 26.0
+   },
+   "band_8_16k": {
+    "peak_db": -44.6,
+    "held_db": -54.9,
+    "excess_db": 10.3,
+    "at_ms": -12.0
+   }
+  }
+ ],
+ "valve_tongued_soft_gap": [
+  {
+   "t_s": 0.9,
+   "inharmonic": {
+    "peak_db": -26.6,
+    "held_db": -47.1,
+    "excess_db": 20.5,
+    "at_ms": -24.0
+   },
+   "band_2_8k": {
+    "peak_db": -17.9,
+    "held_db": -20.5,
+    "excess_db": 2.6,
+    "at_ms": 32.0
+   },
+   "band_8_16k": {
+    "peak_db": -51.8,
+    "held_db": -55.0,
+    "excess_db": 3.2,
+    "at_ms": -24.0
+   }
+  },
+  {
+   "t_s": 1.5,
+   "inharmonic": {
+    "peak_db": -27.0,
+    "held_db": -47.2,
+    "excess_db": 20.2,
+    "at_ms": 16.0
+   },
+   "band_2_8k": {
+    "peak_db": -24.7,
+    "held_db": -19.9,
+    "excess_db": -4.8,
+    "at_ms": 56.0
+   },
+   "band_8_16k": {
+    "peak_db": -56.3,
+    "held_db": -55.7,
+    "excess_db": -0.6,
+    "at_ms": 18.0
+   }
+  },
+  {
+   "t_s": 2.1,
+   "inharmonic": {
+    "peak_db": -29.2,
+    "held_db": -47.4,
+    "excess_db": 18.1,
+    "at_ms": -24.0
+   },
+   "band_2_8k": {
+    "peak_db": -19.3,
+    "held_db": -17.8,
+    "excess_db": -1.5,
+    "at_ms": 32.0
+   },
+   "band_8_16k": {
+    "peak_db": -54.7,
+    "held_db": -55.1,
+    "excess_db": 0.3,
+    "at_ms": -18.0
+   }
+  }
+ ],
+ "valve_tongued_soft_together_gap": [
+  {
+   "t_s": 0.9,
+   "inharmonic": {
+    "peak_db": -21.3,
+    "held_db": -47.0,
+    "excess_db": 25.7,
+    "at_ms": -40.0
+   },
+   "band_2_8k": {
+    "peak_db": -20.4,
+    "held_db": -20.5,
+    "excess_db": 0.1,
+    "at_ms": 58.0
+   },
+   "band_8_16k": {
+    "peak_db": -54.8,
+    "held_db": -55.0,
+    "excess_db": 0.2,
+    "at_ms": 58.0
+   }
+  },
+  {
+   "t_s": 1.5,
+   "inharmonic": {
+    "peak_db": -27.3,
+    "held_db": -47.5,
+    "excess_db": 20.2,
+    "at_ms": -38.0
+   },
+   "band_2_8k": {
+    "peak_db": -24.6,
+    "held_db": -20.0,
+    "excess_db": -4.6,
+    "at_ms": 58.0
+   },
+   "band_8_16k": {
+    "peak_db": -56.0,
+    "held_db": -55.5,
+    "excess_db": -0.4,
+    "at_ms": 26.0
+   }
+  },
+  {
+   "t_s": 2.1,
+   "inharmonic": {
+    "peak_db": -24.0,
+    "held_db": -47.2,
+    "excess_db": 23.2,
+    "at_ms": -40.0
+   },
+   "band_2_8k": {
+    "peak_db": -21.6,
+    "held_db": -17.8,
+    "excess_db": -3.8,
+    "at_ms": 34.0
+   },
+   "band_8_16k": {
+    "peak_db": -55.3,
+    "held_db": -54.9,
+    "excess_db": -0.4,
+    "at_ms": -40.0
+   }
+  }
+ ],
+ "valve_slurred_soft_together": [
+  {
+   "t_s": 0.9,
+   "inharmonic": {
+    "peak_db": -16.4,
+    "held_db": -47.4,
+    "excess_db": 30.9,
+    "at_ms": 0.0
+   },
+   "band_2_8k": {
+    "peak_db": -15.8,
+    "held_db": -21.0,
+    "excess_db": 5.1,
+    "at_ms": 2.0
+   },
+   "band_8_16k": {
+    "peak_db": -42.9,
+    "held_db": -54.9,
+    "excess_db": 12.0,
+    "at_ms": 0.0
+   }
+  },
+  {
+   "t_s": 1.5,
+   "inharmonic": {
+    "peak_db": -17.9,
+    "held_db": -47.9,
+    "excess_db": 29.9,
+    "at_ms": 0.0
+   },
+   "band_2_8k": {
+    "peak_db": -12.2,
+    "held_db": -20.1,
+    "excess_db": 7.9,
+    "at_ms": 0.0
+   },
+   "band_8_16k": {
+    "peak_db": -34.7,
+    "held_db": -55.7,
+    "excess_db": 21.0,
+    "at_ms": 8.0
+   }
+  },
+  {
+   "t_s": 2.1,
+   "inharmonic": {
+    "peak_db": -18.9,
+    "held_db": -46.9,
+    "excess_db": 27.9,
+    "at_ms": 4.0
+   },
+   "band_2_8k": {
+    "peak_db": -18.8,
+    "held_db": -17.8,
+    "excess_db": -0.9,
+    "at_ms": 2.0
+   },
+   "band_8_16k": {
+    "peak_db": -45.3,
+    "held_db": -54.9,
+    "excess_db": 9.6,
+    "at_ms": 2.0
+   }
+  }
+ ],
+ "valve_tongued_mf_together": [
+  {
+   "t_s": 0.9,
+   "inharmonic": {
+    "peak_db": -17.4,
+    "held_db": -42.2,
+    "excess_db": 24.7,
+    "at_ms": 4.0
+   },
+   "band_2_8k": {
+    "peak_db": -8.2,
+    "held_db": -10.3,
+    "excess_db": 2.1,
+    "at_ms": 4.0
+   },
+   "band_8_16k": {
+    "peak_db": -38.6,
+    "held_db": -50.7,
+    "excess_db": 12.1,
+    "at_ms": 24.0
+   }
+  },
+  {
+   "t_s": 1.5,
+   "inharmonic": {
+    "peak_db": -14.0,
+    "held_db": -42.9,
+    "excess_db": 28.9,
+    "at_ms": -32.0
+   },
+   "band_2_8k": {
+    "peak_db": -5.7,
+    "held_db": -9.9,
+    "excess_db": 4.2,
+    "at_ms": -30.0
+   },
+   "band_8_16k": {
+    "peak_db": -32.1,
+    "held_db": -53.7,
+    "excess_db": 21.6,
+    "at_ms": -28.0
+   }
+  },
+  {
+   "t_s": 2.1,
+   "inharmonic": {
+    "peak_db": -20.7,
+    "held_db": -41.1,
+    "excess_db": 20.4,
+    "at_ms": -12.0
+   },
+   "band_2_8k": {
+    "peak_db": -9.2,
+    "held_db": -9.1,
+    "excess_db": -0.1,
+    "at_ms": 20.0
+   },
+   "band_8_16k": {
+    "peak_db": -39.8,
+    "held_db": -41.2,
+    "excess_db": 1.4,
+    "at_ms": 30.0
+   }
+  }
+ ],
+ "valve_tongued_mf_gap": [
+  {
+   "t_s": 0.9,
+   "inharmonic": {
+    "peak_db": -23.5,
+    "held_db": -42.7,
+    "excess_db": 19.2,
+    "at_ms": 2.0
+   },
+   "band_2_8k": {
+    "peak_db": -6.5,
+    "held_db": -10.3,
+    "excess_db": 3.8,
+    "at_ms": 18.0
+   },
+   "band_8_16k": {
+    "peak_db": -38.5,
+    "held_db": -50.7,
+    "excess_db": 12.2,
+    "at_ms": 28.0
+   }
+  },
+  {
+   "t_s": 1.5,
+   "inharmonic": {
+    "peak_db": -32.7,
+    "held_db": -43.4,
+    "excess_db": 10.6,
+    "at_ms": 4.0
+   },
+   "band_2_8k": {
+    "peak_db": -11.2,
+    "held_db": -9.9,
+    "excess_db": -1.3,
+    "at_ms": 26.0
+   },
+   "band_8_16k": {
+    "peak_db": -41.3,
+    "held_db": -53.2,
+    "excess_db": 12.0,
+    "at_ms": 26.0
+   }
+  },
+  {
+   "t_s": 2.1,
+   "inharmonic": {
+    "peak_db": -24.8,
+    "held_db": -40.2,
+    "excess_db": 15.4,
+    "at_ms": 2.0
+   },
+   "band_2_8k": {
+    "peak_db": -7.7,
+    "held_db": -9.2,
+    "excess_db": 1.5,
+    "at_ms": 18.0
+   },
+   "band_8_16k": {
+    "peak_db": -41.1,
+    "held_db": -40.9,
+    "excess_db": -0.2,
+    "at_ms": 28.0
+   }
+  }
+ ],
+ "valve_tongued_mf_together_gap": [
+  {
+   "t_s": 0.9,
+   "inharmonic": {
+    "peak_db": -24.4,
+    "held_db": -42.2,
+    "excess_db": 17.8,
+    "at_ms": 20.0
+   },
+   "band_2_8k": {
+    "peak_db": -6.4,
+    "held_db": -10.2,
+    "excess_db": 3.8,
+    "at_ms": 20.0
+   },
+   "band_8_16k": {
+    "peak_db": -38.6,
+    "held_db": -50.6,
+    "excess_db": 12.0,
+    "at_ms": 30.0
+   }
+  },
+  {
+   "t_s": 1.5,
+   "inharmonic": {
+    "peak_db": -35.9,
+    "held_db": -43.1,
+    "excess_db": 7.2,
+    "at_ms": 22.0
+   },
+   "band_2_8k": {
+    "peak_db": -11.8,
+    "held_db": -9.9,
+    "excess_db": -1.9,
+    "at_ms": 36.0
+   },
+   "band_8_16k": {
+    "peak_db": -45.1,
+    "held_db": -53.5,
+    "excess_db": 8.4,
+    "at_ms": 36.0
+   }
+  },
+  {
+   "t_s": 2.1,
+   "inharmonic": {
+    "peak_db": -27.1,
+    "held_db": -40.3,
+    "excess_db": 13.2,
+    "at_ms": 20.0
+   },
+   "band_2_8k": {
+    "peak_db": -8.7,
+    "held_db": -9.2,
+    "excess_db": 0.5,
+    "at_ms": 18.0
+   },
+   "band_8_16k": {
+    "peak_db": -40.8,
+    "held_db": -41.3,
+    "excess_db": 0.4,
+    "at_ms": 30.0
+   }
+  }
+ ],
+ "valve_slurred_mf_together": [
+  {
+   "t_s": 0.9,
+   "inharmonic": {
+    "peak_db": -16.6,
+    "held_db": -43.1,
+    "excess_db": 26.5,
+    "at_ms": 0.0
+   },
+   "band_2_8k": {
+    "peak_db": -11.5,
+    "held_db": -10.5,
+    "excess_db": -1.0,
+    "at_ms": -18.0
+   },
+   "band_8_16k": {
+    "peak_db": -48.1,
+    "held_db": -51.6,
+    "excess_db": 3.5,
+    "at_ms": 0.0
+   }
+  },
+  {
+   "t_s": 1.5,
+   "inharmonic": {
+    "peak_db": -18.4,
+    "held_db": -43.1,
+    "excess_db": 24.7,
+    "at_ms": 6.0
+   },
+   "band_2_8k": {
+    "peak_db": -8.6,
+    "held_db": -10.0,
+    "excess_db": 1.4,
+    "at_ms": 6.0
+   },
+   "band_8_16k": {
+    "peak_db": -33.9,
+    "held_db": -53.9,
+    "excess_db": 20.0,
+    "at_ms": 6.0
+   }
+  },
+  {
+   "t_s": 2.1,
+   "inharmonic": {
+    "peak_db": -20.3,
+    "held_db": -40.2,
+    "excess_db": 19.9,
+    "at_ms": 0.0
+   },
+   "band_2_8k": {
+    "peak_db": -11.9,
+    "held_db": -9.1,
+    "excess_db": -2.8,
+    "at_ms": -34.0
+   },
+   "band_8_16k": {
+    "peak_db": -49.8,
+    "held_db": -41.5,
+    "excess_db": -8.4,
+    "at_ms": 2.0
+   }
+  }
+ ],
+ "partial_tongued_mf_together": [
+  {
+   "t_s": 0.9,
+   "inharmonic": {
+    "peak_db": -14.7,
+    "held_db": -37.5,
+    "excess_db": 22.8,
+    "at_ms": 0.0
+   },
+   "band_2_8k": {
+    "peak_db": -3.1,
+    "held_db": -6.2,
+    "excess_db": 3.1,
+    "at_ms": 10.0
+   },
+   "band_8_16k": {
+    "peak_db": -25.5,
+    "held_db": -34.4,
+    "excess_db": 8.9,
+    "at_ms": 10.0
+   }
+  },
+  {
+   "t_s": 1.5,
+   "inharmonic": {
+    "peak_db": -10.6,
+    "held_db": -39.1,
+    "excess_db": 28.4,
+    "at_ms": -28.0
+   },
+   "band_2_8k": {
+    "peak_db": -5.8,
+    "held_db": -10.0,
+    "excess_db": 4.1,
+    "at_ms": -40.0
+   },
+   "band_8_16k": {
+    "peak_db": -32.8,
+    "held_db": -53.6,
+    "excess_db": 20.7,
+    "at_ms": -40.0
+   }
+  },
+  {
+   "t_s": 2.1,
+   "inharmonic": {
+    "peak_db": -14.3,
+    "held_db": -37.6,
+    "excess_db": 23.3,
+    "at_ms": -2.0
+   },
+   "band_2_8k": {
+    "peak_db": -4.3,
+    "held_db": -5.4,
+    "excess_db": 1.0,
+    "at_ms": 10.0
+   },
+   "band_8_16k": {
+    "peak_db": -25.2,
+    "held_db": -33.4,
+    "excess_db": 8.1,
+    "at_ms": 10.0
+   }
+  }
+ ],
+ "partial_tongued_mf_gap": [
+  {
+   "t_s": 0.9,
+   "inharmonic": {
+    "peak_db": -16.3,
+    "held_db": -37.7,
+    "excess_db": 21.5,
+    "at_ms": 0.0
+   },
+   "band_2_8k": {
+    "peak_db": -3.9,
+    "held_db": -6.1,
+    "excess_db": 2.3,
+    "at_ms": 12.0
+   },
+   "band_8_16k": {
+    "peak_db": -29.0,
+    "held_db": -34.4,
+    "excess_db": 5.4,
+    "at_ms": 14.0
+   }
+  },
+  {
+   "t_s": 1.5,
+   "inharmonic": {
+    "peak_db": -21.8,
+    "held_db": -39.0,
+    "excess_db": 17.1,
+    "at_ms": 8.0
+   },
+   "band_2_8k": {
+    "peak_db": -11.6,
+    "held_db": -9.9,
+    "excess_db": -1.7,
+    "at_ms": 32.0
+   },
+   "band_8_16k": {
+    "peak_db": -49.2,
+    "held_db": -53.1,
+    "excess_db": 3.9,
+    "at_ms": 32.0
+   }
+  },
+  {
+   "t_s": 2.1,
+   "inharmonic": {
+    "peak_db": -17.5,
+    "held_db": -37.4,
+    "excess_db": 19.8,
+    "at_ms": 0.0
+   },
+   "band_2_8k": {
+    "peak_db": -5.2,
+    "held_db": -5.3,
+    "excess_db": 0.1,
+    "at_ms": 12.0
+   },
+   "band_8_16k": {
+    "peak_db": -30.2,
+    "held_db": -33.6,
+    "excess_db": 3.4,
+    "at_ms": 14.0
+   }
+  }
+ ],
+ "partial_tongued_mf_together_gap": [
+  {
+   "t_s": 0.9,
+   "inharmonic": {
+    "peak_db": -16.3,
+    "held_db": -37.7,
+    "excess_db": 21.5,
+    "at_ms": 0.0
+   },
+   "band_2_8k": {
+    "peak_db": -3.9,
+    "held_db": -6.1,
+    "excess_db": 2.3,
+    "at_ms": 12.0
+   },
+   "band_8_16k": {
+    "peak_db": -29.0,
+    "held_db": -34.4,
+    "excess_db": 5.4,
+    "at_ms": 14.0
+   }
+  },
+  {
+   "t_s": 1.5,
+   "inharmonic": {
+    "peak_db": -21.8,
+    "held_db": -39.0,
+    "excess_db": 17.1,
+    "at_ms": 8.0
+   },
+   "band_2_8k": {
+    "peak_db": -11.6,
+    "held_db": -9.9,
+    "excess_db": -1.7,
+    "at_ms": 32.0
+   },
+   "band_8_16k": {
+    "peak_db": -49.2,
+    "held_db": -53.1,
+    "excess_db": 3.9,
+    "at_ms": 32.0
+   }
+  },
+  {
+   "t_s": 2.1,
+   "inharmonic": {
+    "peak_db": -17.5,
+    "held_db": -37.4,
+    "excess_db": 19.8,
+    "at_ms": 0.0
+   },
+   "band_2_8k": {
+    "peak_db": -5.2,
+    "held_db": -5.3,
+    "excess_db": 0.1,
+    "at_ms": 12.0
+   },
+   "band_8_16k": {
+    "peak_db": -30.2,
+    "held_db": -33.6,
+    "excess_db": 3.4,
+    "at_ms": 14.0
+   }
+  }
+ ],
+ "partial_slurred_mf_together": [
+  {
+   "t_s": 0.9,
+   "inharmonic": {
+    "peak_db": -23.0,
+    "held_db": -38.5,
+    "excess_db": 15.6,
+    "at_ms": 58.0
+   },
+   "band_2_8k": {
+    "peak_db": -13.1,
+    "held_db": -6.3,
+    "excess_db": -6.8,
+    "at_ms": -18.0
+   },
+   "band_8_16k": {
+    "peak_db": -56.2,
+    "held_db": -34.2,
+    "excess_db": -22.0,
+    "at_ms": -34.0
+   }
+  },
+  {
+   "t_s": 1.5,
+   "inharmonic": {
+    "peak_db": -19.7,
+    "held_db": -38.7,
+    "excess_db": 19.1,
+    "at_ms": 58.0
+   },
+   "band_2_8k": {
+    "peak_db": -5.3,
+    "held_db": -10.0,
+    "excess_db": 4.7,
+    "at_ms": 4.0
+   },
+   "band_8_16k": {
+    "peak_db": -32.2,
+    "held_db": -53.8,
+    "excess_db": 21.6,
+    "at_ms": -14.0
+   }
+  },
+  {
+   "t_s": 2.1,
+   "inharmonic": {
+    "peak_db": -28.8,
+    "held_db": -37.5,
+    "excess_db": 8.7,
+    "at_ms": 58.0
+   },
+   "band_2_8k": {
+    "peak_db": -13.4,
+    "held_db": -5.4,
+    "excess_db": -8.1,
+    "at_ms": -34.0
+   },
+   "band_8_16k": {
+    "peak_db": -56.8,
+    "held_db": -33.5,
+    "excess_db": -23.4,
+    "at_ms": -38.0
+   }
+  }
+ ]
+}

@@ -217,15 +217,20 @@ def interpret(notes: list[Note], style: Style, seed: int = 1,
     # spread, which a short piece makes ~0).
     drift = (kern @ raw) / np.sqrt(np.sum(kern**2, axis=1)) * style.tempo_drift
     spq = style.s_per_quarter * np.exp(lt + drift)
-    # Onsets: the tempo integrated over the score, breaths inserted.
+    # Onsets: the tempo integrated over the score, breaths inserted. A breath in a written rest
+    # takes only the time the rest doesn't give it (a player breathes in the rest; 2026-12-03,
+    # for URMP's trumpet parts; BWV 1013's played movements have no rests, so nothing moved).
     onset = np.zeros(n)
+    added = np.zeros(n)  # the time a breath after note k adds
     t = 0.0
     for k in range(n):
         onset[k] = t
         if k + 1 < n:
             t += float(notes[k + 1].onset - notes[k].onset) * spq[k]
             if k in br:
-                t += style.breath_s
+                rest_s = float(notes[k + 1].rest_before) * spq[k]
+                added[k] = max(0.0, style.breath_s - rest_s)
+                t += added[k]
     # Onset noise (the first note and those after breaths keep theirs: anchors).
     ioi = np.diff(onset)
     for k in range(1, n):
@@ -243,7 +248,7 @@ def interpret(notes: list[Note], style: Style, seed: int = 1,
         nxt = onset[k + 1] if k + 1 < n else onset[k] + float(nt.beats) * spq[k]
         dur = nxt - onset[k]
         if k in br:
-            dur -= style.breath_s
+            dur -= added[k]
         dur = max(dur, 0.04)
         common = dict(dyn_db=float(dyn[k]), phrase=int(phrase_of[k]), source=nt)
         if nt.marks & {"prall", "trill"}:
@@ -274,6 +279,36 @@ def interpret(notes: list[Note], style: Style, seed: int = 1,
         else:
             out.append(Played(nt.midi, float(onset[k]), float(dur), not nt.slurred or k == 0,
                               dur >= style.vibrato_min_s, k in br, **common))  # fmt: skip
+    return out
+
+
+TRILL_MAX_Q = 0.2  # a written-out trill's notes: shorter than this (quarters; 32nds, triplets)
+TRILL_MIN_NOTES = 6
+
+
+def written_trills(notes: list[Note]) -> list[Note]:
+    """A trill spelled out in short notes (``TRILL_MIN_NOTES`` or more, each under
+    ``TRILL_MAX_Q``, alternating between two pitches) marked as the ornament it is: the notes
+    after the first slurred, as ``interpret`` plays a marked trill, and marked ``trill_note``
+    (``analysis`` leaves ornaments out of the timing; ``interpret`` doesn't expand them again).
+    Found in URMP's scores (Jesu bar 59, Arioso bar 12), whose MIDI also times the trill as
+    played (accelerating and slowing)."""
+    out = list(notes)
+    n, k = len(notes), 0
+    while k < n:
+        j = k
+        while (j + 1 < n and float(notes[j].beats) < TRILL_MAX_Q
+               and float(notes[j + 1].beats) < TRILL_MAX_Q
+               and (j == k or notes[j + 1].midi == notes[j - 1].midi)
+               and notes[j + 1].midi != notes[j].midi):  # fmt: skip
+            j += 1
+        if j - k + 1 >= TRILL_MIN_NOTES:
+            for i in range(k, j + 1):
+                out[i] = replace(out[i], slurred=i > k or out[i].slurred,
+                                 marks=out[i].marks | {"trill_note"})  # fmt: skip
+            k = j + 1
+        else:
+            k += 1
     return out
 
 

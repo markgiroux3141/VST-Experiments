@@ -1,0 +1,351 @@
+{
+ "velocity": 0.35,
+ "lip": {
+  "notes_playing": 31,
+  "of": 31,
+  "cents_rms": 2.9,
+  "per_note": {
+   "F#3": {
+    "ratio": 1.175,
+    "cents_pp": -18.5,
+    "cents": -0.4,
+    "cents_ff": 29.8,
+    "ff_steady": true,
+    "secure": true,
+    "coarse": 1.175
+   },
+   "G3": {
+    "ratio": 1.18125,
+    "cents_pp": -26.4,
+    "cents": -6.1,
+    "cents_ff": 26.2,
+    "ff_steady": true,
+    "secure": true,
+    "coarse": 1.175
+   },
+   "G#3": {
+    "ratio": 1.18125,
+    "cents_pp": -18.3,
+    "cents": -4.2,
+    "cents_ff": 25.2,
+    "ff_steady": true,
+    "secure": true,
+    "coarse": 1.175
+   },
+   "A3": {
+    "ratio": 1.15,
+    "cents_pp": -7.5,
+    "cents": 0.9,
+    "cents_ff": 17.1,
+    "ff_steady": true,
+    "secure": true,
+    "coarse": 1.15
+   },
+   "A#3": {
+    "ratio": 1.15,
+    "cents_pp": -6.6,
+    "cents": 0.4,
+    "cents_ff": 16.2,
+    "ff_steady": true,
+    "secure": true,
+    "coarse": 1.15
+   },
+   "B3": {
+    "ratio": 1.075,
+    "cents_pp": -1.6,
+    "cents": 0.7,
+    "cents_ff": -3.2,
+    "ff_steady": true,
+    "secure": true,
+    "coarse": 1.075
+   },
+   "C4": {
+    "ratio": 1.05,
+    "cents_pp": 0.7,
+    "cents": 0.7,
+    "cents_ff": -9.3,
+    "ff_steady": true,
+    "secure": true,
+    "coarse": 1.05
+   },
+   "C#4": {
+    "ratio": 1.075,
+    "cents_pp": -0.1,
+    "cents": -0.2,
+    "cents_ff": -3.8,
+    "ff_steady": true,
+    "secure": true,
+    "coarse": 1.075
+   },
+   "D4": {
+    "ratio": 1.075,
+    "cents_pp": 8.8,
+    "cents": 8.8,
+    "cents_ff": 3.3,
+    "ff_steady": true,
+    "secure": true,
+    "coarse": 1.075
+   },
+   "D#4": {
+    "ratio": 1.06875,
+    "cents_pp": -0.2,
+    "cents": -0.6,
+    "cents_ff": -7.2,
+    "ff_steady": true,
+    "secure": true,
+    "coarse": 1.075
+   },
+   "E4": {
+    "ratio": 1.0375,
+    "cents_pp": 1.7,
+    "cents": -0.3,
+    "cents_ff": -13.6,
+    "ff_steady": true,
+    "secure": true,
+    "coarse": 1.025
+   },
+   "F4": {
+    "ratio": 1.0875,
+    "cents_pp": -0.3,
+    "cents": -0.3,
+    "cents_ff": -2.4,
+    "ff_steady": true,
+    "secure": true,
+    "coarse": 1.1
+   },
+   "F#4": {
+    "ratio": 1.08125,
+    "cents_pp": 0.6,
+    "cents": 0.2,
+    "cents_ff": -3.4,
+    "ff_steady": true,
+    "secure": true,
+    "coarse": 1.075
+   },
+   "G4": {
+    "ratio": 1.09375,
+    "cents_pp": -0.2,
+    "cents": -0.1,
+    "cents_ff": -0.9,
+    "ff_steady": true,
+    "secure": true,
+    "coarse": 1.1
+   },
+   "G#4": {
+    "ratio": 1.1,
+    "cents_pp": -3.0,
+    "cents": -3.5,
+    "cents_ff": -3.6,
+    "ff_steady": true,
+    "secure": true,
+    "coarse": 1.1
+   },
+   "A4": {
+    "ratio": 1.0875,
+    "cents_pp": 2.5,
+    "cents": 0.4,
+    "cents_ff": -4.5,
+    "ff_steady": true,
+    "secure": true,
+    "coarse": 1.075
+   },
+   "A#4": {
+    "ratio": 1.1125,
+    "cents_pp": 0.2,
+    "cents": -0.8,
+    "cents_ff": 0.7,
+    "ff_steady": true,
+    "secure": true,
+    "coarse": 1.125
+   },
+   "B4": {
+    "ratio": 1.08125,
+    "cents_pp": 4.5,
+    "cents": -0.3,
+    "cents_ff": -10.9,
+    "ff_steady": true,
+    "secure": true,
+    "coarse": 1.075
+   },
+   "C5": {
+    "ratio": 1.06875,
+    "cents_pp": 4.7,
+    "cents": -0.7,
+    "cents_ff": -16.7,
+    "ff_steady": true,
+    "secure": true,
+    "coarse": 1.075
+   },
+   "C#5": {
+    "ratio": 1.0875,
+    "cents_pp": 2.1,
+    "cents": -1.1,
+    "cents_ff": -10.5,
+    "ff_steady": true,
+    "secure": true,
+    "coarse": 1.075
+   },
+   "D5": {
+    "ratio": 1.10625,
+    "cents_pp": 2.0,
+    "cents": -1.0,
+    "cents_ff": -5.3,
+    "ff_steady": true,
+    "secure": true,
+    "coarse": 1.1
+   },
+   "D#5": {
+    "ratio": 1.1,
+    "cents_pp": 4.0,
+    "cents": 0.4,
+    "cents_ff": -8.7,
+    "ff_steady": true,
+    "secure": true,
+    "coarse": 1.1
+   },
+   "E5": {
+    "ratio": 1.1125,
+    "cents_pp": 3.2,
+    "cents": -0.1,
+    "cents_ff": -5.0,
+    "ff_steady": true,
+    "secure": true,
+    "coarse": 1.1
+   },
+   "F5": {
+    "ratio": 1.11875,
+    "cents_pp": 4.2,
+    "cents": 0.6,
+    "cents_ff": -2.5,
+    "ff_steady": true,
+    "secure": true,
+    "coarse": 1.125
+   },
+   "F#5": {
+    "ratio": 1.11875,
+    "cents_pp": 3.7,
+    "cents": -0.0,
+    "cents_ff": -3.0,
+    "ff_steady": true,
+    "secure": true,
+    "coarse": 1.125
+   },
+   "G5": {
+    "ratio": 1.1375,
+    "cents_pp": 2.0,
+    "cents": 0.8,
+    "cents_ff": 5.1,
+    "ff_steady": true,
+    "secure": true,
+    "coarse": 1.125
+   },
+   "G#5": {
+    "ratio": 1.15,
+    "cents_pp": -9.3,
+    "cents": -8.7,
+    "cents_ff": 0.3,
+    "ff_steady": true,
+    "secure": true,
+    "coarse": 1.15
+   },
+   "A5": {
+    "ratio": 1.18125,
+    "cents_pp": -3.8,
+    "cents": -0.0,
+    "cents_ff": 25.5,
+    "ff_steady": true,
+    "secure": true,
+    "coarse": 1.175
+   },
+   "A#5": {
+    "ratio": 1.21875,
+    "cents_pp": -11.6,
+    "cents": 0.4,
+    "cents_ff": 16.1,
+    "ff_steady": true,
+    "secure": true,
+    "coarse": 1.225
+   },
+   "B5": {
+    "ratio": 1.21875,
+    "cents_pp": -15.0,
+    "cents": -4.9,
+    "cents_ff": 24.5,
+    "ff_steady": true,
+    "secure": true,
+    "coarse": 1.225
+   },
+   "C6": {
+    "ratio": 1.25625,
+    "cents_pp": -1.5,
+    "cents": 0.8,
+    "cents_ff": 54.2,
+    "ff_steady": true,
+    "secure": true,
+    "coarse": 1.25
+   }
+  }
+ },
+ "takes": [
+  {
+   "take": "study_linear",
+   "seconds": 11.47,
+   "peak_dbfs_dry": -5.469080378669927,
+   "peak_dbfs_plate": -5.23154117559674
+  },
+  {
+   "take": "study_nl",
+   "seconds": 11.47,
+   "peak_dbfs_dry": -4.112487552384227,
+   "peak_dbfs_plate": -3.849481661070656
+  },
+  {
+   "take": "study_iowa_samples",
+   "seconds": 11.47,
+   "peak_dbfs_dry": -10.237802144318557,
+   "peak_dbfs_plate": -8.881322393008627
+  },
+  {
+   "take": "ode_linear",
+   "seconds": 14.0,
+   "peak_dbfs_dry": -5.838941854325589,
+   "peak_dbfs_plate": -6.145367279352122
+  },
+  {
+   "take": "ode_nl",
+   "seconds": 14.0,
+   "peak_dbfs_dry": -5.046521694017324,
+   "peak_dbfs_plate": -4.228080326830558
+  },
+  {
+   "take": "ode_iowa_samples",
+   "seconds": 14.0,
+   "peak_dbfs_dry": -8.459257205721826,
+   "peak_dbfs_plate": -8.111464455217707
+  },
+  {
+   "take": "bugle_linear",
+   "seconds": 14.36,
+   "peak_dbfs_dry": -7.9285743376129325,
+   "peak_dbfs_plate": -6.778707014170826
+  },
+  {
+   "take": "bugle_nl",
+   "seconds": 14.36,
+   "peak_dbfs_dry": -7.013075547731068,
+   "peak_dbfs_plate": -6.315005596640114
+  },
+  {
+   "take": "bugle_nl_f",
+   "seconds": 14.36,
+   "peak_dbfs_dry": -4.94814189751653,
+   "peak_dbfs_plate": -4.935017490891863
+  },
+  {
+   "take": "bugle_iowa_samples",
+   "seconds": 14.36,
+   "peak_dbfs_dry": -11.315621693478938,
+   "peak_dbfs_plate": -9.745267003421233
+  }
+ ]
+}

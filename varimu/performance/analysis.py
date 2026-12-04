@@ -29,7 +29,7 @@ import numpy as np
 
 BREATH_GAP_S = 0.10
 TEMPO_SPAN_Q = 2.0  # the smooth tempo's half-window, in quarters
-ORNAMENTS = {"prall", "trill", "mordent", "turn"}
+ORNAMENTS = {"prall", "trill", "mordent", "turn", "trill_note"}  # trill_note: rules.written_trills
 
 
 def _smooth(q: np.ndarray, y: np.ndarray, span: float) -> np.ndarray:

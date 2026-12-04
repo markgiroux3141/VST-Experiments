@@ -1,0 +1,38 @@
+{
+ "base": {
+  "tongue_release_s": 0.004,
+  "tongue_close_s": 0.004,
+  "lead_s": 0.0,
+  "breath_on_s": 0.02,
+  "breath_lead_s": 0.02,
+  "onset_cents": 0.0,
+  "settle_s": 0.05,
+  "breath_release_s": 0.004,
+  "sounding_share": 0.91,
+  "slur_s": 0.02,
+  "legato_breath_s": 0.03,
+  "wander_cents": 0.0,
+  "wander_hz": 1.0,
+  "intonation_cents": 0.0,
+  "swell_db": 0.0,
+  "swell_min_s": 0.6,
+  "level_slope": 1.0
+ },
+ "targets": {
+  "wander_cents": "~4"
+ },
+ "rows": [
+  {
+   "wander_cents": 0.1
+  },
+  {
+   "wander_cents": 0.1
+  },
+  {
+   "wander_cents": 0.2
+  },
+  {
+   "wander_cents": 0.3
+  }
+ ]
+}
